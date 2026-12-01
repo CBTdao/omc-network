@@ -193,8 +193,9 @@ OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-treasury-key) \
 - [ ] `OMCVesting.unlocked(0) == 0` at current time (before TGE).
 - [ ] `OMCVesting.count() == 5` and each schedule's beneficiary, cliff and
       duration match the published table.
-- [ ] BscScan "Verify & publish" source for token and vesting; compiler 0.8.26,
-      optimization enabled, 200 runs, via-ir, EVM version paris.
+- [x] BscScan "Verify & publish" source for token and vesting; compiler 0.8.26,
+      optimization enabled, 200 runs, via-ir, EVM version paris. Done 2026-12-01
+      via `contracts/tools/verify-bscscan.cjs` — both show **Exact Match**.
 
 **Stage 2**
 
@@ -442,5 +443,41 @@ no setter, no `withdraw`. `OMCToken.burn()` exists and is the only supply-reduci
 path; `OMCVesting.release(index)` is permissionless and pays the schedule's
 beneficiary.
 
-Still outstanding for stage 1: BscScan source verification (compiler 0.8.26,
-optimizer 200 runs, via-ir, EVM paris) and the anti-fraud publication in §5.
+Source verification for stage 1 is complete: both contracts are published on
+BscScan as **Exact Match** (0.8.26 / optimizer 200 / via-ir / paris), so the
+deployed bytecode can be reproduced from the committed source by anyone.
+Still outstanding for stage 1: the anti-fraud publication in §5.
+
+### 8.1 Source verification (done 2026-12-01)
+
+```bash
+node contracts/tools/verify-bscscan.cjs --dry-run   # compile + diff against chain
+node contracts/tools/verify-bscscan.cjs             # submit + poll
+```
+
+The script compiles with the production settings, proves the local build equals
+the deployed runtime, lifts the constructor arguments out of each creation
+transaction on chain, and posts a standard-json submission. Stage 2 reuses it by
+adding `OMCAirdrop` to the `JOBS` table once the frozen Merkle root is deployed.
+
+Credentials: `~/.etherscan-api-key` (outside the repo) or `ETHERSCAN_API_KEY`.
+BscScan no longer issues its own keys — API access is Etherscan API V2, so the
+key comes from an etherscan.io account and is used with `chainid=56`.
+
+Three things that cost time and are worth remembering:
+
+- The free plan serves the `contract` module on BSC but not `proxy`, `block`,
+  `account` or `getcontractcreation` ("Free API access is not supported for this
+  chain"). Creating transactions therefore has to come from an RPC, not the API.
+- `sourceCode` must be the **raw** standard-json. Wrapping it in an extra pair of
+  braces (the format older Etherscan docs show) yields
+  "Unable to process the standard-input-json you uploaded".
+- `constructorArguements` must be **bare hex**. With a `0x` prefix the API
+  answers "Invalid constructor arguments provided".
+
+Creation transactions for the record:
+
+| Contract | Creation tx | Block |
+|---|---|---|
+| `OMCToken` | `0xae7184eda86079a4b8349036d554045befc04bbaa595b8eb9d54641f16080dc8` | 136740171 |
+| `OMCVesting` | `0x85832408707f6eb3ad20ba083864cd816c82cc861a0ce705870f352359827724` | 136740186 |
