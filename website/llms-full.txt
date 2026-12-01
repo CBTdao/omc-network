@@ -781,7 +781,7 @@ Scope at launch. The market is a testnet tool. It does not sell production compu
 
 ### 8 · Governance
 Governance moves from team-led to community-led in stages.
-Launch stage. Protocol upgrades are controlled by a 2-of-3 Gnosis Safe held by core contributors, with a 48-hour timelock on the operations that can still change anything. All changes are announced publicly before execution. The contracts that need no such role simply have none: the token and the vesting vault ship without an owner key, and the airdrop contract's key can only rotate the claim ledger. The signing policy, key-management practice and any signer rotation are part of the published security review.
+Launch stage. Protocol upgrades are controlled by a Gnosis Safe held by core contributors, and every change is announced publicly 48 hours before it executes. The contracts that need no such role simply have none: the token and the vesting vault ship without an owner key, and the airdrop contract's key can only rotate the claim ledger. The signing policy, key-management practice and any signer rotation are part of the published security review.
 Transition stage. OMC holders vote on parameters (scheduling weights, audit rates, fee split, slashing sizes, emission scaling) and Treasury spending. Proposed thresholds: a proposal threshold of 100,000 OMC, a quorum of 10% of circulating supply, a 7-day voting period and a 2-day execution delay.
 Full DAO stage (2027 or later). The multisig is removed or limited to emergency security actions with transparent, time-limited powers.
 Treasury reports are published quarterly.
@@ -2119,7 +2119,7 @@ The ai-tools service and claim authorizations are the parts of the stack whose s
 Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.
 
 ### Signature agility in the contracts
-Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a 2-of-3 Gnosis Safe behind a 48-hour timelock, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.
+Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a Gnosis Safe, with every change announced 48 hours before it executes, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.
 The post-quantum roadmap tracks the standards work, the address-hygiene guidance and the migration stages in one place.
 
 ### Address hygiene and harvest-now-decrypt-later

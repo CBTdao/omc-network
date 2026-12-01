@@ -39,9 +39,9 @@
 
 | Role | Can do | Testnet holder | Mainnet plan |
 |---|---|---|---|
-| `owner` (staking + market) | Retune emission, APR ceiling, heartbeat window, tier ladder; pause staking and market | Deployer EOA `0x6126…690e` | 2-of-3 Safe, 48h timelock (staking / market, when deployed) |
+| `owner` (staking + market) | Retune emission, APR ceiling, heartbeat window, tier ladder; pause staking and market | Deployer EOA `0x6126…690e` | Gnosis Safe, 48h timelock (staking / market, when deployed) |
 | `scheduler` | Assign, settle, fail and resolve jobs | Same deployer EOA | Multisig-controlled operator, timelocked registration |
-| `verifier` | Attest verified work on `OMCStaking` | `0xc357…22B4` | 2-of-3 Safe |
+| `verifier` | Attest verified work on `OMCStaking` | `0xc357…22B4` | Gnosis Safe |
 | `treasury`, `requesterPool`, token `owner` | Receive protocol fee / hold pool / mint within cap | `0xc357…22B4` | Separate multisig-controlled addresses |
 | Anyone | `slashOverdue()` settles a dark node's debt; heartbeat to resume earning | Permissionless | Unchanged |
 
@@ -74,7 +74,7 @@ and timelock targets apply there, not to the three contracts above.
 | Provider goes dark | Permissionless `slashOverdue()`, heartbeat requirement | Node cannot unstake until it heartbeats; knowingly documented |
 | Sybil airdrop farming | One daily entry per wallet, invite credit only from a completed first entry, 0.01 BNB claim fee | Signature issuance is off chain and not covered by this review |
 | Replay / stale signature | Canonical message builder, `BAD_SIGNATURE` / `STALE_MESSAGE` responses | Verify the API's nonce and expiry in the final mainnet pass |
-| Key compromise | Mainnet 2-of-3 Safe, 48h timelock, cold signer keys, pause flags on both contracts | Testnet still uses two EOAs; mainnet transfer is a launch dependency |
+| Key compromise | Mainnet Gnosis Safe, 48h timelock, cold signer keys, pause flags on both contracts | Testnet still uses two EOAs; mainnet transfer is a launch dependency |
 | Economic logic bug | Property tests over randomised inputs, fixed splits, manual review | Automation misses economic paths; a 2025 Flare contest found 9 high-severity issues a month after a "zero-high" review |
 | Supply cap confusion | Cap checked on `totalSupply`, not cumulative issuance | Burned supply can be minted again; stated openly |
 

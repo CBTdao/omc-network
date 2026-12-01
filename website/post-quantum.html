@@ -111,7 +111,7 @@
 <p>Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.</p>
 
 <h2 class="as-h3">Signature agility in the contracts</h2>
-<p>Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a 2-of-3 Gnosis Safe behind a 48-hour timelock, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.</p>
+<p>Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a Gnosis Safe, with every change announced 48 hours before it executes, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.</p>
 <p>The <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">post-quantum roadmap</a> tracks the standards work, the address-hygiene guidance and the migration stages in one place.</p>
 
 <h2 class="as-h3">Address hygiene and harvest-now-decrypt-later</h2>

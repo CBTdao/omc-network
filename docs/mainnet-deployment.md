@@ -352,7 +352,7 @@ is reported as `info`, not an error.
 
 Every one of these addresses is **immutable in the constructor** — there is no
 setter, so "move it to a multisig later" is not possible for the receiving
-address itself. A 2-of-3 Safe (three keys you control, any two can sign) costs a
+address itself. A Gnosis Safe (three keys you control, threshold set per Safe) costs a
 one-time ~0.02 BNB to deploy on BSC and removes the single-key failure mode that
 would otherwise sit on 1B tokens. If you must start with plain EOAs, use three
 *different* freshly generated wallets and keep the keys offline — but plan to
@@ -541,6 +541,13 @@ circulation. The endpoint sets `s-maxage=30`, and the page fetches a proof and
 its root together, so a claim built from a stale proof fails closed (`bad
 proof`) rather than paying a wrong amount — but it does mean a rotation during a
 claim rush shows up as failed claims for a minute.
+
+**Cadence: once a week**, on a fixed weekday, for as long as registrations keep
+arriving. Each rotation is the same four steps as the first freeze — freeze the
+new rows, export, rebuild the root, `setMerkleRoot` — and the endpoint cache
+makes it a sub-minute window rather than an outage. Weekly is the balance: daily
+would mean a rotation window every day for registrations that trickle in, and
+monthly would leave late registrants waiting weeks to be able to claim.
 
 ### 8.3 Freeze → export → root (the 31 December sequence)
 

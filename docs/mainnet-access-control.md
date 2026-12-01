@@ -34,8 +34,10 @@ post-quantum track (which is preparation, not a shipped property).
   `requesterPool` are plain `address` fields; `transferOwnership` already accepts
   any non-zero address. Pointing them at a Safe is a deployment decision, not a
   code change.
-- **Threshold:** 2-of-3. 3 signers, no single key can move funds
-  or change parameters alone; tolerates up to 2 compromised signers.
+- **Threshold:** set per Safe and read it from the chain, not from this page.
+  Three keys, held by different people/devices; the threshold that each Safe
+  actually runs is recorded in `docs/mainnet-deployment.md` §7 together with the
+  reasoning for it.
 - **Signer set:** distinct individuals/devices, geographically and organisationally
   separated. No two signers on the same machine, cloud account, or jurisdiction
   where one warrant/seizure takes two.
@@ -65,7 +67,8 @@ single compromised signer to be able to drain the treasury on a timer-free path.
 1. Deploy `TimelockController` with the chosen delay and the Safe as its *proposer*
    and *executor* (so only the Safe can schedule, and only after the delay can it
    execute).
-2. Deploy the Gnosis Safe (2-of-3) with the separated signer set.
+2. Deploy the Gnosis Safe with the separated signer set and the threshold you
+   have decided on.
 3. Deploy the OMC contracts with the Safe address as the initial `owner` (and the
    other roles pointed at the same or purpose-specific Safes).
 4. Verify on-chain: read each role from the contract and confirm it equals the
@@ -79,7 +82,7 @@ single compromised signer to be able to drain the treasury on a timer-free path.
 - It does **not** make the token quantum-resistant. Token custody is still EVM
   ECDSA / secp256k1; that is inherited from the base layer and is out of OMC's
   unilateral control. See the roadmap.
-- It does **not** eliminate all risk. A 2-of-3 Safe still depends on signer
+- It does **not** eliminate all risk. A Safe still depends on signer
   hygiene, the timelock delay being respected by tooling, and the community
   actually watching the delay window. It shrinks the dominant risk to a manageable
   one; it is not a silver bullet.

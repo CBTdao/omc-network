@@ -105,7 +105,8 @@ Honesty guardrails (enforced by `scripts/security-narrative.test.mjs`):
 - **Multisig.** `owner`/`verifier`/`market`/`treasury`/`requesterPool` are plain
   `address` fields today — `transferOwnership` already accepts any non-zero
   address, so pointing them at a Gnosis Safe multisig requires **no contract
-  change**, only a deployment decision. Target a 2-of-3 threshold.
+  change**, only a deployment decision. The deployment uses Gnosis Safe wallets, with the
+  threshold on each recorded in `docs/mainnet-deployment.md` §7.
 - **Timelock.** Sensitive operations (emission tuning, treasury changes, market
   registration) wrapped behind a `TimelockController` so the community has a
   delay window to observe and react.
