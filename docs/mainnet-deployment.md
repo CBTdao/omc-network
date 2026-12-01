@@ -92,8 +92,27 @@ sorted-pair hashing, OpenZeppelin MerkleProof standard
 ```bash
 cd contracts
 bash tools/verify-mainnet.sh
-# expect: 35 passed / 0 failed, 4 passed / 0 failed, ALL GREEN
+# expect: 29 passed / 0 failed, 4 passed / 0 failed, ALL GREEN
+
+set -a; source .env.mainnet.local; set +a
+node tools/check-addresses.cjs            # role addresses, 60/40 split
+node tools/check-deployer.cjs 0xYourEOA   # the deployer itself
 ```
+
+`check-deployer.cjs` exists because the deployer is the only account whose
+private key touches a networked machine, and two failure modes are silent until
+the transaction reverts:
+
+- **EIP-7702 delegation.** A wallet upgraded to a smart account shows 23 bytes of
+  code (`0xef0100` + target) and cannot be the sender of a contract-creation
+  transaction. It still looks like a normal wallet in most UIs.
+- **Non-zero nonce on a reused account.** Deployment works, but every predicted
+  address shifts with the next outgoing transaction.
+
+It also prints the CREATE predictions and whether the balance covers 5.5M gas at
+0.05 / 1 / 3 gwei. Use a **freshly generated, single-purpose EOA** here and
+discard it afterwards — it ends up with no tokens and no privileges, so there is
+no reason to put a Safe signer key on a networked machine.
 
 CI check: the `Security scan` workflow on `main` must be green with 6 Slither
 reports and 0 High/Critical findings.
@@ -256,12 +275,17 @@ current driver (sign a CREATE transaction).
 | **SAFE_PROTOCOL** `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4` (2-of-3) | `OMC_COMPUTE_RESERVOIR`, `OMC_ECO_BENEFICIARY`, `OMC_ECO_TREASURY` | 400M reservoir + 150M ecosystem + 60% of fees |
 | **SAFE_TREASURY** `0x033491551A29929Ece160a8156C6D89FF5E90A3b` | `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`, `OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY`, `OMC_TEAM_BENEFICIARY`, `OMC_TEAM_TREASURY` | 50M treasury + 100M DAO + 100M institutional + 80M private + 100M team + 40% of fees |
 | **`0xB3C3…8408`** (EOA, owner key B) | `OMC_AIRDROP_VAULT` | 20M airdrop escrow, swept into `OMCAirdrop` at stage 2 |
-| **`0xDfe9…eCf1`** (EOA, owner key A) | deployer only | nothing — throwaway after deployment |
+| **throwaway EOA** (fresh, to be generated) | deployer only | nothing — discarded after stage 1 |
 
 Both Safes are owned by the **same three keys** (A `0xDfe9…eCf1`,
 B `0xB3C3…8408`, C `0x8964…2ca7`). Two wallets with one owner set is an
 accounting split — protocol vs treasury+team — not extra independence: either
 Safe needs two of the same three keys to move anything.
+
+None of those three EOA keys is used for deployment. The deployer is a separate
+single-purpose wallet (§2), so no Safe signer key ever has to be loaded onto a
+networked machine. A and C hold no allocation of their own; B holds only the
+20M escrow it has to deploy stage 2 from.
 
 ### Blocking before `--deploy`
 
