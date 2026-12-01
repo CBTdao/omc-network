@@ -21,7 +21,7 @@ Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are gi
 | **Daily limit** | 1 entry per calendar day |
 | **Claim processing fee** | 0.01 BNB per entry, not refunded |
 | **Registration** | Open now |
-| **Claim window** | 1 January 2027 — 31 March 2027 (UTC+8) |
+| **Claim window** | Opens 1 January 2027, 00:00 UTC — no closing date; ends when the pool is empty |
 
 ## How to take part
 
@@ -64,7 +64,7 @@ Claimed tokens are liquid from the first block. If the point is to bootstrap rea
 |---|---|
 | **27 October 2026** | Registration opens. Three social tasks, one wallet, no payment. |
 | **1 January 2027** | Mainnet and TGE. The claim window opens. |
-| **31 March 2027** | Claim window closes. Unclaimed slots return to the protocol. |
+| **When the pool empties** | The 1,000,000th entry is claimed and the campaign ends. |
 
 ## What is not live yet
 
