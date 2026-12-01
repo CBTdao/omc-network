@@ -189,24 +189,64 @@ fixed would create an anti-fraud problem rather than solve one.
 
 ## 7. Addresses to supply
 
-Nine addresses, each immutable once deployed — there is no setter, so a wrong
-entry means redeploying. Three of them can be the same multisig if you prefer
-minimal setup; that choice is called out below.
+**You do not need nine wallets.** Nine is the number of *constructor parameters*
+(env vars), not the number of addresses. Because a vesting schedule keeps its own
+cliff and duration on-chain regardless of who receives it, several roles can share
+one address without changing the published release curve.
 
-| # | Env var | Receives | Amount | Recommended holder |
+**Minimum: 2 distinct addresses. Recommended: 3.** The 60/40 claim-fee split is
+the only pair that must differ (§ below) — if both fee receivers were the same
+address the split would be meaningless on-chain.
+
+### Recommended setup — 3 addresses
+
+| Address | Roles it fills (env vars) | Receives | How to hold it |
+|---|---|---|---|
+| **A — protocol** | `OMC_COMPUTE_RESERVOIR`, `OMC_ECO_BENEFICIARY`, `OMC_ECO_TREASURY` | 400M reservoir + 150M ecosystem + 60% of fees | Safe 2-of-3 |
+| **B — treasury** | `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`, `OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY` | 50M treasury + 100M DAO + 100M institutional + 80M private | Safe 2-of-3 |
+| **C — team** | `OMC_TEAM_BENEFICIARY`, `OMC_TEAM_TREASURY` | 100M team + 40% of fees | Safe 2-of-3 |
+
+### Absolute minimum — 2 addresses
+
+Fold **C** into **B**: treasury holds `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`,
+`OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY`, `OMC_TEAM_BENEFICIARY`,
+`OMC_TEAM_TREASURY`. Only **A ≠ B** is enforced. Downside: the team allocation
+sits in the same wallet as treasury, which is harder to explain to holders — the
+100M team tokens are still cliff-locked 365 days in the vault, so the risk is
+presentation, not mechanics.
+
+### What is actually enforced
+
+`contracts/tools/check-addresses.cjs` fails only on: bad checksum/typo, zero
+address, burn address, and `OMC_ECO_TREASURY == OMC_TEAM_TREASURY`. Address reuse
+is reported as `info`, not an error.
+
+### Why a Safe and not a plain wallet
+
+Every one of these addresses is **immutable in the constructor** — there is no
+setter, so "move it to a multisig later" is not possible for the receiving
+address itself. A 2-of-3 Safe (three keys you control, any two can sign) costs a
+one-time ~0.02 BNB to deploy on BSC and removes the single-key failure mode that
+would otherwise sit on 1B tokens. If you must start with plain EOAs, use three
+*different* freshly generated wallets and keep the keys offline — but plan to
+treat that as temporary debt, not the end state.
+
+### Full parameter list (for reference)
+
+Nine env vars, each immutable once deployed — a wrong entry means redeploying.
+
+| # | Env var | Receives | Amount | In the 3-address plan |
 |---|---|---|---|---|
-| 1 | `OMC_COMPUTE_RESERVOIR` | compute reservoir, funds staking rewards | 400,000,000 | protocol Safe (3-of-5) |
-| 2 | `OMC_TREASURY` | treasury / liquidity | 50,000,000 | treasury Safe |
-| 3 | `OMC_ECO_TREASURY` | 60% of the airdrop claim fee | fees only (BNB) | protocol Safe — can equal #1 |
-| 4 | `OMC_TEAM_TREASURY` | 40% of the airdrop claim fee | fees only (BNB) | second Safe — must differ from #3 for the 60/40 split to be meaningful |
-| 5 | `OMC_DAO_BENEFICIARY` | DAO reserve, locked until 2037-01-01 | 100,000,000 | treasury Safe — can equal #2 |
-| 6 | `OMC_INST_BENEFICIARY` | institutional round, 180d cliff + 730d linear | 100,000,000 | treasury Safe — can equal #2 |
-| 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | treasury Safe — can equal #2 |
-| 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | protocol Safe — can equal #1 |
-| 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | team Safe |
+| 1 | `OMC_COMPUTE_RESERVOIR` | compute reservoir, funds staking rewards | 400,000,000 | A |
+| 2 | `OMC_TREASURY` | treasury / liquidity | 50,000,000 | B |
+| 3 | `OMC_ECO_TREASURY` | 60% of the airdrop claim fee | fees only (BNB) | A |
+| 4 | `OMC_TEAM_TREASURY` | 40% of the airdrop claim fee | fees only (BNB) | C — must differ from #3 |
+| 5 | `OMC_DAO_BENEFICIARY` | DAO reserve, locked until 2037-01-01 | 100,000,000 | B |
+| 6 | `OMC_INST_BENEFICIARY` | institutional round, 180d cliff + 730d linear | 100,000,000 | B |
+| 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | B |
+| 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | A |
+| 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | C |
 
-Minimum for a solo operator: **three** distinct addresses —
-protocol Safe (#1, #3, #8), treasury Safe (#2, #5, #6, #7), team Safe (#4, #9).
 The five vesting schedules keep distinct cliffs and durations on-chain even when
 they share a beneficiary, so nothing about the published release curve changes.
 

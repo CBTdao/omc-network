@@ -92,8 +92,12 @@ async function main() {
       console.log(`  warn  all-lowercase; copy the checksummed form: ${a}`);
     }
 
-    if (seen.has(a)) {
-      bad(`${env} duplicates ${seen.get(a)}`);
+    // Sharing an address across roles is a legitimate, documented setup for a
+    // solo operator (see docs/mainnet-deployment.md §7). Only the pairs in
+    // MUST_DIFFER are actually illegal, so reuse is reported, not failed.
+    const prev = seen.get(a);
+    if (prev) {
+      console.log(`  info  shares address with ${prev} (allowed unless listed in MUST_DIFFER)`);
     } else {
       seen.set(a, env);
     }
