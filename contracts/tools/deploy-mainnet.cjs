@@ -98,9 +98,23 @@ async function assertCustody(provider, live) {
   }
 
   if (problems && live) {
+    // Deliberate override. The owner decided on 2026-12-01 that threshold 1 is
+    // intentional: every key belongs to the same person, so a 2-of-3 would add
+    // lock-out risk (lose two keys and the money is unreachable) without adding
+    // real protection against a different attacker. Recorded in
+    // docs/mainnet-deployment.md §7. The gate stays so an accidental deploy
+    // into a single-sig wallet still stops, but it takes an explicit env var.
+    if (process.env.OMC_ACCEPT_SINGLE_SIG === "1") {
+      console.log("\n  OVERRIDE  OMC_ACCEPT_SINGLE_SIG=1 — continuing with single-signature custody.");
+      console.log("            Owner decision 2026-12-01: keys are all held by one person.");
+      console.log("            Note: any one key can move the full balance; raise the");
+      console.log("            threshold later if that changes — the address does not move.");
+      return problems;
+    }
     console.error(`\nRefusing to deploy: ${problems} contract wallet(s) are single-signature.`);
     console.error("Raise each threshold to 2 or more, then re-run. Takes one transaction;");
     console.error("the recipient addresses do not change when you do it.");
+    console.error("To accept single-signature custody deliberately: OMC_ACCEPT_SINGLE_SIG=1");
     process.exit(1);
   }
   return problems;

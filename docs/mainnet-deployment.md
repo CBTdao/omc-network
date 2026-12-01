@@ -21,7 +21,7 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
 | End-to-end deployment simulation (`simulate-deploy.mjs`) | 29/29 green — two stages, same order and args as the real drivers |
 | Slither CI gate (0 High/Critical) | extended to all 6 contracts in `.github/workflows/security.yml` |
-| **wallet addresses (§7)** | **SET 2026-12-01** — two Safe 1.3.0 + two EOAs, validated on chain. **`SAFE_TREASURY` must move from 1-of-3 to 2-of-3 before deploy.** |
+| **wallet addresses (§7)** | **SET 2026-12-01** — two Safe 1.3.0 + two EOAs, validated on chain. `SAFE_TREASURY` stays at threshold 1 by owner decision (§7). |
 | **mainnet deployer** | **address A** `0xDfe9…eCf1`, clean EOA, nonce 0; key supplied at deploy time |
 | **frozen airdrop Merkle root** | **NOT AVAILABLE** — requires the ledger to be frozen first, which is why the airdrop contract is stage 2 |
 
@@ -287,17 +287,34 @@ single-purpose wallet (§2), so no Safe signer key ever has to be loaded onto a
 networked machine. A and C hold no allocation of their own; B holds only the
 20M escrow it has to deploy stage 2 from.
 
-### Blocking before `--deploy`
+### Custody thresholds — decided 2026-12-01
 
-`SAFE_TREASURY` is currently **1-of-3**. A threshold of 1 means any single one
-of the three keys can move the 430M inside it, which is no better than a plain
-EOA and is much harder to explain to holders. Raise it to 2-of-3 (Safe →
-Settings → Setup → Change threshold, one transaction from any current owner —
-the wallet holds nothing yet, so this is free). `SAFE_PROTOCOL` is already 2-of-3.
+| Wallet | Threshold | Decision |
+|---|---|---|
+| `SAFE_PROTOCOL` | 2-of-3 | protects the 400M reservoir + 150M ecosystem |
+| `SAFE_TREASURY` | **1-of-3 — intentional** | owner's explicit choice; see below |
+
+`SAFE_TREASURY` stays at **threshold 1 by the owner's decision**, not by
+oversight. The reasoning: all three owner keys belong to the same person, so a
+2-of-3 buys little against a third party but adds lock-out risk — lose two of
+the three keys and the balance is unreachable forever. Threshold 1 means any one
+key works, which is a single-key wallet with two backups.
+
+The trade-off, stated plainly: any one of the three keys can move the
+430M inside it, and this is the address that receives the 50M liquid treasury
+the moment the token is deployed. If the keys ever stop being held by one
+person — a co-founder, a hire, a shared device — raise the threshold. A Safe's
+threshold and owner set can change at any time **without changing the address**,
+so nothing published becomes stale when that happens.
+
+`deploy-mainnet.cjs` enforces this as a gate rather than a note: `--deploy`
+aborts on any contract-wallet recipient with threshold 1 unless
+`OMC_ACCEPT_SINGLE_SIG=1` is set explicitly. The override prints the trade-off
+above and continues; the gate exists so an accidental deploy still stops.
 
 ```
-check-addresses.cjs currently passes either way — the threshold is not on-chain
-visible to the token contract, so this one is on you, not on the tooling.
+check-addresses.cjs cannot see this — a threshold is invisible to the token
+contract. Only deploy-mainnet.cjs reads getThreshold() on the recipients.
 ```
 
 Why the escrow stays on an EOA: stage 2 signs a contract-creation transaction
@@ -362,7 +379,8 @@ the token constructor. Creating it afterwards would require a redeploy. So:
 
 1. ~~Create the Safe(s) on BNB Chain, record addresses.~~ Done 2026-12-01: two
    Safe 1.3.0 wallets over the same three owner keys.
-2. Raise `SAFE_TREASURY` to 2-of-3 (it is 1-of-3 today).
+2. Custody thresholds confirmed: `SAFE_PROTOCOL` 2-of-3, `SAFE_TREASURY` 1-of-3 by
+   owner decision (§7). Passed explicitly as `OMC_ACCEPT_SINGLE_SIG=1`.
 3. Hand the addresses over; this driver fills `cfg` from env vars.
 4. `--dry-run` prints the plan and the three CREATE-predicted contract addresses.
 5. `--deploy` sends it. Then bytecode verification, source verification, and the
