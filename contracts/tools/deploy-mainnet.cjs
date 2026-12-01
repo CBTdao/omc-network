@@ -62,6 +62,50 @@ const cfg = {
 
 function check(cond, msg) { if (!cond) { console.error("MISSING:", msg); process.exit(1); } }
 
+/**
+ * Custody preflight.
+ *
+ * These addresses receive their allocation the instant the token is deployed:
+ * the 400M reservoir and the 50M treasury land as liquid balances, and the
+ * five vesting schedules start streaming into the rest. A contract wallet with
+ * threshold 1 is not custody — any single key can move its whole balance.
+ *
+ * The recipient *addresses* are immutable, but a Safe's threshold is not, so
+ * the fix is cheap and belongs before deployment, not after: deploying first
+ * leaves a live window in which the money is already on chain and single-key.
+ * Plain EOAs are reported but not blocked; only contract wallets are gated.
+ */
+async function assertCustody(provider, live) {
+  const GET_THRESHOLD = "0xe75235b8";
+  const unique = new Map();
+  for (const [k, v] of Object.entries(cfg)) if (v) unique.set(ethers.getAddress(v), k);
+
+  let problems = 0;
+  for (const [a, k] of unique) {
+    const code = await provider.getCode(a);
+    if (code === "0x") continue;
+    let thr;
+    try { thr = Number(await provider.call({ to: a, data: GET_THRESHOLD })); } catch (_) { continue; }
+    if (!thr) continue;
+    if (thr <= 1) {
+      problems++;
+      const msg = `${k} ${a} is a contract wallet with threshold ${thr} — one key can move its whole balance`;
+      if (live) console.error(`  ABORT ${msg}`);
+      else console.log(`  WARN  ${msg}`);
+    } else {
+      console.log(`  ok    ${k} ${a} is a ${thr}-of-N contract wallet`);
+    }
+  }
+
+  if (problems && live) {
+    console.error(`\nRefusing to deploy: ${problems} contract wallet(s) are single-signature.`);
+    console.error("Raise each threshold to 2 or more, then re-run. Takes one transaction;");
+    console.error("the recipient addresses do not change when you do it.");
+    process.exit(1);
+  }
+  return problems;
+}
+
 async function main() {
   // Vesting schedules: five allocations + the DAO reserve. Amounts in wei.
   const E = (n) => ethers.parseUnits(String(n), 18);
@@ -97,6 +141,16 @@ async function main() {
     console.log("\nDRY RUN — no transaction sent. Fill all env vars, review, then use --deploy.");
     console.log("\nvesting schedules:");
     schedules.forEach((s, i) => console.log(`  [${i}] ${s[5]} total=${ethers.formatUnits(s[1],18)} tge=${ethers.formatUnits(s[2],18)} cliff=${s[3]}s duration=${s[4]}s`));
+    try {
+      const p = new ethers.JsonRpcProvider(
+        process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org", 56, { staticNetwork: true }
+      );
+      console.log("\ncustody preflight:");
+      const n = await assertCustody(p, false);
+      if (n) console.log("\n--deploy will REFUSE until the above is fixed.");
+    } catch (_) {
+      console.log("\ncustody preflight skipped (chain unreachable)");
+    }
     return;
   }
 
@@ -106,6 +160,10 @@ async function main() {
   const provider = new ethers.JsonRpcProvider(
     process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org", 56, { staticNetwork: true }
   );
+
+  console.log("\ncustody preflight:");
+  await assertCustody(provider, true);
+
   const wallet = new ethers.Wallet(process.env.OMC_MAINNET_DEPLOYER_KEY, provider);
   const depAddr = await wallet.getAddress();
   const nonce = await provider.getTransactionCount(depAddr);
