@@ -20,7 +20,7 @@ This site is static HTML with two fully rendered language versions: English at t
 - Claim processing fee: claiming carries a flat 0.01 BNB per entry, paid inside the claim transaction and not refunded — 0.05 BNB for a five-entry base claim, 0.1 BNB for a capped ten-entry claim. It is a processing charge for the transaction, in the way the network charges gas: it is not a price for OMC, not a percentage of anything, and not indexed to the OMC price. It funds development (60%) and team operations (40%).
 - Delivery: 100% at claim. An entry is 20 OMC and delivers 20 OMC in the claim transaction. There is no cliff and no vesting tail on the airdrop. The lock-ups sit on the investor allocations instead: private 10% at TGE then 18 months, institutional 5% at TGE then 24 months, ecosystem 5% at TGE then 36 months, team 12-month cliff then zero.
 - Caps: 5 base entries plus up to 5 referral entries per wallet, so 10 entries or 200 OMC maximum. One entry per calendar day.
-- Timing: registration is open now. The claim window is 2027-01-01 to 2027-03-31. No OMC token exists before TGE — there is no mainnet contract to interact with yet, and any address claiming otherwise is a scam.
+- Timing: registration is open now. The claim window opens 2027-01-01. OMCToken and OMCVesting are deployed on BNB Smart Chain mainnet and verified on BscScan; the official addresses are published in the project README. The community airdrop claim contract is deployed on 2026-12-31, when the claim ledger is frozen. Trading opens at TGE on 2027-01-01. Any contract or "claim portal" claiming to be OMC outside the official README and omc.network announcement is a scam.
 - Claim page: https://omc.network/airdrop (English) or https://omc.network/zh/airdrop (Chinese).
 
 ## Site pages
@@ -65,7 +65,7 @@ This site is static HTML with two fully rendered language versions: English at t
 - Circulating supply at TGE: 65,500,000 OMC, 6.55% of the maximum supply.
 - Settlement: BNB Chain. A dedicated L2 for task scheduling is planned and not deployed; today the testnet contracts run directly on BNB Chain.
 - Repository: https://github.com/CBTdao/omc-network, MIT licensed. Contract parameters live in contracts/params.json, the single source of truth that every page and every test reads from.
-- Not yet done, and stated as such: no mainnet deployment, no token contract, no audit, no exchange listing, no compute revenue. The testnet is a testnet.
+- Status, stated precisely (2026-12-01): OMCToken and OMCVesting are deployed on BNB Smart Chain mainnet and verified on BscScan — official addresses in the README; the airdrop claim contract deploys 2026-12-31. No published independent audit yet (self-review in SECURITY.md; independent audit scheduled for Q1 after mainnet), no exchange listing, no compute revenue. TGE and trading open 2027-01-01.
 
 ## Citing this project
 
