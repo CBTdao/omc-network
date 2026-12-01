@@ -1837,3 +1837,86 @@ footer {
    not a claim to draw the eye. */
 .facts-v { display: inline-block; margin-top: 6px; font-size: 12px; opacity: .62; letter-spacing: .01em; }
 .facts-v a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ============ VERIFY HUB (airdrop claim area) ============
+   Four primary sources under the claim box. Deliberately quiet: it is a
+   checklist, not a call to action — the button above it is the action. */
+.verify-hub {
+  margin-top: 22px;
+  padding: 18px 20px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.vh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.vh-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vh-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border: 1px solid rgba(43, 107, 243, 0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.vh-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vh-card {
+  display: block;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.vh-card:hover {
+  background: var(--panel-strong);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.vh-card b {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.vh-card span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .vh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .vh-grid { grid-template-columns: 1fr; }
+}

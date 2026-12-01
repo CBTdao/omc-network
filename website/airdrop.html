@@ -353,6 +353,35 @@
         <div class="claim-note" data-i18n="claim.end_note">🎯 Participation is open now — connect a wallet and register entries ahead of launch; the social tasks are optional. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.</div>
       </div>
 
+      <!-- Verify hub — the four places a claimer can check for themselves,
+           placed directly under the claim box because that is where money moves.
+           Every link is a primary source: BscScan, the whitepaper, the developer
+           docs and the security file in the repo. -->
+      <div class="verify-hub reveal" id="verifyHub">
+        <div class="vh-head">
+          <span class="vh-title" data-i18n="vh.title">Verify before you claim</span>
+          <span class="vh-chip" data-i18n="vh.only">Only omc.network</span>
+        </div>
+        <div class="vh-grid">
+          <a class="vh-card" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B#code" target="_blank" rel="noopener">
+            <b data-i18n="vh.c_t">Contracts</b>
+            <span data-i18n="vh.c_d">Token and vault on BscScan, verified byte for byte.</span>
+          </a>
+          <a class="vh-card" href="/whitepaper">
+            <b data-i18n="vh.w_t">Whitepaper</b>
+            <span data-i18n="vh.w_d">1B fixed supply, 2% to the community, no mint.</span>
+          </a>
+          <a class="vh-card" href="/developers">
+            <b data-i18n="vh.d_t">Developer docs</b>
+            <span data-i18n="vh.d_d">Chain 56, public RPC, the proof endpoint.</span>
+          </a>
+          <a class="vh-card" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">
+            <b data-i18n="vh.s_t">Security</b>
+            <span data-i18n="vh.s_d">Review report, CI gates, audit schedule.</span>
+          </a>
+        </div>
+      </div>
+
       <!-- Referral — invite friends, earn extra entries (no tokens move) -->
       <div class="ref-card reveal locked" id="refCard">
         <div class="ref-head">

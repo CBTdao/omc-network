@@ -132,6 +132,20 @@ GLOBAL_MANUAL = {
     "Task 3": "任务 3",
     "Referral — invite friends, earn extra entries (no tokens move)":
         "邀请好友，获得额外份数（不转移任何代币）",
+    # verify hub under the claim box — four primary sources, hand-kept in
+    # website/zh/airdrop.html; listed here so a full rebuild stays Chinese
+    "Verify before you claim": "领取之前，先自己核一遍",
+    "Only omc.network": "只认 omc.network",
+    "Contracts": "合约地址",
+    "Token and vault on BscScan, verified byte for byte.":
+        "代币与释放金库，BscScan 上逐字节验证通过。",
+    "Whitepaper": "白皮书",
+    "1B fixed supply, 2% to the community, no mint.":
+        "总量 10 亿固定，2% 给社区，无 mint。",
+    "Developer docs": "开发者文档",
+    "Chain 56, public RPC, the proof endpoint.": "chain 56、公共 RPC、proof 端点。",
+    "Security": "安全",
+    "Review report, CI gates, audit schedule.": "审查报告、CI 门禁、审计排期。",
     # index page
     "Live": "实时",
     "Verification policy": "验证政策",

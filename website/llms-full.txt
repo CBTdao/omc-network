@@ -295,6 +295,9 @@ Your costZero tokens
 Step 1 — connect your wallet to continue.
 🎯 Participation is open now — connect a wallet and register entries ahead of launch; the social tasks are optional. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
 
+Verify before you claim Only omc.network
+Contracts Token and vault on BscScan, verified byte for byte. Whitepaper 1B fixed supply, 2% to the community, no mint. Developer docs Chain 56, public RPC, the proof endpoint. Security Review report, CI gates, audit schedule.
+
 #### Invite friends, earn extra entries
 Preview
 Share your link. Each friend who joins through it and registers their first entry adds +1 extra entry to your cap — up to +5, so a wallet can reach 10 entries (200 OMC).
