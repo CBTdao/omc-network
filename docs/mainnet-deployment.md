@@ -539,3 +539,52 @@ circulation. The endpoint sets `s-maxage=30`, and the page fetches a proof and
 its root together, so a claim built from a stale proof fails closed (`bad
 proof`) rather than paying a wrong amount — but it does mean a rotation during a
 claim rush shows up as failed claims for a minute.
+
+### 8.3 Freeze → export → root (the 31 December sequence)
+
+Three pieces existed and nothing joined them: the database knew what each wallet
+had earned, `freeze_airdrop_allocations()` stopped those numbers moving, and
+`scripts/airdrop-ledger.mjs` turned a snapshot into a root. The export is the
+seam, and it is the step performed once, at midnight, with nobody reviewing it
+afterwards — so it refuses anything it cannot vouch for.
+
+```bash
+# 1. Rehearse first, on live rows, without freezing anything.
+DATABASE_URL="postgres://…" node db/scripts/export-snapshot.mjs \
+  --status accruing --out /tmp/rehearsal.json --dry-run
+
+# 2. Freeze. One statement, deliberately not automated:
+#      select freeze_airdrop_allocations();
+
+# 3. Export the commitment.
+DATABASE_URL="postgres://…" node db/scripts/export-snapshot.mjs \
+  --out contracts/.mainnet-build/airdrop-snapshot.json
+
+# 4. Build the tree the contract will carry.
+node scripts/airdrop-ledger.mjs \
+  --input contracts/.mainnet-build/airdrop-snapshot.json \
+  --module website/api/_lib/ledger.generated.js \
+  --out contracts/.mainnet-build/airdrop-root.json
+```
+
+What the export refuses, and why each one is a real failure rather than
+defensive noise:
+
+| Refusal | What it prevents |
+|---|---|
+| no frozen rows | building a root from `accruing` rows and calling it final |
+| some rows still `accruing` | a partial freeze silently dropping wallets that registered minutes earlier |
+| a wallet above 10 entries | a hand-edited allocation reaching a root the contract will honour |
+| total above 1,000,000 slots | a tree the pool cannot pay, where the last claimer reverts |
+| `airdrop_totals` disagreeing with the rows | the public ticker and the root being two different claims |
+
+Two details worth knowing before the night itself:
+
+- **The fingerprint is printed twice and must match.** The export prints
+  `sha256` of the canonical `address,entries` body; the ledger prints the
+  `sha256` of the file it read. Same number means the tree was built from the
+  file that was frozen, not from an edit of it.
+- **A `--status accruing` export is marked `rehearsal: true` in the JSON.** The
+  26 December dry run uses it; a rehearsal file accidentally pushed to the
+  airdrop module would publish a root nobody committed to, so the flag exists to
+  make that mistake visible.
