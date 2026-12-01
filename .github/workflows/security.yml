@@ -35,7 +35,7 @@ jobs:
           # crytic-compile's solc platform needs a file target, and the contracts
           # each declare their own IERC20Like interface — scan them separately.
           : > slither-out.txt
-          for name in OMCTestToken OMCStaking OMCComputeMarket; do
+          for name in OMCTestToken OMCStaking OMCComputeMarket OMCToken OMCVesting OMCAirdrop; do
             slither "contracts/$name.sol" \
               --compile-force-framework solc \
               --solc-solcs-select 0.8.26 \
@@ -49,8 +49,8 @@ jobs:
           python - <<'PY'
           import glob, json, sys
           reports = sorted(glob.glob("slither-OMC*.json"))
-          if len(reports) != 3:
-              print(f"::error::Expected 3 Slither reports, got {len(reports)}")
+          if len(reports) != 6:
+              print(f"::error::Expected 6 Slither reports, got {len(reports)}")
               sys.exit(1)
           merged = {"detectors": []}
           for path in reports:

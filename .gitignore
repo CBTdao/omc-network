@@ -28,6 +28,9 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# ---- Solidity compile artifacts (local verification only) ----
+contracts/.mainnet-build/
 env/
 *.egg-info/
 

@@ -26,7 +26,9 @@ linked here as soon as it is published.
 
 | Document | Contents |
 |---|---|
-| [`docs/security-review.md`](docs/security-review.md) | Full self-review: scope, method, tool versions, every finding, residual risk, reproduction commands |
+| [`docs/security-review.md`](docs/security-review.md) | Full self-review of the testnet contracts: scope, method, tool versions, every finding, residual risk, reproduction commands |
+| [`docs/mainnet-security-review.md`](docs/mainnet-security-review.md) | Self-review of the mainnet token / vesting / airdrop contracts: EVM test results, Merkle cross-check, design decisions and residual risk |
+| [`docs/mainnet-deployment.md`](docs/mainnet-deployment.md) | Deployment runbook: verified constants, nonce-precomputed order, post-deploy checks and address publication |
 | [`docs/threat-model.md`](docs/threat-model.md) | Threat model, asset flows and privilege matrix — the map for external reviewers |
 | [`contracts/security/`](contracts/security/) | The harnesses and the raw triaged tool output |
 
