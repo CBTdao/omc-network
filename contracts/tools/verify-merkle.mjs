@@ -17,7 +17,10 @@ const { ethers } = require("ethers");
 const { MerkleTree } = require("merkletreejs");
 
 const BUILD = process.argv[2] || "contracts/.mainnet-build";
-const TGE = 1_767_225_600;
+// Must match deploy-mainnet.cjs and docs/mainnet-deployment.md. This was
+// 1_767_225_600 (2026-01-01) — a year early — which quietly shifted the whole
+// claim window.
+const TGE = 1_798_761_600; // 2027-01-01 00:00:00 UTC
 
 function artifact(n) {
   return {

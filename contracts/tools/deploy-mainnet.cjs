@@ -1,14 +1,26 @@
 #!/usr/bin/env node
 /**
- * MAINNET deployment driver — OMC token + vesting + airdrop.
+ * MAINNET deployment driver — stage 1 of 2: OMCToken + OMCVesting.
  *
- * Uses nonce pre-computation so the token can mint allocations to the vesting
- * and airdrop contracts BEFORE those contracts exist. Verified end-to-end on
- * an in-memory EVM (see the runbook). DO NOT run against mainnet until every
- * address in `cfg` below is filled and reviewed by the user.
+ * Why two stages
+ * --------------
+ * OMCAirdrop takes a Merkle root in its constructor and that root is immutable.
+ * The root can only be computed from `airdrop_allocations` rows with
+ * status = 'frozen', and rows are frozen just before the claim window opens
+ * (2027-01-01). Deploying the airdrop contract today would mean committing to a
+ * root over an empty ledger.
  *
- * The deployer key is read from the environment `OMC_MAINNET_DEPLOYER_KEY` and
- * never leaves this machine. Nothing is written to the repo.
+ * So the 20M airdrop slice is minted to a custodian address in stage 1, and
+ * OMCAirdrop is deployed and funded in stage 2
+ * (contracts/tools/deploy-airdrop.cjs) once the ledger is frozen. A side
+ * benefit: unclaimed slots stay recoverable instead of being locked forever in
+ * a contract with no withdrawal function.
+ *
+ * Addresses still use nonce pre-computation so the token can mint into a vault
+ * that does not exist yet: token@n mints 530M to vesting@n+1.
+ *
+ * The deployer key is read from `OMC_MAINNET_DEPLOYER_KEY` and never leaves
+ * this machine. Nothing is written to the repo.
  *
  * Usage:
  *   node contracts/tools/deploy-mainnet.cjs --dry-run   # print plan, no tx
@@ -35,17 +47,17 @@ const DAO_UNLOCK = 2114380800n;   // 2037-01-01 00:00:00 UTC
 const D = (days) => BigInt(days) * 86400n;
 
 // ---- USER-SUPPLIED ADDRESSES (fill before --deploy) ----
+// ecoFee / teamFee / merkleRoot are NOT here: they belong to stage 2
+// (deploy-airdrop.cjs), which runs after the airdrop ledger is frozen.
 const cfg = {
   computeReservoir: process.env.OMC_COMPUTE_RESERVOIR || "",
   treasury:         process.env.OMC_TREASURY || "",
-  ecoFee:           process.env.OMC_ECO_TREASURY || "",
-  teamFee:          process.env.OMC_TEAM_TREASURY || "",
+  airdropVault:     process.env.OMC_AIRDROP_VAULT || "",
   instBeneficiary:  process.env.OMC_INST_BENEFICIARY || "",
   privBeneficiary:  process.env.OMC_PRIV_BENEFICIARY || "",
   ecoBeneficiary:   process.env.OMC_ECO_BENEFICIARY || "",
   teamBeneficiary:  process.env.OMC_TEAM_BENEFICIARY || "",
   daoBeneficiary:   process.env.OMC_DAO_BENEFICIARY || "",
-  merkleRoot:       process.env.OMC_MERKLE_ROOT || "",
 };
 
 function check(cond, msg) { if (!cond) { console.error("MISSING:", msg); process.exit(1); } }
@@ -56,11 +68,11 @@ async function main() {
   // Indices in the vesting vault match this order.
   const schedules = [
     // beneficiary, total, tgeUnlocked, cliff, duration, label
-    [cfg.daoBeneficiary,  E(100_000_000), E(0),        DAO_UNLOCK - TGE, D(1),  "dao-reserve-2037"],
-    [cfg.instBeneficiary, E(100_000_000), E(5_000_000), D(180), D(730),  "institutional"],
-    [cfg.privBeneficiary, E(80_000_000),  E(8_000_000), D(90),  D(548),  "private"],
-    [cfg.ecoBeneficiary,  E(150_000_000), E(7_500_000), D(180), D(1095), "ecosystem"],
-    [cfg.teamBeneficiary, E(100_000_000), E(0),        D(365), D(730),  "team"],
+    [cfg.daoBeneficiary,  E(100_000_000), E(0),         DAO_UNLOCK - TGE, D(1),    "dao-reserve-2037"],
+    [cfg.instBeneficiary, E(100_000_000), E(5_000_000), D(180),           D(730),  "institutional"],
+    [cfg.privBeneficiary, E(80_000_000),  E(8_000_000), D(90),            D(548),  "private"],
+    [cfg.ecoBeneficiary,  E(150_000_000), E(7_500_000), D(180),           D(1095), "ecosystem"],
+    [cfg.teamBeneficiary, E(100_000_000), E(0),         D(365),           D(730),  "team"],
   ];
 
   console.log("=== addresses ===");
@@ -79,6 +91,7 @@ async function main() {
     process.exit(1);
   }
   console.log(`\nvesting: ${schedules.length} schedules, total ${ethers.formatUnits(VESTED_TOTAL, 18)} OMC (matches vault balance)`);
+  console.log(`airdrop: 20,000,000 OMC to custodian ${cfg.airdropVault || "(unset)"} — moved into OMCAirdrop in stage 2`);
 
   if (DRY) {
     console.log("\nDRY RUN — no transaction sent. Fill all env vars, review, then use --deploy.");
@@ -98,31 +111,29 @@ async function main() {
   const nonce = await provider.getTransactionCount(depAddr);
   console.log(`\ndeployer ${depAddr} nonce ${nonce}`);
 
-  // Predict addresses: token@nonce, vesting@nonce+1, airdrop@nonce+2.
+  // Predict addresses: token@nonce, vesting@nonce+1.
   const aToken = ethers.getCreateAddress({ from: depAddr, nonce });
   const aVest  = ethers.getCreateAddress({ from: depAddr, nonce: nonce + 1 });
-  const aDrop  = ethers.getCreateAddress({ from: depAddr, nonce: nonce + 2 });
-  console.log(`predicted token  ${aToken}`);
-  console.log(`predicted vest   ${aVest}`);
-  console.log(`predicted drop   ${aDrop}`);
+  console.log(`predicted token   ${aToken}`);
+  console.log(`predicted vesting ${aVest}`);
 
-  const T = art("OMCToken"), V = art("OMCVesting"), A = art("OMCAirdrop");
+  const T = art("OMCToken"), V = art("OMCVesting");
 
-  // 1) Token — mints allocations to the predicted vault addresses.
-  //    Every allocation that has a vesting schedule must be minted to the
-  //    vault, not to the beneficiary's wallet, otherwise it would be unlocked
-  //    on day one and the vault would be unable to honour the schedule.
-  console.log("\n[1/3] deploy OMCToken");
+  // 1) Token — mints allocations to the predicted vault address and to the
+  //    airdrop custodian. Every allocation that carries a vesting schedule must
+  //    be minted to the vault, not to the beneficiary's own wallet, otherwise it
+  //    would be unlocked on day one and the vault could not honour the schedule.
+  console.log("\n[1/2] deploy OMCToken");
   const token = await (new ethers.ContractFactory(T.abi, T.bin, wallet)).deploy(
     cfg.computeReservoir, aVest, aVest, aVest,
-    aDrop, aVest, aVest, cfg.treasury
+    cfg.airdropVault, aVest, aVest, cfg.treasury
   );
   await token.waitForDeployment();
   if ((await token.getAddress()) !== aToken) throw new Error("token address prediction failed");
   console.log("  ->", await token.getAddress());
 
   // 2) Vesting — token address is now real.
-  console.log("[2/3] deploy OMCVesting");
+  console.log("[2/2] deploy OMCVesting");
   const vest = await (new ethers.ContractFactory(V.abi, V.bin, wallet)).deploy(
     await token.getAddress(), Number(TGE), schedules
   );
@@ -130,27 +141,30 @@ async function main() {
   if ((await vest.getAddress()) !== aVest) throw new Error("vesting address prediction failed");
   console.log("  ->", await vest.getAddress());
 
-  // 3) Airdrop — token address real, merkle root from the frozen ledger.
-  console.log("[3/3] deploy OMCAirdrop");
-  const drop = await (new ethers.ContractFactory(A.abi, A.bin, wallet)).deploy(
-    await token.getAddress(), cfg.merkleRoot, cfg.ecoFee, cfg.teamFee,
-    Number(TGE), Number(CLAIM_CLOSE)
-  );
-  await drop.waitForDeployment();
-  if ((await drop.getAddress()) !== aDrop) throw new Error("airdrop address prediction failed");
-  console.log("  ->", await drop.getAddress());
-
   // Post-deploy assertions.
   console.log("\n=== post-deploy checks ===");
   const supply = await token.totalSupply();
-  console.log("totalSupply:", ethers.formatUnits(supply, 18), "OMC");
+  console.log("totalSupply   :", ethers.formatUnits(supply, 18), "OMC");
   if (supply !== ethers.parseUnits("1000000000", 18)) throw new Error("supply mismatch");
-  console.log("vest holds :", ethers.formatUnits(await token.balanceOf(aVest), 18), "OMC (expected 530M)");
-  console.log("drop holds :", ethers.formatUnits(await token.balanceOf(aDrop), 18), "OMC (expected 20M)");
-  if ((await token.balanceOf(aVest)) !== EXPECTED_VAULT) throw new Error("vault balance mismatch");
-  if ((await token.balanceOf(aDrop)) !== E(20_000_000)) throw new Error("airdrop balance mismatch");
-  console.log("\nAddresses to publish (see docs/mainnet-deployment.md §5):");
-  console.log(JSON.stringify({ token: aToken, vesting: aVest, airdrop: aDrop }, null, 2));
+
+  const balVest = await token.balanceOf(aVest);
+  const balVault = await token.balanceOf(cfg.airdropVault);
+  const balRes = await token.balanceOf(cfg.computeReservoir);
+  const balTreas = await token.balanceOf(cfg.treasury);
+  console.log("vesting holds :", ethers.formatUnits(balVest, 18), "(expected 530M)");
+  console.log("airdrop cust. :", ethers.formatUnits(balVault, 18), "(expected 20M)");
+  console.log("reservoir     :", ethers.formatUnits(balRes, 18), "(expected 400M)");
+  console.log("treasury      :", ethers.formatUnits(balTreas, 18), "(expected 50M)");
+
+  if (balVest !== EXPECTED_VAULT) throw new Error("vault balance mismatch");
+  if (balVault !== E(20_000_000)) throw new Error("airdrop custodian balance mismatch");
+  if (balRes !== E(400_000_000)) throw new Error("reservoir balance mismatch");
+  if (balTreas !== E(50_000_000)) throw new Error("treasury balance mismatch");
+
+  console.log("\nSTAGE 1 COMPLETE. Publish these two addresses (docs §5):");
+  console.log(JSON.stringify({ token: aToken, vesting: aVest }, null, 2));
+  console.log("\nOMCAirdrop is deliberately NOT deployed yet — it needs the frozen");
+  console.log("ledger's Merkle root. Stage 2: node contracts/tools/deploy-airdrop.cjs --deploy");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

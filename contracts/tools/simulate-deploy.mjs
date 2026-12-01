@@ -87,34 +87,38 @@ const ok = (c, msg) => eq(!!c, true, msg);
   eq(VESTED_TOTAL, EXPECTED_VAULT, "schedules total == vault balance (530M)");
 
   // --- nonce prediction, exactly as the real driver ----------------------
+  // Two addresses, not three: OMCAirdrop is deployed in stage 2, after the
+  // ledger is frozen, so it is no longer part of the token's constructor.
   const nonce = await provider.getTransactionCount(depAddr);
   const aToken = ethers.getCreateAddress({ from: depAddr, nonce });
   const aVest = ethers.getCreateAddress({ from: depAddr, nonce: nonce + 1 });
-  const aDrop = ethers.getCreateAddress({ from: depAddr, nonce: nonce + 2 });
+
+  // Custodian of the 20M airdrop slice between stage 1 and stage 2.
+  const custodian = await s[11].getAddress();
 
   const T = art("OMCToken"), V = art("OMCVesting"), Dr = art("OMCAirdrop");
 
-  // --- [1/3] token -------------------------------------------------------
+  // --- [1/2] token -------------------------------------------------------
   const token = await new ethers.ContractFactory(T.abi, T.bin, dealer).deploy(
-    A.computeReservoir, aVest, aVest, aVest, aDrop, aVest, aVest, A.treasury
+    A.computeReservoir, aVest, aVest, aVest, custodian, aVest, aVest, A.treasury
   );
   await token.waitForDeployment();
-  eq(await token.getAddress(), aToken, "[1/3] token address matches prediction");
+  eq(await token.getAddress(), aToken, "[1/2] token address matches prediction");
   eq(await token.totalSupply(), E(1_000_000_000), "totalSupply == 1,000,000,000");
   eq(await token.balanceOf(aVest), EXPECTED_VAULT, "vesting vault pre-funded 530M");
-  eq(await token.balanceOf(aDrop), E(20_000_000), "airdrop pre-funded 20M");
+  eq(await token.balanceOf(custodian), E(20_000_000), "airdrop custodian pre-funded 20M");
   eq(await token.balanceOf(A.computeReservoir), E(400_000_000), "compute reservoir 400M");
   eq(await token.balanceOf(A.treasury), E(50_000_000), "treasury 50M");
 
-  // --- [2/3] vesting -----------------------------------------------------
+  // --- [2/2] vesting -----------------------------------------------------
   const vest = await new ethers.ContractFactory(V.abi, V.bin, dealer).deploy(
     await token.getAddress(), Number(TGE), schedules
   );
   await vest.waitForDeployment();
-  eq(await vest.getAddress(), aVest, "[2/3] vesting address matches prediction");
+  eq(await vest.getAddress(), aVest, "[2/2] vesting address matches prediction");
   eq(await vest.count(), 5n, "vesting has 5 schedules");
 
-  // --- [3/3] airdrop -----------------------------------------------------
+  // --- stage 2: OMCAirdrop, deployed once the ledger is frozen ------------
   // single-leaf root over one of the signers, 10 entries
   const leafWallet = await s[10].getAddress();
   const root = ethers.solidityPackedKeccak256(["address", "uint256"], [leafWallet, 10]);
@@ -122,7 +126,14 @@ const ok = (c, msg) => eq(!!c, true, msg);
     await token.getAddress(), root, A.ecoFee, A.teamFee, Number(TGE), Number(CLAIM_CLOSE)
   );
   await drop.waitForDeployment();
-  eq(await drop.getAddress(), aDrop, "[3/3] airdrop address matches prediction");
+  const dropAddr = await drop.getAddress();
+  eq(await drop.merkleRoot(), root, "airdrop root == frozen ledger root");
+  eq(await token.balanceOf(dropAddr), 0n, "airdrop contract starts empty");
+
+  // The custodian funds the pool — the contract only ever holds what it can pay.
+  const cust = new ethers.Contract(await token.getAddress(), T.abi, s[11]);
+  await (await cust.transfer(dropAddr, E(20_000_000))).wait();
+  eq(await token.balanceOf(dropAddr), E(20_000_000), "custodian funded the pool with 20M");
 
   // --- every schedule must be payable -----------------------------------
   console.log("\n=== vesting payouts (TGE) ===");
@@ -176,7 +187,7 @@ const ok = (c, msg) => eq(!!c, true, msg);
     "airdrop: 40% of the fee to the team address"
   );
   eq(
-    (await token.balanceOf(aDrop)),
+    (await token.balanceOf(dropAddr)),
     E(20_000_000) - E(80),
     "airdrop pool decreased by exactly the payout"
   );

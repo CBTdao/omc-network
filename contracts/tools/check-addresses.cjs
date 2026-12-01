@@ -24,6 +24,7 @@ const { ethers } = require("ethers");
 const ROLES = [
   ["OMC_COMPUTE_RESERVOIR", "compute reservoir 400M", "contract"],
   ["OMC_TREASURY", "treasury / liquidity 50M", "contract"],
+  ["OMC_AIRDROP_VAULT", "airdrop custodian 20M (stage 1)", "any"],
   ["OMC_ECO_TREASURY", "airdrop fee 60%", "contract"],
   ["OMC_TEAM_TREASURY", "airdrop fee 40%", "contract"],
   ["OMC_DAO_BENEFICIARY", "DAO reserve 100M (locked to 2037)", "any"],

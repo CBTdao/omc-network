@@ -27,8 +27,9 @@ pragma solidity ^0.8.24;
  *     fixed supply and no faucet.
  *   - It does NOT itself enforce vesting. Investor / team / DAO-reserve slices
  *     are minted to OMCVesting, which enforces their published cliff + linear
- *     schedules; the airdrop slice is minted to OMCAirdrop. See those
- *     contracts and docs/mainnet-access-control.md.
+ *     schedules; the airdrop slice is minted to the airdrop custodian, which
+ *     funds OMCAirdrop once the claim ledger is frozen. See those contracts
+ *     and docs/mainnet-access-control.md.
  *   - It carries no admin, pause, blacklist or upgrade path. That is deliberate:
  *     a token with an owner is a token with a single point of failure.
  */
@@ -53,7 +54,8 @@ contract OMCToken {
     uint256 public constant ALLOC_INSTITUTIONAL = 100_000_000e18;
     /// @dev 8% — private: 10% at TGE, 3-month cliff, 18 months linear
     uint256 public constant ALLOC_PRIVATE = 80_000_000e18;
-    /// @dev 2% — community airdrop: 100% at claim, held by OMCAirdrop
+    /// @dev 2% — community airdrop: 100% at claim, held by the airdrop
+    ///      custodian until the frozen ledger lets OMCAirdrop be deployed
     uint256 public constant ALLOC_AIRDROP = 20_000_000e18;
     /// @dev 15% — ecosystem & grants: 5% at TGE, 6-month cliff, 36 months linear
     uint256 public constant ALLOC_ECOSYSTEM = 150_000_000e18;
@@ -80,7 +82,8 @@ contract OMCToken {
      * @param daoReserveVault_  100M OMC locked to 2037 (OMCVesting)
      * @param institutional_    100M OMC (OMCVesting)
      * @param privateRound_      80M OMC (OMCVesting)
-     * @param airdrop_           20M OMC (OMCAirdrop)
+     * @param airdrop_           20M OMC (airdrop custodian, later transferred
+     *                          into OMCAirdrop once the ledger is frozen)
      * @param ecosystem_        150M OMC (OMCVesting)
      * @param team_             100M OMC (OMCVesting)
      * @param treasury_          50M OMC (treasury multisig)
