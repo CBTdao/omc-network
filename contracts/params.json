@@ -7,8 +7,8 @@
     "if you change it on chain and nowhere else, this file is wrong. Both are",
     "checked by scripts/params.test.mjs and models/economics.test.mjs."
   ],
-  "version": 8,
-  "updatedAt": "2026-10-30",
+  "version": 9,
+  "updatedAt": "2026-12-01",
   "fees": {
     "protocolFeeBps": 800,
     "omcPaymentDiscountBps": 1000,
@@ -164,7 +164,9 @@
     "baseEntries": 5,
     "referralEntries": 5,
     "claimOpens": "2027-01-01",
-    "claimCloses": "2027-03-31",
+    "claimCloses": null,
+    "claimEndsWhen": "pool-exhausted",
+    "claimEndsNote": "There is no closing date. The campaign runs until the 1,000,000th entry is claimed, and then it is over because the pool is empty — the pool is the deadline, not the calendar. A wallet holding a frozen allocation can claim it at any hour of any day until the last slot goes. The claim contract's powers are published in full and limited to the ledger: its owner is a multisig that can rotate the allocation tree (for registrations that arrive after the first freeze), transfer that role, or renounce it for good. The fee, the per-entry amount, both caps, the token, both treasury addresses and the opening time are immutable, and no function moves tokens out of the contract — the pool leaves only through claim().",
     "vesting": "100% at claim",
     "vestingRationale": "An entry is paid for: 0.01 BNB per entry, non-refundable, charged in the claim transaction. Withholding 75% of what someone has already paid for is a second lock on the same thing, and it makes the headline number false — a page that says 20 OMC and delivers 5 is a page nobody trusts. The investor allocations carry the lock-ups instead: private 10% at TGE then 18 months, institutional 5% at TGE then 24 months. The airdrop is the one allocation that is fully delivered, because it is the one allocation that was paid for at the claim window rather than bought at a discount.",
     "note": "A base claim is 5 entries = 100 OMC; with five referral entries the cap is 10 entries = 200 OMC. 1,000,000 slots at 20 OMC each, first come first served: the per-wallet cap does not reserve anything, and a wallet that arrives after the pool is empty gets nothing. Against a $250 tier-1 bond the cap is worth a tier-1 stake only if OMC trades at $1.25; the free-stake loop that a fixed 20/100/500/1000/5000 ladder produced therefore closes as a side effect of USD pricing, without a separate lock.",

@@ -70,7 +70,7 @@ async function main() {
   );
   await token.waitForDeployment();
   const drop = await (new ethers.ContractFactory(A.abi, A.bin, deployer)).deploy(
-    await token.getAddress(), root, eco, team, TGE, TGE + 90 * 86400
+    await token.getAddress(), root, eco, team, TGE, deployer.address
   );
   await drop.waitForDeployment();
   await token.transfer(await drop.getAddress(), ethers.parseEther("20000000"));

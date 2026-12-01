@@ -47,9 +47,16 @@ test("airdrop.json entry caps match contracts/params.json", () => {
   assert.equal(f.entryCaps.maxPerWallet, (a.baseEntries + a.referralEntries) * a.perEntry);
 });
 
-test("airdrop.json dates match contracts/params.json", () => {
+test("the claim window opens on a date and ends when the pool is empty", () => {
   assert.equal(f.claimOpens, a.claimOpens);
-  assert.equal(f.claimCloses, a.claimCloses);
+  // No closing date: the published rule is that the campaign runs until the
+  // last slot goes, so a feed that carries an end date is describing a
+  // different campaign than the contract implements.
+  assert.equal(a.claimCloses, null, "contracts/params.json must not carry a closing date");
+  assert.equal(f.claimCloses, null, "airdrop.json must not carry a closing date");
+  assert.equal(f.claimEndsWhen, a.claimEndsWhen);
+  assert.equal(f.claimEndsWhen, "pool-exhausted");
+  assert.ok(f.claimEndsNote.length > 80 && a.claimEndsNote.length > 80);
 });
 
 test("airdrop.json fee matches claimCost, and the free framing is explicit", () => {
@@ -95,10 +102,16 @@ test("airdrop.json lists the three real tasks", () => {
   }
 });
 
-test("airdrop.json carries no mainnet token address before TGE", () => {
-  assert.equal(f.tokenAddress, null);
-  assert.ok(f.tokenAddressNote && f.tokenAddressNote.length > 40,
-    "a null address needs an explanation, not silence");
+test("airdrop.json publishes the deployed token address, and so does the README", () => {
+  // The token went on chain on 2026-12-01 and is published everywhere. A feed
+  // that still says null would tell every aggregator the project has not
+  // launched, so the field is pinned to the deployed address here and
+  // cross-checked against the README to catch the two drifting apart.
+  assert.match(f.tokenAddress, /^0x[0-9a-fA-F]{40}$/);
+  assert.equal(f.tokenAddress, "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B");
+  const readme = readFileSync(ROOT + "README.md", "utf8");
+  assert.ok(readme.includes(f.tokenAddress), "README must publish the same address as the feed");
+  assert.ok(f.tokenAddressNote && f.tokenAddressNote.length > 40);
 });
 
 test("robots.txt allows the answer-engine bots and points at the feed", () => {

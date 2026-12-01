@@ -39,7 +39,6 @@ const art = (n) => ({
 });
 
 const TGE = 1798761600n;          // 2027-01-01 00:00:00 UTC
-const CLAIM_CLOSE = 1806537599n;  // 2027-03-31 23:59:59 UTC
 const POOL = 20_000_000n;         // OMC, whole units
 
 const cfg = {
@@ -47,6 +46,9 @@ const cfg = {
   root:      process.env.OMC_MERKLE_ROOT || "",
   ecoFee:    process.env.OMC_ECO_TREASURY || "",
   teamFee:   process.env.OMC_TEAM_TREASURY || "",
+  // The multisig that may rotate the ledger later. Defaults to the team
+  // treasury so a missing variable cannot silently hand the contract to an EOA.
+  owner:     process.env.OMC_AIRDROP_OWNER || process.env.OMC_TEAM_TREASURY || "",
 };
 
 function fail(msg) { console.error("ABORT:", msg); process.exit(1); }
@@ -57,7 +59,7 @@ async function main() {
 
   console.log("=== stage 2 inputs ===");
   for (const [k, v] of Object.entries(cfg)) console.log(`  ${k.padEnd(8)} ${v || "(unset)"}`);
-  console.log(`  window   ${TGE} .. ${CLAIM_CLOSE}`);
+  console.log(`  opens    ${TGE} (2027-01-01 UTC), closes when the pool drains`);
 
   if (!/^0x[0-9a-fA-F]{64}$/.test(cfg.root) || /^0x0+$/.test(cfg.root)) {
     fail("OMC_MERKLE_ROOT must be a non-zero 32-byte hash from the FROZEN ledger");
@@ -68,7 +70,7 @@ async function main() {
 
   if (DRY) {
     console.log("\nDRY RUN — no transaction sent.");
-    console.log("  would deploy OMCAirdrop(token, root, ecoFee, teamFee, TGE, CLAIM_CLOSE)");
+    console.log("  would deploy OMCAirdrop(token, root, ecoFee, teamFee, TGE, owner)");
     console.log(`  would transfer ${POOL} OMC from the custodian into the contract`);
     return;
   }
@@ -94,7 +96,7 @@ async function main() {
 
   console.log("\n[1/2] deploy OMCAirdrop");
   const drop = await (new ethers.ContractFactory(art("OMCAirdrop").abi, art("OMCAirdrop").bin, wallet)).deploy(
-    cfg.token, cfg.root, cfg.ecoFee, cfg.teamFee, Number(TGE), Number(CLAIM_CLOSE)
+    cfg.token, cfg.root, cfg.ecoFee, cfg.teamFee, Number(TGE), cfg.owner
   );
   await drop.waitForDeployment();
   const dropAddr = await drop.getAddress();

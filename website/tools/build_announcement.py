@@ -69,13 +69,13 @@ EN_FACTS = table([
     ("Daily limit", "1 entry per calendar day"),
     ("Claim processing fee", "0.01 BNB per entry, not refunded (0.05 BNB for a base claim)"),
     ("Registration", 'Open now — since <time datetime="2026-10-27">27 October 2026</time>'),
-    ("Claim window", '<time datetime="2027-01-01">1 January 2027</time> — <time datetime="2027-03-31">31 March 2027</time> (UTC+8)'),
+    ("Claim window", 'Opens <time datetime="2027-01-01">1 January 2027</time> and stays open — the campaign ends when the pool is empty, not on a date'),
 ])
 
 EN_TIMELINE = table([
     ('<time datetime="2026-10-27">27 October 2026</time>', "Registration opens. Three social tasks, one wallet, no payment."),
     ('<time datetime="2027-01-01">1 January 2027</time>', "Mainnet and TGE. The claim window opens; the first entries are claimed."),
-    ('<time datetime="2027-03-31">31 March 2027</time>', "Claim window closes. Unclaimed slots return to the protocol."),
+    ('<span>When the pool empties</span>', "The 1,000,000th entry is claimed and the campaign ends. No closing date exists before that, and no switch can be flipped early."),
 ])
 
 EN_BODY = f"""
@@ -180,13 +180,13 @@ ZH_FACTS = table([
     ("每日上限", "每个自然日 1 份"),
     ("领取手续费", "每份 0.01 BNB，不退还（基础 5 份为 0.05 BNB）"),
     ("报名状态", '现已开放——自 <time datetime="2026-10-27">2026 年 10 月 27 日</time> 起'),
-    ("领取窗口", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> — <time datetime="2027-03-31">2027 年 3 月 31 日</time>（UTC+8）'),
+    ("领取窗口", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> 开启后持续开放——以奖池领完为结束条件，不设截止日期'),
 ])
 
 ZH_TIMELINE = table([
     ('<time datetime="2026-10-27">2026 年 10 月 27 日</time>', "报名开放。三步社交任务、一个钱包，无需支付。"),
     ('<time datetime="2027-01-01">2027 年 1 月 1 日</time>', "主网上线与 TGE。领取窗口开启，开始处理第一批领取。"),
-    ('<time datetime="2027-03-31">2027 年 3 月 31 日</time>', "领取窗口关闭，未领取的份额回归协议。"),
+    ('<span>奖池领完之时</span>', "第 1,000,000 份被领走，活动结束。在此之前没有关闭日期，也没有任何开关可以提前把它关掉。"),
 ])
 
 ZH_BODY = f"""

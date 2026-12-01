@@ -63,7 +63,10 @@ test("the announcement quotes the live parameters, not last month's", () => {
     assert.ok(html.includes(String(a.perEntry)), `${name}: per-entry amount not stated`);
     assert.ok(html.includes(String(a.claimCost.feeBnb)), `${name}: claim fee not stated`);
     assert.ok(html.includes(a.claimOpens), `${name}: claim open date not stated`);
-    assert.ok(html.includes(a.claimCloses), `${name}: claim close date not stated`);
+    // The window has no closing date any more: it ends when the pool drains.
+    assert.equal(a.claimCloses, null, "params must not carry a closing date");
+    assert.ok(!/2027-03-31/.test(html), `${name}: stale closing date still published`);
+    assert.ok(/(pool|奖池)/i.test(html), `${name}: does not say the pool is the deadline`);
   }
 });
 

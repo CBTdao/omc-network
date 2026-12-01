@@ -42,7 +42,6 @@ const art = (n) => ({
 
 // ---- VERIFIED CONSTANTS (from docs/mainnet-deployment.md) ----
 const TGE = 1798761600n;          // 2027-01-01 00:00:00 UTC
-const CLAIM_CLOSE = 1806537599n;  // 2027-03-31 23:59:59 UTC
 const DAO_UNLOCK = 2114380800n;   // 2037-01-01 00:00:00 UTC
 const D = (days) => BigInt(days) * 86400n;
 

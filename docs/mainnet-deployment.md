@@ -48,8 +48,8 @@ function.
 Derived with `date -u`, never by hand:
 
 ```
-TGE (2027-01-01 00:00:00 UTC)       = 1798761600
-Claim close (2027-03-31 23:59:59)   = 1806537599
+TGE / claim opens (2027-01-01 UTC)  = 1798761600
+Claim closes                        = never — the 1,000,000-slot pool is the deadline
 DAO reserve unlock (2037-01-01)     = 2114380800
 ```
 
@@ -160,9 +160,12 @@ published cliffs — the driver treats that as a hard error.
 Run only after `freeze_airdrop_allocations()` has been called and the root has
 been built from the frozen rows. `contracts/tools/deploy-airdrop.cjs`:
 
-1. Refuses a zero or malformed root, and refuses if the 60/40 receivers match.
-2. **Deploys `OMCAirdrop`** with the real token address, the frozen root, the
-   two fee receivers, and the 2027-01-01 / 2027-03-31 window.
+1. Refuses a zero or malformed root, refuses if the 60/40 receivers match, and
+   refuses a missing owner.
+2. **Deploys `OMCAirdrop`** with the real token address, the first published
+   root, the two fee receivers, the 2027-01-01 opening time and
+   `OMC_AIRDROP_OWNER` (the multisig, defaulting to the team treasury). There is
+   no closing time to pass: the campaign ends on the pool, not on a date.
 3. **Transfers the 20M pool** from the custodian into the contract, then asserts
    the contract holds exactly 20M and that `merkleRoot()` matches the input.
 
@@ -203,7 +206,12 @@ OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-treasury-key) \
       wallets' proofs against `airdrop_allocations`.
 - [ ] `OMCAirdrop.merkleRoot()` equals the published root.
 - [ ] Contract holds exactly `20_000_000e18` and `totalEntriesClaimed() == 0`.
-- [ ] `claim()` reverts before `claimOpen` and after `claimClose`.
+- [ ] `claim()` reverts before `claimOpen`. It must **not** revert a year later:
+      the window has no closing date and the pool is the only deadline.
+- [ ] `owner()` is the multisig from `OMC_AIRDROP_OWNER`; `setMerkleRoot` reverts
+      for everyone else; renouncing it afterwards leaves no way to rotate again.
+- [ ] The ABI exposes no `pause`, `sweep`, `setFee`, `setToken` or
+      `setTreasury` — the owner can move the ledger, and nothing else.
 - [ ] Make one real claim: 0.01 BNB per entry, 60/40 to the two fee addresses,
       20 OMC per entry to the claimer, and a second identical claim reverts.
 - [ ] BscScan "Verify & publish" source for the airdrop contract.
@@ -371,8 +379,9 @@ they share a beneficiary, so nothing about the published release curve changes.
 Not an address, but also required before `--deploy`:
 
 - `OMC_MAINNET_DEPLOYER_KEY` — an EOA with BNB for gas. It ends up with **no
-  tokens and no privileges** (the token has no owner, the vault has no owner,
-  the airdrop contract has no owner), so it is a throwaway.
+  tokens and no privileges** (the token has no owner and the vault has no owner;
+  the airdrop contract's owner is `OMC_AIRDROP_OWNER`, the multisig, not the
+  deployer), so it is a throwaway.
 - `OMC_MERKLE_ROOT` — derived from the frozen airdrop ledger, generated here.
 
 ### Sequencing that actually matters

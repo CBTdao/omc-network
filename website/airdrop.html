@@ -107,7 +107,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to claim the OMC airdrop",
-  "description": "Register three free social tasks, connect a BNB Smart Chain wallet, and claim 20 OMC per entry between 1 January and 31 March 2027. Claiming costs a flat, non-refundable 0.01 BNB per entry.",
+  "description": "Register three free social tasks, connect a BNB Smart Chain wallet, and claim 20 OMC per entry from 1 January 2027 until the pool runs out. Claiming costs a flat, non-refundable 0.01 BNB per entry.",
   "totalTime": "PT3M",
   "estimatedCost": {
     "@type": "MonetaryAmount",
@@ -151,7 +151,7 @@
       "@type": "HowToStep",
       "position": 5,
       "name": "Claim from 1 January 2027",
-      "text": "The claim window runs 2027-01-01 to 2027-03-31. Claiming is one transaction: it transfers a non-refundable 0.01 BNB per entry to the treasury and delivers 20 OMC per entry in full, with no cliff and no vesting tail. The pool is first come, first served, so claiming late risks finding it empty.",
+      "text": "The claim window opens 2027-01-01 and has no closing date: it ends when the 1,000,000-slot pool is empty. Claiming is one transaction: it transfers a non-refundable 0.01 BNB per entry to the treasury and delivers 20 OMC per entry in full, with no cliff and no vesting tail. The pool is first come, first served, so claiming late risks finding it empty.",
       "url": "https://omc.network/airdrop#claim"
     }
   ]
@@ -335,7 +335,7 @@
         <div class="accum-box">
           <span data-i18n="claim.accum_label">My accumulated rewards</span>
           <div class="accum-num"><b id="accumNum">0</b> OMC</div>
-          <div class="accum-note" data-i18n="claim.accum_note">Claiming opens at TGE on 1 January 2027 (UTC+8) — the same day staking goes live. Register now and your entries are withdrawable then.</div>
+          <div class="accum-note" data-i18n="claim.accum_note">Claiming opens at TGE on 1 January 2027, 00:00 UTC — the same day staking goes live. Register now and your entries are withdrawable then.</div>
         </div>
 
         <div class="claim-stats">
@@ -350,7 +350,7 @@
           <button class="btn btn-ghost btn-lg" id="claimAllBtn" disabled>🔒 <span data-i18n="claim.btn_claim_all_locked">Claim opens at TGE · 1 Jan 2027</span></button>
         </div>
         <div class="claim-note" id="claimHint" data-i18n="js.hint_step1">Step 1 — connect your wallet to continue.</div>
-        <div class="claim-note" data-i18n="claim.end_note">🎯 Participation is open now — complete the three tasks and register entries ahead of launch. 🔓 Claiming opens with mainnet and staking on 1 January 2027 (UTC+8) and runs until 31 March 2027. Entries are held in this browser until the claim window opens.</div>
+        <div class="claim-note" data-i18n="claim.end_note">🎯 Participation is open now — complete the three tasks and register entries ahead of launch. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.</div>
       </div>
 
       <!-- Referral — invite friends, earn extra entries (no tokens move) -->
@@ -402,7 +402,7 @@
           <p data-i18n="rules.r3">· Per-wallet cap: <b>5 base entries = 100 OMC</b>, plus <b>up to 5 referral entries</b> earned by inviting friends — <b>10 entries (200 OMC)</b> at most.</p>
           <p data-i18n="rules.r4">· Daily cap: <b>1 entry per calendar day</b> (resets at 00:00 UTC+8).</p>
           <p data-i18n="rules.r5">· Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.</p>
-          <p data-i18n="rules.r6">· Participation is open now: the page <b>displays your accumulated amount</b> and keeps your registered entries in this browser. The <b>claim window opens at TGE</b> (1 January 2027, UTC+8), together with mainnet and staking — the whole amount is withdrawable in <b>one claim on this page</b> and can be staked immediately.</p>
+          <p data-i18n="rules.r6">· Participation is open now: the page <b>displays your accumulated amount</b> and keeps your registered entries in this browser. The <b>claim window opens at TGE</b> (1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in <b>one claim on this page</b> and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.</p>
           <p data-i18n="rules.r7">· Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.</p>
           <p data-i18n="rules.r8">· <b>Claim fee — read this before you rely on the balance above.</b> This is an airdrop: the 20 OMC per entry is earned by doing the tasks, not bought, and no price was ever set for it. Claiming carries a <b>0.01 BNB processing fee per entry</b>, not per transaction: a base claim of 5 entries costs <b>0.05 BNB</b> (about $37 at $742/BNB) and a full 10-entry claim costs <b>0.10 BNB</b> (~$74), paid to the treasury in the claim transaction and <b>not returned</b>; network gas (~0.0004 BNB) is on top. The fee is flat and per entry: it does not move with the OMC price and it is not a percentage of the airdrop — the same 0.01 BNB whether OMC trades at $0.01 or $1. A claim fee is ordinary on BSC, where the claimer already pays gas; ours is fixed, per entry, and published here rather than discovered at the wallet. The money funds development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites (<b>60%</b>) — and team operations (<b>40%</b>). It exists because a free claim is farmed by wallets that will never run a GPU, and because this project is not running a private round. Each entry is delivered <b>in full when you claim it</b> — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.</p>
         </div>
@@ -561,7 +561,7 @@
           <span data-i18n="footer.disclaimer">Disclaimer: Omniverse Compute (OMC) is a utility token of a decentralized infrastructure protocol. Nothing on this site constitutes financial advice. Digital assets carry high risk — do your own research and comply with the laws of your jurisdiction.</span>
           <span data-i18n="footer.disc_airdrop"> Airdrop participation may be restricted in certain jurisdictions.</span>
         </div>
-        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v8 · 2026-10-30 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
       </div>
     </div>
   </footer>

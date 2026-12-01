@@ -125,7 +125,7 @@ async function main() {
   const leaf = ethers.solidityPackedKeccak256(["address", "uint256"], [A(alice), 10]);
   const dropFactory = new ethers.ContractFactory(OMCAirdrop.abi, OMCAirdrop.bin, deployer);
   const drop = await dropFactory.deploy(
-    await token.getAddress(), leaf, A(ecoFee), A(teamFee), TGE, TGE + 90 * 86400
+    await token.getAddress(), leaf, A(ecoFee), A(teamFee), TGE, A(deployer)
   );
   await drop.waitForDeployment();
   await (token.connect(air)).transfer(await drop.getAddress(), ethers.parseEther("20000000"));
@@ -146,9 +146,12 @@ async function main() {
   eq((await provider.getBalance(A(ecoFee))) - ecoBefore, ethers.parseEther("0.03"), "airdrop: 60% eco fee");
   eq((await provider.getBalance(A(teamFee))) - teamBefore, ethers.parseEther("0.02"), "airdrop: 40% team fee");
 
-  // partial then rest
+  // The window has no closing date. Jump 400 days past the opening and the
+  // remaining balance must still be claimable — this is the behaviour the
+  // published rules promise, so it is asserted rather than assumed.
+  await setTime(TGE + 400 * 86400);
   await (drop.connect(alice)).claim(5, 10, [], { value: ethers.parseEther("0.05") });
-  eq(await drop.claimed(A(alice)), 10, "airdrop: full 10 entries after second claim");
+  eq(await drop.claimed(A(alice)), 10, "airdrop: full 10 entries a year later");
   eq((await token.balanceOf(A(alice))) - aliceTokenBefore, ethers.parseEther("200"), "airdrop: 200 OMC total");
 
   // wrong fee
@@ -166,11 +169,45 @@ async function main() {
     (drop.connect(alice)).claim(1, 10, [], { value: ethers.parseEther("0.01") }),
     "airdrop: claim above frozen reverts"
   );
-  // window close
-  await setTime(TGE + 91 * 86400);
+  // Permissions are deliberately narrow: rotate the ledger, hand it over, drop
+  // it. Nothing that touches money, rates or the schedule.
+  const dropAbi = JSON.stringify(OMCAirdrop.abi);
+  ok(/setMerkleRoot/.test(dropAbi) && /renounceOwnership/.test(dropAbi),
+    "airdrop: owner can rotate the root and renounce");
+  ok(!/pause|sweep|withdraw|upgradeTo|setFee|setToken|setTreasur|setClaimOpen|mint/i.test(dropAbi),
+    "airdrop: no pause/sweep/upgrade, and no way to change fee, token, treasuries or the opening time");
+  ok(!("claimClose" in drop), "airdrop: no claimClose on the contract");
+  eq(await drop.poolRemaining(), 1000000 - 10, "airdrop: poolRemaining drops by exactly what was claimed");
+
+  // ---- root rotation: the ledger keeps growing while the pool lasts ----
+  // Two leaves, so the root is the sorted pair hash of the two leaves and each
+  // wallet's proof is the other leaf.
+  const daoLeaf = ethers.solidityPackedKeccak256(["address", "uint256"], [A(dao), 10]);
+  const pair = (x, y) => (x.toLowerCase() <= y.toLowerCase()
+    ? ethers.solidityPackedKeccak256(["bytes32", "bytes32"], [x, y])
+    : ethers.solidityPackedKeccak256(["bytes32", "bytes32"], [y, x]));
+  const root2 = pair(leaf, daoLeaf);
+
   await reverts(
-    (drop.connect(team)).claim(1, 10, [], { value: ethers.parseEther("0.01") }),
-    "airdrop: claim after close reverts"
+    (drop.connect(team)).setMerkleRoot(root2),
+    "airdrop: a non-owner cannot rotate the root"
+  );
+  await (drop.connect(deployer)).setMerkleRoot(root2);
+  const daoBefore = await token.balanceOf(A(dao));
+  await (drop.connect(dao)).claim(10, 10, [leaf], { value: ethers.parseEther("0.1") });
+  eq((await token.balanceOf(A(dao))) - daoBefore, ethers.parseEther("200"),
+    "airdrop: a wallet added by a later root can claim");
+  await reverts(
+    (drop.connect(alice)).claim(1, 10, [leaf], { value: ethers.parseEther("0.01") }),
+    "airdrop: rotation does not reset what a wallet already claimed"
+  );
+
+  await (drop.connect(deployer)).renounceOwnership();
+  eq(await drop.owner(), ethers.getAddress("0x0000000000000000000000000000000000000000"),
+    "airdrop: ownership renounced");
+  await reverts(
+    (drop.connect(deployer)).setMerkleRoot(leaf),
+    "airdrop: a renounced contract cannot rotate the root any more"
   );
 
   console.log("\n=== constants ===");

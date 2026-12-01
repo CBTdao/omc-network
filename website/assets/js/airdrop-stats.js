@@ -31,16 +31,14 @@ window.OMC_STATS = {
   pool: 20000000,                                // OMC reserved for the airdrop
   perEntry: 20,                                  // OMC per entry
   totalEntries: 1000000,                         // pool ÷ perEntry
-  /* These two instants gate the CLAIM window — which is what this ticker
-     reports — not participation. The claim window opens together with TGE,
-     mainnet and staking on 2027-01-01 00:00 (UTC+8) and runs three months,
-     ending 2027-03-31 23:59:59 (UTC+8). Participation (completing the tasks
-     and registering entries) is open earlier; see the two-gate note in
-     main.js. Keeping both instants in the +08:00 offset is deliberate: every
-     page shows the date in UTC+8, so a visitor in another timezone still sees
-     the same opening day. */
-  startAt: "2027-01-01T00:00:00+08:00",
-  endAt: "2027-03-31T23:59:59+08:00",
+  /* This instant gates the CLAIM window — which is what this ticker reports —
+     not participation. The window opens together with TGE, mainnet and staking
+     on 2027-01-01 00:00 UTC and then never closes on a date: it ends when the
+     pool is empty, so the ticker derives that state from the claimed count
+     instead of from a calendar. The instant is UTC to match block.timestamp in
+     the claim contract; see the two-gate note in main.js. */
+  startAt: "2027-01-01T00:00:00Z",
+  endAt: null,
   refreshMs: 6000,                               // poll / advance cadence
   maxRows: 10
 };
@@ -51,7 +49,6 @@ window.OMC_STATS = {
 
   var CFG = window.OMC_STATS;
   var START = Date.parse(CFG.startAt);
-  var END = Date.parse(CFG.endAt);
   var PREVIEW = /[?&]ticker=preview\b/.test(location.search);
 
   var state = { claimed: 0, participants: 0, source: "pre", events: [], updatedAt: 0 };
@@ -148,7 +145,9 @@ window.OMC_STATS = {
   function phase() {
     var now = Date.now();
     if (now < START) return "pre";
-    if (now > END) return "ended";
+    /* The pool is the deadline. Once every slot is claimed there is nothing
+       left to show as "live", and no date will ever flip this back. */
+    if (state.claimed >= CFG.totalEntries) return "ended";
     return "live";
   }
 

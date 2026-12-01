@@ -27,7 +27,6 @@ const art = (n) => ({
 });
 
 const TGE = 1798761600n;          // 2027-01-01 00:00:00 UTC
-const CLAIM_CLOSE = 1806537599n;  // 2027-03-31 23:59:59 UTC
 const DAO_UNLOCK = 2114380800n;   // 2037-01-01 00:00:00 UTC
 const D = (days) => BigInt(days) * 86400n;
 
@@ -69,6 +68,8 @@ const ok = (c, msg) => eq(!!c, true, msg);
     priv: await s[7].getAddress(),
     eco: await s[8].getAddress(),
     team: await s[9].getAddress(),
+    // stands in for the multisig that may rotate the airdrop ledger
+    owner: await s[10].getAddress(),
   };
 
   const E = (n) => ethers.parseEther(String(n));
@@ -123,7 +124,7 @@ const ok = (c, msg) => eq(!!c, true, msg);
   const leafWallet = await s[10].getAddress();
   const root = ethers.solidityPackedKeccak256(["address", "uint256"], [leafWallet, 10]);
   const drop = await new ethers.ContractFactory(Dr.abi, Dr.bin, dealer).deploy(
-    await token.getAddress(), root, A.ecoFee, A.teamFee, Number(TGE), Number(CLAIM_CLOSE)
+    await token.getAddress(), root, A.ecoFee, A.teamFee, Number(TGE), A.owner
   );
   await drop.waitForDeployment();
   const dropAddr = await drop.getAddress();

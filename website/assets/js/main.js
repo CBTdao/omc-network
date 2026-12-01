@@ -162,13 +162,17 @@ const MAX_DAILY = 1;                                    // per UTC+8 calendar da
       register entries, invite friends) is open now. Early joiners accumulate
       entries before the token exists; an entry is a reservation against the
       pool, not a token.
-   2) CLAIM is tied to the token existing: the claim window opens with TGE,
-      mainnet and staking on 2027-01-01 (UTC+8) and closes 2027-03-31
-      23:59:59 (UTC+8), i.e. a three-month claim window.
-   airdrop-stats.js carries the same claim instants for the home-page ticker;
-   verify-site.js pins the two copies of these dates to each other. */
-const CLAIM_OPEN = new Date("2027-01-01T00:00:00+08:00").getTime();
-const CLAIM_CLOSE = new Date("2027-03-31T23:59:59+08:00").getTime();
+   2) CLAIM is tied to the token existing: it opens with TGE, mainnet and
+      staking on 2027-01-01 00:00 UTC and then has NO closing date. The
+      campaign ends when the 1,000,000-slot pool is empty — the pool is the
+      deadline, not the calendar — and the deployed contract has no owner, no
+      pause and no sweep, so nobody can close the window early.
+   The instant is 00:00 UTC because the claim contract compares against
+   block.timestamp, and OMCVesting.start() was set to the same second on
+   chain. Anything shown in UTC+8 must be derived from this value, never
+   written out as a separate literal.
+   airdrop-stats.js carries the same instants for the home-page ticker. */
+const CLAIM_OPEN = new Date("2027-01-01T00:00:00Z").getTime();
 const TASK_IDS = ["follow", "retweet", "telegram"];
 
 function i18n(key, params) {
@@ -292,7 +296,9 @@ function renderAirdrop() {
   const state = loadState();
   const { total, today, cap } = airdropTotals();
   const now = Date.now();
-  const ended = now > CLAIM_CLOSE;   /* participation and the claim window both close here */
+  /* There is no closing date to compare against any more. The campaign stops
+     when the pool reports empty on chain; participation itself never expires. */
+  const ended = false;
 
   /* Task verify buttons + progress */
   const tasks = document.querySelectorAll(".task[data-task]");
@@ -412,7 +418,6 @@ const participateBtn = document.getElementById("participateBtn");
 if (participateBtn) {
   participateBtn.addEventListener("click", () => {
     const { total, today, cap } = airdropTotals();
-    if (Date.now() > CLAIM_CLOSE) { showToast(i18n("js.hint_ended")); return; }
     if (!walletAddress()) { showToast(i18n("js.hint_step1")); return; }
     if (total >= cap) { showToast(i18n("js.hint_limit_total", { n: cap })); return; }
     if (today >= MAX_DAILY) { showToast(i18n("js.hint_limit_daily")); return; }
@@ -473,14 +478,15 @@ if (claimAllBtn) {
   });
 }
 
-/* ---------- Live countdown — counts down to the claim window, then to its close ---------- */
+/* ---------- Live countdown — counts down to the claim window opening ---------- */
+/* Once the window is open the countdown retires: there is no closing instant
+   to count towards, because the window ends on the pool, not on a date. */
 function tickCountdown() {
   const box = document.getElementById("countdown");
   if (!box) return;
   const now = Date.now();
   let target, labelText;
   if (now < CLAIM_OPEN) { target = CLAIM_OPEN; labelText = i18n("cd.label_claim"); }
-  else if (now < CLAIM_CLOSE) { target = CLAIM_CLOSE; labelText = i18n("cd.label_end"); }
   else { box.hidden = true; return; }
 
   box.hidden = false;
