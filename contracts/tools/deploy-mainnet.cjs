@@ -161,7 +161,7 @@ async function main() {
       );
       console.log("\ncustody preflight:");
       const n = await assertCustody(p, false);
-      if (n) console.log("\n--deploy will REFUSE until the above is fixed.");
+      if (n) console.log("\n--deploy will REFUSE unless OMC_ACCEPT_SINGLE_SIG=1 is set.");
     } catch (_) {
       console.log("\ncustody preflight skipped (chain unreachable)");
     }
@@ -184,45 +184,91 @@ async function main() {
   console.log(`\ndeployer ${depAddr} nonce ${nonce}`);
 
   // Predict addresses: token@nonce, vesting@nonce+1.
-  const aToken = ethers.getCreateAddress({ from: depAddr, nonce });
-  const aVest  = ethers.getCreateAddress({ from: depAddr, nonce: nonce + 1 });
-  console.log(`predicted token   ${aToken}`);
-  console.log(`predicted vesting ${aVest}`);
+  //
+  // The token mints 530M to the *predicted* vault address, so the vault must be
+  // created at exactly that address or the 510M of locked allocations sit at an
+  // account that will never exist. If step 2 fails, a naive re-run would read
+  // the new nonce, predict different addresses, and deploy a second token —
+  // so detect the half-finished state explicitly and resume from it.
+  const at = (n) => ethers.getCreateAddress({ from: depAddr, nonce: n });
+  let aToken = at(nonce);
+  let aVest = at(nonce + 1);
+  let resuming = false;
+  if (nonce > 0 && (await provider.getCode(at(nonce - 1))) !== "0x") {
+    resuming = true;
+    aToken = at(nonce - 1);
+    aVest = at(nonce);
+  }
 
   const T = art("OMCToken"), V = art("OMCVesting");
+
+  if (resuming) {
+    console.log(`\nRESUME detected: a contract already exists at ${aToken}`);
+    console.log(`  deploying only the vault, at ${aVest}`);
+    const t = new ethers.Contract(aToken, T.abi, provider);
+    const supply = await t.totalSupply();
+    if (supply !== E(1_000_000_000)) {
+      throw new Error(`${aToken} is not an OMCToken (supply ${supply}) — stop and investigate`);
+    }
+    if ((await t.balanceOf(aVest)) !== EXPECTED_VAULT) {
+      throw new Error(`vault pre-funding at ${aVest} is wrong — stop and investigate`);
+    }
+    if ((await provider.getCode(aVest)) !== "0x") {
+      throw new Error(`vesting already deployed at ${aVest} — nothing to do`);
+    }
+    console.log("  token verified: supply 1B, vault pre-funded 530M");
+  } else {
+    console.log(`predicted token   ${aToken}`);
+    console.log(`predicted vesting ${aVest}`);
+  }
 
   // 1) Token — mints allocations to the predicted vault address and to the
   //    airdrop custodian. Every allocation that carries a vesting schedule must
   //    be minted to the vault, not to the beneficiary's own wallet, otherwise it
   //    would be unlocked on day one and the vault could not honour the schedule.
-  console.log("\n[1/2] deploy OMCToken");
-  const token = await (new ethers.ContractFactory(T.abi, T.bin, wallet)).deploy(
-    cfg.computeReservoir, aVest, aVest, aVest,
-    cfg.airdropVault, aVest, aVest, cfg.treasury
-  );
-  await token.waitForDeployment();
-  if ((await token.getAddress()) !== aToken) throw new Error("token address prediction failed");
-  console.log("  ->", await token.getAddress());
+  let token;
+  if (resuming) {
+    token = new ethers.Contract(aToken, T.abi, wallet);
+  } else {
+    console.log("\n[1/2] deploy OMCToken");
+    token = await (new ethers.ContractFactory(T.abi, T.bin, wallet)).deploy(
+      cfg.computeReservoir, aVest, aVest, aVest,
+      cfg.airdropVault, aVest, aVest, cfg.treasury
+    );
+    await token.waitForDeployment();
+    if ((await token.getAddress()) !== aToken) throw new Error("token address prediction failed");
+    console.log("  ->", await token.getAddress());
+  }
 
   // 2) Vesting — token address is now real.
   console.log("[2/2] deploy OMCVesting");
-  const vest = await (new ethers.ContractFactory(V.abi, V.bin, wallet)).deploy(
-    await token.getAddress(), Number(TGE), schedules
-  );
-  await vest.waitForDeployment();
+  let vest;
+  try {
+    vest = await (new ethers.ContractFactory(V.abi, V.bin, wallet)).deploy(
+      aToken, Number(TGE), schedules
+    );
+    await vest.waitForDeployment();
+  } catch (e) {
+    console.error(`\nSTEP 2 FAILED. The token is live at ${aToken} and has already minted`);
+    console.error(`530M to ${aVest}, which does not exist yet.`);
+    console.error("Do NOT start over from a new wallet. Re-run this exact command: the driver");
+    console.error("detects the existing token and deploys only the vault, at the same address.");
+    throw e;
+  }
   if ((await vest.getAddress()) !== aVest) throw new Error("vesting address prediction failed");
   console.log("  ->", await vest.getAddress());
 
   // Post-deploy assertions.
   console.log("\n=== post-deploy checks ===");
-  const supply = await token.totalSupply();
+  const tokenAt = new ethers.Contract(aToken, T.abi, provider);
+  const supply = await tokenAt.totalSupply();
   console.log("totalSupply   :", ethers.formatUnits(supply, 18), "OMC");
   if (supply !== ethers.parseUnits("1000000000", 18)) throw new Error("supply mismatch");
 
-  const balVest = await token.balanceOf(aVest);
-  const balVault = await token.balanceOf(cfg.airdropVault);
-  const balRes = await token.balanceOf(cfg.computeReservoir);
-  const balTreas = await token.balanceOf(cfg.treasury);
+  const balVest = await tokenAt.balanceOf(aVest);
+  const balVault = await tokenAt.balanceOf(cfg.airdropVault);
+  const balRes = await tokenAt.balanceOf(cfg.computeReservoir);
+  const balTreas = await tokenAt.balanceOf(cfg.treasury);
   console.log("vesting holds :", ethers.formatUnits(balVest, 18), "(expected 530M)");
   console.log("airdrop cust. :", ethers.formatUnits(balVault, 18), "(expected 20M)");
   console.log("reservoir     :", ethers.formatUnits(balRes, 18), "(expected 400M)");

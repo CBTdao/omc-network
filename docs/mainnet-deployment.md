@@ -16,6 +16,8 @@ verified by `contracts/tools/verify-mainnet.sh`.
 
 | Item | State |
 |---|---|
+| **stage 1 on chain — `OMCToken` + `OMCVesting`** | **LIVE 2026-12-01.** Token `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`, vault `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` (§8) |
+| **stage 2 — `OMCAirdrop`** | **NOT DEPLOYED** — needs the frozen ledger's Merkle root, i.e. ~2026-12-31 |
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
@@ -385,3 +387,60 @@ the token constructor. Creating it afterwards would require a redeploy. So:
 4. `--dry-run` prints the plan and the three CREATE-predicted contract addresses.
 5. `--deploy` sends it. Then bytecode verification, source verification, and the
    anti-fraud announcement in §5.
+
+---
+
+## 8. Deployment record — stage 1, 2026-12-01
+
+Deployed on BNB Smart Chain (chainId 56) from a single-purpose EOA
+`0x95Fd16d3c3d577596fBC707F8A392D3d606006b9` at nonce 0 and 1. The deployer holds
+no tokens and no privileges.
+
+| Contract | Address | Runtime size |
+|---|---|---|
+| `OMCToken` | `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B` | 2019 bytes |
+| `OMCVesting` | `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` | 1757 bytes |
+
+Runtime bytecode hashes (what is actually on chain):
+
+```
+OMCToken    0x5efac47894d5e18e0b049e9707516f65dd16edf0d42466bc5e15405e64268b69
+OMCVesting  0x53740093fc16677ea22d42c214d5d4f5933cd84c4173d4c2d24207f39b08f789
+```
+
+Both were proven identical to the committed source: recompiled artifacts were
+redeployed on an in-memory EVM with the same constructor arguments and the
+runtime code compared byte for byte. The vesting contract carries two immutable
+values (`token`, `start`) inside its code, so its local build was compared after
+mapping the local token address to the real one — identical.
+
+State at deployment, read back from chain:
+
+| Holder | Balance |
+|---|---|
+| `OMCVesting` vault | 530,000,000 |
+| airdrop custodian `0xB3C3…8408` | 20,000,000 |
+| `SAFE_PROTOCOL` reservoir | 400,000,000 |
+| `SAFE_TREASURY` | 50,000,000 |
+| **`totalSupply`** | **1,000,000,000** |
+
+Vesting schedules as stored on chain (`start()` = 1798761600 = 2027-01-01Z):
+
+| # | Label | Total | At TGE | Cliff | Linear |
+|---|---|---|---|---|---|
+| 0 | DAO reserve | 100,000,000 | 0 | to 2037-01-01 | 1 day |
+| 1 | institutional | 100,000,000 | 5,000,000 | 180 d | 730 d |
+| 2 | private | 80,000,000 | 8,000,000 | 90 d | 548 d |
+| 3 | ecosystem | 150,000,000 | 7,500,000 | 180 d | 1,095 d |
+| 4 | team | 100,000,000 | 0 | 365 d | 730 d |
+
+`unlocked(i)` and `releasable(i)` are 0 for all five schedules until TGE, and
+`sum(schedules) == 530,000,000` equals the vault balance exactly.
+
+Contract-level invariants confirmed on the deployed ABI: no `mint`, no `owner`,
+no setter, no `withdraw`. `OMCToken.burn()` exists and is the only supply-reducing
+path; `OMCVesting.release(index)` is permissionless and pays the schedule's
+beneficiary.
+
+Still outstanding for stage 1: BscScan source verification (compiler 0.8.26,
+optimizer 200 runs, via-ir, EVM paris) and the anti-fraud publication in §5.
