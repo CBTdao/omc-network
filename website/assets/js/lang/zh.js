@@ -67,7 +67,7 @@ window.I18N.zh = {
   "footer.disc_testnet": " 测试网代币（tOMC）不具有任何货币价值。",
 
   "footer.chain_t": "链上合约",
-  "footer.chain_verified": "已上线 BNB 链",
+  "footer.chain_verified": "BscScan 已验证",
   "footer.chain_net": "网络",
   "footer.chain_netv": "BNB 智能链 · 主网（chainId 56）",
   "footer.chain_token": "OMC 代币（OMCToken）",

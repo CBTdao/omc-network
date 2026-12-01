@@ -141,7 +141,10 @@ else claiming to be OMC is not ours.
 | **OMCToken** | [`0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`](https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) | the token: fixed supply, transferable |
 | **OMCVesting** | [`0x4CC009E8211D9670263dC9dc0c7671D6265EC788`](https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788) | holds 530,000,000 OMC and releases it on the published cliffs |
 
-Both are verifiable by anyone, right now, without trusting this page:
+Both are **verified on BscScan** — Exact Match against Solidity 0.8.26
+(optimizer 200, via-ir, EVM paris) — so the bytecode on chain can be rebuilt from
+the committed source in `contracts/`. Verifiable by anyone, right now, without
+trusting this page:
 
 - `totalSupply()` returns exactly **1,000,000,000** — the whole supply, minted once in the constructor.
 - There is **no `mint` function, no `owner`, no admin role and no setter**. No key anywhere can create more OMC or redirect an allocation.

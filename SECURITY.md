@@ -80,6 +80,12 @@ them, which also means there is no key to steal that could change them.
 | `OMCToken` | `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B` | 1,000,000,000 fixed; no `mint`; `burn()` reduces `totalSupply` |
 | `OMCVesting` | `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` | 530,000,000, released on five published cliffs; `release()` is permissionless |
 
+Both sources are published on BscScan as **Exact Match** (Solidity 0.8.26,
+optimizer 200, via-ir, EVM paris), so the deployed bytecode can be rebuilt from
+`contracts/` and compared hash for hash. The constructor arguments shown on
+BscScan are the ones lifted straight out of each creation transaction, not
+retyped.
+
 `OMCAirdrop` goes live on 2026-12-31, once the claim ledger is frozen and its
 Merkle root can be computed. Until then the 20M airdrop slice sits in a custodian
 address and no claim contract exists — anyone offering a mainnet airdrop claim

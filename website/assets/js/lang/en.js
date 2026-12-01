@@ -70,7 +70,7 @@ window.I18N.en = {
   "footer.disc_testnet": " Testnet tokens (tOMC) have no monetary value.",
 
   "footer.chain_t": "On-chain contracts",
-  "footer.chain_verified": "Live on BNB Chain",
+  "footer.chain_verified": "Verified on BscScan",
   "footer.chain_net": "Network",
   "footer.chain_netv": "BNB Smart Chain · Mainnet (chainId 56)",
   "footer.chain_token": "OMC token (OMCToken)",

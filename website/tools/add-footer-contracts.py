@@ -45,7 +45,7 @@ BLOCK = """      <!-- omc:contracts-block — network + deployed contracts, publ
       <div class="footer-chain">
         <div class="fc-head">
           <span class="fc-title" data-i18n="footer.chain_t">On-chain contracts</span>
-          <span class="fc-badge" data-i18n="footer.chain_verified">Live on BNB Chain</span>
+          <span class="fc-badge" data-i18n="footer.chain_verified">Verified on BscScan</span>
         </div>
         <div class="fc-rows">
           <div class="fc-row">
@@ -85,7 +85,7 @@ BLOCK_ZH = """      <!-- omc:contracts-block — network + deployed contracts, p
       <div class="footer-chain">
         <div class="fc-head">
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
-          <span class="fc-badge" data-i18n="footer.chain_verified">已上线 BNB 链</span>
+          <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
         </div>
         <div class="fc-rows">
           <div class="fc-row">
