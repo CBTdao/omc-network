@@ -193,7 +193,7 @@
 
         "@type": "Answer",
 
-        "text": "Registering is free, but claiming is not: each entry carries a non-refundable 0.01 BNB claim fee paid inside the claim transaction. The team will never ask for your seed phrase, private key, or to send BNB to any address. Only trust links published on omc.network and the verified X and Telegram accounts. Any contract named \"OMC\" outside the official announcement is fraudulent."
+        "text": "Registering is free, but claiming is not: each entry carries a non-refundable 0.01 BNB claim fee paid inside the claim transaction. The team will never ask for your seed phrase, private key, or to send BNB to any address. Only trust links published on omc.network and the verified X and Telegram accounts. Only the contract addresses printed in the footer of this site are official — any other contract using the OMC name is fraudulent."
 
       }
 
@@ -830,7 +830,7 @@
 
         <span class="ic">⚠️</span>
 
-        <p data-i18n="warn.text"><b>防诈提醒：</b>登记免费，本活动唯一的付款是领取交易内的 <b>每份 0.01 BNB 领取费</b>。我们<b>绝不会</b>索要你的助记词或私钥，也<b>绝不会</b>让你向某个钱包地址转 BNB。请只信任 <b>omc.network</b> 及官方认证社交账号发布的链接。任何在官方公告之外名为「OMC」的合约均为欺诈。</p>
+        <p data-i18n="warn.text"><b>防诈提醒：</b>登记免费，本活动唯一的付款是领取交易内的 <b>每份 0.01 BNB 领取费</b>。我们<b>绝不会</b>索要你的助记词或私钥，也<b>绝不会</b>让你向某个钱包地址转 BNB。请只信任 <b>omc.network</b> 及官方认证社交账号发布的链接。本站页脚列出的合约地址才是官方地址——除此之外任何以「OMC」为名的合约都是欺诈。</p>
 
       </div>
 
@@ -858,7 +858,7 @@
 
           <p data-i18n="rules.r7">· 女巫集群、机器人账号与批量注册的社交账号将被取消资格；团队有权重新分配奖池。</p>
 
-          <p data-i18n="rules.r8">· <b>领取费——在依赖上方余额之前请先读这一条。</b>这是空投：每份 20 OMC 是靠完成任务拿到的，不是买来的，也从未为它定过价。领取时收取 <b>每份 0.01 BNB 的手续费</b>，不是每笔交易：基础 5 份要付 <b>0.05 BNB</b>（按 742 美元/BNB 约合 37 美元），领满 10 份要付 <b>0.10 BNB</b>（约 74 美元），在领取交易内进入国库且<b>不退还</b>；链上 gas（约 0.0004 BNB）另计。手续费按份平收：不随 OMC 价格浮动，也不是按空投价值的百分比抽成——OMC 是 0.01 美元还是 1 美元，都是这 0.01 BNB。BNB 链上的空投本来就要领取者自付 gas，再收一笔固定领取手续费是常见做法；我们的数额写在这里，不在钱包里让人自己发现。这笔钱用于开发——审计、测试网激励、RPC 与索引服务、节点客户端与子站（<b>60%</b>）——以及团队运营（<b>40%</b>）。收费的理由有两条：免费领取会被永远不会运行 GPU 的钱包批量刷走；本项目不做私募。每份在领取时<b>全额到账</b>——每份 20 OMC 就是 20 OMC，没有 cliff，也没有线性释放尾巴。</p>
+          <p data-i18n="rules.r8">· <b>领取费——在依赖上方余额之前请先读这一条。</b>这是空投：每份 20 OMC 是靠完成任务拿到的，不是买来的，也从未为它定过价。领取时收取 <b>每份 0.01 BNB 的手续费</b>，不是每笔交易：基础 5 份要付 <b>0.05 BNB</b>（按 BNB 约 550 美元计，约合 28 美元），领满 10 份要付 <b>0.10 BNB</b>（约 55 美元），在领取交易内进入国库且<b>不退还</b>；链上 gas（约 0.0004 BNB）另计。手续费按份平收：不随 OMC 价格浮动，也不是按空投价值的百分比抽成——OMC 是 0.01 美元还是 1 美元，都是这 0.01 BNB。BNB 链上的空投本来就要领取者自付 gas，再收一笔固定领取手续费是常见做法；我们的数额写在这里，不在钱包里让人自己发现。这笔钱用于开发——审计、测试网激励、RPC 与索引服务、节点客户端与子站（<b>60%</b>）——以及团队运营（<b>40%</b>）。收费的理由有两条：免费领取会被永远不会运行 GPU 的钱包批量刷走；本项目不做私募。每份在领取时<b>全额到账</b>——每份 20 OMC 就是 20 OMC，没有 cliff，也没有线性释放尾巴。</p>
 
         </div>
 
@@ -986,7 +986,7 @@
       <div class="sec-band reveal">
         <span class="sec-tag" data-i18n="sec.posture.tag">安全路线图</span>
         <h3 data-i18n="sec.posture.title">资产托管、权限控制与签名演进</h3>
-        <p data-i18n="sec.posture.body">主网前，合约特权角色移交 <b>3-of-5 多签 + 48 小时时间锁</b>；安全自审报告已公开可查，独立审计安排在主网后首个季度。OMC 签发的链下服务流量已采用 <b>ML-DSA（FIPS 204）</b> 签名——迁移节奏见<a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>。</p>
+        <p data-i18n="sec.posture.body">主网合约几乎没有可被夺取的权力：<b>代币与归属金库根本没有 owner 私钥</b>，空投合约的私钥只能轮换领取台账——碰不到费率、份数上限、代币与收款地址。这把钥匙由多签持有，台账定稿后即弃权。安全自审报告已公开可查，独立审计安排在主网后首个季度。OMC 签发的链下服务流量已采用 <b>ML-DSA（FIPS 204）</b> 签名——迁移节奏见<a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>。</p>
       </div>
     </div>
   </section>

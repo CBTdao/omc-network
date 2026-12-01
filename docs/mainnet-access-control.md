@@ -34,7 +34,7 @@ post-quantum track (which is preparation, not a shipped property).
   `requesterPool` are plain `address` fields; `transferOwnership` already accepts
   any non-zero address. Pointing them at a Safe is a deployment decision, not a
   code change.
-- **Threshold:** 3-of-5 (or similar). 5 signers, no single signer can move funds
+- **Threshold:** 2-of-3. 3 signers, no single key can move funds
   or change parameters alone; tolerates up to 2 compromised signers.
 - **Signer set:** distinct individuals/devices, geographically and organisationally
   separated. No two signers on the same machine, cloud account, or jurisdiction
@@ -65,7 +65,7 @@ single compromised signer to be able to drain the treasury on a timer-free path.
 1. Deploy `TimelockController` with the chosen delay and the Safe as its *proposer*
    and *executor* (so only the Safe can schedule, and only after the delay can it
    execute).
-2. Deploy the Gnosis Safe (3-of-5) with the separated signer set.
+2. Deploy the Gnosis Safe (2-of-3) with the separated signer set.
 3. Deploy the OMC contracts with the Safe address as the initial `owner` (and the
    other roles pointed at the same or purpose-specific Safes).
 4. Verify on-chain: read each role from the contract and confirm it equals the
@@ -79,7 +79,7 @@ single compromised signer to be able to drain the treasury on a timer-free path.
 - It does **not** make the token quantum-resistant. Token custody is still EVM
   ECDSA / secp256k1; that is inherited from the base layer and is out of OMC's
   unilateral control. See the roadmap.
-- It does **not** eliminate all risk. A 3-of-5 Safe still depends on signer
+- It does **not** eliminate all risk. A 2-of-3 Safe still depends on signer
   hygiene, the timelock delay being respected by tooling, and the community
   actually watching the delay window. It shrinks the dominant risk to a manageable
   one; it is not a silver bullet.

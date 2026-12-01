@@ -39,14 +39,32 @@
 
 | Role | Can do | Testnet holder | Mainnet plan |
 |---|---|---|---|
-| `owner` (staking + market) | Retune emission, APR ceiling, heartbeat window, tier ladder; pause staking and market | Deployer EOA `0x6126…690e` | 3-of-5 multisig, 48h timelock |
+| `owner` (staking + market) | Retune emission, APR ceiling, heartbeat window, tier ladder; pause staking and market | Deployer EOA `0x6126…690e` | 2-of-3 Safe, 48h timelock (staking / market, when deployed) |
 | `scheduler` | Assign, settle, fail and resolve jobs | Same deployer EOA | Multisig-controlled operator, timelocked registration |
-| `verifier` | Attest verified work on `OMCStaking` | `0xc357…22B4` | 3-of-5 multisig |
+| `verifier` | Attest verified work on `OMCStaking` | `0xc357…22B4` | 2-of-3 Safe |
 | `treasury`, `requesterPool`, token `owner` | Receive protocol fee / hold pool / mint within cap | `0xc357…22B4` | Separate multisig-controlled addresses |
 | Anyone | `slashOverdue()` settles a dark node's debt; heartbeat to resume earning | Permissionless | Unchanged |
 
 `transferOwnership` already accepts any non-zero address, so pointing roles at a
 Gnosis Safe needs no contract change — only a deployment decision.
+
+### 3.1 What actually shipped on 2026-12-01 has no such roles
+
+The three contracts deployed to BSC mainnet on 2026-12-01 are deliberately
+absent from the table above, because there is no configurable role to place:
+
+- `OMCToken` — no owner, no `mint`, no pause, no blacklist, no upgrade path.
+- `OMCVesting` — no owner; every schedule is fixed in the constructor, with no
+  `add()` and no acceleration path.
+- `OMCAirdrop` (stage 2, deployed with the frozen ledger) — one owner, and that
+  owner can do exactly three things: rotate the Merkle root, transfer
+  ownership, renounce. The fee, the per-entry amount, the caps, the token and
+  both treasury addresses are immutable, and no function moves tokens out of
+  the contract.
+
+The `owner`, `scheduler` and `verifier` rows describe `OMCStaking` and
+`OMCComputeMarket`, whose mainnet deployment is a separate step; the multisig
+and timelock targets apply there, not to the three contracts above.
 
 ## 4. Threats, mitigations and residual risk
 
@@ -56,7 +74,7 @@ Gnosis Safe needs no contract change — only a deployment decision.
 | Provider goes dark | Permissionless `slashOverdue()`, heartbeat requirement | Node cannot unstake until it heartbeats; knowingly documented |
 | Sybil airdrop farming | One daily entry per wallet, invite credit only from a completed first entry, 0.01 BNB claim fee | Signature issuance is off chain and not covered by this review |
 | Replay / stale signature | Canonical message builder, `BAD_SIGNATURE` / `STALE_MESSAGE` responses | Verify the API's nonce and expiry in the final mainnet pass |
-| Key compromise | Mainnet 3-of-5 multisig, 48h timelock, cold signer keys, pause flags on both contracts | Testnet still uses two EOAs; mainnet transfer is a launch dependency |
+| Key compromise | Mainnet 2-of-3 Safe, 48h timelock, cold signer keys, pause flags on both contracts | Testnet still uses two EOAs; mainnet transfer is a launch dependency |
 | Economic logic bug | Property tests over randomised inputs, fixed splits, manual review | Automation misses economic paths; a 2025 Flare contest found 9 high-severity issues a month after a "zero-high" review |
 | Supply cap confusion | Cap checked on `totalSupply`, not cumulative issuance | Burned supply can be minted again; stated openly |
 

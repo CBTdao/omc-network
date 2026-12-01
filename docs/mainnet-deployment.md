@@ -29,17 +29,19 @@ verified by `contracts/tools/verify-mainnet.sh`.
 
 ### Why two stages
 
-`OMCAirdrop` takes a Merkle root in its constructor and that root is immutable.
-The root can only be computed from `airdrop_allocations` rows with
-`status = 'frozen'`, and rows are frozen just before the claim window opens
-(2027-01-01). Deploying the airdrop contract in December would commit to a root
-over an empty ledger, and there is no setter to correct it afterwards.
+`OMCAirdrop` takes a Merkle root in its constructor, and the owner keeps the
+ability to replace that root afterwards (`setMerkleRoot`), which is how
+registrations that arrive after the first freeze still get paid. A rotation is
+a full replacement, not a patch: the root can only be computed from
+`airdrop_allocations` rows with `status = 'frozen'`, so a root snapshotted too
+early would silently drop every wallet that registered later. Deploying in
+December against a partial ledger would therefore mean shipping a root the
+network has to correct in public on day one.
 
 So the 20M airdrop slice is minted to a custodian in stage 1, and `OMCAirdrop`
 is deployed and funded once the ledger is frozen. Two side benefits: the token
-and vesting addresses can be published weeks before TGE, and unclaimed slots
-stay recoverable instead of being locked in a contract with no withdrawal
-function.
+and vesting addresses can be published weeks before TGE, and the 20M stays in
+the custodian rather than in a contract that has no withdrawal function.
 
 ---
 

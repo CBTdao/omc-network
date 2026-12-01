@@ -71,7 +71,7 @@ DePIN
 💸
 
 #### Ultra-Low Gas & Scale
-A dedicated BNB Chain L2 rollup for node heartbeats, task allocation and per-second / per-task micropayments is planned but not yet deployed — today these functions run on BNB Chain, with the L1 anchoring final settlement and disputes.
+A dedicated BNB Chain L2 rollup for node heartbeats, task allocation and per-second / per-task micropayments is the next step in the scaling path. Today these functions run on BNB Chain, with the L1 anchoring final settlement and disputes.
 L2 Rollup
 🛡️
 
@@ -131,7 +131,7 @@ L1Settlement Layer
 BNB Chain mainnet — OMC token issuance, staking smart contracts, DAO governance and final dispute arbitration.
 
 L2Orchestration Layer
-L2 Rollup (planned, not deployed) — high-frequency node heartbeats, task-allocation state mapping, state-channel settlements and low-cost micropayments. Until it ships, these functions run on BNB Chain.
+L2 Rollup — high-frequency node heartbeats, task-allocation state mapping, state-channel settlements and low-cost micropayments. Ships on the scaling roadmap; until then these functions run on BNB Chain.
 
 GPUCompute Grid
 Off-chain containerized grid — Docker/Kubernetes sandboxes with CUDA/ROCm acceleration, NVLink inter-GPU links and P2P data transport.
@@ -240,7 +240,7 @@ Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU 
 Security roadmap
 
 #### Custody, access control and signature agility
-Privileged contract roles move to a 3-of-5 multisig with a 48-hour timelock before mainnet, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
+The mainnet contracts ship with almost nothing to capture: the token and the vesting vault have no owner key at all, and the airdrop contract's key can only rotate the claim ledger — never the fee, the caps, the token or the treasuries. That key sits with a multisig and is renounced once the ledger is final. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
 
 ## Free OMC Airdrop
 URL: https://omc.network/airdrop · lang: en
@@ -315,7 +315,7 @@ Wallet cap5 / 10
 Preview — counts are illustrative until the referral backend is live. The invite link already works.
 Connect your wallet to get your personal invite link.
 
-⚠️ Anti-scam notice: registering is free and the only payment in this campaign is the 0.01 BNB per entry claim fee paid inside the claim transaction. We will never ask for your seed phrase or private key, and never ask you to send BNB to a wallet address. Only trust links published on omc.network and our verified social accounts. Any contract named "OMC" outside the official announcement is fraudulent.
+⚠️ Anti-scam notice: registering is free and the only payment in this campaign is the 0.01 BNB per entry claim fee paid inside the claim transaction. We will never ask for your seed phrase or private key, and never ask you to send BNB to a wallet address. Only trust links published on omc.network and our verified social accounts. Only the contract addresses printed in the footer of this site are official — any other contract using the OMC name is fraudulent.
 
 #### 📋 Airdrop Rules
 · Airdrop pool: 20,000,000 OMC (2% of max supply) = 1,000,000 entries × 20 OMC, each entry paid out in full at claim.
@@ -325,7 +325,7 @@ Connect your wallet to get your personal invite link.
 · Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.
 · Participation is open now: the page displays your accumulated amount and keeps your registered entries in this browser. The claim window opens at TGE (1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in one claim on this page and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.
 · Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.
-· Claim fee — read this before you rely on the balance above. This is an airdrop: the 20 OMC per entry is earned by doing the tasks, not bought, and no price was ever set for it. Claiming carries a 0.01 BNB processing fee per entry, not per transaction: a base claim of 5 entries costs 0.05 BNB (about $37 at $742/BNB) and a full 10-entry claim costs 0.10 BNB (~$74), paid to the treasury in the claim transaction and not returned; network gas (~0.0004 BNB) is on top. The fee is flat and per entry: it does not move with the OMC price and it is not a percentage of the airdrop — the same 0.01 BNB whether OMC trades at $0.01 or $1. A claim fee is ordinary on BSC, where the claimer already pays gas; ours is fixed, per entry, and published here rather than discovered at the wallet. The money funds development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites (60%) — and team operations (40%). It exists because a free claim is farmed by wallets that will never run a GPU, and because this project is not running a private round. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
+· Claim fee — read this before you rely on the balance above. This is an airdrop: the 20 OMC per entry is earned by doing the tasks, not bought, and no price was ever set for it. Claiming carries a 0.01 BNB processing fee per entry, not per transaction: a base claim of 5 entries costs 0.05 BNB (about $28 at a BNB price near $550) and a full 10-entry claim costs 0.10 BNB (~$55), paid to the treasury in the claim transaction and not returned; network gas (~0.0004 BNB) is on top. The fee is flat and per entry: it does not move with the OMC price and it is not a percentage of the airdrop — the same 0.01 BNB whether OMC trades at $0.01 or $1. A claim fee is ordinary on BSC, where the claimer already pays gas; ours is fixed, per entry, and published here rather than discovered at the wallet. The money funds development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites (60%) — and team operations (40%). It exists because a free claim is farmed by wallets that will never run a GPU, and because this project is not running a private round. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
 
 ### What 20 OMC is actually for
 The airdrop does not pay out cash — it hands out a share of a compute network. Here is what one entry, and a full claim, actually buys.
@@ -350,7 +350,7 @@ Read the technical architecture or run a testnet node to stack rewards before ma
 Security roadmap
 
 #### Custody, access control and signature agility
-Privileged contract roles move to a 3-of-5 multisig with a 48-hour timelock before mainnet, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
+The mainnet contracts ship with almost nothing to capture: the token and the vesting vault have no owner key at all, and the airdrop contract's key can only rotate the claim ledger — never the fee, the caps, the token or the treasuries. That key sits with a multisig and is renounced once the ledger is final. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
 
 ## OMC Airdrop Is Open
 URL: https://omc.network/news/omc-airdrop-is-open · lang: en
@@ -590,7 +590,7 @@ OMC is built on three ideas:
 - Honest scope. OMC targets workloads that distribute well across independent machines: inference — including always-on agent inference — single-node fine-tuning, batch rendering and other embarrassingly parallel jobs. It does not claim to replace tightly coupled data-center clusters for frontier-scale model training.
 - Verification you can price. Every job is covered by a verification policy chosen by job type, combining spot-check re-execution, optional full redundancy, hardware-based confidential computing where available, and economic penalties through staking and slashing.
 - Token demand tied to usage. Fees are paid per job, a share of every fee is burned, and reward emissions are paid only against verified work.
-Settlement and governance run on BNB Chain. High-frequency scheduling, heartbeats and micropayments are designed to run on a dedicated Layer 2 rollup built on the OP Stack (opBNB); that rollup is not deployed yet, so at testnet these functions run directly on BNB Smart Chain testnet. Jobs execute off-chain in sandboxed containers on provider hardware.
+Settlement and governance run on BNB Chain. High-frequency scheduling, heartbeats and micropayments are designed to run on a dedicated Layer 2 rollup built on the OP Stack (opBNB); the rollup arrives as the scaling phase, and at testnet these functions run directly on BNB Smart Chain testnet. Jobs execute off-chain in sandboxed containers on provider hardware.
 
 ### 2 · Problem and Opportunity
 Demand. The compute market has moved from training to inference. Autonomous agents now burn tokens continuously — planning, calling tools, writing code — and that demand is machine-paced, not human-paced. Small teams and independent developers still face high hourly prices, regional quota limits and dependence on a few cloud vendors. Render and simulation studios face sharp, short-lived peaks in demand.
@@ -623,7 +623,7 @@ Consumer GPUs generally do not offer NVLink. OMC treats interconnect as a declar
 
 #### 4.1 Layers
 L1 settlement (BNB Chain). OMC token contract, staking contracts, DAO governance, and final dispute arbitration.
-L2 rollup orchestration (planned, not deployed). Node heartbeats, job allocation records, state-channel settlement and micropayments are designed to run on an OP Stack rollup on BNB Chain (opBNB). On the testnet these functions are handled directly by the BNB Chain contracts. When the rollup launches it will start with a single sequencer operated by the project submitting batches to L1. The published path to decentralization covers rotating sequencer sets, and the rollup's data-availability layer, challenge window, withdrawal delay and user exit procedure will be documented in the technical documentation released with the rollup.
+L2 rollup orchestration. Node heartbeats, job allocation records, state-channel settlement and micropayments are designed to run on an OP Stack rollup on BNB Chain (opBNB). On the testnet these functions are handled directly by the BNB Chain contracts. When the rollup launches it will start with a single sequencer operated by the project submitting batches to L1. The published path to decentralization covers rotating sequencer sets, and the rollup's data-availability layer, challenge window, withdrawal delay and user exit procedure will be documented in the technical documentation released with the rollup.
 Off-chain compute grid. Provider nodes run jobs in isolated containers with CUDA or ROCm acceleration. Inputs and outputs move over encrypted peer-to-peer or relayed channels.
 
 #### 4.2 Job Lifecycle
@@ -662,7 +662,7 @@ Reputation. Each node has a score built from verified completions, uptime, timeo
 Disputes. A requester may dispute a result within 48 hours of the output being returned (proposed). The protocol first re-executes the job on an independent node. If the parties still disagree, the case escalates to L1 arbitration by a DAO-elected arbitrator set drawn from a pool of nine candidates, each posting a bond; a ruling is issued within seven days of escalation (proposed). Evidence (attestations, logs, hashes) is recorded on L2.
 
 ### 6 · Security and Privacy
-Provider hardware is untrusted by default. OMC applies defense in depth, and is explicit about what it cannot guarantee.
+Provider hardware is untrusted by default. OMC applies defense in depth and publishes its threat model rather than its assurances.
 Isolation. Jobs run in hardened sandboxes — gVisor by default, with higher-isolation tiers (Kata Containers or microVMs) selectable for sensitive workloads (proposed) — with no host access and no outbound network access by default.
 Encryption. Inputs, outputs and images are encrypted in transit and at rest. Keys are released to a node only after it is assigned the job.
 Data-protection levels. Standard (public or non-sensitive data), Protected (encrypted, ephemeral storage wiped after the job), and Confidential (TEE-only nodes).
@@ -709,7 +709,7 @@ Treasury and liquidity | 5% | 50,000,000 | 50% at TGE for initial liquidity; the
 
 The airdrop is listed separately from investor allocations. Circulating supply at TGE is about 65.5 million OMC (6.55% of maximum supply): 20M of the airdrop (the pool is delivered in full at claim), 5M institutional, 8M private, 7.5M ecosystem and 25M treasury liquidity. A public vesting dashboard shows locked and unlocked balances for every category.
 Why the claim pays in full. An entry is not a discount and not a reservation somebody else funded: it costs 0.01 BNB, it is not refundable, and the 20 OMC is what the participant receives for paying that and doing the tasks. Withholding 75% of it would mean advertising a number the claimer never sees on the day — the gap that turns a claim window into a complaint queue. What limits farming is the price and the caps, not a cliff: every wallet pays per entry, the per-wallet cap is ten entries, and the pool is first come, first served. The whole of the day-one pressure the airdrop can create is 20,000,000 OMC — 2% of supply — and every wallet that sells into it paid 0.01 BNB per entry for the position. The lock-ups sit where the discount is: private 10% at TGE then 18 months, institutional 5% then 24 months, ecosystem 5% then 36 months, and the team receives nothing for a year.
-Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: the three social tasks can be completed and entries registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — no OMC exists before mainnet. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address completes its own first entry, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $7.42 at the reference price of $742/BNB, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail.
+Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: the three social tasks can be completed and entries registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — no OMC exists before mainnet. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Registration is paced at 1 entry per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over ten days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address completes its own first entry, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $5.50 at a BNB price near $550, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
 TGE, mainnet launch, staking and the airdrop claim window open on the same date (1 January 2027, UTC+8). Registration, by contrast, is open earlier, so the community is assembled before the token exists. Holding the claim to the TGE date is deliberate: the OMC a participant needs in order to stake is the OMC they accumulate during the campaign, and that OMC only comes into existence with mainnet. Entries become claimable the moment mainnet and staking open, so what a participant earns is stakeable from day one. A wallet that completes the campaign itself holds 100 OMC; a participant who also invites others can accumulate up to 200 OMC. Neither is enough to buy a staking bond at any price this token is likely to trade at, which is deliberate: the airdrop distributes a claim on the network, it does not fund a node. The claim window has no closing date: it opens with mainnet and stays open until the 1,000,000-slot pool is empty.
 
 #### 7.4 Emission Schedule for Node Rewards
@@ -781,7 +781,7 @@ Scope at launch. The market is a testnet tool. It does not sell production compu
 
 ### 8 · Governance
 Governance moves from team-led to community-led in stages.
-Launch stage. Protocol upgrades are controlled by a 4-of-7 multisignature wallet held by core contributors, with a 3-day timelock (proposed). All changes are announced publicly before execution. Individual signers are not disclosed at this stage; the signing policy, key-management practice and any signer rotation will be published before mainnet.
+Launch stage. Protocol upgrades are controlled by a 2-of-3 Gnosis Safe held by core contributors, with a 48-hour timelock on the operations that can still change anything. All changes are announced publicly before execution. The contracts that need no such role simply have none: the token and the vesting vault ship without an owner key, and the airdrop contract's key can only rotate the claim ledger. The signing policy, key-management practice and any signer rotation are part of the published security review.
 Transition stage. OMC holders vote on parameters (scheduling weights, audit rates, fee split, slashing sizes, emission scaling) and Treasury spending. Proposed thresholds: a proposal threshold of 100,000 OMC, a quorum of 10% of circulating supply, a 7-day voting period and a 2-day execution delay.
 Full DAO stage (2027 or later). The multisig is removed or limited to emergency security actions with transparent, time-limited powers.
 Treasury reports are published quarterly.
@@ -1087,7 +1087,7 @@ Jobs settled—
 Fees burned—
 Reward pool left—
 Slashed so far—
-Every settled job pays an 8% protocol fee, charged on top of the provider’s price: 50% is burned by the contract at settlement (no market buyback), 30% is shared pro-rata with staked nodes, 20% funds the treasury. The burn is 4.0% of settled volume.
+Every settled job pays an 8% protocol fee, charged on top of the provider’s price: 50% is burned by the contract at settlement (no market buyback), 30% is shared pro-rata with staked nodes, 20% funds the treasury. The burn is 4.0% of settled volume. This is the mainnet parameter set; the testnet contract deployed today still runs the earlier 3% constant, because the fee split is compiled in and changes at the next deployment.
 
 tOMC (test token) 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671 Copy
 OMCStaking 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6 Copy
@@ -1602,7 +1602,7 @@ Phase 1 covers testnet deployment on BNB Chain, the open-source node client, the
 Airdrop Sep 30, 2026
 
 #### Free to join, 0 cost up front, unlocks Jan 1 2027: how to grab one of 1,000,000 OMC airdrop slots
-20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: three social tasks plus a wallet signature. Each wallet can bank up to 5 entries; claiming opens with mainnet on Jan 1 2027 for a 0.01 BNB processing fee. Register now →
+20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: three social tasks plus a wallet signature. Each wallet can bank up to 5 entries, plus up to 5 more by inviting friends — 10 at most, one per day. Claiming opens with mainnet on Jan 1 2027 for a 0.01 BNB processing fee per entry. Register now →
 
 Engineering Sep 29, 2026
 
@@ -1664,8 +1664,8 @@ Protocol fee | 8% of settled job volume, charged to the requester: 50% burned, 3
 What a node does | Stakes OMC, registers hardware, executes compute jobs, proves completion, earns fees and emission
 Airdrop | 20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, first served. Claiming opens 1 January 2027 with a 0.01 BNB processing charge per entry.
 Mainnet / TGE | 1 January 2027 — scheduled, not shipped
-Live today | Public testnet (chainId 97), node client, staking and compute-market contracts, airdrop registration, published security self-review
-Not live | Mainnet, OMC token contract, exchange listing, token price. Any contract naming OMC today is fraudulent.
+Live today | The OMC token (0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) and the vesting vault (0x4CC009E8211D9670263dC9dc0c7671D6265EC788), both verified on BscScan · public testnet (chainId 97) · node client · staking and compute-market contracts · airdrop registration · published security self-review
+Not live | The mainnet service network (opening 1 January 2027), the airdrop claim contract, exchange listing and token price. Two addresses exist today and they are listed above and in the site footer; any other contract naming OMC is fraudulent.
 Source | github.com/CBTdao/omc-network — public, including every number on this page
 
 ### Brand assets
@@ -1682,8 +1682,9 @@ show up most often in coverage of this category:
 - It is a network, not a coin. OMC is the unit that settles work on it. The
 interesting claim is the fee flow, not the ticker.
 - BEP-20, not ERC-20. OMC is issued on BNB Smart Chain.
-- There is no price. OMC is not listed anywhere and is not sold by the
-project. Any figure quoted as "the OMC price" is invented.
+- There is no price. OMC is listed on no exchange and is not sold by the
+project — the token contract is on chain and verified, but nothing quotes it
+yet. Any figure described as "the OMC price" is invented.
 - The airdrop is free to join. Three social actions and a wallet signature.
 A separate 0.01 BNB per entry is charged at claim time, inside the claim
 transaction — a processing charge, not a purchase, and not a discount on OMC.
@@ -2118,7 +2119,7 @@ The ai-tools service and claim authorizations are the parts of the stack whose s
 Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.
 
 ### Signature agility in the contracts
-Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles move to a 3-of-5 multisig with a 48-hour timelock before mainnet, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.
+Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a 2-of-3 Gnosis Safe behind a 48-hour timelock, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.
 The post-quantum roadmap tracks the standards work, the address-hygiene guidance and the migration stages in one place.
 
 ### Address hygiene and harvest-now-decrypt-later

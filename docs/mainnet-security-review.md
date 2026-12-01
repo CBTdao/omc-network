@@ -69,7 +69,7 @@ bash contracts/tools/verify-mainnet.sh
   whether the 0.01 BNB fee / 60-40 split / emission gate are *economically*
   sound. That is a design judgement, not a code property.
 - **Multisig and timelock are deployment concerns, not code.** If the deployer
-  hands privileged roles to an EOA instead of the 3-of-5 Safe, the on-chain
+  hands privileged roles to an EOA instead of the 2-of-3 Safe, the on-chain
   access control is only as strong as that one key. See
   `docs/mainnet-access-control.md`.
 - **The vesting vault's `release()` anyone-can-call** design is intentional

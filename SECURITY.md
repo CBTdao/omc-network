@@ -136,9 +136,16 @@ can see.
 
 ## Mainnet access control (multisig + timelock)
 
-The testnet deployment uses single-signature keys. That is acceptable for a
-testnet but is the largest remaining risk (see `docs/security-review.md` §6) and
-**must change before mainnet**:
+The three contracts already live on BSC mainnet — `OMCToken` and `OMCVesting`
+since 2026-12-01, `OMCAirdrop` at stage 2 — carry **no configurable role**:
+there is no owner on the token or the vesting vault, and the airdrop owner can
+only rotate the claim ledger, transfer ownership or renounce. This section
+therefore applies to `OMCStaking` and `OMCComputeMarket` if and when they are
+deployed to mainnet.
+
+The testnet deployment of those two uses single-signature keys. That is
+acceptable for a testnet but is the largest remaining risk (see
+`docs/security-review.md` §6) and **must change before they go to mainnet**:
 
 - **Multisig.** `owner`, `verifier`, `market`, `treasury` and `requesterPool` are
   plain `address` fields. `transferOwnership` already accepts any non-zero
