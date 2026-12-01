@@ -69,10 +69,29 @@ records the hashes proving the deployed code is the reviewed build, and
 [`docs/security-review.md`](docs/security-review.md) §4 carries the full findings list
 and the two defects this second pass *also* turned up off-chain.
 
+## Mainnet deployments (live)
+
+BNB Smart Chain mainnet, chainId 56, deployed 2026-12-01. These two contracts have
+**no owner, no admin role and no upgrade path**; there is no key that can change
+them, which also means there is no key to steal that could change them.
+
+| Contract | Address | Supply / holdings |
+|---|---|---|
+| `OMCToken` | `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B` | 1,000,000,000 fixed; no `mint`; `burn()` reduces `totalSupply` |
+| `OMCVesting` | `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` | 530,000,000, released on five published cliffs; `release()` is permissionless |
+
+`OMCAirdrop` goes live on 2026-12-31, once the claim ledger is frozen and its
+Merkle root can be computed. Until then the 20M airdrop slice sits in a custodian
+address and no claim contract exists — anyone offering a mainnet airdrop claim
+before that date is not us.
+
+Beneficiary and treasury addresses are recorded in
+`docs/mainnet-deployment.md` §7–§8, with the reasoning behind each threshold.
+
 ## Deployments under review
 
-BNB Smart Chain testnet (chainId 97). Every address is a testnet deployment; nothing
-here refers to a mainnet asset.
+BNB Smart Chain testnet (chainId 97). Every address in this section is a testnet
+deployment and is not a mainnet asset.
 
 | Contract | Address |
 |---|---|

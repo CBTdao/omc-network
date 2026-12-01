@@ -29,6 +29,7 @@ and on the stylesheet link.
 """
 import argparse
 import os
+import re
 import sys
 
 NEW_LINK = '  <link rel="stylesheet" href="assets/css/footer-chain.css" />\n'
@@ -44,37 +45,94 @@ BLOCK = """      <!-- omc:contracts-block — network + deployed contracts, publ
       <div class="footer-chain">
         <div class="fc-head">
           <span class="fc-title" data-i18n="footer.chain_t">On-chain contracts</span>
-          <span class="fc-badge" data-i18n="footer.chain_verified">BscScan verified</span>
+          <span class="fc-badge" data-i18n="footer.chain_verified">Live on BNB Chain</span>
         </div>
         <div class="fc-rows">
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_net">Network</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB Smart Chain &middot; Testnet (chainId 97)</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB Smart Chain &middot; Mainnet (chainId 56)</span>
           </div>
           <div class="fc-row">
-            <span class="fc-k" data-i18n="footer.chain_token">OMC token (tOMC)</span>
-            <a class="fc-v" href="https://testnet.bscscan.com/token/0xBEB21E40FB50A0F4ba9287C2058DC7851e450671" target="_blank" rel="noopener"><code>0xBEB21E40FB50A0F4ba9287C2058DC7851e450671</code></a>
+            <span class="fc-k" data-i18n="footer.chain_token">OMC token (OMCToken)</span>
+            <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
           </div>
           <div class="fc-row">
-            <span class="fc-k" data-i18n="footer.chain_staking">Staking (OMCStaking)</span>
-            <a class="fc-v" href="https://testnet.bscscan.com/address/0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6" target="_blank" rel="noopener"><code>0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6</code></a>
+            <span class="fc-k" data-i18n="footer.chain_vesting">Vesting vault (OMCVesting)</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
           </div>
           <div class="fc-row">
-            <span class="fc-k" data-i18n="footer.chain_market">Compute Market (OMCComputeMarket)</span>
-            <a class="fc-v" href="https://testnet.bscscan.com/address/0x7664f1e73c2CBCbaFE636a653C173378C369C40A" target="_blank" rel="noopener"><code>0x7664f1e73c2CBCbaFE636a653C173378C369C40A</code></a>
+            <span class="fc-k" data-i18n="footer.chain_airdrop">Airdrop contract</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">goes live 31 Dec 2026</span>
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">Security</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">Automated security testing &mdash; not an audit &rarr;</a>
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">Security practices &rarr;</a>
           </div>
         </div>
-        <p class="fc-note" data-i18n="footer.chain_note">Testnet contracts, published for verification. Testnet tokens have no monetary value and are not sold or listed anywhere.</p>
+        <p class="fc-note" data-i18n="footer.chain_note">Fixed supply 1,000,000,000 &mdash; no mint, no owner, no admin key. Read the contracts yourself; nothing here asks you to trust this page.</p>
       </div>
 
 """
 
 MARKER = "omc:contracts-block"
 ANCHOR = '      <div class="footer-bottom">'
+BLOCK_START = "      <!-- omc:contracts-block"
+
+# The zh mirror keeps Chinese text in the static HTML as well as in zh.js: the
+# i18n layer only rewrites on load, and a crawler that does not run JS should
+# still see Chinese on a /zh/ page.
+BLOCK_ZH = """      <!-- omc:contracts-block — network + deployed contracts, published for verification -->
+      <div class="footer-chain">
+        <div class="fc-head">
+          <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
+          <span class="fc-badge" data-i18n="footer.chain_verified">已上线 BNB 链</span>
+        </div>
+        <div class="fc-rows">
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_net">网络</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+            <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+          </div>
+        </div>
+        <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
+      </div>
+
+"""
+
+
+CHOSEN = BLOCK
+
+
+def replace_block(src, nl):
+    """Swap an existing block for CHOSEN.
+
+    The block is the span between the start of the marker comment (or, on pages
+    whose template dropped that comment — the news articles — the start of
+    `div.footer-chain`) and the footer-bottom anchor. Locating the end by anchor
+    rather than by matching braces keeps this a pure text edit: the page stays
+    byte-identical everywhere else.
+    """
+    m = re.search(r'[ \t]*<!-- omc:contracts-block', src) or re.search(r'[ \t]*<div class="footer-chain">', src)
+    end = src.find(ANCHOR)
+    if not m or end == -1 or end < m.start():
+        return None
+    block = CHOSEN if nl == "\n" else CHOSEN.replace("\n", "\r\n")
+    return src[:m.start()] + block + src[end:]
 
 
 def patch(path):
@@ -92,13 +150,20 @@ def patch(path):
         src = src.replace(anchor, anchor + new)
         notes.append("link")
 
-    # 2. footer block
-    if MARKER not in src:
+    # 2. footer block — insert if absent, replace if the content changed
+    if MARKER not in src and '<div class="footer-chain">' not in src:
         if src.count(ANCHOR) != 1:
             return "SKIP: %d footer-bottom anchors" % src.count(ANCHOR)
-        block = BLOCK if nl == "\n" else BLOCK.replace("\n", "\r\n")
+        block = CHOSEN if nl == "\n" else CHOSEN.replace("\n", "\r\n")
         src = src.replace(ANCHOR, block + ANCHOR)
         notes.append("block")
+    else:
+        swapped = replace_block(src, nl)
+        if swapped is None:
+            return "SKIP: malformed contract block"
+        if swapped != src:
+            src = swapped
+            notes.append("block-updated")
 
     # 3. footer Tokenomics link -> /tokenomics
     if OLD_TKM in src:
@@ -115,7 +180,13 @@ def patch(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    ap.add_argument("--lang", default="en", choices=["en", "zh"],
+                    help="static fallback language: zh/ pages ship Chinese text")
+    ap.add_argument("--css-required", action="store_true",
+                    help="fail when assets/css/footer-chain.css is missing")
     args = ap.parse_args()
+    global CHOSEN
+    CHOSEN = BLOCK_ZH if args.lang == "zh" else BLOCK
     root = os.path.abspath(args.dir)
 
     css = os.path.join(root, "assets", "css", "footer-chain.css")

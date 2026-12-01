@@ -11,7 +11,7 @@ Turn idle GPUs worldwide into a high-throughput, low-cost, censorship-resistant 
 [![Token](https://img.shields.io/badge/tOMC%20test%20token-BEP--20-2b6bf3?style=flat-square)](https://testnet.bscscan.com/token/0xbeb21e40fb50a0f4ba9287c2058dc7851e450671)
 [![Chain](https://img.shields.io/badge/Chain-BNB%20Smart%20Chain-f0b90b?style=flat-square)](https://www.bnbchain.org/)
 [![Testnet](https://img.shields.io/badge/Testnet-Live-22c55e?style=flat-square)](https://testnet.bscscan.com/token/0xbeb21e40fb50a0f4ba9287c2058dc7851e450671)
-[![Mainnet](https://img.shields.io/badge/Mainnet-TGE%202027--01--01-6b7280?style=flat-square)](#mainnet)
+[![Mainnet](https://img.shields.io/badge/Mainnet-live%20on%20BSC-1D9E75?style=flat-square)](#mainnet--live-on-bnb-smart-chain)
 [![Supply](https://img.shields.io/badge/Supply-1%2C000%2C000%2C000%20OMC-8b5cf6?style=flat-square)](#tokenomics)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
@@ -131,10 +131,38 @@ OMC runs on **BNB Smart Chain Testnet**.
 | Legacy points contract | `0x3C7EDae9da38b72Db7AE98921eF0759d19dE7Cc5` — points only, **cannot transfer or stake**; kept for reference |
 | Retired addresses | `0x8B6a8A46cB2779688212f033e6a4Fc8e604363f6` (earlier test token), `0xD4b1bB57637eFb62016a81B584fa8BE66Fb482d6` / `0xA49537fA46172693c553E9A1824CdF7CA810AAFc` (earlier staking), `0xBd1575bE1b0b9349468482eA2B1D4611fcD13CaE` / `0x5795393f33F6E27797499b1C61422ACeF0555709` (earlier markets), `0x3226dffED51e28CEf526F8c078B2EC9a092E36e6` / `0x3B81E6edfbA775B4E53694F531C3b0236D77FEF1` (pre-fix staking / market — superseded 2026-10-11) — **do not use** |
 
-> **Mainnet status.** All addresses above are BNB Smart Chain **testnet** deployments. The
-> mainnet deployment and TGE are scheduled for **1 January 2027**, alongside the opening of the
-> community airdrop, in line with the roadmap in the whitepaper. Nothing on this page refers
-> to a mainnet asset today.
+### Mainnet — live on BNB Smart Chain
+
+The OMC token is deployed. These are the only official mainnet addresses; anything
+else claiming to be OMC is not ours.
+
+| Contract | Address | What it does |
+|---|---|---|
+| **OMCToken** | [`0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`](https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) | the token: fixed supply, transferable |
+| **OMCVesting** | [`0x4CC009E8211D9670263dC9dc0c7671D6265EC788`](https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788) | holds 530,000,000 OMC and releases it on the published cliffs |
+
+Both are verifiable by anyone, right now, without trusting this page:
+
+- `totalSupply()` returns exactly **1,000,000,000** — the whole supply, minted once in the constructor.
+- There is **no `mint` function, no `owner`, no admin role and no setter**. No key anywhere can create more OMC or redirect an allocation.
+- `burn()` is the only supply-reducing path; it reduces `totalSupply`, so burns are auditable rather than cosmetic.
+- `OMCVesting.count()` returns 5 schedules with the cliffs and durations in the allocation table above, and `unlocked(i)` is 0 for all of them until TGE.
+
+Allocation split at deployment, read back from the token contract:
+
+| Holder | OMC |
+|---|---|
+| `OMCVesting` vault (institutional, private, ecosystem, team, DAO reserve) | 530,000,000 |
+| Compute reservoir — funds staking rewards | 400,000,000 |
+| Treasury & liquidity | 50,000,000 |
+| Airdrop custodian — moves into the claim contract on 31 December | 20,000,000 |
+
+The **community airdrop contract** is deployed on **31 December 2026**, when the claim
+ledger is frozen and its Merkle root is computable; publishing the address before
+that would mean committing to a root over a campaign that is still running. TGE is
+**1 January 2027**, opening the claim window.
+
+The testnet deployments listed above remain separate and are not mainnet assets.
 
 ### Airdrop ledger
 
@@ -298,7 +326,8 @@ feed drifts from the parameter file, so the two cannot silently diverge.
 - [x] 2% community airdrop campaign — participation open; claiming opens 1 January 2027
 
 **Phase 2 · 2027 Q1 (1 January) — Mainnet, TGE & Staking**
-- [ ] Mainnet launch and TGE — **1 January 2027**
+- [x] Mainnet contracts deployed — **1 December 2026**
+- [ ] Airdrop contract + TGE — **1 January 2027**
 - [ ] Airdrop participation and claims open — **1 January 2027**
 - [ ] Compute mining activation
 - [ ] HuggingFace & Blender plugin integration

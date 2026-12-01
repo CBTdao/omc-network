@@ -548,14 +548,14 @@ Three properties matter, and all three are enforced on-chain:
 This site publishes no advertised rate of return, because none exists. Staking on OMC is a security deposit that can be partially or fully slashed, not a yield product. The live rate in force is shown on the Staking page, read from the contract.
 
 ### 8 · Contracts
-The live contracts are on BNB Smart Chain Testnet (chainId 97). They are published here so that everything above can be checked against the chain rather than against this page.
+The token is live on BNB Smart Chain mainnet (chainId 56), with the vesting vault beside it. Everything above can be checked against these two addresses rather than against this page.
 Contract | Address
 
-OMC token (tOMC) | 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671
-OMCStaking | 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6
-OMCComputeMarket | 0x7664f1e73c2CBCbaFE636a653C173378C369C40A
+OMC token (OMCToken) | 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B
+Vesting vault (OMCVesting) | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788
 
-These are testnet contracts and tOMC has no monetary value. It is not sold anywhere, it is not listed on any exchange, and it will not carry over to mainnet. Never send real funds to these addresses.
+The supply is fixed at 1,000,000,000 in the token constructor. There is no mint function, no owner and no admin role, so no key anywhere can issue more OMC or move an allocation. The vault holds 530,000,000 and releases it on the cliffs in section 5; the release function is permissionless, so anyone can trigger a due unlock and the tokens go straight to the beneficiary.
+Staking and the compute market are still the testnet deployments listed on the Testnet page, and the community airdrop contract goes live on 31 December 2026 once the claim ledger is frozen. tOMC has no monetary value, is not sold or listed anywhere, and will not carry over to mainnet — never send real funds to a testnet address.
 
 ### 9 · Where to verify all of this
 

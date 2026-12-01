@@ -29,7 +29,7 @@
 
 {"@context":"https://schema.org","@type":"WebPage","name":"Tokenomics","url":"https://omc.network/tokenomics","description":"OMC tokenomics: a fixed 1,000,000,000 BEP-20 supply, the seven-way distribution, the circulating supply at TGE, vesting cliffs and the ten-year node-reward emission schedule.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
 
-  "dateModified": "2026-11-27"
+  "dateModified": "2026-12-01"
 
 }
 
@@ -475,7 +475,7 @@
 
         <h2 class="as-h3">8 · 合约</h2>
 
-        <p>已部署的合约在<strong>BNB 智能链测试网</strong>（chainId 97）。在此公布，是为了让上文的一切都能对照链上数据核验，而不是对照本页。</p>
+        <p>代币已在 <strong>BNB 智能链主网</strong>（chainId 56）上线，归属金库与它并列部署。上文的一切都可以对照这两个地址核验，而不是对照本页。</p>
 
         <div class="table-wrap">
 
@@ -489,11 +489,11 @@
 
             <tbody>
 
-              <tr><td>OMC 代币（tOMC）</td><td><a href="https://testnet.bscscan.com/token/0xBEB21E40FB50A0F4ba9287C2058DC7851e450671" target="_blank" rel="noopener"><code>0xBEB21E40FB50A0F4ba9287C2058DC7851e450671</code></a></td></tr>
+              <tr><td>OMC 代币（OMCToken）</td><td><a href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a></td></tr>
 
-              <tr><td>OMCStaking</td><td><a href="https://testnet.bscscan.com/address/0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6" target="_blank" rel="noopener"><code>0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6</code></a></td></tr>
+              <tr><td>归属金库（OMCVesting）</td><td><a href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a></td></tr>
 
-              <tr><td>OMCComputeMarket</td><td><a href="https://testnet.bscscan.com/address/0x7664f1e73c2CBCbaFE636a653C173378C369C40A" target="_blank" rel="noopener"><code>0x7664f1e73c2CBCbaFE636a653C173378C369C40A</code></a></td></tr>
+
 
             </tbody>
 
@@ -501,7 +501,9 @@
 
         </div>
 
-        <p><strong>以上为测试网合约，tOMC 没有任何货币价值。</strong>它不在任何地方出售、不上任何交易所，也不会映射到主网。切勿向这些地址发送真实资金。</p>
+        <p><strong>总量在代币构造函数里固定为 10 亿。</strong>没有 <code>mint</code>、没有 <code>owner</code>、也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。</p>
+
+        <p>质押与算力市场目前仍是<strong>测试网</strong>部署，列在 <a href="/zh/testnet">测试网页面</a>；空投合约将在<strong>2026-12-31</strong> 台账冻结后上线。tOMC 没有任何货币价值，不在任何地方出售、不上任何交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
 
 
 
@@ -586,66 +588,35 @@
       </div>
 
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
-
       <div class="footer-chain">
-
         <div class="fc-head">
-
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
-
-          <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
-
+          <span class="fc-badge" data-i18n="footer.chain_verified">已上线 BNB 链</span>
         </div>
-
         <div class="fc-rows">
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 测试网（chainId 97）</span>
-
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
           </div>
-
           <div class="fc-row">
-
-            <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（tOMC）</span>
-
-            <a class="fc-v" href="https://testnet.bscscan.com/token/0xBEB21E40FB50A0F4ba9287C2058DC7851e450671" target="_blank" rel="noopener"><code>0xBEB21E40FB50A0F4ba9287C2058DC7851e450671</code></a>
-
+            <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+            <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
           </div>
-
           <div class="fc-row">
-
-            <span class="fc-k" data-i18n="footer.chain_staking">质押合约（OMCStaking）</span>
-
-            <a class="fc-v" href="https://testnet.bscscan.com/address/0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6" target="_blank" rel="noopener"><code>0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6</code></a>
-
+            <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
           </div>
-
           <div class="fc-row">
-
-            <span class="fc-k" data-i18n="footer.chain_market">算力市场（OMCComputeMarket）</span>
-
-            <a class="fc-v" href="https://testnet.bscscan.com/address/0x7664f1e73c2CBCbaFE636a653C173378C369C40A" target="_blank" rel="noopener"><code>0x7664f1e73c2CBCbaFE636a653C173378C369C40A</code></a>
-
+            <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
           </div>
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
-
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
           </div>
-
         </div>
-
-        <p class="fc-note" data-i18n="footer.chain_note">测试网合约，公开供核验。测试网代币无任何货币价值，也不在任何地方出售或上线。</p>
-
+        <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
       </div>
-
-
 
       <div class="footer-bottom">
 
