@@ -23,10 +23,13 @@ rm -rf "$BUILD" && mkdir -p "$BUILD"
   -o "$BUILD" \
   contracts/OMCToken.sol contracts/OMCVesting.sol contracts/OMCAirdrop.sol
 
-echo "=== 2/3 EVM integration tests ==="
+echo "=== 2/4 EVM integration tests ==="
 NODE_PATH="$NODE_PATH_ENV" node contracts/tools/test-mainnet-evm.mjs "$BUILD"
 
-echo "=== 3/3 Merkle cross-check ==="
+echo "=== 3/4 Merkle cross-check ==="
 NODE_PATH="$NODE_PATH_ENV" node contracts/tools/verify-merkle.mjs "$BUILD"
+
+echo "=== 4/4 end-to-end deployment simulation (same path as deploy-mainnet.cjs) ==="
+NODE_PATH="$NODE_PATH_ENV" node contracts/tools/simulate-deploy.mjs "$BUILD"
 
 echo "ALL GREEN"

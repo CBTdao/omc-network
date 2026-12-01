@@ -66,6 +66,20 @@ async function main() {
   console.log("=== addresses ===");
   for (const [k, v] of Object.entries(cfg)) console.log(`  ${k.padEnd(18)} ${v || "(unset)"}`);
 
+  // The vault trust model: sum(schedules.total) must exactly equal the balance
+  // the token mints into it, otherwise beneficiaries can over-claim or the
+  // last schedule can never be paid out. Assert it before anything is sent.
+  const VESTED_TOTAL = schedules.reduce((a, s) => a + s[1], 0n);
+  const EXPECTED_VAULT = E(530_000_000); // dao 100 + inst 100 + priv 80 + eco 150 + team 100
+  if (VESTED_TOTAL !== EXPECTED_VAULT) {
+    console.error(
+      `VESTING MISMATCH: schedules total ${ethers.formatUnits(VESTED_TOTAL, 18)} OMC, ` +
+      `vault receives ${ethers.formatUnits(EXPECTED_VAULT, 18)} OMC`
+    );
+    process.exit(1);
+  }
+  console.log(`\nvesting: ${schedules.length} schedules, total ${ethers.formatUnits(VESTED_TOTAL, 18)} OMC (matches vault balance)`);
+
   if (DRY) {
     console.log("\nDRY RUN — no transaction sent. Fill all env vars, review, then use --deploy.");
     console.log("\nvesting schedules:");
@@ -95,9 +109,12 @@ async function main() {
   const T = art("OMCToken"), V = art("OMCVesting"), A = art("OMCAirdrop");
 
   // 1) Token — mints allocations to the predicted vault addresses.
+  //    Every allocation that has a vesting schedule must be minted to the
+  //    vault, not to the beneficiary's wallet, otherwise it would be unlocked
+  //    on day one and the vault would be unable to honour the schedule.
   console.log("\n[1/3] deploy OMCToken");
   const token = await (new ethers.ContractFactory(T.abi, T.bin, wallet)).deploy(
-    cfg.computeReservoir, aVest, aVest, cfg.privBeneficiary,
+    cfg.computeReservoir, aVest, aVest, aVest,
     aDrop, aVest, aVest, cfg.treasury
   );
   await token.waitForDeployment();
@@ -128,8 +145,10 @@ async function main() {
   const supply = await token.totalSupply();
   console.log("totalSupply:", ethers.formatUnits(supply, 18), "OMC");
   if (supply !== ethers.parseUnits("1000000000", 18)) throw new Error("supply mismatch");
-  console.log("vest holds :", ethers.formatUnits(await token.balanceOf(aVest), 18), "OMC (expected 450M)");
+  console.log("vest holds :", ethers.formatUnits(await token.balanceOf(aVest), 18), "OMC (expected 530M)");
   console.log("drop holds :", ethers.formatUnits(await token.balanceOf(aDrop), 18), "OMC (expected 20M)");
+  if ((await token.balanceOf(aVest)) !== EXPECTED_VAULT) throw new Error("vault balance mismatch");
+  if ((await token.balanceOf(aDrop)) !== E(20_000_000)) throw new Error("airdrop balance mismatch");
   console.log("\nAddresses to publish (see docs/mainnet-deployment.md §5):");
   console.log(JSON.stringify({ token: aToken, vesting: aVest, airdrop: aDrop }, null, 2));
 }

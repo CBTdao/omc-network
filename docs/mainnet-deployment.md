@@ -18,14 +18,15 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
+| End-to-end deployment simulation (`simulate-deploy.mjs`) | 27/27 green — same order and args as the real driver |
 | Slither CI gate (0 High/Critical) | extended to all 6 contracts in `.github/workflows/security.yml` |
-| ** treasury / multisig address (60/40 fee receiver)** | **NOT SET — user to provide at T-7 (2026-12-25)** |
-| ** 3-of-5 signer set + Safe address** | **NOT SET — user to provide at T-7** |
+| **wallet addresses (§7)** | **NOT SET — user to provide at T-7 (2026-12-25)** |
 | ** frozen airdrop Merkle root** | **NOT BUILT — generated from the frozen ledger at claim window** |
 | ** mainnet deployer key + BNB for gas** | **NOT PROVIDED — user-controlled, never leaves their machine** |
 
-The contracts are deployment-ready. The *addresses* they need are not, and two
-of them (treasury, multisig) are explicitly scheduled for T-7 by the user.
+The contracts are deployment-ready. The *addresses* they need are not, and they
+are explicitly scheduled for T-7 by the user. The full list, with what each one
+receives, is in §7.
 
 ---
 
@@ -102,16 +103,23 @@ then deploys in order):
 1. Predict the three CREATE addresses from the deployer's current nonce `n`:
    `token@n`, `vesting@n+1`, `airdrop@n+2` (`ethers.getCreateAddress`).
 2. **Deploy `OMCToken`** with `daoReserveVault_` / `institutional_` /
-   `ecosystem_` / `team_` = predicted vesting address, `airdrop_` = predicted
-   airdrop address, `computeReservoir_` and `treasury_` = the real multisig
-   addresses. The constructor mints each allocation to the predicted address;
-   it asserts `totalSupply == MAX_SUPPLY` (stop if it reverts).
+   `privateRound_` / `ecosystem_` / `team_` = predicted vesting address,
+   `airdrop_` = predicted airdrop address, `computeReservoir_` and `treasury_` =
+   the real multisig addresses. The constructor mints each allocation to the
+   predicted address; it asserts `totalSupply == MAX_SUPPLY` (stop if it
+   reverts).
 3. **Deploy `OMCVesting`** at `n+1`, passing the now-real token address and the
    five schedules from §1.
 4. **Deploy `OMCAirdrop`** at `n+2`, passing the real token address, the frozen
    Merkle root and the two fee receivers.
 5. The script asserts each deployed address equals its prediction, then checks
-   `totalSupply == 1B`, vesting holds 450M, airdrop holds 20M.
+   `totalSupply == 1B`, vesting holds **530M**, airdrop holds 20M. It also
+   refuses to run unless `sum(schedules.total) == 530M` (§2 preflight).
+
+Every allocation that carries a vesting schedule is minted **to the vault**, not
+to the beneficiary's own wallet. Minting to the beneficiary would put 510M
+unlocked in private hands on day one and leave the vault unable to honour the
+published cliffs — the driver treats that as a hard error.
 
 No separate funding transfer is needed: the constructor mints directly into
 the vault and airdrop contracts. Only the compute reservoir (400M) stays in
@@ -169,11 +177,53 @@ node scripts/seo-audit.mjs
 
 | Decision | Needed by | Blocks |
 |---|---|---|
-| Treasury address (60/40 fee receiver) | T-7 = 2026-12-25 | `OMCAirdrop` real deployment |
-| 3-of-5 signer set + Safe address | T-7 = 2026-12-25 | all role transfers, timelock |
+| Wallet addresses (§7) | T-7 = 2026-12-25 | every constructor argument |
 | Mainnet deployer key + gas | deploy day | every contract deployment |
 | Airdrop ledger freeze + Merkle root | claim window (TGE) | `OMCAirdrop` final root |
 
 Until these are supplied, the contracts stay reviewed-but-undeployed. That is
 the correct state — publishing an address before the multisig and treasury are
 fixed would create an anti-fraud problem rather than solve one.
+
+---
+
+## 7. Addresses to supply
+
+Nine addresses, each immutable once deployed — there is no setter, so a wrong
+entry means redeploying. Three of them can be the same multisig if you prefer
+minimal setup; that choice is called out below.
+
+| # | Env var | Receives | Amount | Recommended holder |
+|---|---|---|---|---|
+| 1 | `OMC_COMPUTE_RESERVOIR` | compute reservoir, funds staking rewards | 400,000,000 | protocol Safe (3-of-5) |
+| 2 | `OMC_TREASURY` | treasury / liquidity | 50,000,000 | treasury Safe |
+| 3 | `OMC_ECO_TREASURY` | 60% of the airdrop claim fee | fees only (BNB) | protocol Safe — can equal #1 |
+| 4 | `OMC_TEAM_TREASURY` | 40% of the airdrop claim fee | fees only (BNB) | second Safe — must differ from #3 for the 60/40 split to be meaningful |
+| 5 | `OMC_DAO_BENEFICIARY` | DAO reserve, locked until 2037-01-01 | 100,000,000 | treasury Safe — can equal #2 |
+| 6 | `OMC_INST_BENEFICIARY` | institutional round, 180d cliff + 730d linear | 100,000,000 | treasury Safe — can equal #2 |
+| 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | treasury Safe — can equal #2 |
+| 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | protocol Safe — can equal #1 |
+| 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | team Safe |
+
+Minimum for a solo operator: **three** distinct addresses —
+protocol Safe (#1, #3, #8), treasury Safe (#2, #5, #6, #7), team Safe (#4, #9).
+The five vesting schedules keep distinct cliffs and durations on-chain even when
+they share a beneficiary, so nothing about the published release curve changes.
+
+Not an address, but also required before `--deploy`:
+
+- `OMC_MAINNET_DEPLOYER_KEY` — an EOA with BNB for gas. It ends up with **no
+  tokens and no privileges** (the token has no owner, the vault has no owner,
+  the airdrop contract has no owner), so it is a throwaway.
+- `OMC_MERKLE_ROOT` — derived from the frozen airdrop ledger, generated here.
+
+### Sequencing that actually matters
+
+The multisig must exist **before** deployment, because its address is baked into
+the token constructor. Creating it afterwards would require a redeploy. So:
+
+1. Create the Safe(s) on BNB Chain, collect the 3-of-5 signers, record addresses.
+2. Hand the addresses over; this driver fills `cfg` from env vars.
+3. `--dry-run` prints the plan and the three CREATE-predicted contract addresses.
+4. `--deploy` sends it. Then bytecode verification, source verification, and the
+   anti-fraud announcement in §5.
