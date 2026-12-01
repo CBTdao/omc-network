@@ -1,8 +1,9 @@
 # Mainnet deployment runbook — OMC contracts
 
-**Status:** contracts written, compiled and EVM-tested; **not yet deployed**.
+**Status:** stage 1 ready to deploy (addresses fixed 2026-12-01); **nothing on chain yet**.
 **Network:** BNB Smart Chain mainnet, chainId `56`.
-**Target date:** 2026-12-01 (contract address published for anti-fraud); TGE 2027-01-01.
+**Deployment:** two stages — token + vesting now, airdrop after the ledger freezes.
+**TGE:** 2027-01-01.
 
 This is the operational checklist for turning the three reviewed mainnet
 contracts into live addresses. Every number below is derived from
@@ -18,15 +19,25 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
-| End-to-end deployment simulation (`simulate-deploy.mjs`) | 27/27 green — same order and args as the real driver |
+| End-to-end deployment simulation (`simulate-deploy.mjs`) | 29/29 green — two stages, same order and args as the real drivers |
 | Slither CI gate (0 High/Critical) | extended to all 6 contracts in `.github/workflows/security.yml` |
-| **wallet addresses (§7)** | **NOT SET — user to provide at T-7 (2026-12-25)** |
-| ** frozen airdrop Merkle root** | **NOT BUILT — generated from the frozen ledger at claim window** |
-| ** mainnet deployer key + BNB for gas** | **NOT PROVIDED — user-controlled, never leaves their machine** |
+| **wallet addresses (§7)** | **SET 2026-12-01** — two Safe 1.3.0 + two EOAs, validated on chain. **`SAFE_TREASURY` must move from 1-of-3 to 2-of-3 before deploy.** |
+| **mainnet deployer** | **address A** `0xDfe9…eCf1`, clean EOA, nonce 0; key supplied at deploy time |
+| **frozen airdrop Merkle root** | **NOT AVAILABLE** — requires the ledger to be frozen first, which is why the airdrop contract is stage 2 |
 
-The contracts are deployment-ready. The *addresses* they need are not, and they
-are explicitly scheduled for T-7 by the user. The full list, with what each one
-receives, is in §7.
+### Why two stages
+
+`OMCAirdrop` takes a Merkle root in its constructor and that root is immutable.
+The root can only be computed from `airdrop_allocations` rows with
+`status = 'frozen'`, and rows are frozen just before the claim window opens
+(2027-01-01). Deploying the airdrop contract in December would commit to a root
+over an empty ledger, and there is no setter to correct it afterwards.
+
+So the 20M airdrop slice is minted to a custodian in stage 1, and `OMCAirdrop`
+is deployed and funded once the ledger is frozen. Two side benefits: the token
+and vesting addresses can be published weeks before TGE, and unclaimed slots
+stay recoverable instead of being locked in a contract with no withdrawal
+function.
 
 ---
 
@@ -53,7 +64,7 @@ compute reservoir (liquid)   400,000,000e18   -> multisig-controlled emission wa
 DAO reserve                  100,000,000e18   -> OMCVesting, cliff to 2037-01-01
 institutional                100,000,000e18   -> OMCVesting, 5% TGE / 6mo cliff / 24mo linear
 private                       80,000,000e18   -> OMCVesting, 10% TGE / 3mo cliff / 18mo linear
-airdrop                       20,000,000e18   -> OMCAirdrop contract
+airdrop                       20,000,000e18   -> airdrop custodian, moved into OMCAirdrop in stage 2
 ecosystem                    150,000,000e18   -> OMCVesting, 5% TGE / 6mo cliff / 36mo linear
 team                         100,000,000e18   -> OMCVesting, 0% TGE / 12mo cliff / 24mo linear
 treasury & liquidity          50,000,000e18   -> multisig (25M liquidity at TGE + 25M DAO)
@@ -91,64 +102,95 @@ reports and 0 High/Critical findings.
 
 ## 3. Deployment order
 
-The three contracts reference each other immutably: the token needs the
-vesting/airdrop addresses at construction, and those contracts need the token
-address. Resolve with **nonce pre-computation** — no placeholders, no proxy,
-no post-deploy fixes. This exact sequence was verified on an in-memory EVM:
-all three predicted addresses matched and the allocations landed correctly.
+Two stages, because the airdrop root does not exist yet (§0).
 
-Use `contracts/tools/deploy-mainnet.cjs` (fills env vars, prints the plan,
-then deploys in order):
+### Stage 1 — `OMCToken` + `OMCVesting` (can run now)
 
-1. Predict the three CREATE addresses from the deployer's current nonce `n`:
-   `token@n`, `vesting@n+1`, `airdrop@n+2` (`ethers.getCreateAddress`).
+The token and the vault reference each other immutably: the token needs the
+vesting address at construction, and the vault needs the token address. Resolve
+with **nonce pre-computation** — no placeholders, no proxy, no post-deploy
+fixes. Verified on an in-memory EVM: both predicted addresses matched and every
+allocation landed correctly.
+
+`contracts/tools/deploy-mainnet.cjs`:
+
+1. Predict the two CREATE addresses from the deployer's current nonce `n`:
+   `token@n`, `vesting@n+1` (`ethers.getCreateAddress`).
 2. **Deploy `OMCToken`** with `daoReserveVault_` / `institutional_` /
    `privateRound_` / `ecosystem_` / `team_` = predicted vesting address,
-   `airdrop_` = predicted airdrop address, `computeReservoir_` and `treasury_` =
-   the real multisig addresses. The constructor mints each allocation to the
-   predicted address; it asserts `totalSupply == MAX_SUPPLY` (stop if it
-   reverts).
+   `airdrop_` = **the airdrop custodian** (`OMC_AIRDROP_VAULT`),
+   `computeReservoir_` and `treasury_` = the real addresses. The constructor
+   mints each allocation to the predicted address; it asserts
+   `totalSupply == MAX_SUPPLY` (stop if it reverts).
 3. **Deploy `OMCVesting`** at `n+1`, passing the now-real token address and the
    five schedules from §1.
-4. **Deploy `OMCAirdrop`** at `n+2`, passing the real token address, the frozen
-   Merkle root and the two fee receivers.
-5. The script asserts each deployed address equals its prediction, then checks
-   `totalSupply == 1B`, vesting holds **530M**, airdrop holds 20M. It also
-   refuses to run unless `sum(schedules.total) == 530M` (§2 preflight).
+4. The script asserts each deployed address equals its prediction, then checks
+   `totalSupply == 1B`, vesting holds **530M**, custodian holds **20M**,
+   reservoir 400M, treasury 50M. It refuses to run unless
+   `sum(schedules.total) == 530M` (§2 preflight).
 
 Every allocation that carries a vesting schedule is minted **to the vault**, not
 to the beneficiary's own wallet. Minting to the beneficiary would put 510M
 unlocked in private hands on day one and leave the vault unable to honour the
 published cliffs — the driver treats that as a hard error.
 
-No separate funding transfer is needed: the constructor mints directly into
-the vault and airdrop contracts. Only the compute reservoir (400M) stays in
-its multisig wallet and funds `OMCStaking`'s reward pool over time.
+### Stage 2 — `OMCAirdrop` (after the ledger is frozen)
+
+Run only after `freeze_airdrop_allocations()` has been called and the root has
+been built from the frozen rows. `contracts/tools/deploy-airdrop.cjs`:
+
+1. Refuses a zero or malformed root, and refuses if the 60/40 receivers match.
+2. **Deploys `OMCAirdrop`** with the real token address, the frozen root, the
+   two fee receivers, and the 2027-01-01 / 2027-03-31 window.
+3. **Transfers the 20M pool** from the custodian into the contract, then asserts
+   the contract holds exactly 20M and that `merkleRoot()` matches the input.
+
+The custodian pays gas for this stage, so this is the one transaction that needs
+the treasury key rather than the deployer key.
 
 ```bash
-# 1) fill all OMC_* env vars (see §6), then rehearse:
+# stage 1
+set -a; source contracts/.env.mainnet.local; set +a
 node contracts/tools/deploy-mainnet.cjs --dry-run
-# 2) real deployment (deployer key never leaves the machine):
-NODE_PATH=<node_modules> node contracts/tools/deploy-mainnet.cjs --deploy
+OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-deployer-key) \
+  NODE_PATH=<node_modules> node contracts/tools/deploy-mainnet.cjs --deploy
+
+# stage 2 — weeks later, after the freeze
+OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-treasury-key) \
+  NODE_PATH=<node_modules> node contracts/tools/deploy-airdrop.cjs --deploy
 ```
 
 ---
 
 ## 4. Post-deploy verification (all must pass)
 
-- [ ] BscScan "Verify & publish" source for all three contracts; compiler
-      0.8.26, optimization enabled, 200 runs, via-ir, EVM version paris.
+**Stage 1**
+
 - [ ] `totalSupply()` returns exactly `1_000_000_000e18`.
-- [ ] Every allocation holder balance matches §1.
+- [ ] Every allocation holder balance matches §1: vault 530M, custodian 20M,
+      reservoir 400M, treasury 50M.
 - [ ] `OMCVesting.unlocked(0) == 0` at current time (before TGE).
-- [ ] `OMCAirdrop.claim()` reverts before `claimOpen` and after `claimClose`.
-- [ ] Transfer 0.01 BNB test claim against a one-leaf dev root; confirm 60/40
-      to the two treasury addresses and 20 OMC to the claimer. Then note: the
-      dev root must be replaced by the real frozen root before TGE — prefer
-      doing this on testnet and deploying the airdrop contract fresh at TGE.
+- [ ] `OMCVesting.count() == 5` and each schedule's beneficiary, cliff and
+      duration match the published table.
+- [ ] BscScan "Verify & publish" source for token and vesting; compiler 0.8.26,
+      optimization enabled, 200 runs, via-ir, EVM version paris.
+
+**Stage 2**
+
+- [ ] The root was built from rows where `status = 'frozen'`; spot-check three
+      wallets' proofs against `airdrop_allocations`.
+- [ ] `OMCAirdrop.merkleRoot()` equals the published root.
+- [ ] Contract holds exactly `20_000_000e18` and `totalEntriesClaimed() == 0`.
+- [ ] `claim()` reverts before `claimOpen` and after `claimClose`.
+- [ ] Make one real claim: 0.01 BNB per entry, 60/40 to the two fee addresses,
+      20 OMC per entry to the claimer, and a second identical claim reverts.
+- [ ] BscScan "Verify & publish" source for the airdrop contract.
+
+**Both stages**
+
 - [ ] All privileged roles (`owner`, `verifier`, `market`, `treasury`,
-      `requesterPool`) in `OMCStaking` / `OMCComputeMarket` point at the 3-of-5
-      Safe, not an EOA. Cross-check `docs/mainnet-access-control.md`.
+      `requesterPool`) in `OMCStaking` / `OMCComputeMarket` point at the Safe,
+      not an EOA. Cross-check `docs/mainnet-access-control.md`.
 - [ ] TimelockController 48h delay active for parameter / treasury / role changes;
       emergency pause reachable immediately.
 - [ ] Signer keys offline; no key in this repo or any config file.
@@ -157,13 +199,17 @@ NODE_PATH=<node_modules> node contracts/tools/deploy-mainnet.cjs --deploy
 
 ## 5. Publish the address (anti-fraud)
 
-Once verified, the **single** official contract address set is published in:
+Stage 1 addresses are published as soon as they are verified on chain — weeks
+before TGE, which is the point: anyone can check that the token contract has no
+mint and no owner long before the airdrop opens. Stage 2 addresses are added to
+the same set when the airdrop contract goes live.
 
 1. `README.md` — mainnet section, replacing the "TGE 2027-01-01" placeholder.
 2. `website/airdrop.html` and `website/zh/airdrop.html` — anti-fraud banner.
 3. Pinned post on `@Omniverse_Depin` — the only canonical location; all other
    channels link to it.
-4. `SECURITY.md` — live Safe addresses, threshold, timelock delay.
+4. `SECURITY.md` — live contract and treasury addresses, plus the note that the
+   token and vault have no owner key.
 
 Then run the full build chain and guards:
 ```bash
@@ -177,9 +223,11 @@ node scripts/seo-audit.mjs
 
 | Decision | Needed by | Blocks |
 |---|---|---|
-| Wallet addresses (§7) | T-7 = 2026-12-25 | every constructor argument |
-| Mainnet deployer key + gas | deploy day | every contract deployment |
-| Airdrop ledger freeze + Merkle root | claim window (TGE) | `OMCAirdrop` final root |
+| ~~Wallet addresses (§7)~~ | done 2026-12-01 | — |
+| Mainnet deployer key + gas | stage 1 | token + vesting deployment |
+| Treasury key (custodian) + gas | stage 2 | airdrop deployment and funding |
+| Airdrop ledger freeze + Merkle root | before 2027-01-01 | `OMCAirdrop` can be built at all |
+| Airdrop sign-up campaign opens | ideally already | the frozen ledger is empty otherwise |
 
 Until these are supplied, the contracts stay reviewed-but-undeployed. That is
 the correct state — publishing an address before the multisig and treasury are
@@ -189,31 +237,56 @@ fixed would create an anti-fraud problem rather than solve one.
 
 ## 7. Addresses to supply
 
-**You do not need nine wallets.** Nine is the number of *constructor parameters*
-(env vars), not the number of addresses. Because a vesting schedule keeps its own
-cliff and duration on-chain regardless of who receives it, several roles can share
+**You do not need nine wallets.** Ten env vars, four holders. The env var
+count is not the wallet count: because a vesting schedule keeps its own cliff
+and duration on-chain regardless of who receives it, several roles can share
 one address without changing the published release curve.
 
 **Minimum: 2 distinct addresses. Recommended: 3.** The 60/40 claim-fee split is
 the only pair that must differ (§ below) — if both fee receivers were the same
 address the split would be meaningless on-chain.
 
-### Recommended setup — 3 addresses
+### Final setup — decided 2026-12-01
 
-| Address | Roles it fills (env vars) | Receives | How to hold it |
-|---|---|---|---|
-| **A — protocol** | `OMC_COMPUTE_RESERVOIR`, `OMC_ECO_BENEFICIARY`, `OMC_ECO_TREASURY` | 400M reservoir + 150M ecosystem + 60% of fees | Safe 2-of-3 |
-| **B — treasury** | `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`, `OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY` | 50M treasury + 100M DAO + 100M institutional + 80M private | Safe 2-of-3 |
-| **C — team** | `OMC_TEAM_BENEFICIARY`, `OMC_TEAM_TREASURY` | 100M team + 40% of fees | Safe 2-of-3 |
+Two Safe 1.3.0 wallets, plus two EOAs for the two jobs a Safe cannot do with the
+current driver (sign a CREATE transaction).
 
-### Absolute minimum — 2 addresses
+| Holder | Roles it fills (env vars) | Receives |
+|---|---|---|
+| **SAFE_PROTOCOL** `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4` (2-of-3) | `OMC_COMPUTE_RESERVOIR`, `OMC_ECO_BENEFICIARY`, `OMC_ECO_TREASURY` | 400M reservoir + 150M ecosystem + 60% of fees |
+| **SAFE_TREASURY** `0x033491551A29929Ece160a8156C6D89FF5E90A3b` | `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`, `OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY`, `OMC_TEAM_BENEFICIARY`, `OMC_TEAM_TREASURY` | 50M treasury + 100M DAO + 100M institutional + 80M private + 100M team + 40% of fees |
+| **`0xB3C3…8408`** (EOA, owner key B) | `OMC_AIRDROP_VAULT` | 20M airdrop escrow, swept into `OMCAirdrop` at stage 2 |
+| **`0xDfe9…eCf1`** (EOA, owner key A) | deployer only | nothing — throwaway after deployment |
 
-Fold **C** into **B**: treasury holds `OMC_TREASURY`, `OMC_DAO_BENEFICIARY`,
-`OMC_INST_BENEFICIARY`, `OMC_PRIV_BENEFICIARY`, `OMC_TEAM_BENEFICIARY`,
-`OMC_TEAM_TREASURY`. Only **A ≠ B** is enforced. Downside: the team allocation
-sits in the same wallet as treasury, which is harder to explain to holders — the
-100M team tokens are still cliff-locked 365 days in the vault, so the risk is
-presentation, not mechanics.
+Both Safes are owned by the **same three keys** (A `0xDfe9…eCf1`,
+B `0xB3C3…8408`, C `0x8964…2ca7`). Two wallets with one owner set is an
+accounting split — protocol vs treasury+team — not extra independence: either
+Safe needs two of the same three keys to move anything.
+
+### Blocking before `--deploy`
+
+`SAFE_TREASURY` is currently **1-of-3**. A threshold of 1 means any single one
+of the three keys can move the 430M inside it, which is no better than a plain
+EOA and is much harder to explain to holders. Raise it to 2-of-3 (Safe →
+Settings → Setup → Change threshold, one transaction from any current owner —
+the wallet holds nothing yet, so this is free). `SAFE_PROTOCOL` is already 2-of-3.
+
+```
+check-addresses.cjs currently passes either way — the threshold is not on-chain
+visible to the token contract, so this one is on you, not on the tooling.
+```
+
+Why the escrow stays on an EOA: stage 2 signs a contract-creation transaction
+from the account holding the 20M. The driver signs with a raw private key, and a
+Safe cannot produce that signature without a `CreateCall`-style flow. The escrow
+is swept into `OMCAirdrop` the moment it is deployed, so the single-key window is
+short and holds only tokens destined for claimers.
+
+Why a Safe beneficiary still works: `OMCVesting.release(index)` has **no caller
+restriction** — it transfers to `schedules[index].beneficiary` and whoever calls
+pays the gas. A Safe therefore never needs BNB sitting in it to receive its own
+unlock, and a missed unlock can be pushed by anyone. It does need BNB later, when
+it wants to *send* (each Safe `execTransaction` costs gas).
 
 ### What is actually enforced
 
@@ -233,19 +306,20 @@ treat that as temporary debt, not the end state.
 
 ### Full parameter list (for reference)
 
-Nine env vars, each immutable once deployed — a wrong entry means redeploying.
+Ten env vars, each immutable once deployed — a wrong entry means redeploying.
 
-| # | Env var | Receives | Amount | In the 3-address plan |
+| # | Env var | Receives | Amount | Final holder |
 |---|---|---|---|---|
-| 1 | `OMC_COMPUTE_RESERVOIR` | compute reservoir, funds staking rewards | 400,000,000 | A |
-| 2 | `OMC_TREASURY` | treasury / liquidity | 50,000,000 | B |
-| 3 | `OMC_ECO_TREASURY` | 60% of the airdrop claim fee | fees only (BNB) | A |
-| 4 | `OMC_TEAM_TREASURY` | 40% of the airdrop claim fee | fees only (BNB) | C — must differ from #3 |
-| 5 | `OMC_DAO_BENEFICIARY` | DAO reserve, locked until 2037-01-01 | 100,000,000 | B |
-| 6 | `OMC_INST_BENEFICIARY` | institutional round, 180d cliff + 730d linear | 100,000,000 | B |
-| 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | B |
-| 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | A |
-| 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | C |
+| 1 | `OMC_COMPUTE_RESERVOIR` | compute reservoir, funds staking rewards | 400,000,000 | SAFE_PROTOCOL |
+| 2 | `OMC_TREASURY` | treasury / liquidity | 50,000,000 | SAFE_TREASURY |
+| 3 | `OMC_ECO_TREASURY` | 60% of the airdrop claim fee | fees only (BNB) | SAFE_PROTOCOL |
+| 4 | `OMC_TEAM_TREASURY` | 40% of the airdrop claim fee | fees only (BNB) | SAFE_TREASURY — must differ from #3 |
+| 5 | `OMC_DAO_BENEFICIARY` | DAO reserve, locked until 2037-01-01 | 100,000,000 | SAFE_TREASURY |
+| 6 | `OMC_INST_BENEFICIARY` | institutional round, 180d cliff + 730d linear | 100,000,000 | SAFE_TREASURY |
+| 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | SAFE_TREASURY |
+| 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | SAFE_PROTOCOL |
+| 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | SAFE_TREASURY |
+| 10 | `OMC_AIRDROP_VAULT` | airdrop escrow until stage 2 | 20,000,000 | EOA `0xB3C3…8408` |
 
 The five vesting schedules keep distinct cliffs and durations on-chain even when
 they share a beneficiary, so nothing about the published release curve changes.
@@ -262,8 +336,10 @@ Not an address, but also required before `--deploy`:
 The multisig must exist **before** deployment, because its address is baked into
 the token constructor. Creating it afterwards would require a redeploy. So:
 
-1. Create the Safe(s) on BNB Chain, collect the 3-of-5 signers, record addresses.
-2. Hand the addresses over; this driver fills `cfg` from env vars.
-3. `--dry-run` prints the plan and the three CREATE-predicted contract addresses.
-4. `--deploy` sends it. Then bytecode verification, source verification, and the
+1. ~~Create the Safe(s) on BNB Chain, record addresses.~~ Done 2026-12-01: two
+   Safe 1.3.0 wallets over the same three owner keys.
+2. Raise `SAFE_TREASURY` to 2-of-3 (it is 1-of-3 today).
+3. Hand the addresses over; this driver fills `cfg` from env vars.
+4. `--dry-run` prints the plan and the three CREATE-predicted contract addresses.
+5. `--deploy` sends it. Then bytecode verification, source verification, and the
    anti-fraud announcement in §5.

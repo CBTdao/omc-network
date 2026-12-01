@@ -118,7 +118,8 @@ testnet but is the largest remaining risk (see `docs/security-review.md` §6) an
 - **Multisig.** `owner`, `verifier`, `market`, `treasury` and `requesterPool` are
   plain `address` fields. `transferOwnership` already accepts any non-zero
   address, so pointing them at a Gnosis Safe multisig needs **no contract
-  change** — only a deployment decision. Target a 3-of-5 (or similar) threshold.
+  change** — only a deployment decision. Target a 2-of-3 Safe: three keys held
+  separately, any two can sign, so no single compromised key moves funds.
 - **Timelock.** Sensitive operations (emission tuning, treasury changes, market
   registration) are wrapped behind a timelock so the community has a delay window
   to observe and react.
