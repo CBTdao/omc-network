@@ -1794,6 +1794,16 @@ The Omniverse Compute (OMC) public surface is small on purpose: two read/write e
 - Wallet. Signing is gas-free — you sign a message, you do not send a transaction. The only on-chain fee in the project is the airdrop claim fee, charged later at claim, not at registration.
 - Base URL. All endpoints below are relative to https://omc.network.
 
+### Mainnet — what changes from testnet
+The token is already on BNB Smart Chain; the compute demos still run on testnet chain 97. An integration that does one but assumes the other is the most common way to lose a transaction, so the two are spelled out separately here.
+Network | BNB Smart Chain mainnet, chain ID 56 (0x38), native currency BNB. Public RPC: https://bsc-dataseed.bnbchain.org.
+OMC token | 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B — BEP-20, fixed supply of 1,000,000,000, no mint function and no owner. Verified on BscScan as an Exact Match build.
+Vesting vault | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788 — release() is permissionless, so a beneficiary never needs to hold BNB to receive a vested slice.
+Airdrop contract | Published on 31 December 2026 with the transaction that creates it, together with the first frozen Merkle root. Until then /api/airdrop/proof answers 503 LEDGER_NOT_PUBLISHED, and the claim page sends nothing at all.
+Build | solc 0.8.26, optimizer 200 runs, via-ir, EVM target paris. Any other combination produces different bytecode and will not verify.
+
+What stays on testnet: the node client, the RPC endpoints, the faucet and the compute dashboards. Nothing about them changed on 1 December; the mainnet token is separate from the tOMC test token and the two are never interchangeable.
+
 ### GET /api/airdrop/summary
 Read service status, campaign caps, and — when a wallet is supplied — that wallet's recorded entries. Used on page load to drive the progress ticker and to resume a session on another device.
 Query | address (optional) — 0x + 40 hex characters. It is a lookup key only; reading another wallet reveals no more than the chain already shows.
@@ -1808,6 +1818,15 @@ Register one daily entry. The server rebuilds the signed message from its parsed
 Body | { address, message, signature, referrer? } — all strings; address and any referrer are lower-cased 0x addresses; signature is an ECDSA signature over message.
 200 family | { ok, code, ... }. code: "OK" means the entry was recorded; other codes report the cap or pool state without a server error.
 Errors | 405 METHOD (POST only) · 400 BAD_REQUEST / BAD_MESSAGE / BAD_SIGNATURE · 409 STALE_MESSAGE (the signature is bound to one UTC+8 day — yesterday's signature is dead) · 503 UNAVAILABLE / SCHEMA_UNAVAILABLE · 500 SERVER_ERROR.
+
+### GET /api/airdrop/proof
+The allocation a wallet can claim, and the Merkle proof that authorises it. The claim page calls this immediately before it builds the transaction, because a proof is only valid against the root currently stored on chain — the owner can rotate the ledger, and every rotation invalidates the proofs in circulation.
+Query | address (optional) — 0x + 40 hex characters. Omitted, the endpoint reports whether a tree is published and its root.
+200 — eligible | { ok: true, published: true, root, eligible: true, entries, proof: [bytes32…], perEntry }. entries is the frozen balance, not the remainder: the remainder is entries - claimed(wallet), read from the contract.
+200 — not eligible | { ok: true, published: true, root, eligible: false, reason: "NOT_IN_LEDGER" } — registered after the last freeze. The next rotation picks the wallet up; it is not an error.
+Errors | 405 METHOD (GET only) · 400 BAD_ADDRESS · 503 LEDGER_NOT_PUBLISHED (no tree frozen yet).
+
+Claiming, in contract terms: claim(uint256 entries, uint256 frozenEntries, bytes32[] proof), payable, with msg.value == entries × 0.01 ether. The leaf is keccak256(abi.encodePacked(wallet, frozenEntries)) and the proof uses OpenZeppelin sorted-pair hashing, so MerkleProof.verify from the library validates it unchanged. The pool is 1,000,000 entries and the campaign has no closing date: it ends when the last slot is claimed.
 
 ### The canonical signature message
 Sign exactly this string. The server calls buildMessage() from the parsed fields and requires an exact match, so any reworded, reordered or appended text is rejected. The day inside the message is what kills replay: a signature harvested today cannot register an entry tomorrow.

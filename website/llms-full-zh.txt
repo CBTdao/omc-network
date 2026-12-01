@@ -1749,6 +1749,16 @@ Omniverse Compute (OMC) 的公开接口刻意做得很小：空投的两个读�
 - 钱包。签名不消耗 gas——你签一条消息，不发交易。项目里唯一上链的费用是稍后在领取时收取的空投手续费，注册环节不收费。
 - 基础地址。下列端点均相对于 https://omc.network。
 
+### 主网：与测试网有何不同
+代币已经部署在 BNB 智能链上，而算力演示仍在测试网（chain 97）上跑。集成时把两者混着用，是最常见的丢交易方式，所以这里分开写清楚。
+网络 | BNB 智能链主网，chain ID 56（0x38），原生币 BNB。公共 RPC：https://bsc-dataseed.bnbchain.org。
+OMC 代币 | 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B —— BEP-20，固定总量 10 亿，无 mint、无 owner，已在 BscScan 通过 Exact Match 验证。
+释放金库 | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788 —— release() 无调用者限制，受益人领币不需要自己准备 BNB。
+空投合约 | 2026 年 12 月 31 日与创建交易、首份冻结 Merkle root 一起公布。在此之前 /api/airdrop/proof 返回 503 LEDGER_NOT_PUBLISHED，领取页一个字节都不会发出去。
+编译参数 | solc 0.8.26、optimizer 200、via-ir、EVM 目标 paris。换任何一组都会得到不同字节码，验证通不过。
+
+仍在测试网的部分：节点客户端、RPC 端点、水龙头与算力面板。它们 12 月 1 日没有任何变化；主网代币与 tOMC 测试币是两套东西，永远不互通。
+
 ### GET /api/airdrop/summary
 读取服务状态、活动名额上限，在提供钱包地址时还会返回该钱包已登记的名额。页面加载时用它驱动进度看板，也让用户在另一台设备上继续之前的进度。
 查询参数 | address（可选）——0x 开头 + 40 位十六进制字符。它只作为查询键；读取他人钱包不会得到链上本就公开之外的信息。
@@ -1763,6 +1773,15 @@ Omniverse Compute (OMC) 的公开接口刻意做得很小：空投的两个读�
 请求体 | { address, message, signature, referrer? }——均为字符串；address 与可选的 referrer 为小写 0x 地址；signature 是对 message 的 ECDSA 签名。
 200 系列 | { ok, code, ... }。code: "OK" 表示名额已登记；其他 code 用于报告名额或池位状态，不属于服务端错误。
 错误 | 405 METHOD（仅 POST）· 400 BAD_REQUEST / BAD_MESSAGE / BAD_SIGNATURE · 409 STALE_MESSAGE（签名绑定单个 UTC+8 自然日——昨天的签名失效）· 503 UNAVAILABLE / SCHEMA_UNAVAILABLE · 500 SERVER_ERROR。
+
+### GET /api/airdrop/proof
+某个钱包可领取的份额，以及授权它的 Merkle proof。领取页在构造交易前一刻才调用它，因为 proof 只对「当前链上 root」有效——owner 可以轮换名单，每次轮换都会让流通中的 proof 失效。
+查询 | address（可选）—— 0x + 40 位十六进制。不传则返回「是否已公布名单」与当前 root。
+200 —— 在名单内 | { ok: true, published: true, root, eligible: true, entries, proof: [bytes32…], perEntry }。entries 是冻结份额，不是剩余份额；剩余 = entries - claimed(wallet)，从合约读。
+200 —— 不在名单内 | { ok: true, published: true, root, eligible: false, reason: "NOT_IN_LEDGER" } —— 在上次冻结之后才登记。下次轮换会把它带上，这不是错误。
+错误 | 405 METHOD（仅 GET）· 400 BAD_ADDRESS · 503 LEDGER_NOT_PUBLISHED（名单尚未冻结）。
+
+领取的合约接口：claim(uint256 entries, uint256 frozenEntries, bytes32[] proof)，payable，且 msg.value == entries × 0.01 ether。叶子是 keccak256(abi.encodePacked(wallet, frozenEntries))，排序对哈希与 OpenZeppelin 一致，直接用库里的 MerkleProof.verify 即可。奖池 100 万份，不设截止日期：领完为止。
 
 ### 规范签名消息
 请签署下面这条字符串。服务端会从解析出的字段调用 buildMessage() 并要求精确匹配，因此任何改写、重排或追加的文本都会被拒绝。消息里包含日期，正是它阻止了重放：今天截获的签名明天无法登记名额。

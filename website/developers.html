@@ -113,6 +113,19 @@
 <li><strong>Base URL.</strong> All endpoints below are relative to <code>https://omc.network</code>.</li>
 </ul>
 
+<h2 class="as-h3">Mainnet — what changes from testnet</h2>
+<p>The token is already on BNB Smart Chain; the compute demos still run on testnet chain 97. An integration that does one but assumes the other is the most common way to lose a transaction, so the two are spelled out separately here.</p>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
+<tbody>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Network</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Smart Chain mainnet, chain ID <code>56</code> (<code>0x38</code>), native currency BNB. Public RPC: <code>https://bsc-dataseed.bnbchain.org</code>.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>OMC token</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code> — BEP-20, fixed supply of 1,000,000,000, no mint function and no owner. Verified on BscScan as an Exact Match build.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Vesting vault</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code> — <code>release()</code> is permissionless, so a beneficiary never needs to hold BNB to receive a vested slice.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Airdrop contract</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">Published on 31 December 2026 with the transaction that creates it, together with the first frozen Merkle root. Until then <code>/api/airdrop/proof</code> answers <code>503 LEDGER_NOT_PUBLISHED</code>, and the claim page sends nothing at all.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Build</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">solc <code>0.8.26</code>, optimizer <code>200</code> runs, <code>via-ir</code>, EVM target <code>paris</code>. Any other combination produces different bytecode and will not verify.</td></tr>
+</tbody>
+</table>
+<p><strong>What stays on testnet:</strong> the node client, the RPC endpoints, the faucet and the compute dashboards. Nothing about them changed on 1 December; the mainnet token is separate from the <code>tOMC</code> test token and the two are never interchangeable.</p>
+
 <h2 class="as-h3">GET /api/airdrop/summary</h2>
 <p>Read service status, campaign caps, and — when a wallet is supplied — that wallet's recorded entries. Used on page load to drive the progress ticker and to resume a session on another device.</p>
 <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
@@ -134,6 +147,18 @@
 <tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Errors</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>405 METHOD</code> (POST only) · <code>400 BAD_REQUEST / BAD_MESSAGE / BAD_SIGNATURE</code> · <code>409 STALE_MESSAGE</code> (the signature is bound to one UTC+8 day — yesterday's signature is dead) · <code>503 UNAVAILABLE / SCHEMA_UNAVAILABLE</code> · <code>500 SERVER_ERROR</code>.</td></tr>
 </tbody>
 </table>
+
+<h2 class="as-h3">GET /api/airdrop/proof</h2>
+<p>The allocation a wallet can claim, and the Merkle proof that authorises it. The claim page calls this immediately before it builds the transaction, because a proof is only valid against the root currently stored on chain — the owner can rotate the ledger, and every rotation invalidates the proofs in circulation.</p>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
+<tbody>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Query</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>address</code> (optional) — <code>0x</code> + 40 hex characters. Omitted, the endpoint reports whether a tree is published and its root.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>200 — eligible</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>{ ok: true, published: true, root, eligible: true, entries, proof: [bytes32…], perEntry }</code>. <code>entries</code> is the frozen balance, not the remainder: the remainder is <code>entries - claimed(wallet)</code>, read from the contract.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>200 — not eligible</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>{ ok: true, published: true, root, eligible: false, reason: "NOT_IN_LEDGER" }</code> — registered after the last freeze. The next rotation picks the wallet up; it is not an error.</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Errors</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>405 METHOD</code> (GET only) · <code>400 BAD_ADDRESS</code> · <code>503 LEDGER_NOT_PUBLISHED</code> (no tree frozen yet).</td></tr>
+</tbody>
+</table>
+<p><strong>Claiming, in contract terms:</strong> <code>claim(uint256 entries, uint256 frozenEntries, bytes32[] proof)</code>, payable, with <code>msg.value == entries × 0.01 ether</code>. The leaf is <code>keccak256(abi.encodePacked(wallet, frozenEntries))</code> and the proof uses OpenZeppelin sorted-pair hashing, so <code>MerkleProof.verify</code> from the library validates it unchanged. The pool is 1,000,000 entries and the campaign has no closing date: it ends when the last slot is claimed.</p>
 
 <h2 class="as-h3">The canonical signature message</h2>
 <p>Sign exactly this string. The server calls <code>buildMessage()</code> from the parsed fields and requires an exact match, so any reworded, reordered or appended text is rejected. The day inside the message is what kills replay: a signature harvested today cannot register an entry tomorrow.</p>

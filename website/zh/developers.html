@@ -163,6 +163,19 @@
 <li><strong>基础地址。</strong>下列端点均相对于 <code>https://omc.network</code>。</li>
 </ul>
 
+<h2 class="as-h3">主网：与测试网有何不同</h2>
+<p>代币已经部署在 BNB 智能链上，而算力演示仍在测试网（chain 97）上跑。集成时把两者混着用，是最常见的丢交易方式，所以这里分开写清楚。</p>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
+<tbody>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>网络</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB 智能链主网，chain ID <code>56</code>（<code>0x38</code>），原生币 BNB。公共 RPC：<code>https://bsc-dataseed.bnbchain.org</code>。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>OMC 代币</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code> —— BEP-20，固定总量 10 亿，无 mint、无 owner，已在 BscScan 通过 Exact Match 验证。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>释放金库</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code> —— <code>release()</code> 无调用者限制，受益人领币不需要自己准备 BNB。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>空投合约</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">2026 年 12 月 31 日与创建交易、首份冻结 Merkle root 一起公布。在此之前 <code>/api/airdrop/proof</code> 返回 <code>503 LEDGER_NOT_PUBLISHED</code>，领取页一个字节都不会发出去。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>编译参数</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">solc <code>0.8.26</code>、optimizer <code>200</code>、<code>via-ir</code>、EVM 目标 <code>paris</code>。换任何一组都会得到不同字节码，验证通不过。</td></tr>
+</tbody>
+</table>
+<p><strong>仍在测试网的部分：</strong>节点客户端、RPC 端点、水龙头与算力面板。它们 12 月 1 日没有任何变化；主网代币与 <code>tOMC</code> 测试币是两套东西，永远不互通。</p>
+
 <h2 class="as-h3">GET /api/airdrop/summary</h2>
 <p>读取服务状态、活动名额上限，在提供钱包地址时还会返回该钱包已登记的名额。页面加载时用它驱动进度看板，也让用户在另一台设备上继续之前的进度。</p>
 <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
@@ -184,6 +197,18 @@
 <tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>错误</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>405 METHOD</code>（仅 POST）· <code>400 BAD_REQUEST / BAD_MESSAGE / BAD_SIGNATURE</code> · <code>409 STALE_MESSAGE</code>（签名绑定单个 UTC+8 自然日——昨天的签名失效）· <code>503 UNAVAILABLE / SCHEMA_UNAVAILABLE</code> · <code>500 SERVER_ERROR</code>。</td></tr>
 </tbody>
 </table>
+
+<h2 class="as-h3">GET /api/airdrop/proof</h2>
+<p>某个钱包可领取的份额，以及授权它的 Merkle proof。领取页在构造交易前一刻才调用它，因为 proof 只对「当前链上 root」有效——owner 可以轮换名单，每次轮换都会让流通中的 proof 失效。</p>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
+<tbody>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>查询</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>address</code>（可选）—— <code>0x</code> + 40 位十六进制。不传则返回「是否已公布名单」与当前 root。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>200 —— 在名单内</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>{ ok: true, published: true, root, eligible: true, entries, proof: [bytes32…], perEntry }</code>。<code>entries</code> 是冻结份额，不是剩余份额；剩余 = <code>entries - claimed(wallet)</code>，从合约读。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>200 —— 不在名单内</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>{ ok: true, published: true, root, eligible: false, reason: "NOT_IN_LEDGER" }</code> —— 在上次冻结之后才登记。下次轮换会把它带上，这不是错误。</td></tr>
+<tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>错误</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><code>405 METHOD</code>（仅 GET）· <code>400 BAD_ADDRESS</code> · <code>503 LEDGER_NOT_PUBLISHED</code>（名单尚未冻结）。</td></tr>
+</tbody>
+</table>
+<p><strong>领取的合约接口：</strong><code>claim(uint256 entries, uint256 frozenEntries, bytes32[] proof)</code>，payable，且 <code>msg.value == entries × 0.01 ether</code>。叶子是 <code>keccak256(abi.encodePacked(wallet, frozenEntries))</code>，排序对哈希与 OpenZeppelin 一致，直接用库里的 <code>MerkleProof.verify</code> 即可。奖池 100 万份，不设截止日期：领完为止。</p>
 
 <h2 class="as-h3">规范签名消息</h2>
 <p>请签署下面这条字符串。服务端会从解析出的字段调用 <code>buildMessage()</code> 并要求精确匹配，因此任何改写、重排或追加的文本都会被拒绝。消息里包含日期，正是它阻止了重放：今天截获的签名明天无法登记名额。</p>
