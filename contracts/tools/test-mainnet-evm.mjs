@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { buildLedger, checkLedger } from "../../scripts/airdrop-ledger.mjs";
 
 const require = createRequire(import.meta.url);
 const ganache = require("ganache");
@@ -26,7 +27,12 @@ function artifact(name) {
   return { abi, bin };
 }
 
-const TGE = 1_767_225_600; // 2027-01-01 00:00:00 UTC
+/* 2027-01-01 00:00:00 UTC — the same second OMCVesting.start() and
+   OMCAirdrop.claimOpen carry on chain, and the same second the site counts
+   down to. It was 1_767_225_600 (2026-01-01) here for a while, a year early,
+   which this file happily "passed" because it never asserted the value
+   against the contract. Both are asserted now. */
+const TGE = 1_798_761_600; // 2027-01-01 00:00:00 UTC
 const YEAR = 365 * 86400;
 
 let pass = 0;
@@ -210,11 +216,90 @@ async function main() {
     "airdrop: a renounced contract cannot rotate the root any more"
   );
 
+  // ---- ledger rehearsal: the real generator, the real proofs ----
+  // Everything above hand-builds its trees (a single leaf, then a two-leaf
+  // pair). This section runs the actual tool over a 20-wallet snapshot,
+  // deploys a fresh airdrop with the root it emits, and has three wallets
+  // claim with the proofs it emits. If the generator and the contract ever
+  // disagree about the leaf encoding or the pairing order, it fails here and
+  // not in the claim window.
+  console.log("\n=== ledger rehearsal (real proofs) ===");
+  const snapshot = [
+    { address: A(alice).toLowerCase(), entries: 5 },
+    { address: A(dao).toLowerCase(), entries: 3 },
+    { address: A(team).toLowerCase(), entries: 10 },
+    { address: A(reservoir).toLowerCase(), entries: 2 },
+    { address: A(ecoFee).toLowerCase(), entries: 7 },
+  ];
+  for (let i = 0; i < 15; i++) {
+    // Wallets that exist only in the tree: they prove the tree is wider than
+    // the set of addresses that ever sign a transaction.
+    snapshot.push({
+      address: "0x" + String(i + 1).padStart(2, "0").repeat(20),
+      entries: 4 + (i % 3),
+    });
+  }
+  const ledger = buildLedger(snapshot, "rehearsal");
+  ok(checkLedger(ledger).ok, "rehearsal: the generated tree verifies against itself");
+
+  const drop2Factory = new ethers.ContractFactory(OMCAirdrop.abi, OMCAirdrop.bin, deployer);
+  const drop2 = await drop2Factory.deploy(
+    await token.getAddress(), ledger.root, A(ecoFee), A(teamFee), TGE, A(deployer)
+  );
+  await drop2.waitForDeployment();
+  /* Fund the pool from whoever still holds 20M — by this point the deployer
+     has already shipped its allocations to the vault and to the first airdrop
+     instance, so hard-coding a funder here is a trap for the next edit. */
+  const POOL = ethers.parseEther("20000000");
+  let funder = null;
+  for (const s of signers) {
+    if ((await token.balanceOf(A(s))) >= POOL) { funder = s; break; }
+  }
+  ok(funder !== null, "rehearsal: a holder with 20M OMC exists to fund the pool");
+  await (token.connect(funder)).transfer(await drop2.getAddress(), POOL);
+  eq(await token.balanceOf(await drop2.getAddress()), ethers.parseEther("20000000"),
+    "rehearsal: pool funded");
+  ok(String(await drop2.merkleRoot()).toLowerCase() === String(ledger.root).toLowerCase(),
+    "rehearsal: the contract stores the root the tool emitted");
+
+  await setTime(TGE + 60);
+  let claimedTotal = 0n;
+  for (const who of [alice, dao, team]) {
+    const c = ledger.claims[who.address.toLowerCase()];
+    const before = await token.balanceOf(who.address);
+    const fee = ethers.parseEther("0.01") * BigInt(c.e);
+    await (drop2.connect(who)).claim(c.e, c.e, c.p, { value: fee });
+    eq((await token.balanceOf(who.address)) - before, BigInt(c.e) * ethers.parseEther("20"),
+      `rehearsal: ${c.e} entries paid out for ${who.address.slice(0, 8)}`);
+    eq(await drop2.claimed(who.address), c.e, `rehearsal: claimed counter for ${who.address.slice(0, 8)}`);
+    claimedTotal += BigInt(c.e);
+  }
+  eq(await drop2.poolRemaining(), 1000000n - claimedTotal,
+    "rehearsal: pool accounting matches what was claimed");
+
+  // A proof is only good for its own leaf. Swap two and the contract refuses.
+  const aliceClaim = ledger.claims[alice.address.toLowerCase()];
+  const daoClaim = ledger.claims[dao.address.toLowerCase()];
+  await reverts(
+    (drop2.connect(alice)).claim(1, daoClaim.e, daoClaim.p, { value: ethers.parseEther("0.01") }),
+    "rehearsal: another wallet's proof does not authorise a claim"
+  );
+  // And the same wallet cannot claim its frozen balance twice.
+  await reverts(
+    (drop2.connect(alice)).claim(1, aliceClaim.e, aliceClaim.p, { value: ethers.parseEther("0.01") }),
+    "rehearsal: a fully claimed wallet cannot claim again"
+  );
+
   console.log("\n=== constants ===");
   eq(await drop.PER_ENTRY(), ethers.parseEther("20"), "PER_ENTRY = 20 OMC");
   eq(await drop.FEE_PER_ENTRY(), ethers.parseEther("0.01"), "FEE_PER_ENTRY = 0.01 BNB");
   eq(await drop.MAX_ENTRIES_PER_WALLET(), 10, "max 10 entries per wallet");
   eq(await drop.MAX_ENTRIES_TOTAL(), 1000000, "pool cap 1M entries");
+  // The opening second is a constructor argument and the site counts down to
+  // it. A wrong instant here means the page unlocks before the chain does and
+  // every early click reverts with "not open".
+  eq(await drop.claimOpen(), TGE, "airdrop: claimOpen is 2027-01-01 00:00:00 UTC");
+  eq(TGE, 1798761600, "the rehearsal runs at the production timestamp");
 
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
   process.exit(fail === 0 ? 0 : 1);
