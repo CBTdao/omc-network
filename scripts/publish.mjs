@@ -39,9 +39,11 @@ const steps = [
     // Catches pages that make it into the sitemap but not into llms-full.txt,
     // e.g. a new per-article detail page whose slug was never registered.
     "scripts/ai-readiness.test.mjs",
-    // The airdrop Merkle root is immutable in the claim contract, so the tree
-    // builder has to stay byte-identical to the cross-checked construction.
+    // The claim contract accepts one construction only, so the tree builder has
+    // to stay byte-identical to the cross-checked one — and the page has to
+    // hand-encode the same calldata, since the browser carries no ABI library.
     "scripts/airdrop-ledger.test.mjs",
+    "scripts/airdrop-claim.test.mjs",
   ]],
 ];
 

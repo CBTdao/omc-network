@@ -124,7 +124,7 @@ function showToast(msg) {
 }
 
 /* ============================================================
-   AIRDROP — participate & accumulate (frontend demo)
+   AIRDROP — participate & accumulate
    Rules:
    - Pool: 20,000,000 OMC = 1,000,000 entries × 20 OMC
    - Per wallet: base 5 entries (lifetime) = 100 OMC; with referrals the cap
@@ -136,11 +136,12 @@ function showToast(msg) {
    - Daily cap: 1 entry / calendar day (resets 00:00 UTC+8)
    - PARTICIPATION is open now (no calendar gate) — see the two-gate note
      below for why participation and claim are separate dates
-   - During the campaign: page only DISPLAYS accumulated OMC
+   - During the campaign: page DISPLAYS accumulated OMC
    - Claim window OPENS AT TGE (mainnet launch). The whitepaper releases
-     the whole entry at claim (no cliff, no tail), in a single claim on this
-     page; the claim transaction carries a 0.01 BNB fee per entry that the treasury keeps
-     (see ECONOMICS.md §5 and models/claim.mjs).
+     the whole entry at claim (no cliff, no tail), in a single transaction on
+     this page; the claim carries a 0.01 BNB fee per entry that the treasury
+     keeps (see ECONOMICS.md §5 and models/claim.mjs). The transaction itself
+     lives in airdrop-claim.js — this file only drives the button.
    ============================================================ */
 const AIRDROP_KEY = "omc_airdrop_v1";
 const PER_ENTRY = 20;                                   // OMC per entry
@@ -158,15 +159,18 @@ const MAX_DAILY = 1;                                    // per UTC+8 calendar da
    ============================================================ */
 /* internal only — the UI never quotes a network-fee figure */
 /* Airdrop has TWO independent gates — do not merge them:
-   1) PARTICIPATION (complete the three social tasks, connect a wallet,
-      register entries, invite friends) is open now. Early joiners accumulate
-      entries before the token exists; an entry is a reservation against the
-      pool, not a token.
+   1) PARTICIPATION (connect a wallet, register entries, invite friends) is
+      open now. The three social tasks are OPTIONAL: they gate nothing, and a
+      wallet that never follows, retweets or joins still registers and still
+      claims. Early joiners accumulate entries before the token exists; an
+      entry is a reservation against the pool, not a token.
    2) CLAIM is tied to the token existing: it opens with TGE, mainnet and
       staking on 2027-01-01 00:00 UTC and then has NO closing date. The
       campaign ends when the 1,000,000-slot pool is empty — the pool is the
-      deadline, not the calendar — and the deployed contract has no owner, no
-      pause and no sweep, so nobody can close the window early.
+      deadline, not the calendar. The contract's only powers are ledger-side
+      (rotate the Merkle root, transfer the role, renounce it): no pause, no
+      sweep, no way to close the window early, and the fee, the per-entry
+      amount, the caps, the treasuries and the opening time are immutable.
    The instant is 00:00 UTC because the claim contract compares against
    block.timestamp, and OMCVesting.start() was set to the same second on
    chain. Anything shown in UTC+8 must be derived from this value, never
@@ -342,31 +346,92 @@ function renderAirdrop() {
   /* Participate button + hint */
   const p = document.getElementById("participateBtn");
   const hint = document.getElementById("claimHint");
-  /* Participation is calendar-independent: it is gated by wallet + tasks +
-     caps only. Claiming is the part that waits for TGE. */
-  const ready =
-    !ended && connected &&
-    doneCount === TASK_IDS.length && total < cap && today < MAX_DAILY;
+  /* Participation is gated by a wallet and the caps only. The three social
+     tasks are optional since the campaign went open-ended: a wallet that never
+     follows, retweets or joins still registers and still claims. Claiming is
+     the part that waits for TGE. */
+  const ready = !ended && connected && total < cap && today < MAX_DAILY;
   if (p) p.disabled = !ready;
   if (hint) {
     if (ended) hint.textContent = i18n("js.hint_ended");
     else if (!connected) hint.textContent = i18n("js.hint_step1");
-    else if (doneCount < TASK_IDS.length) hint.textContent = i18n("js.hint_step2");
     else if (total >= cap) hint.textContent = i18n("js.hint_limit_total", { n: cap });
     else if (today >= MAX_DAILY) hint.textContent = i18n("js.hint_limit_daily");
-    else if (now < CLAIM_OPEN) hint.textContent = i18n("js.hint_claim_locked");
     else hint.textContent = i18n("js.hint_ready");
   }
 
-  /* Claim-all — tokens only exist once mainnet is live, so the button stays
-     locked until the claim window opens at TGE (2027-01-01, UTC+8). */
-  const cAll = document.getElementById("claimAllBtn");
-  if (cAll) {
-    const claimOpen = now >= CLAIM_OPEN;
-    cAll.disabled = !claimOpen;
-    if (claimOpen) setLabeledBtn(cAll, "🏆", i18n("claim.btn_claim_all"));
-    else setLabeledBtn(cAll, "🔒", i18n("claim.btn_claim_all_locked"));
+  renderClaimButton(now);
+}
+
+/* ---------- Claim button state ----------
+   The claim is a real transaction, so the button reports what the transaction
+   would actually do: how many of the wallet's frozen entries are left, what
+   they cost in BNB, or why nothing can be sent right now. It never enables
+   itself on a guess. */
+let claimStatus = null;
+
+function renderClaimButton(now) {
+  const btn = document.getElementById("claimAllBtn");
+  if (!btn) return;
+  now = now || Date.now();
+
+  if (now < CLAIM_OPEN) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "🔒", i18n("claim.btn_claim_all_locked"));
+    return;
   }
+  if (!window.OMCClaim || !OMCClaim.isDeployed()) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "⏳", i18n("claim.btn_pending"));
+    return;
+  }
+  if (!walletAddress()) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "🦊", i18n("claim.btn_need_wallet"));
+    return;
+  }
+  const st = claimStatus;
+  if (!st || st === "loading") {
+    btn.disabled = true;
+    setLabeledBtn(btn, "⏳", i18n("claim.btn_checking"));
+    return;
+  }
+  if (st.ok === false) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "⚠️", i18n("claim.btn_unavailable"));
+    return;
+  }
+  if (!st.eligible) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "🗒️", i18n("claim.btn_not_in_ledger"));
+    return;
+  }
+  if (typeof st.remaining === "number" && st.remaining === 0) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "✅", i18n("claim.btn_already", { n: st.frozen }));
+    return;
+  }
+  if (st.degraded) {
+    btn.disabled = true;
+    setLabeledBtn(btn, "⚠️", i18n("claim.btn_unavailable"));
+    return;
+  }
+  btn.disabled = false;
+  setLabeledBtn(btn, "🏆", i18n("claim.btn_claim_n", {
+    n: st.remaining,
+    omc: st.amountOmc,
+    fee: (Number(st.feeWei) / 1e18).toFixed(2)
+  }));
+}
+
+function refreshClaimStatus() {
+  if (!window.OMCClaim || !OMCClaim.isDeployed()) { claimStatus = null; renderClaimButton(); return; }
+  if (!walletAddress()) { claimStatus = null; renderClaimButton(); return; }
+  claimStatus = "loading";
+  renderClaimButton();
+  OMCClaim.status()
+    .then((st) => { claimStatus = st; renderClaimButton(); })
+    .catch(() => { claimStatus = { ok: false }; renderClaimButton(); });
 }
 
 /* ---------- Verify buttons ---------- */
@@ -398,6 +463,9 @@ if (connectBtn) {
 
 /* wallet.js owns the session and broadcasts every change */
 document.addEventListener("omc:wallet", renderAirdrop);
+/* A different wallet means a different frozen allocation and a different
+   claimed() counter, so the claim button is re-read, not just re-painted. */
+document.addEventListener("omc:wallet", refreshClaimStatus);
 
 /* ---------- Participate: +20 OMC (open now — no calendar gate) ---------- */
 const ERR_KEY = {
@@ -463,20 +531,60 @@ if (participateBtn) {
   });
 }
 
-/* ---------- Claim all (locked until the claim window opens at TGE) ---------- */
+/* ---------- Claim all — the real transaction ----------
+   What the button used to do: clear a localStorage counter and show a toast
+   saying tokens were sent. Nothing left the pool, nothing reached the wallet,
+   and a user who trusted it would have waited for a transfer that was never
+   created. What it does now: fetch the published proof, read how much of the
+   frozen allocation is already claimed on chain, and send claim(...) with
+   0.01 BNB per remaining entry attached. */
 const claimAllBtn = document.getElementById("claimAllBtn");
 if (claimAllBtn) {
   claimAllBtn.addEventListener("click", () => {
     if (Date.now() < CLAIM_OPEN) { showToast(i18n("js.toast_claim_locked")); return; }
-    const state = loadState();
-    const amount = airdropTotals().total * PER_ENTRY;
-    if (!amount) return;
-    showToast(i18n("js.toast_claim_all", { n: amount.toLocaleString("en-US") }));
-    state.entries = []; /* demo: whole accumulated balance withdrawn */
-    saveState(state);
-    renderAirdrop();
+    if (!window.OMCClaim) return;
+    if (!walletAddress()) { showToast(i18n("js.hint_step1")); return; }
+
+    claimAllBtn.disabled = true;
+    setLabeledBtn(claimAllBtn, "⏳", i18n("js.claim_sending"));
+
+    OMCClaim.claim().then((r) => {
+      if (!r.ok) {
+        showToast(i18n(CLAIM_ERR_KEY[r.code] || "js.err_net"));
+        renderClaimButton();
+        return;
+      }
+      showToast(i18n("js.toast_claim_sent", { n: r.amountOmc, fee: (Number(r.feeWei) / 1e18).toFixed(2) }));
+      OMCClaim.waitForReceipt(r.hash).then((rc) => {
+        if (rc.ok) {
+          showToast(i18n("js.toast_claim_done", { n: r.amountOmc }));
+        } else if (rc.code === "TIMEOUT") {
+          /* Sent, not yet mined. The hash is the receipt the user needs. */
+          showToast(i18n("js.toast_claim_pending"));
+          console.log("claim pending", r.url);
+        } else {
+          showToast(i18n("js.err_claim_reverted"));
+        }
+        claimStatus = null;
+        refreshClaimStatus();
+      });
+    });
   });
 }
+
+const CLAIM_ERR_KEY = {
+  NO_WALLET: "js.hint_step1",
+  NO_PROVIDER: "js.err_provider",
+  NOT_DEPLOYED: "js.err_not_deployed",
+  LEDGER_NOT_PUBLISHED: "js.err_ledger_pending",
+  NOT_ELIGIBLE: "js.err_not_eligible",
+  ALREADY_CLAIMED: "js.err_already_claimed",
+  USER_REJECTED: "js.err_rejected",
+  WRONG_CHAIN: "js.err_wrong_chain",
+  BUSY: "js.err_busy",
+  SEND_FAILED: "js.err_net",
+  NETWORK: "js.err_net"
+};
 
 /* ---------- Live countdown — counts down to the claim window opening ---------- */
 /* Once the window is open the countdown retires: there is no closing instant
@@ -507,6 +615,7 @@ document.addEventListener("i18n:changed", renderAirdrop);
 document.addEventListener("i18n:changed", tickCountdown);
 
 renderAirdrop();
+if (document.getElementById("claimAllBtn")) refreshClaimStatus();
 if (document.getElementById("countdown")) {
   tickCountdown();
   setInterval(tickCountdown, 1000);

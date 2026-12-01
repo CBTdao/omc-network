@@ -248,7 +248,7 @@ URL: https://omc.network/airdrop · lang: en
 Free Airdrop — Participation Open
 
 ## 20,000,000 OMC
-Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. The airdrop is free: complete three simple social tasks, connect your wallet, and register up to 5 entries — plus up to 5 more by inviting friends.
+Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. The airdrop is free: connect your wallet and register up to 5 entries — plus up to 5 more by inviting friends. The three social tasks are optional.
 ✅ Free to Join No Purchase 🎯 Participation Open Now 🔓 Claim Opens 1 January 2027 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ Cost Zero tokens
 Claim opens in
 00Days
@@ -263,26 +263,26 @@ Early Supporters Boost for the first wave of community members
 🛡️
 Fair & Sybil-Resistant Anti-bot verification protects the pool for real users
 
-How to Qualify
+Optional extras
 
-### Complete 3 Tasks to Participate
-Each task takes under a minute. Your progress is saved in this browser.
+### Three free tasks — none of them are a gate
+Your wallet alone is enough to register entries. These three keep you close to the project and each takes under a minute.
 
 🎁 You were invited by OMC-XXXXXXXX — register your first entry and they earn +1 extra entry.
 
 𝕏
 Follow our official X (Twitter) Stay tuned for testnet updates & mainnet announcements
-+33%Progress
+Optional
 
 🔁
 Retweet & comment on the pinned post Tell us what you would build on the OMC compute grid
-+33%Progress
+Optional
 
 ✈️
 Join the Telegram community group Get node support, airdrop news and governance calls
-+34%Progress
+Optional
 
-Task Progress 0 / 3
+Task progress (optional) 0 / 3
 
 My accumulated rewards 0 OMC
 Claiming opens at TGE on 1 January 2027, 00:00 UTC — the same day staking goes live. Register now and your entries are withdrawable then.
@@ -293,7 +293,7 @@ Per entry20 OMC
 Your costZero tokens
 
 Step 1 — connect your wallet to continue.
-🎯 Participation is open now — complete the three tasks and register entries ahead of launch. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
+🎯 Participation is open now — connect a wallet and register entries ahead of launch; the social tasks are optional. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
 
 #### Invite friends, earn extra entries
 Preview
@@ -316,7 +316,7 @@ Connect your wallet to get your personal invite link.
 
 #### 📋 Airdrop Rules
 · Airdrop pool: 20,000,000 OMC (2% of max supply) = 1,000,000 entries × 20 OMC, each entry paid out in full at claim.
-· Complete all 3 social tasks above to unlock participation; one wallet per participant.
+· The three social tasks are optional — connecting a wallet is enough to register. One wallet per participant.
 · Per-wallet cap: 5 base entries = 100 OMC, plus up to 5 referral entries earned by inviting friends — 10 entries (200 OMC) at most.
 · Daily cap: 1 entry per calendar day (resets at 00:00 UTC+8).
 · Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.

@@ -1,0 +1,336 @@
+/* ============================================================
+   OMC — on-chain airdrop claim
+   ------------------------------------------------------------
+   The page used to simulate this: a click cleared a localStorage counter and
+   showed a toast, while the chain saw nothing at all. This module does the real
+   thing — fetch the published Merkle proof for the wallet, ask the contract how
+   much of the frozen allocation is already claimed, and send
+
+       claim(entries, frozenEntries, proof)   with 0.01 BNB per entry
+
+   to OMCAirdrop on BNB Smart Chain.
+
+   Three rules shape the code:
+
+   1. The chain is the only source of truth. `claimed(address)` is read on every
+      click instead of being inferred from this browser's localStorage, so a
+      second device, a cleared cache or a wallet restored from a seed phrase all
+      claim exactly what is left and never revert on "exceeds frozen".
+
+   2. The proof is fetched, never computed. The tree is built off-chain
+      (scripts/airdrop-ledger.mjs) and republished every time the owner rotates
+      the root, so a cached proof goes stale after a rotation. Each claim reads
+      the current root and its proof together.
+
+   3. Nothing is sent before the contract exists. Until stage two deploys, the
+      address is null and the module answers NOT_DEPLOYED — a transaction to
+      address(0) is not a fallback, it is a loss.
+
+   Selectors are precomputed with keccak256 because the browser has no ABI
+   library here; scripts/airdrop-claim.test.mjs re-derives them with ethers and
+   fails if this file drifts from the compiled contract.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var CFG = {
+    chainId: 56,
+    chainHex: "0x38",
+    chainName: "BNB Smart Chain",
+    rpc: [
+      "https://bsc-dataseed.bnbchain.org",
+      "https://bsc-rpc.publicnode.com",
+      "https://bsc-dataseed1.defibit.io"
+    ],
+    explorer: "https://bscscan.com",
+    /* Stage two. Null until OMCAirdrop is deployed with the first frozen root;
+       airdrop.json publishes the same value under airdrop.claimContract and the
+       test suite keeps the two in sync. */
+    airdrop: null,
+    token: "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B"
+  };
+
+  var PER_ENTRY = 20n * 10n ** 18n;        /* 20 OMC per entry */
+  var FEE_PER_ENTRY = 10n ** 16n;          /* 0.01 BNB per entry */
+  var PER_ENTRY_OMC = 20;                  /* display only */
+
+  /* keccak256(signature)[0..4] — see scripts/airdrop-claim.test.mjs */
+  var SEL = {
+    claim: "0xae0b51df",          /* claim(uint256,uint256,bytes32[]) */
+    claimed: "0xc884ef83",        /* claimed(address)                 */
+    merkleRoot: "0x2eb4a7ab",     /* merkleRoot()                     */
+    poolRemaining: "0xa4554484"   /* poolRemaining()                  */
+  };
+
+  function T(key, params) {
+    return window.i18nT ? window.i18nT(key, params) : key;
+  }
+  function wallet() { return window.OMCWallet || null; }
+  function address() { var w = wallet(); return w ? w.address() : ""; }
+
+  function hex(n, width) {
+    var s = BigInt(n).toString(16);
+    return s.length >= width ? s : "0".repeat(width - s.length) + s;
+  }
+  function pad32(hexStr) {
+    var s = String(hexStr || "").replace(/^0x/i, "").toLowerCase();
+    return s.padStart(64, "0").slice(-64);
+  }
+
+  /* claim(uint256 entries, uint256 frozenEntries, bytes32[] proof) —
+     three head slots then the tail: length, then one word per node. */
+  function encodeClaim(entries, frozenEntries, proof) {
+    var nodes = proof || [];
+    var head =
+      SEL.claim.slice(2) +
+      hex(entries, 64) +
+      hex(frozenEntries, 64) +
+      hex(96, 64) +            /* offset of the array, past the three head words */
+      hex(nodes.length, 64);
+    var tail = "";
+    for (var i = 0; i < nodes.length; i++) tail += pad32(nodes[i]);
+    return "0x" + head + tail;
+  }
+
+  function encodeAddressCall(selector, addr) {
+    return selector + pad32(addr);
+  }
+
+  /* ---------------- JSON-RPC over public read-only endpoints ---------------- */
+
+  var rpcIdx = 0;
+  function rpcPost(method, params, url) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: method, params: params })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        if (j.error) throw new Error(j.error.message || "rpc error");
+        return j.result;
+      });
+  }
+  function rpc(method, params) {
+    var url = CFG.rpc[rpcIdx % CFG.rpc.length];
+    return rpcPost(method, params, url).catch(function (e) {
+      rpcIdx++;
+      var alt = CFG.rpc[rpcIdx % CFG.rpc.length];
+      if (alt === url) throw e;
+      return rpcPost(method, params, alt);
+    });
+  }
+
+  function ethCall(to, data) {
+    return rpc("eth_call", [{ to: to, data: data }, "latest"]);
+  }
+
+  /* Frozen allocation already consumed by this wallet, straight from storage. */
+  function readClaimed(addr) {
+    return ethCall(CFG.airdrop, encodeAddressCall(SEL.claimed, addr)).then(function (out) {
+      return out && out !== "0x" ? Number(BigInt(out)) : 0;
+    });
+  }
+
+  function readPoolRemaining() {
+    return ethCall(CFG.airdrop, SEL.poolRemaining).then(function (out) {
+      return out && out !== "0x" ? Number(BigInt(out)) : 0;
+    });
+  }
+
+  /* ---------------- the published ledger ---------------- */
+
+  /* Resolves to { ok, eligible, entries, proof, root } — the proof the contract
+     accepts right now. A stale proof only ever fails closed (bad proof), it can
+     never pay the wrong amount. */
+  function fetchProof(addr) {
+    var a = String(addr || "").toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(a)) return Promise.resolve({ ok: false, code: "BAD_ADDRESS" });
+    return fetch("/api/airdrop/proof?address=" + encodeURIComponent(a), {
+      headers: { Accept: "application/json" }
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (b) { return { status: res.status, body: b }; });
+      })
+      .then(function (r) {
+        var b = r.body || {};
+        if (r.status === 503) return { ok: false, code: b.code || "LEDGER_NOT_PUBLISHED" };
+        if (!r.ok) return { ok: false, code: b.code || "SERVER_ERROR" };
+        if (!b || b.ok !== true) return { ok: false, code: (b && b.code) || "SERVER_ERROR" };
+        if (!b.eligible) return { ok: true, eligible: false, root: b.root, entries: 0, proof: [] };
+        return {
+          ok: true,
+          eligible: true,
+          root: b.root,
+          entries: Number(b.entries),
+          proof: b.proof || []
+        };
+      })
+      .catch(function () { return { ok: false, code: "NETWORK" }; });
+  }
+
+  /* ---------------- chain switching ---------------- */
+
+  function ensureChain() {
+    var w = wallet();
+    var p = w ? w.provider() : null;
+    if (!p) return Promise.reject(new Error("NO_PROVIDER"));
+    return p.request({ method: "eth_chainId" }).then(function (cid) {
+      if (parseInt(cid, 16) === CFG.chainId) return true;
+      return p
+        .request({ method: "wallet_switchEthereumChain", params: [{ chainId: CFG.chainHex }] })
+        .catch(function (e) {
+          /* 4902 = the wallet has never seen this chain. Add it, once. */
+          if (e && (e.code === 4902 || /unrecognized|not added|add chain/i.test(e.message || ""))) {
+            return p.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: CFG.chainHex,
+                chainName: CFG.chainName,
+                nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                rpcUrls: [CFG.rpc[0]],
+                blockExplorerUrls: [CFG.explorer]
+              }]
+            });
+          }
+          throw e;
+        })
+        .then(function () {
+          return p.request({ method: "eth_chainId" }).then(function (cid2) {
+            if (parseInt(cid2, 16) !== CFG.chainId) throw new Error("WRONG_CHAIN");
+            return true;
+          });
+        });
+    });
+  }
+
+  /* ---------------- status for the page ---------------- */
+
+  /* { frozen, already, remaining, feeWei, amountOmc, pool } for the button.
+     Every call is best-effort: a failing RPC hides the number, it never
+     invents one. */
+  function status(addr) {
+    var a = String(addr || address() || "").toLowerCase();
+    if (!a) return Promise.resolve({ ok: false, code: "NO_WALLET" });
+    return fetchProof(a).then(function (p) {
+      if (!p.ok) return p;
+      if (!p.eligible) return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
+      var base = { ok: true, eligible: true, frozen: p.entries };
+      if (!CFG.airdrop) return Object.assign(base, { deployed: false, already: 0, remaining: p.entries });
+      return readClaimed(a)
+        .then(function (already) {
+          var remaining = Math.max(0, p.entries - already);
+          return Object.assign(base, {
+            deployed: true,
+            already: already,
+            remaining: remaining,
+            feeWei: BigInt(remaining) * FEE_PER_ENTRY,
+            amountOmc: remaining * PER_ENTRY_OMC
+          });
+        })
+        .catch(function () { return Object.assign(base, { deployed: true, degraded: true }); });
+    });
+  }
+
+  /* ---------------- claim ---------------- */
+
+  var busy = false;
+
+  function claim() {
+    if (busy) return Promise.resolve({ ok: false, code: "BUSY" });
+    var a = address();
+    if (!a) return Promise.resolve({ ok: false, code: "NO_WALLET" });
+    if (!CFG.airdrop) return Promise.resolve({ ok: false, code: "NOT_DEPLOYED" });
+
+    busy = true;
+    return ensureChain()
+      .then(function () { return fetchProof(a); })
+      .then(function (p) {
+        if (!p.ok) return p;
+        if (!p.eligible) return { ok: false, code: "NOT_ELIGIBLE" };
+        /* Re-read the consumed entries on chain: the button may have been open
+           on a shared screen for a while, and the wallet may hold a claim that
+           this browser never saw. */
+        return readClaimed(a).then(function (already) {
+          var remaining = p.entries - already;
+          if (remaining <= 0) return { ok: false, code: "ALREADY_CLAIMED", entries: p.entries };
+
+          var value = BigInt(remaining) * FEE_PER_ENTRY;
+          var provider = wallet().provider();
+          return provider
+            .request({
+              method: "eth_sendTransaction",
+              params: [{
+                from: a,
+                to: CFG.airdrop,
+                value: "0x" + value.toString(16),
+                data: encodeClaim(remaining, p.entries, p.proof)
+              }]
+            })
+            .then(function (hash) {
+              return {
+                ok: true,
+                hash: hash,
+                entries: remaining,
+                amountOmc: remaining * PER_ENTRY_OMC,
+                feeWei: value,
+                url: CFG.explorer + "/tx/" + hash
+              };
+            })
+            .catch(function (err) {
+              var code = err && (err.code === 4001 || err.code === "ACTION_REJECTED")
+                ? "USER_REJECTED"
+                : "SEND_FAILED";
+              return { ok: false, code: code };
+            });
+        });
+      })
+      .catch(function (err) {
+        var m = (err && err.message) || "";
+        if (m === "NO_PROVIDER") return { ok: false, code: "NO_PROVIDER" };
+        if (m === "WRONG_CHAIN") return { ok: false, code: "WRONG_CHAIN" };
+        if (err && err.code === 4001) return { ok: false, code: "USER_REJECTED" };
+        return { ok: false, code: "NETWORK" };
+      })
+      .then(function (r) { busy = false; return r; });
+  }
+
+  /* Poll for the receipt so the page can say "claimed" rather than "sent". */
+  function waitForReceipt(hash, onTick) {
+    var tries = 0;
+    return new Promise(function (resolve) {
+      (function poll() {
+        tries++;
+        rpc("eth_getTransactionReceipt", [hash])
+          .then(function (r) {
+            if (r && r.blockNumber) {
+              resolve({ ok: r.status === "0x1", hash: hash, block: parseInt(r.blockNumber, 16), receipt: r });
+              return;
+            }
+            if (tries > 40) { resolve({ ok: false, code: "TIMEOUT", hash: hash }); return; }
+            if (onTick) onTick(tries);
+            setTimeout(poll, 3000);
+          })
+          .catch(function () {
+            if (tries > 40) { resolve({ ok: false, code: "TIMEOUT", hash: hash }); return; }
+            setTimeout(poll, 3000);
+          });
+      })();
+    });
+  }
+
+  window.OMCClaim = {
+    config: CFG,
+    isDeployed: function () { return !!CFG.airdrop; },
+    perEntryOmc: PER_ENTRY_OMC,
+    encodeClaim: encodeClaim,
+    sel: SEL,
+    proof: fetchProof,
+    status: status,
+    claim: claim,
+    waitForReceipt: waitForReceipt,
+    claimedOf: readClaimed,
+    poolRemaining: readPoolRemaining,
+    T: T
+  };
+})();

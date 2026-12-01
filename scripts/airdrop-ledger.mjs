@@ -18,6 +18,8 @@
  *   --input <file>   snapshot: JSON [{address, entries}] (or CSV "0x..,5")
  *   --out <file>     default contracts/.mainnet-build/airdrop-root.json
  *   --site <file>    also write the claim page payload (root + claims only)
+ *   --module <file>  also write the generated module /api/airdrop/proof reads
+ *                    (website/api/_lib/ledger.generated.js)
  *   --check <file>   re-verify an existing root file: rebuild the root from the
  *                    proofs and check every proof against it
  *
@@ -290,7 +292,7 @@ function main() {
 
   const input = arg("--input");
   if (!input) {
-    console.error("usage: node scripts/airdrop-ledger.mjs --input <snapshot.json> [--out file] [--site file]");
+    console.error("usage: node scripts/airdrop-ledger.mjs --input <snapshot.json> [--out file] [--site file] [--module file]");
     console.error("       node scripts/airdrop-ledger.mjs --check <root.json>");
     process.exit(2);
   }
@@ -317,6 +319,46 @@ function main() {
       }) + "\n"
     );
     console.log(`site payload ${site} (${(fs.statSync(site).size / 1024).toFixed(0)} KB)`);
+  }
+
+  /* The claim page talks to /api/airdrop/proof, which reads a generated module
+     inside the function tree (a Vercel function cannot read contracts/). This
+     output is that module: one drop-in replacement of the file, never a patch,
+     because the contract's setMerkleRoot replaces the whole ledger too. */
+  const mod = arg("--module");
+  if (mod) {
+    fs.mkdirSync(path.dirname(mod), { recursive: true });
+    const header = [
+      "/**",
+      " * GENERATED FILE — do not edit by hand.",
+      " *",
+      " * Published allocation tree for OMCAirdrop, written by",
+      " *   node scripts/airdrop-ledger.mjs --input <snapshot> --module <this file>",
+      " *",
+      ` * source   ${doc.source.file}  sha256 ${doc.source.sha256}`,
+      ` * wallets  ${doc.totals.wallets}`,
+      ` * entries  ${doc.totals.totalEntries}`,
+      ` * root     ${doc.root}`,
+      " *",
+      " * Rebuilt wholesale on every rotation: setMerkleRoot replaces the ledger, so a",
+      " * partial file here would describe a tree that does not exist on chain.",
+      " */",
+      "module.exports = ",
+    ].join("\n");
+    fs.writeFileSync(
+      mod,
+      header +
+        JSON.stringify({
+          root: doc.root,
+          generatedAt: doc.generatedAt,
+          perEntry: PER_ENTRY,
+          wallets: doc.totals.wallets,
+          totalEntries: doc.totals.totalEntries,
+          claims: doc.claims,
+        }) +
+        ";\n"
+    );
+    console.log(`api module   ${mod} (${(fs.statSync(mod).size / 1024).toFixed(0)} KB)`);
   }
 
   const res = checkLedger(doc);

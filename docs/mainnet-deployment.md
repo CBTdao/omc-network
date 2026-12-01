@@ -490,3 +490,52 @@ Creation transactions for the record:
 |---|---|---|
 | `OMCToken` | `0xae7184eda86079a4b8349036d554045befc04bbaa595b8eb9d54641f16080dc8` | 136740171 |
 | `OMCVesting` | `0x85832408707f6eb3ad20ba083864cd816c82cc861a0ce705870f352359827724` | 136740186 |
+
+### 8.2 Claim path (built 2026-12-01, activates with stage 2)
+
+The claim used to be a demonstration: `/airdrop` cleared a localStorage counter
+and showed a toast saying tokens were sent, while no transaction existed. That
+is gone. The page now sends the real thing, and everything it needs is built —
+only the contract address is missing, because the address cannot exist before
+the frozen root does.
+
+| Piece | File | What it does |
+|---|---|---|
+| Claim client | `website/assets/js/airdrop-claim.js` | reads the proof, reads `claimed()`, sends `claim(entries, frozenEntries, proof)` with `entries × 0.01 BNB` |
+| Proof endpoint | `website/api/airdrop/proof.js` | `GET /api/airdrop/proof?address=0x…` → `{root, entries, proof}`, or 503 `LEDGER_NOT_PUBLISHED` |
+| Published tree | `website/api/_lib/ledger.generated.js` | generated; replaced wholesale by the ledger tool |
+| Tree builder | `scripts/airdrop-ledger.mjs --module <file>` | adds the generated module to the existing `--out` / `--site` outputs |
+| Guard | `scripts/airdrop-claim.test.mjs` | 8 tests, wired into `scripts/publish.mjs` |
+
+Three properties worth stating, because they are what makes the page safe to
+point at real money:
+
+- **The browser has no ABI library, so the calldata is hand-encoded.** The
+  `claim(uint256,uint256,bytes32[])` selector and the head/tail layout are
+  pinned against `ethers.Interface.encodeFunctionData` in the guard test. A
+  misplaced offset still produces valid hex, so this is checked, not reviewed.
+- **The chain decides how much is left.** Every click re-reads
+  `claimed(address)`, so a second device or a restored wallet claims the
+  remainder and never reverts on `exceeds frozen`.
+- **Nothing is sent before it can work.** No wallet → `NO_WALLET`; not open yet
+  → the button stays locked on the date; no root published →
+  `LEDGER_NOT_PUBLISHED`; address unset → `NOT_DEPLOYED`. In each case no
+  `eth_sendTransaction` is made at all, which is the only failure mode that
+  costs the user money.
+
+Release checklist for stage 2 (do these in this order):
+
+1. Freeze the ledger, `node scripts/airdrop-ledger.mjs --input <snapshot> --module website/api/_lib/ledger.generated.js --out contracts/.mainnet-build/airdrop-root.json`.
+2. Deploy `OMCAirdrop` with that root and `OMC_AIRDROP_OWNER` (6 constructor args).
+3. Set `CFG.airdrop` in `website/assets/js/airdrop-claim.js` **and**
+   `airdrop.claimContract` in `website/airdrop.json` to the deployed address —
+   `scripts/airdrop-claim.test.mjs` fails if the two disagree.
+4. Transfer the 20,000,000 OMC pool to the contract; `poolRemaining()` must read
+   `1000000`.
+5. `node scripts/publish.mjs` and re-run `bash contracts/tools/verify-mainnet.sh`.
+
+One thing that will bite later: rotating the root invalidates every proof in
+circulation. The endpoint sets `s-maxage=30`, and the page fetches a proof and
+its root together, so a claim built from a stale proof fails closed (`bad
+proof`) rather than paying a wrong amount — but it does mean a rotation during a
+claim rush shows up as failed claims for a minute.
