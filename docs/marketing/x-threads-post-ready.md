@@ -289,7 +289,7 @@ Set it up once. Let it ride.
 
 ---
 
-## 线程 8 · 抗量子不是等底层链：链下流量已用 ML-DSA（8 推）
+## 线程 8 · 抗量子不是等底层链：该锁死的锁死、该演进的能演进（8 推）
 
 推 1:
 🧵 "Is your chain quantum-resistant?" is the wrong question.
@@ -300,24 +300,24 @@ The right one: what are you signing today that a quantum computer could forge to
 Most "post-quantum" talk waits for the base layer to upgrade. Meanwhile every signature you emit now is frozen in history, harvestable for a future break.
 
 推 3:
-OMC doesn't wait. The off-chain traffic we issue — job auth, settlement proofs — is already signed with ML-DSA (Dilithium), the NIST-standard lattice scheme.
+OMC doesn't wait. The signature layer we control is built around ML-DSA (Dilithium), the NIST-standard lattice scheme — a working keygen/sign/verify implementation is public, and the service-layer wiring is rolling out.
 
 推 4:
-ML-DSA is the algorithm NIST picked to replace ECDSA against Shor's algorithm. We adopted it where we control the signing, now.
+ML-DSA is the algorithm NIST picked to replace ECDSA against Shor's algorithm. That's the scheme we chose for the layer where we own the signing.
 
 推 5:
-On-chain migration follows the base layer's schedule — that part isn't ours to flip alone. But the traffic we generate is already quantum-safe.
+On-chain migration follows the base layer's schedule — that part isn't ours to flip alone. Meanwhile the token and vesting rules are frozen on chain: no owner key, no upgrade path. Certainty where it counts.
 
 推 6:
-This is the honest version: we're not claiming a "quantum-resistant coin." We're closing the signature gap we actually own, today.
+Two layers, two rules: frozen custody rules so nobody can rewrite the deal, evolvable signature layers so the protocol can follow new standards. That's the design.
 
 推 7:
-Defense in depth beats a press-release roadmap. Do the part you control, ship it, talk about the rest honestly.
+Defense in depth beats a press-release roadmap. Ship the part you control, keep the promise you can keep, and publish the timeline for the rest.
 
 推 8:
 Technical writeup → omc.network/whitepaper
 
-(We are not claiming the token itself is quantum-resistant — the on-chain migration tracks the base layer.)
+(On-chain custody tracks the base layer. The frozen token rules and the evolvable signature layer are separate by design.)
 
 ---
 

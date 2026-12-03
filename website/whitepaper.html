@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Whitepaper","url":"https://omc.network/whitepaper","description":"The OMC v3.0 whitepaper: architecture, tokenomics, roadmap and compute-market design.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-04"
 }
 </script>
   <script type="application/ld+json">
@@ -235,7 +235,7 @@
           <p>Before mainnet, privileged contract roles — owner, verifier, market, treasury and the requester pool — will be held by a Gnosis Safe multisig rather than a single key, and sensitive operations (parameter changes, treasury withdrawals, role transfers and the emergency pause) will pass through a TimelockController so every change is publicly visible for a delay window before it executes. This is the part of the security story that is real today: it removes the single-key risk that most protocol losses actually come from — not exotic cryptography, but one compromised laptop or one leaked secret. The contracts already accept a plain address as the role holder, so this transition needs no ABI change. Live addresses and the signing threshold will be published in <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> once deployed.</p>
 
           <h3>6.2 Post-quantum readiness (forward-looking)</h3>
-          <p>OMC's post-quantum work starts on the layers it controls. Off-chain signatures issued by the project — the ai-tools service and claim authorizations — use <strong>ML-DSA (Dilithium, FIPS 204)</strong>, with a working verification implementation in <code>ai-tools-service/dilithium-poc</code>. Contracts are upgradeable and follow BNB Chain as it adopts post-quantum signature standards; address-hygiene guidance is published for users. Token custody uses the base layer's ECDSA / secp256k1, the same assumption shared by BSC assets, and the migration timeline is tracked in <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">docs/post-quantum-roadmap.md</a>.</p>
+          <p>OMC separates what must stay fixed from what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path — so the deal cannot be rewritten. The layers facing a moving standards landscape are built to evolve: off-chain signatures issued by the project use <strong>ML-DSA (Dilithium, FIPS 204)</strong>, with a working verification implementation in <code>ai-tools-service/dilithium-poc</code>, and the signature layer is designed to accept new schemes as BNB Chain adopts post-quantum standards. Token custody uses the base layer's ECDSA / secp256k1, the same assumption shared by BSC assets; the migration timeline and address-hygiene guidance are published in <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">docs/post-quantum-roadmap.md</a>.</p>
           <h2 id="sec7">7 · Economics and the OMC Token</h2>
           <p>Parameters marked <strong>proposed</strong> in this section are design targets: they will be validated on testnet and may change through governance before mainnet.</p>
           <h3>7.1 Payments and Fee Flows</h3>

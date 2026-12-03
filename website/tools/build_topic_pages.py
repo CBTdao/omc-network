@@ -275,23 +275,23 @@ TOPICS = [
         },
         "h1": {"en": "Post-Quantum Signature Migration", "zh": "抗量子签名迁移"},
         "sub": {
-            "en": "ML-DSA off chain today, signature agility in the contracts, and a migration path that follows the base layer.",
-            "zh": "链下已用 ML-DSA，合约保留签名敏捷性，迁移路径跟随底层链标准。",
+            "en": "Frozen custody rules, evolvable signature layers, and a migration path that follows the base layer.",
+            "zh": "托管规则写死、签名层可演进、迁移路径跟随底层链标准。",
         },
         "desc": {
-            "en": "OMC's post-quantum programme: ML-DSA (FIPS 204) off chain, signature agility in contracts, and a migration path following BNB Chain. Timeline and FAQ.",
-            "zh": "OMC 的抗量子路线：链下服务流量采用 ML-DSA（Dilithium，FIPS 204）签名，已有可运行的验证实现；合约可升级，跟随 BNB Chain 标准；地址卫生指引已发布。含迁移节奏与问答。",
+            "en": "OMC's post-quantum programme: frozen token rules, an evolvable signature layer with ML-DSA (FIPS 204) implemented, and a migration path following BNB Chain. Timeline and FAQ.",
+            "zh": "OMC 的抗量子路线：代币规则写死在链上、签名层按可演进设计；ML-DSA（FIPS 204）可运行实现已公开，迁移路径跟随 BNB Chain。含时间表与问答。",
         },
         "body": {
             "en": """
-<p><strong>OMC's post-quantum programme starts on the layers the project controls: service traffic signed by OMC already uses ML-DSA (Dilithium, FIPS 204), contracts keep signature agility, and the migration path follows BNB Chain as it adopts post-quantum signature standards.</strong> Custody on the base layer uses ECDSA / secp256k1 — the same assumption shared by every BSC asset — and the timeline is published as a roadmap.</p>
+<p><strong>OMC draws a hard line between what must stay fixed and what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path, no one can rewrite the deal. The layers that face a moving standards landscape — signature verification, service-layer auth, migration — are built to evolve.</strong> On the service layer OMC has implemented ML-DSA (Dilithium, FIPS 204) with a published, runnable verifier; on-chain custody uses ECDSA / secp256k1, the same base-layer assumption shared by every BSC asset, and follows BNB Chain as it adopts post-quantum signatures.</p>
 
 <h2 class="as-h3">ML-DSA on the service layer</h2>
 <p>The ai-tools service and claim authorizations are the parts of the stack whose signature scheme OMC chooses itself. They use ML-DSA, the NIST FIPS 204 standard derived from Dilithium, with a working keygen / sign / verify implementation published in <code>ai-tools-service/dilithium-poc</code>. ML-DSA-65 keys and signatures are measured in that repository so the cost of the migration is visible rather than hypothetical.</p>
 <p>Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.</p>
 
-<h2 class="as-h3">Signature agility in the contracts</h2>
-<p>Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a Gnosis Safe, with every change announced 48 hours before it executes, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.</p>
+<h2 class="as-h3">Signature agility where it belongs</h2>
+<p>The signature layer is designed as a replaceable component, so a future scheme can be adopted through an ordered rollout instead of a rushed redeploy. The token and vesting contracts deliberately carry <strong>no upgrade key</strong> — that is the certainty holders get. The parts that do need discretion — privileged roles, migration levers — sit in a Gnosis Safe, with every change announced 48 hours before it executes. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Frozen where certainty matters, evolvable where the standards move: that split <em>is</em> the design.</p>
 <p>The <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">post-quantum roadmap</a> tracks the standards work, the address-hygiene guidance and the migration stages in one place.</p>
 
 <h2 class="as-h3">Address hygiene and harvest-now-decrypt-later</h2>
@@ -302,7 +302,7 @@ TOPICS = [
     ("Off-chain signatures", "ML-DSA (Dilithium, FIPS 204)"),
     ("Reference implementation", "ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87"),
     ("Base-layer custody", "BNB Chain · ECDSA / secp256k1"),
-    ("Contract model", "upgradeable · multisig + 48-hour timelock before mainnet"),
+    ("Contract model", "frozen token + vesting · evolvable verification layer · Gnosis Safe"),
     ("Standards tracking", "BNB Chain post-quantum migration work, NIST FIPS 203/204/205"),
     ("User guidance", "address hygiene, key rotation, long-lived authorizations"),
 ]) + """
@@ -311,7 +311,7 @@ TOPICS = [
 <h3>Which parts of the stack use post-quantum signatures today?</h3>
 <p>Off-chain traffic signed by OMC: the ai-tools service and claim authorizations. The verification implementation and its measured key and signature sizes are in the public repository.</p>
 <h3>How does token custody migrate?</h3>
-<p>By following the base layer. Contracts are upgradeable, the verification interface accepts new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.</p>
+<p>By following the base layer. The token and vesting rules stay frozen — that is the promise. The verification and service layers are built to accept new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.</p>
 <h3>What can a user do now?</h3>
 <p>Follow the address-hygiene guidance: avoid reuse, rotate keys where practical, and keep long-lived authorizations short. Those habits pay off regardless of which scheme the chain adopts.</p>
 
@@ -325,14 +325,14 @@ TOPICS = [
     ("Project news", "/news"),
 ]) + "\n",
             "zh": """
-<p><strong>OMC 的抗量子工作从项目自己掌控的层开始：OMC 签发的链下服务流量已采用 ML-DSA（Dilithium，FIPS 204）签名，合约保留签名敏捷性，迁移路径跟随 BNB Chain 采纳抗量子签名标准的节奏。</strong>底层托管沿用 ECDSA / secp256k1——与 BSC 上所有资产相同的底层假设——迁移时间线以路线图形式公开。</p>
+<p><strong>OMC 把「必须写死」和「必须能演进」分得很清楚：代币与归属规则写死在链上——没有 owner 私钥、没有升级路径，谁也改不了约定；而面对标准演进的部分——签名验证、服务层认证、迁移路径——按可演进设计。</strong>服务层已完成 ML-DSA（Dilithium，FIPS 204）的可运行验证实现并公开；链上托管沿用 ECDSA / secp256k1，与 BSC 上所有资产相同的底层假设，并跟随 BNB Chain 采纳抗量子签名标准的节奏。</p>
 
 <h2 class="as-h3">服务层已用 ML-DSA</h2>
 <p>ai-tools 服务与领取授权，是整套架构里由 OMC 自己选择签名方案的部分。它们采用 NIST FIPS 204 标准 ML-DSA（源自 Dilithium），密钥生成 / 签名 / 验证的可运行实现公开在 <code>ai-tools-service/dilithium-poc</code>。该仓库实测给出 ML-DSA-65 的密钥与签名尺寸，让迁移成本是可查看的数字，而不是估算。</p>
 <p>从这里起步有一个现实优势：服务层按我们的排期推进，底层签名支持按链的排期推进，两条线并行前进。</p>
 
-<h2 class="as-h3">合约里的签名敏捷性</h2>
-<p>可升级合约，加上能够接纳新方案的验证接口，让后续迁移成为一次有序 rollout。合约特权角色放在 Gnosis Safe 之后，任何变更在执行前 48 小时对外公布，不需要这类角色的合约干脆不设 owner 私钥；安全自审报告已公开可查，独立审计安排在主网后首个季度——同一套访问控制也管着其他所有升级。</p>
+<h2 class="as-h3">签名敏捷性该放在哪一层</h2>
+<p>签名层按可替换组件设计，将来换方案是一次有序 rollout，而不是临时抢跑部署。代币与归属合约则<strong>故意不带升级钥匙</strong>——这是给持有者的确定性。真正需要自由裁量的部分——特权角色、迁移开关——放在 Gnosis Safe 之后，任何变更在执行前 48 小时对外公布。安全自审报告已公开可查，独立审计安排在主网后首个季度。该锁死的锁死、该演进的能演进——这个分工本身就是设计。</p>
 <p><a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>把标准跟进、地址卫生指引与各迁移阶段收在一处。</p>
 
 <h2 class="as-h3">地址卫生与「先收割、后解密」</h2>
@@ -343,7 +343,7 @@ TOPICS = [
     ("链下签名", "ML-DSA（Dilithium，FIPS 204）"),
     ("参考实现", "ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87"),
     ("底层托管", "BNB Chain · ECDSA / secp256k1"),
-    ("合约模型", "可升级 · 主网前移交多签 + 48 小时时间锁"),
+    ("合约模型", "代币+归属写死 · 验证层可演进 · Gnosis Safe 多签"),
     ("标准跟进", "BNB Chain 抗量子迁移工作、NIST FIPS 203/204/205"),
     ("用户指引", "地址卫生、密钥轮换、长期授权"),
 ]) + """
@@ -352,7 +352,7 @@ TOPICS = [
 <h3>现在哪些部分使用抗量子签名？</h3>
 <p>由 OMC 签发的链下流量：ai-tools 服务与领取授权。验证实现及实测的密钥、签名尺寸都在公开仓库里。</p>
 <h3>代币托管怎么迁移？</h3>
-<p>跟随底层链。合约可升级，验证接口接纳新方案，rollout 阶段与链上标准进展一起写在路线图里。</p>
+<p>跟随底层链。代币与归属规则保持写死——这是承诺；验证层与服务层按接纳新方案设计，rollout 阶段与链上标准进展一起写在路线图里。</p>
 <h3>用户现在能做什么？</h3>
 <p>按地址卫生指引来：避免复用、可轮换的密钥及时轮换、长期授权尽量缩短。无论链最终采纳哪套方案，这些习惯都划算。</p>
 

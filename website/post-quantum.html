@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <title>Post-Quantum Signature Migration — OMC</title>
-  <meta name="description" content="OMC&#x27;s post-quantum programme: ML-DSA (FIPS 204) off chain, signature agility in contracts, and a migration path following BNB Chain. Timeline and FAQ.">
+  <meta name="description" content="OMC&#x27;s post-quantum programme: frozen token rules, an evolvable signature layer with ML-DSA (FIPS 204) implemented, and a migration path following BNB Chain. Timeline and FAQ.">
   <link rel="canonical" href="https://omc.network/post-quantum">
   <link rel="alternate" hreflang="en" href="https://omc.network/post-quantum" />
   <link rel="alternate" hreflang="x-default" href="https://omc.network/post-quantum" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Omniverse Compute">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Post-Quantum Signature Migration — OMC">
-  <meta property="og:description" content="OMC&#x27;s post-quantum programme: ML-DSA (FIPS 204) off chain, signature agility in contracts, and a migration path following BNB Chain. Timeline and FAQ.">
+  <meta property="og:description" content="OMC&#x27;s post-quantum programme: frozen token rules, an evolvable signature layer with ML-DSA (FIPS 204) implemented, and a migration path following BNB Chain. Timeline and FAQ.">
   <meta property="og:url" content="https://omc.network/post-quantum">
   <meta property="og:image" content="https://omc.network/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Omniverse_Depin">
   <meta name="twitter:title" content="Post-Quantum Signature Migration — OMC">
-  <meta name="twitter:description" content="OMC&#x27;s post-quantum programme: ML-DSA (FIPS 204) off chain, signature agility in contracts, and a migration path following BNB Chain. Timeline and FAQ.">
+  <meta name="twitter:description" content="OMC&#x27;s post-quantum programme: frozen token rules, an evolvable signature layer with ML-DSA (FIPS 204) implemented, and a migration path following BNB Chain. Timeline and FAQ.">
   <meta name="twitter:image" content="https://omc.network/og-image.png">
   <link rel="stylesheet" href="assets/css/app.css?v=20261027a" />
   <link rel="stylesheet" href="assets/css/footer-chain.css?v=20261027a" />
@@ -35,8 +35,8 @@
 {"@id":"https://omc.network/#organization","alternateName":["泛宇宙算力","OMC"],"disambiguatingDescription":"Omniverse Compute (OMC) is an independent BNB Chain DePIN project building a decentralised GPU compute network that rents out idle GPUs. The name is distinct from NVIDIA's Omniverse 3D platform, from the Federal Open Market Committee (FOMC) and from any central bank.","@type":"Organization","name":"Omniverse Compute","url":"https://omc.network","logo":"https://omc.network/assets/img/logo.png","sameAs":["https://github.com/CBTdao","https://x.com/Omniverse_Depin","https://t.me/OmniverseCompute","https://dev.to/omniverse_depin"],"@context":"https://schema.org"}
 </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Post-Quantum Signature Migration","url":"https://omc.network/post-quantum","description":"OMC's post-quantum programme: ML-DSA (FIPS 204) off chain, signature agility in contracts, and a migration path following BNB Chain. Timeline and FAQ.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-01"
+  {"@context":"https://schema.org","@type":"WebPage","name":"Post-Quantum Signature Migration","url":"https://omc.network/post-quantum","description":"OMC's post-quantum programme: frozen token rules, an evolvable signature layer with ML-DSA (FIPS 204) implemented, and a migration path following BNB Chain. Timeline and FAQ.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
+  "dateModified": "2026-12-04"
 }
   </script>
   <script type="application/ld+json">
@@ -96,7 +96,7 @@
     <div class="container">
       <div class="hero-badge"><span class="dot"></span><span>Signature agility</span></div>
       <h1>Post-Quantum Signature Migration</h1>
-      <p class="sub">ML-DSA off chain today, signature agility in the contracts, and a migration path that follows the base layer.</p>
+      <p class="sub">Frozen custody rules, evolvable signature layers, and a migration path that follows the base layer.</p>
     </div>
   </header>
 
@@ -104,27 +104,27 @@
     <div class="container">
       <div class="wp-body reveal" style="max-width: 820px; margin: 0 auto;">
 
-<p><strong>OMC's post-quantum programme starts on the layers the project controls: service traffic signed by OMC already uses ML-DSA (Dilithium, FIPS 204), contracts keep signature agility, and the migration path follows BNB Chain as it adopts post-quantum signature standards.</strong> Custody on the base layer uses ECDSA / secp256k1 — the same assumption shared by every BSC asset — and the timeline is published as a roadmap.</p>
+<p><strong>OMC draws a hard line between what must stay fixed and what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path, no one can rewrite the deal. The layers that face a moving standards landscape — signature verification, service-layer auth, migration — are built to evolve.</strong> On the service layer OMC has implemented ML-DSA (Dilithium, FIPS 204) with a published, runnable verifier; on-chain custody uses ECDSA / secp256k1, the same base-layer assumption shared by every BSC asset, and follows BNB Chain as it adopts post-quantum signatures.</p>
 
 <h2 class="as-h3">ML-DSA on the service layer</h2>
 <p>The ai-tools service and claim authorizations are the parts of the stack whose signature scheme OMC chooses itself. They use ML-DSA, the NIST FIPS 204 standard derived from Dilithium, with a working keygen / sign / verify implementation published in <code>ai-tools-service/dilithium-poc</code>. ML-DSA-65 keys and signatures are measured in that repository so the cost of the migration is visible rather than hypothetical.</p>
 <p>Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.</p>
 
-<h2 class="as-h3">Signature agility in the contracts</h2>
-<p>Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a Gnosis Safe, with every change announced 48 hours before it executes, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.</p>
+<h2 class="as-h3">Signature agility where it belongs</h2>
+<p>The signature layer is designed as a replaceable component, so a future scheme can be adopted through an ordered rollout instead of a rushed redeploy. The token and vesting contracts deliberately carry <strong>no upgrade key</strong> — that is the certainty holders get. The parts that do need discretion — privileged roles, migration levers — sit in a Gnosis Safe, with every change announced 48 hours before it executes. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Frozen where certainty matters, evolvable where the standards move: that split <em>is</em> the design.</p>
 <p>The <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">post-quantum roadmap</a> tracks the standards work, the address-hygiene guidance and the migration stages in one place.</p>
 
 <h2 class="as-h3">Address hygiene and harvest-now-decrypt-later</h2>
 <p>Public keys become visible when an address is used. Guidance published for users covers address reuse, key rotation and the handling of long-lived authorizations, so the migration is a change of scheme rather than a scramble to clean up years of exposure.</p>
 
 <h2 class="as-h3">The parameters</h2>
-<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem"><tbody><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Off-chain signatures</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ML-DSA (Dilithium, FIPS 204)</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Reference implementation</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Base-layer custody</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain · ECDSA / secp256k1</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Contract model</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">upgradeable · multisig + 48-hour timelock before mainnet</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Standards tracking</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain post-quantum migration work, NIST FIPS 203/204/205</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>User guidance</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">address hygiene, key rotation, long-lived authorizations</td></tr></tbody></table>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem"><tbody><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Off-chain signatures</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ML-DSA (Dilithium, FIPS 204)</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Reference implementation</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Base-layer custody</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain · ECDSA / secp256k1</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Contract model</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">frozen token + vesting · evolvable verification layer · Gnosis Safe</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>Standards tracking</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain post-quantum migration work, NIST FIPS 203/204/205</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>User guidance</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">address hygiene, key rotation, long-lived authorizations</td></tr></tbody></table>
 
 <h2 class="as-h3">Questions</h2>
 <h3>Which parts of the stack use post-quantum signatures today?</h3>
 <p>Off-chain traffic signed by OMC: the ai-tools service and claim authorizations. The verification implementation and its measured key and signature sizes are in the public repository.</p>
 <h3>How does token custody migrate?</h3>
-<p>By following the base layer. Contracts are upgradeable, the verification interface accepts new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.</p>
+<p>By following the base layer. The token and vesting rules stay frozen — that is the promise. The verification and service layers are built to accept new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.</p>
 <h3>What can a user do now?</h3>
 <p>Follow the address-hygiene guidance: avoid reuse, rotate keys where practical, and keep long-lived authorizations short. Those habits pay off regardless of which scheme the chain adopts.</p>
 

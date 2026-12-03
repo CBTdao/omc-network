@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-01 from contracts/params.json v9 (2026-12-01) by
+Generated 2026-12-04 from contracts/params.json v9 (2026-12-01) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -677,7 +677,7 @@ Assurance. The team's full security self-review is published, covering static an
 Before mainnet, privileged contract roles — owner, verifier, market, treasury and the requester pool — will be held by a Gnosis Safe multisig rather than a single key, and sensitive operations (parameter changes, treasury withdrawals, role transfers and the emergency pause) will pass through a TimelockController so every change is publicly visible for a delay window before it executes. This is the part of the security story that is real today: it removes the single-key risk that most protocol losses actually come from — not exotic cryptography, but one compromised laptop or one leaked secret. The contracts already accept a plain address as the role holder, so this transition needs no ABI change. Live addresses and the signing threshold will be published in SECURITY.md once deployed.
 
 #### 6.2 Post-quantum readiness (forward-looking)
-OMC's post-quantum work starts on the layers it controls. Off-chain signatures issued by the project — the ai-tools service and claim authorizations — use ML-DSA (Dilithium, FIPS 204), with a working verification implementation in ai-tools-service/dilithium-poc. Contracts are upgradeable and follow BNB Chain as it adopts post-quantum signature standards; address-hygiene guidance is published for users. Token custody uses the base layer's ECDSA / secp256k1, the same assumption shared by BSC assets, and the migration timeline is tracked in docs/post-quantum-roadmap.md.
+OMC separates what must stay fixed from what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path — so the deal cannot be rewritten. The layers facing a moving standards landscape are built to evolve: off-chain signatures issued by the project use ML-DSA (Dilithium, FIPS 204), with a working verification implementation in ai-tools-service/dilithium-poc, and the signature layer is designed to accept new schemes as BNB Chain adopts post-quantum standards. Token custody uses the base layer's ECDSA / secp256k1, the same assumption shared by BSC assets; the migration timeline and address-hygiene guidance are published in docs/post-quantum-roadmap.md.
 
 ### 7 · Economics and the OMC Token
 Parameters marked proposed in this section are design targets: they will be validated on testnet and may change through governance before mainnet.
@@ -2113,16 +2113,16 @@ URL: https://omc.network/post-quantum · lang: en
 Signature agility
 
 ## Post-Quantum Signature Migration
-ML-DSA off chain today, signature agility in the contracts, and a migration path that follows the base layer.
+Frozen custody rules, evolvable signature layers, and a migration path that follows the base layer.
 
-OMC's post-quantum programme starts on the layers the project controls: service traffic signed by OMC already uses ML-DSA (Dilithium, FIPS 204), contracts keep signature agility, and the migration path follows BNB Chain as it adopts post-quantum signature standards. Custody on the base layer uses ECDSA / secp256k1 — the same assumption shared by every BSC asset — and the timeline is published as a roadmap.
+OMC draws a hard line between what must stay fixed and what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path, no one can rewrite the deal. The layers that face a moving standards landscape — signature verification, service-layer auth, migration — are built to evolve. On the service layer OMC has implemented ML-DSA (Dilithium, FIPS 204) with a published, runnable verifier; on-chain custody uses ECDSA / secp256k1, the same base-layer assumption shared by every BSC asset, and follows BNB Chain as it adopts post-quantum signatures.
 
 ### ML-DSA on the service layer
 The ai-tools service and claim authorizations are the parts of the stack whose signature scheme OMC chooses itself. They use ML-DSA, the NIST FIPS 204 standard derived from Dilithium, with a working keygen / sign / verify implementation published in ai-tools-service/dilithium-poc. ML-DSA-65 keys and signatures are measured in that repository so the cost of the migration is visible rather than hypothetical.
 Starting here has a practical advantage: the service layer ships on our schedule, while base-layer signature support moves on the chain's schedule. Both tracks advance in parallel.
 
-### Signature agility in the contracts
-Upgradeable contracts plus a verification interface that can accept new schemes are the mechanism that makes a later migration an orderly rollout. Privileged roles sit in a Gnosis Safe, with every change announced 48 hours before it executes, the contracts that need no such role carry no owner key at all, the published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet — the same access-control work that governs every other upgrade.
+### Signature agility where it belongs
+The signature layer is designed as a replaceable component, so a future scheme can be adopted through an ordered rollout instead of a rushed redeploy. The token and vesting contracts deliberately carry no upgrade key — that is the certainty holders get. The parts that do need discretion — privileged roles, migration levers — sit in a Gnosis Safe, with every change announced 48 hours before it executes. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Frozen where certainty matters, evolvable where the standards move: that split is the design.
 The post-quantum roadmap tracks the standards work, the address-hygiene guidance and the migration stages in one place.
 
 ### Address hygiene and harvest-now-decrypt-later
@@ -2132,7 +2132,7 @@ Public keys become visible when an address is used. Guidance published for users
 Off-chain signatures | ML-DSA (Dilithium, FIPS 204)
 Reference implementation | ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87
 Base-layer custody | BNB Chain · ECDSA / secp256k1
-Contract model | upgradeable · multisig + 48-hour timelock before mainnet
+Contract model | frozen token + vesting · evolvable verification layer · Gnosis Safe
 Standards tracking | BNB Chain post-quantum migration work, NIST FIPS 203/204/205
 User guidance | address hygiene, key rotation, long-lived authorizations
 
@@ -2142,7 +2142,7 @@ User guidance | address hygiene, key rotation, long-lived authorizations
 Off-chain traffic signed by OMC: the ai-tools service and claim authorizations. The verification implementation and its measured key and signature sizes are in the public repository.
 
 #### How does token custody migrate?
-By following the base layer. Contracts are upgradeable, the verification interface accepts new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.
+By following the base layer. The token and vesting rules stay frozen — that is the promise. The verification and service layers are built to accept new schemes, and the rollout stages are published on the roadmap alongside the chain's own standards work.
 
 #### What can a user do now?
 Follow the address-hygiene guidance: avoid reuse, rotate keys where practical, and keep long-lived authorizations short. Those habits pay off regardless of which scheme the chain adopts.

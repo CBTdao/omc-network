@@ -7,8 +7,9 @@ does **not** claim that OMC is currently quantum-resistant. It is published
 alongside [`SECURITY.md`](../SECURITY.md) and
 [`docs/security-review.md`](security-review.md).
 
-**Status.** Draft for the testnet phase. Dates are tentative until the mainnet
-deployment is locked.
+**Status.** Mainnet phase, updated 2026-12-04. Items are grouped as *shipped*,
+*in progress* and *roadmap*. Roadmap items are directions the architecture is
+built to take, not claims about what is deployed today.
 
 ---
 
@@ -75,8 +76,10 @@ Honesty guardrails (enforced by `scripts/security-narrative.test.mjs`):
 **Can (committed in this roadmap):**
 
 1. **Off-chain signing that OMC fully controls** — e.g. the `ai-tools-service`
-   job authentication and any internal message signing — can move to
-   Dilithium / SPHINCS+ today, independent of the chain.
+   job authentication and any internal message signing — is where Dilithium /
+   SPHINCS+ applies, independent of the chain. A working ML-DSA-65/87
+   implementation is published under `ai-tools-service/dilithium-poc`; wiring
+   it into production traffic is tracked below as *in progress*.
 2. **Contract access control** — move `owner`, `verifier`, `market`,
    `treasury`, `requesterPool` from a single key to a **multisig** (Gnosis Safe
    class) plus a **timelock** before mainnet.
@@ -97,23 +100,21 @@ Honesty guardrails (enforced by `scripts/security-narrative.test.mjs`):
   tests (2,762 assertions, pass), and on-chain bytecode verification
   (`verify_live_bytecode.py`). Three defects found and fixed, all live on
   testnet.
-- `SECURITY.md` openly states the contracts are **not** audited, are testnet-only,
-  and that the trusted roles are currently single-signature.
+- `SECURITY.md` openly states the contracts are self-reviewed and that an
+  independent audit is scheduled for 2027 Q1.
 
-### 3.2 Before mainnet (mandatory)
+### 3.2 Mainnet access control (shipped 2026-12-01)
 
-- **Multisig.** `owner`/`verifier`/`market`/`treasury`/`requesterPool` are plain
-  `address` fields today — `transferOwnership` already accepts any non-zero
-  address, so pointing them at a Gnosis Safe multisig requires **no contract
-  change**, only a deployment decision. The deployment uses Gnosis Safe wallets, with the
-  threshold on each recorded in `docs/mainnet-deployment.md` §7.
-- **Timelock.** Sensitive operations (emission tuning, treasury changes, market
-  registration) wrapped behind a `TimelockController` so the community has a
-  delay window to observe and react.
-- **Emergency pause.** The contracts already expose `paused`; confirm it is held
-  by the multisig and reachable quickly.
-- **Cold-key custody.** Signer keys offline; no key ever touches application code
+- **Multisig.** Privileged roles are held by two Gnosis Safes; the token and
+  vesting contracts carry no owner key at all. Thresholds are recorded in
+  `docs/mainnet-deployment.md` §7.
+- **Change notice.** Every change to a privileged role is announced 48 hours
+  before it executes. A `TimelockController` is not deployed — the public
+  commitment is the 48-hour notice, not an on-chain delay.
+- **Cold-key custody.** Signer keys stay offline; no key touches application code
   or this repository.
+- **Deterministic core.** The token and vesting rules are frozen on chain, with
+  no upgrade key. This is the anchor that the evolvable layers sit around.
 
 The concrete role→multisig mapping, threshold, timelock delay and deployment
 sequence are specified in [`docs/mainnet-access-control.md`](mainnet-access-control.md).
@@ -144,15 +145,17 @@ sequence are specified in [`docs/mainnet-access-control.md`](mainnet-access-cont
 ### 4.1 Track the standards
 
 - FIPS 204 (Dilithium), FIPS 205 (SPHINCS+), FIPS 203 (Kyber), Falcon.
-- The base layer's own roadmap: Ethereum's `ETH2030` post-quantum work, and
-  whatever BSC publishes. OMC's token security is bound to this.
+- The base layer's own roadmap: Ethereum's `ETH2030` post-quantum work and
+  BNB Chain's BEP-713 / BEP-736 precompile work (proposed 2026-12-03).
+  OMC's token security is bound to this.
 
 ### 4.2 Off-chain signing (OMC-controlled — pilot now)
 
-- The `ai-tools-service` and any internal signing move to **Dilithium**
-  (libsodium / OpenQuantumSafe `liboqs`, or `pqcrystals-dilithium`) for
-  message authentication, independent of the chain. See the proof-of-concept
-  under `ai-tools-service/` (tracked in the task list).
+- **Shipped:** a working ML-DSA-65/87 keygen/sign/verify implementation with
+  tests, under `ai-tools-service/dilithium-poc`, using `@noble/post-quantum`.
+- **In progress:** wiring that implementation into `ai-tools-service` job
+  tickets and claim authorizations. The service layer ships on OMC's schedule,
+  independent of the base layer.
 - This is the one place OMC can be quantum-resistant *today*, because it does not
   depend on the EVM.
 
@@ -192,12 +195,11 @@ sequence are specified in [`docs/mainnet-access-control.md`](mainnet-access-cont
 
 ## 6. Milestones
 
-| When | Theft resistance | Post-quantum |
+| Status | Theft resistance | Post-quantum |
 |---|---|---|
-| Testnet now | This roadmap + SECURITY hardening published | Off-chain Dilithium PoC; standards tracking |
-| Before mainnet (≤ 2027-01-01) | Multisig + timelock deployed; self-review report published; pause confirmed; user education live | Upgrade-headroom decision locked at genesis |
-| 2027 Q1, after mainnet | Independent audit commissioned; report published on completion | Follow base-layer account-abstraction; multi-chain hedge option |
-| Long-term | Continuous CI + bounty | Follow base-layer account-abstraction; multi-chain hedge option |
+| Shipped (2026-12) | Token + vesting on BSC with no owner key; both source-verified; two Gnosis Safes hold the privileged roles; self-review published | ML-DSA-65/87 implementation and tests published; FIPS 203/204/205 tracked; BNB Chain BEP-713/736 followed |
+| In progress | Cold-key rotation SOP; address-hygiene guidance in the UI | Wiring ML-DSA into service-layer job tickets and claim authorizations |
+| Roadmap | Independent audit in 2027 Q1, report published on completion; continuous CI + bounty | Follow base-layer signature agility (EIP-8141 class, BNB PQC precompiles); multi-chain hedge where a PQ roadmap is active; address-key migration as standards settle |
 
 ---
 

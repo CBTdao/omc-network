@@ -79,3 +79,23 @@ test("security-review residual risk names the base-layer quantum dependency", ()
   assert.match(text, /Post-quantum exposure is inherited from the base layer/i,
     "residual risk must note quantum exposure comes from the EVM base layer");
 });
+
+// The post-quantum story is deliberately two-layered: the token/vesting rules
+// are frozen (certainty), while the signature/service layers evolve (agility).
+// A page that describes only one half is either over-claiming or selling the
+// project short. This guard keeps both halves present — it does not delete
+// forward-looking language.
+test("post-quantum pages keep both the frozen core and the evolvable layer", () => {
+  for (const rel of ["website/post-quantum.html", "website/zh/post-quantum.html"]) {
+    const text = readFileSync(join(root, rel), "utf8");
+    assert.match(text, /no owner key|没有 owner 私钥/i,
+      `${rel} must state the frozen core has no owner key`);
+    assert.match(text, /evolv|upgrade|可演进|升级钥匙|敏捷/i,
+      `${rel} must state which layer is designed to evolve`);
+  }
+  const wp = readFileSync(join(root, "website/whitepaper.html"), "utf8");
+  assert.match(wp, /no owner key, no upgrade path/i,
+    "whitepaper §6.2 must state the frozen core");
+  assert.match(wp, /built to evolve/i,
+    "whitepaper §6.2 must state the evolvable layer");
+});

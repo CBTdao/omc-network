@@ -29,7 +29,7 @@
 
 {"@context":"https://schema.org","@type":"WebPage","name":"Whitepaper","url":"https://omc.network/whitepaper","description":"The OMC v3.0 whitepaper: architecture, tokenomics, roadmap and compute-market design.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
 
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-04"
 
 }
 
@@ -465,7 +465,7 @@
           <p>主网前，合约的特权角色——owner、verifier、market、treasury 与 requesterPool——将由 Gnosis Safe 多签持有，而非单一私钥；敏感操作（参数变更、国库提现、角色转让与主网紧急暂停）将经过 TimelockController，在执行前有一段公开可见的延迟窗口。这是安全叙事中<strong>当下就已真实</strong>的部分：它消除了多数协议损失的真正来源——不是什么 exotic 密码学，而是一台被入侵的笔记本或一个泄露的密钥。合约本就接受普通地址作为角色持有者，因此这次过渡无需改动 ABI。上线后，实时地址与签名门槛将公布在 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。</p>
 
           <h3>6.2 抗量子准备（前瞻性）</h3>
-          <p>OMC 的抗量子工作从自身可控的层开始：项目签发的链下签名（ai-tools 服务、领取授权）采用 <strong>ML-DSA（Dilithium，FIPS 204）</strong>，验证实现见 <code>ai-tools-service/dilithium-poc</code>。合约可升级，将随 BNB Chain 采纳抗量子签名标准同步跟进；地址卫生指引已发布。代币托管沿用底层的 ECDSA / secp256k1，与 BSC 资产一致；迁移节奏见 <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">docs/post-quantum-roadmap.md</a>。</p>
+          <p>OMC 把必须写死的与必须能演进的分开：代币与归属规则写死在链上——没有 owner 私钥、没有升级路径，约定无法被改写。面对标准演进的层则按可演进设计：项目签发的链下签名采用 <strong>ML-DSA（Dilithium，FIPS 204）</strong>，可运行验证实现见 <code>ai-tools-service/dilithium-poc</code>；签名层按接纳新方案设计，随 BNB Chain 采纳抗量子标准同步跟进。代币托管沿用底层 ECDSA / secp256k1，与 BSC 资产一致；迁移节奏与地址卫生指引见 <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">docs/post-quantum-roadmap.md</a>。</p>
           <h2 id="sec7">7 · 经济模型与 OMC 代币</h2>
 
           <p>本节标注为<strong>拟议</strong>的参数是设计目标：它们将在测试网上验证，并可能在主网前通过治理调整。</p>

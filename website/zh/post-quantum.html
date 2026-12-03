@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <title>抗量子签名迁移 — OMC 泛宇宙算力</title>
-  <meta name="description" content="OMC 的抗量子路线：链下服务流量采用 ML-DSA（Dilithium，FIPS 204）签名，已有可运行的验证实现；合约可升级，跟随 BNB Chain 标准；地址卫生指引已发布。含迁移节奏与问答。">
+  <meta name="description" content="OMC 的抗量子路线：代币规则写死在链上、签名层按可演进设计；ML-DSA（FIPS 204）可运行实现已公开，迁移路径跟随 BNB Chain。含时间表与问答。">
   <link rel="canonical" href="https://omc.network/zh/post-quantum">
   <link rel="alternate" hreflang="en" href="https://omc.network/post-quantum" />
   <link rel="alternate" hreflang="x-default" href="https://omc.network/post-quantum" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Omniverse Compute">
   <meta property="og:type" content="article">
   <meta property="og:title" content="抗量子签名迁移 — OMC 泛宇宙算力">
-  <meta property="og:description" content="OMC 的抗量子路线：链下服务流量采用 ML-DSA（Dilithium，FIPS 204）签名，已有可运行的验证实现；合约可升级，跟随 BNB Chain 标准；地址卫生指引已发布。含迁移节奏与问答。">
+  <meta property="og:description" content="OMC 的抗量子路线：代币规则写死在链上、签名层按可演进设计；ML-DSA（FIPS 204）可运行实现已公开，迁移路径跟随 BNB Chain。含时间表与问答。">
   <meta property="og:url" content="https://omc.network/zh/post-quantum">
   <meta property="og:image" content="https://omc.network/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Omniverse_Depin">
   <meta name="twitter:title" content="抗量子签名迁移 — OMC 泛宇宙算力">
-  <meta name="twitter:description" content="OMC 的抗量子路线：链下服务流量采用 ML-DSA（Dilithium，FIPS 204）签名，已有可运行的验证实现；合约可升级，跟随 BNB Chain 标准；地址卫生指引已发布。含迁移节奏与问答。">
+  <meta name="twitter:description" content="OMC 的抗量子路线：代币规则写死在链上、签名层按可演进设计；ML-DSA（FIPS 204）可运行实现已公开，迁移路径跟随 BNB Chain。含时间表与问答。">
   <meta name="twitter:image" content="https://omc.network/og-image.png">
   <link rel="stylesheet" href="/assets/css/app.css?v=20261027a" />
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a" />
@@ -37,8 +37,8 @@
 
 </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"抗量子签名迁移","url":"https://omc.network/zh/post-quantum","description":"OMC 的抗量子路线：链下服务流量采用 ML-DSA（Dilithium，FIPS 204）签名，已有可运行的验证实现；合约可升级，跟随 BNB Chain 标准；地址卫生指引已发布。含迁移节奏与问答。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-01"
+  {"@context":"https://schema.org","@type":"WebPage","name":"抗量子签名迁移","url":"https://omc.network/zh/post-quantum","description":"OMC 的抗量子路线：代币规则写死在链上、签名层按可演进设计；ML-DSA（FIPS 204）可运行实现已公开，迁移路径跟随 BNB Chain。含时间表与问答。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
+  "dateModified": "2026-12-04"
 }
   </script>
   <script type="application/ld+json">
@@ -146,7 +146,7 @@
     <div class="container">
       <div class="hero-badge"><span class="dot"></span><span>签名敏捷性</span></div>
       <h1>抗量子签名迁移</h1>
-      <p class="sub">链下已用 ML-DSA，合约保留签名敏捷性，迁移路径跟随底层链标准。</p>
+      <p class="sub">托管规则写死、签名层可演进、迁移路径跟随底层链标准。</p>
     </div>
   </header>
 
@@ -154,27 +154,27 @@
     <div class="container">
       <div class="wp-body reveal" style="max-width: 820px; margin: 0 auto;">
 
-<p><strong>OMC 的抗量子工作从项目自己掌控的层开始：OMC 签发的链下服务流量已采用 ML-DSA（Dilithium，FIPS 204）签名，合约保留签名敏捷性，迁移路径跟随 BNB Chain 采纳抗量子签名标准的节奏。</strong>底层托管沿用 ECDSA / secp256k1——与 BSC 上所有资产相同的底层假设——迁移时间线以路线图形式公开。</p>
+<p><strong>OMC 把「必须写死」和「必须能演进」分得很清楚：代币与归属规则写死在链上——没有 owner 私钥、没有升级路径，谁也改不了约定；而面对标准演进的部分——签名验证、服务层认证、迁移路径——按可演进设计。</strong>服务层已完成 ML-DSA（Dilithium，FIPS 204）的可运行验证实现并公开；链上托管沿用 ECDSA / secp256k1，与 BSC 上所有资产相同的底层假设，并跟随 BNB Chain 采纳抗量子签名标准的节奏。</p>
 
 <h2 class="as-h3">服务层已用 ML-DSA</h2>
 <p>ai-tools 服务与领取授权，是整套架构里由 OMC 自己选择签名方案的部分。它们采用 NIST FIPS 204 标准 ML-DSA（源自 Dilithium），密钥生成 / 签名 / 验证的可运行实现公开在 <code>ai-tools-service/dilithium-poc</code>。该仓库实测给出 ML-DSA-65 的密钥与签名尺寸，让迁移成本是可查看的数字，而不是估算。</p>
 <p>从这里起步有一个现实优势：服务层按我们的排期推进，底层签名支持按链的排期推进，两条线并行前进。</p>
 
-<h2 class="as-h3">合约里的签名敏捷性</h2>
-<p>可升级合约，加上能够接纳新方案的验证接口，让后续迁移成为一次有序 rollout。合约特权角色放在 Gnosis Safe 之后，任何变更在执行前 48 小时对外公布，不需要这类角色的合约干脆不设 owner 私钥；安全自审报告已公开可查，独立审计安排在主网后首个季度——同一套访问控制也管着其他所有升级。</p>
+<h2 class="as-h3">签名敏捷性该放在哪一层</h2>
+<p>签名层按可替换组件设计，将来换方案是一次有序 rollout，而不是临时抢跑部署。代币与归属合约则<strong>故意不带升级钥匙</strong>——这是给持有者的确定性。真正需要自由裁量的部分——特权角色、迁移开关——放在 Gnosis Safe 之后，任何变更在执行前 48 小时对外公布。安全自审报告已公开可查，独立审计安排在主网后首个季度。该锁死的锁死、该演进的能演进——这个分工本身就是设计。</p>
 <p><a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>把标准跟进、地址卫生指引与各迁移阶段收在一处。</p>
 
 <h2 class="as-h3">地址卫生与「先收割、后解密」</h2>
 <p>地址一旦使用，公钥就会暴露。面向用户的指引覆盖地址复用、密钥轮换与长期授权的处理方式，让迁移只是换一套方案，而不是临时清理多年累积的暴露面。</p>
 
 <h2 class="as-h3">参数</h2>
-<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem"><tbody><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>链下签名</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ML-DSA（Dilithium，FIPS 204）</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>参考实现</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>底层托管</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain · ECDSA / secp256k1</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>合约模型</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">可升级 · 主网前移交多签 + 48 小时时间锁</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>标准跟进</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain 抗量子迁移工作、NIST FIPS 203/204/205</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>用户指引</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">地址卫生、密钥轮换、长期授权</td></tr></tbody></table>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem"><tbody><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>链下签名</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ML-DSA（Dilithium，FIPS 204）</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>参考实现</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">ai-tools-service/dilithium-poc · ML-DSA-65 / ML-DSA-87</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>底层托管</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain · ECDSA / secp256k1</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>合约模型</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">代币+归属写死 · 验证层可演进 · Gnosis Safe 多签</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>标准跟进</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">BNB Chain 抗量子迁移工作、NIST FIPS 203/204/205</td></tr><tr><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)"><strong>用户指引</strong></td><td style="padding:8px 12px;border-bottom:1px solid rgba(128,128,128,.28)">地址卫生、密钥轮换、长期授权</td></tr></tbody></table>
 
 <h2 class="as-h3">常见问题</h2>
 <h3>现在哪些部分使用抗量子签名？</h3>
 <p>由 OMC 签发的链下流量：ai-tools 服务与领取授权。验证实现及实测的密钥、签名尺寸都在公开仓库里。</p>
 <h3>代币托管怎么迁移？</h3>
-<p>跟随底层链。合约可升级，验证接口接纳新方案，rollout 阶段与链上标准进展一起写在路线图里。</p>
+<p>跟随底层链。代币与归属规则保持写死——这是承诺；验证层与服务层按接纳新方案设计，rollout 阶段与链上标准进展一起写在路线图里。</p>
 <h3>用户现在能做什么？</h3>
 <p>按地址卫生指引来：避免复用、可轮换的密钥及时轮换、长期授权尽量缩短。无论链最终采纳哪套方案，这些习惯都划算。</p>
 
