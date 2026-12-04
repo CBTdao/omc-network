@@ -647,13 +647,18 @@ a role handover rather than a renounce.
 ```bash
 set -a; . contracts/.env.mainnet.local; set +a
 
+# 0. one-time: store the deployer key in ~/.omc-deployer-key (mode 600)
+#    hidden input, no shell history, no repo file. re-run to rotate.
+bash contracts/tools/set-deployer-key.sh
+
 # 1. rehearse — prints the plan, the predicted address and Safe funding calldata
-NODE_PATH=/tmp/omc-evm/node_modules \
+OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-deployer-key) \
+  NODE_PATH=/tmp/omc-evm/node_modules \
   node contracts/tools/deploy-staking-mainnet.cjs --dry-run \
   --emission-per-year 10000000 --funding 5000000
 
 # 2. deploy + handover — reuses the stage-1 deployer key (nonce 2)
-OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-mainnet-deployer-key) \
+OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-deployer-key) \
   node contracts/tools/deploy-staking-mainnet.cjs --deploy \
   --emission-per-year 10000000
 
@@ -664,6 +669,13 @@ node scripts/publish.mjs
 # 4. verify the source on BscScan
 OMC_STAKING_ADDRESS=0x<deployed> node contracts/tools/verify-bscscan.cjs --only OMCStaking
 ```
+
+`set-deployer-key.sh` writes `~/.omc-deployer-key` with `umask 077` + `chmod 600`,
+derives the address from the key and prints only the address, so the operator can
+confirm it is `0x95Fd16…006b9` before anything is signed. The key itself is never
+echoed, never passed as an argv, and never stored in the repository. Keeping it
+in one 0600 file also means later stages can reuse it with
+`$(cat ~/.omc-deployer-key)` instead of asking for it again.
 
 **Which key signs this.** The same disposable EOA that deployed `OMCToken`
 (nonce 0) and `OMCVesting` (nonce 1), so `OMCStaking` lands at nonce 2 —

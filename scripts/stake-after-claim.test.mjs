@@ -231,3 +231,39 @@ test("the mainnet staking driver is ordered so the deployer ends with no power",
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /must not be the token/);
 });
+
+test("the deployer key is stored once, locally, and reused by later stages", () => {
+  const script = ROOT + "contracts/tools/set-deployer-key.sh";
+  assert.ok(existsSync(script), "set-deployer-key.sh is missing");
+  const sh = readFileSync(script, "utf8");
+
+  /* Hidden input: the key must never be echoed or land in shell history. */
+  assert.match(sh, /read -rs/, "key input must be silent");
+  assert.doesNotMatch(sh, /echo\s+"?\$KEY/, "the script must never echo the key");
+  assert.match(sh, /umask 077/, "tight file mode expected");
+  assert.match(sh, /chmod 600/, "explicit 600 expected");
+
+  /* No hard-coded key material, ever. */
+  assert.doesNotMatch(sh, /0x[0-9a-fA-F]{64}/, "a private key is hard-coded in the script");
+
+  /* One canonical path, so a copy-paste from the docs cannot miss the file. */
+  const doc = readFileSync(ROOT + "docs/mainnet-deployment.md", "utf8");
+  assert.match(doc, /~\/\.omc-deployer-key/, "the documented key path is missing");
+  assert.doesNotMatch(
+    doc,
+    /\.omc-mainnet-deployer-key/,
+    "a second key path exists — commands copied from the docs would read the wrong file"
+  );
+
+  /* Reuse beats rotation: the stage-1 key is the default, not an afterthought. */
+  const driver = readFileSync(ROOT + "contracts/tools/deploy-staking-mainnet.cjs", "utf8");
+  const fallback = driver.match(
+    /process\.env\.OMC_STAKING_DEPLOYER_KEY\s*\|\|\s*process\.env\.OMC_MAINNET_DEPLOYER_KEY/
+  );
+  assert.ok(fallback, "the driver must fall back to the stage-1 deployer key");
+  assert.doesNotMatch(
+    driver,
+    /fail\("OMC_STAKING_DEPLOYER_KEY is required/,
+    "a dedicated key must not be mandatory"
+  );
+});
