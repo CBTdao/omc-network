@@ -563,6 +563,8 @@ window.I18N.en = {
   "nw25.d": "New on forum.omc.network: server CPU shipments grew 20% year over year in Q3 2026, the fastest pace in five years, and Mercury Research puts AMD at a record 35.5% unit share. Intel's filing shows its defense was volume and higher ASPs while substrate and memory stayed supply-constrained. Read →",
   "nw26.t": "Intuit agreed to sell Mailchimp at a 69% write-down",
   "nw26.d": "New on forum.omc.network: the announced enterprise value is about $3.68B against roughly $12B paid in 2021, while Mailchimp revenue has stayed flat since 2024. The deal is a public data point on how standalone subscription software was repriced as AI absorbed growth budgets. Read →",
+  "nw27.t": "OMCStaking deployed on BSC mainnet",
+  "nw27.d": "The staking contract is live and the post-claim card now points to it, with ownership handed over to the protocol Safe. No contract addresses are published in this feed.",
 
   "f.about": "About & Contact",
   "f.press": "Press Kit",

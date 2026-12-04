@@ -239,5 +239,13 @@ window.OMC_NEWS = [
     d: "nw26.d",
     href: "https://forum.omc.network/posts/mailchimp-sale-bending-spoons-2026?utm_source=site&utm_medium=news",
     external: true
+  },
+  {
+    id: "n27",
+    date: "2026-12-04",
+    kind: "dev",
+    t: "nw27.t",
+    d: "nw27.d",
+    href: "/airdrop"
   }
 ];

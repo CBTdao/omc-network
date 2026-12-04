@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>OMCStaking deployed on BSC mainnet</title>
+      <link>https://omc.network/airdrop</link>
+      <guid isPermaLink="false">omc-news-en-n27</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>The staking contract is live and the post-claim card now points to it, with ownership handed over to the protocol Safe. No contract addresses are published in this feed.</description>
+    </item>
     <item>
       <title>Intuit agreed to sell Mailchimp at a 69% write-down</title>
       <link>https://forum.omc.network/posts/mailchimp-sale-bending-spoons-2026?utm_source=site&amp;utm_medium=news</link>

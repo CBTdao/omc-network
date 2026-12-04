@@ -6,8 +6,16 @@
     <description>泛宇宙算力（OMC）官方动态：测试网里程碑、空投活动、工程进展与治理公告。</description>
     <language>zh-cn</language>
     <atom:link href="https://omc.network/zh/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>OMCStaking 已部署至 BSC 主网</title>
+      <link>https://omc.network/zh/airdrop</link>
+      <guid isPermaLink="false">omc-news-zh-n27</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>工程</category>
+      <description>质押合约已上线，领取后的卡片现已接入该合约，所有权已移交协议 Safe。本新闻流不公布任何合约地址。</description>
+    </item>
     <item>
       <title>Intuit 同意以减记 69% 的价格出售 Mailchimp</title>
       <link>https://forum.omc.network/posts/mailchimp-sale-bending-spoons-2026?utm_source=site&amp;utm_medium=news</link>
