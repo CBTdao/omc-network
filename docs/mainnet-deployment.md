@@ -780,7 +780,11 @@ Remaining operational steps (not blockchain deployments, no urgency):
 
 1. Fund the reward pool from SAFE_PROTOCOL in one batch:
    `token.approve(staking, amount)` then `staking.fundRewards(amount)`.
-2. Verify the source on BscScan:
+   No urgency while `totalStake == 0` (checked 2026-12-04: pool 0, stake 0,
+   accrued-not-paid 0). Fund before the first staking rewards are paid out.
+2. ~~Verify the source on BscScan~~ **Done 2026-12-04** — `OMCStaking` shows
+   **Exact Match** (creation tx `0x7537daaf…de304de0`, block 137302040,
+   constructor args 96 bytes). Command used:
    `OMC_STAKING_ADDRESS=0x4349…4287 node contracts/tools/verify-bscscan.cjs --only OMCStaking`.
 3. When the compute market goes live, the Safe switches the verifier to the
    service key with a single `setVerifier` call — no redeploy.
