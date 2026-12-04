@@ -118,6 +118,29 @@ NODE_PATH="C:/Users/Administrator/.workbuddy/binaries/node/workspace/node_module
 The node and the scheduler are **different wallets**, and that is deliberate:
 the key that decides outcomes must not be the key that does the work.
 
+## Post-quantum receipt chain (off-chain)
+
+The node signs an ML-DSA (FIPS 204) billing receipt for every delivered result;
+the scheduler verifies the chain before confirming delivery. None of this is
+submitted to BSC — the chain still sees only `resultHash`. The receipts are the
+auditable metering layer beside it.
+
+Generate a key pair (the secret is written to a 0600 file, never printed):
+
+```bash
+node ai-tools-service/pq-service/keygen-cli.mjs ML-DSA-65 ~/.omc-pq-key.env
+```
+
+Source that file before starting either process. `OMC_PQ_PUBLIC_KEY` must be
+the same on both sides, so the scheduler pins the signer instead of trusting a
+key embedded in the payload.
+
+- `OMC_PQ_RECEIPTS=0` disables receipts entirely (legacy path).
+- No `OMC_PQ_SECRET_KEY` on the node: receipt is skipped, delivery continues.
+- Receipt present but invalid: scheduler calls `fail(BAD_OUTPUT)`.
+
+Crypto guards: `node --test scripts/pq-service.test.mjs`.
+
 ## The heartbeat trap
 
 `isEligible()` folds in `!overdue`, and overdue is driven by

@@ -387,6 +387,22 @@ window.I18N.en = {
   "js.claim_sending": "Confirm the claim in your wallet…",
   "js.toast_claim_sent": "Claim sent — {n} OMC for {fee} BNB. Waiting for confirmation…",
   "js.toast_claim_done": "{n} OMC is in your wallet.",
+
+  /* post-claim staking prompt — mainnet deployment decides which path runs */
+  "js.stake_after_claim_title": "Your OMC is ready for staking",
+  "js.stake_after_claim_body": "Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.",
+  "js.stake_claimed_label": "Claimed this time",
+  "js.stake_now": "Stake now",
+  "js.stake_later": "Later",
+  "js.stake_tx_link": "View transaction ↗",
+  "js.stake_not_open": "Mainnet staking is coming — view the staking guide",
+  "js.stake_approving": "Approve OMC in your wallet…",
+  "js.stake_confirming": "Confirm the stake in your wallet…",
+  "js.stake_done": "Staked {n} OMC at Tier {t}.",
+  "js.stake_done_toast": "{n} OMC is now staked.",
+  "js.stake_failed": "Staking did not complete — check your wallet or the explorer and try again.",
+  "js.stake_busy": "A staking transaction is already in progress.",
+
   "js.toast_claim_pending": "The claim is still confirming. It will land — check the explorer if you want the receipt.",
   "js.err_claim_reverted": "The claim transaction failed. Nothing was transferred and the fee was not taken — retry, or check the explorer for the reason.",
   "js.err_not_deployed": "The claim contract is not deployed yet. Claiming opens with it on 1 January 2027.",

@@ -29,7 +29,7 @@
 
 {"@context":"https://schema.org","@type":"WebPage","name":"Airdrop","url":"https://omc.network/airdrop","description":"The OMC airdrop: eligibility, claiming steps and anti-scam guidance.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
 
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-04"
 
 }
 
@@ -702,6 +702,19 @@
         <div class="claim-note" id="claimHint" data-i18n="js.hint_step1">第一步——连接钱包以继续。</div>
 
         <div class="claim-note" data-i18n="claim.end_note">🎯 参与现已开放——连上钱包即可提前登记，社交任务为选做。🔓 领取随主网与质押于 2027 年 1 月 1 日 00:00 UTC 开启，一直开放到奖池领完为止，不设截止日期。</div>
+
+        <!-- Shown only after a claim is confirmed on chain. Hidden by default:
+             no claim, no prompt. -->
+        <div class="post-claim-stake" id="postClaimStake" hidden>
+          <div class="pcs-head"><span class="pcs-ic">⚡</span><b data-i18n="js.stake_after_claim_title">领取完成，下一步参与质押</b></div>
+          <p class="pcs-desc" data-i18n="js.stake_after_claim_body">质押将在主网开放。你领取的 OMC 可用于节点质押，查看质押说明了解详情。</p>
+          <p class="pcs-amount"><span data-i18n="js.stake_claimed_label">本次领取</span>: <b id="stakeClaimAmount">0</b> OMC</p>
+          <div class="pcs-actions">
+            <button class="btn btn-primary" id="stakeNowBtn" data-i18n="js.stake_now">一键质押</button>
+            <button class="btn btn-ghost" id="stakeLaterBtn" data-i18n="js.stake_later">稍后再说</button>
+          </div>
+          <a class="pcs-tx" id="stakeTxLink" href="#" target="_blank" rel="noopener" data-i18n="js.stake_tx_link" hidden>查看交易 ↗</a>
+        </div>
 
       </div>
 

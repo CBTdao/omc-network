@@ -262,6 +262,38 @@ async function sweep(ctx) {
       at: new Date().toISOString(),
     });
     log("  result parked at " + outPath + " — scheduler will confirmDelivery(#" + id + ")");
+
+    /* Post-quantum billing receipt. This is an off-chain metering record, not
+       an on-chain transaction: the chain keeps resultHash, the receipt chain
+       keeps who metered what under an ML-DSA signature. Setting
+       OMC_PQ_RECEIPTS=0 restores the legacy path. A missing key is reported
+       and skipped — it must never stop a paid delivery. */
+    if (process.env.OMC_PQ_RECEIPTS !== "0") {
+      try {
+        const pq = await import("../pq-service/index.mjs");
+        const key = process.env.OMC_PQ_SECRET_KEY;
+        if (!key) {
+          log("  OMC_PQ_SECRET_KEY not set — PQ receipt skipped (set it to enable)");
+        } else {
+          const secretKey = new Uint8Array(Buffer.from(key, "base64url"));
+          const file = path.join(store.jobDir(id), "receipts.jsonl");
+          const prior = pq.readReceipts(file, fs);
+          const receipt = pq.makeReceipt({
+            jobId: id,
+            seq: prior.length + 1,
+            prevHash: prior.length ? prior[prior.length - 1].hash : pq.GENESIS_HASH,
+            resultHash: inf.resultHash,
+            meter: { units: inf.bytes, unit: "bytes", inferMs: inf.ms },
+            keyId: process.env.OMC_PQ_KEY_ID || "node-default",
+          });
+          const signed = await pq.signReceipt(receipt, secretKey);
+          pq.appendReceipt(file, signed, fs);
+          log("  PQ receipt #" + receipt.seq + " signed (ML-DSA, " + receipt.keyId + ")");
+        }
+      } catch (e) {
+        log("  PQ receipt failed: " + (e.shortMessage || e.message) + " — delivery continues");
+      }
+    }
     served++;
   }
 

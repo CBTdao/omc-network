@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Airdrop","url":"https://omc.network/airdrop","description":"The OMC airdrop: eligibility, claiming steps and anti-scam guidance.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-01"
+  "dateModified": "2026-12-04"
 }
 </script>
   <script type="application/ld+json">
@@ -351,6 +351,19 @@
         </div>
         <div class="claim-note" id="claimHint" data-i18n="js.hint_step1">Step 1 — connect your wallet to continue.</div>
         <div class="claim-note" data-i18n="claim.end_note">🎯 Participation is open now — connect a wallet and register entries ahead of launch; the social tasks are optional. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.</div>
+
+        <!-- Shown only after a claim is confirmed on chain. Hidden by default:
+             no claim, no prompt. -->
+        <div class="post-claim-stake" id="postClaimStake" hidden>
+          <div class="pcs-head"><span class="pcs-ic">⚡</span><b data-i18n="js.stake_after_claim_title">Your OMC is ready for staking</b></div>
+          <p class="pcs-desc" data-i18n="js.stake_after_claim_body">Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.</p>
+          <p class="pcs-amount"><span data-i18n="js.stake_claimed_label">Claimed this time</span>: <b id="stakeClaimAmount">0</b> OMC</p>
+          <div class="pcs-actions">
+            <button class="btn btn-primary" id="stakeNowBtn" data-i18n="js.stake_now">Stake now</button>
+            <button class="btn btn-ghost" id="stakeLaterBtn" data-i18n="js.stake_later">Later</button>
+          </div>
+          <a class="pcs-tx" id="stakeTxLink" href="#" target="_blank" rel="noopener" data-i18n="js.stake_tx_link" hidden>View transaction ↗</a>
+        </div>
       </div>
 
       <!-- Verify hub — the four places a claimer can check for themselves,
@@ -604,6 +617,7 @@
   <script src="assets/js/referral.js?v=20261027a"></script>
   <script src="assets/js/airdrop-api.js?v=20261027a"></script>
   <script src="assets/js/airdrop-claim.js?v=20261201a"></script>
+  <script src="assets/js/stake-core.js?v=20261201a"></script>
   <script src="assets/js/main.js?v=20261201a"></script>
   <script src="assets/js/airdrop-stats.js?v=20261027a"></script>
 </body>

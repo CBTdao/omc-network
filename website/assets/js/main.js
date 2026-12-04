@@ -558,6 +558,8 @@ if (claimAllBtn) {
       OMCClaim.waitForReceipt(r.hash).then((rc) => {
         if (rc.ok) {
           showToast(i18n("js.toast_claim_done", { n: r.amountOmc }));
+          /* The prompt is earned by a confirmed claim, not by a broadcast hash. */
+          showPostClaimStake(r.amountOmc);
         } else if (rc.code === "TIMEOUT") {
           /* Sent, not yet mined. The hash is the receipt the user needs. */
           showToast(i18n("js.toast_claim_pending"));
@@ -585,6 +587,158 @@ const CLAIM_ERR_KEY = {
   SEND_FAILED: "js.err_net",
   NETWORK: "js.err_net"
 };
+
+/* ---------- Post-claim staking prompt ----------
+   Only a confirmed claim earns this prompt (see the rc.ok branch above).
+   The one-click path is honest about what is actually deployed: it sends
+   approve + stake only when a mainnet staking contract is configured. Until
+   then the primary control is a real link to the staking guide — no fake
+   button, no simulated success, and above all no transaction. */
+let stakeClaimAmountText = "";
+let stakeBusy = false;
+let stakeDone = false;
+
+function omcAmountToWei(v) {
+  /* The claim returns a whole number of OMC. Convert as text so no IEEE-754
+     rounding ever enters an 18-decimal token amount. */
+  const s = String(v == null ? "" : v).trim().replace(/,/g, "");
+  if (!/^\d+(?:\.0+)?$/.test(s)) return null;
+  try { return BigInt(s.split(".")[0]) * 1000000000000000000n; } catch (e) { return null; }
+}
+
+function mainnetStakeReady(S) {
+  if (!S || !S.CFG || typeof S.isAddr !== "function") return false;
+  if (S.CFG.chainId === 56 && S.CFG.chainHex === "0x38") {
+    return S.isAddr(S.CFG.staking) && S.isAddr(S.CFG.token);
+  }
+  return false;
+}
+
+function stakeGuideHref() {
+  const lang = (document.documentElement.lang || "").toLowerCase();
+  if (lang.indexOf("zh") === 0 || /^\/zh(\/|$)/.test(location.pathname)) return "/zh/stake";
+  return "/stake";
+}
+
+function turnStakeIntoGuide() {
+  const btn = document.getElementById("stakeNowBtn");
+  if (!btn || btn.tagName === "A") return;
+  const a = document.createElement("a");
+  a.id = "stakeNowBtn";
+  a.className = btn.className;
+  a.href = stakeGuideHref();
+  a.textContent = i18n("js.stake_not_open");
+  btn.replaceWith(a);
+}
+
+function renderStakeCard() {
+  const card = document.getElementById("postClaimStake");
+  if (!card || card.hidden) return;
+  const amount = document.getElementById("stakeClaimAmount");
+  if (amount && stakeClaimAmountText) amount.textContent = stakeClaimAmountText;
+  const now = document.getElementById("stakeNowBtn");
+  if (now && now.tagName === "A" && !stakeDone) {
+    now.href = stakeGuideHref();
+    now.textContent = i18n("js.stake_not_open");
+  }
+}
+
+function showPostClaimStake(amountOmc) {
+  const card = document.getElementById("postClaimStake");
+  if (!card) return;
+  stakeClaimAmountText = String(amountOmc == null ? 0 : amountOmc);
+  stakeDone = false;
+  card.hidden = false;
+  const later = document.getElementById("stakeLaterBtn");
+  if (later) later.hidden = false;
+  const tx = document.getElementById("stakeTxLink");
+  if (tx) tx.hidden = true;
+  /* Without a configured mainnet contract the control becomes a link, not a
+     dead button that looks like it can stake. */
+  if (!mainnetStakeReady(window.OMCStake)) turnStakeIntoGuide();
+  renderStakeCard();
+}
+
+function hidePostClaimStake() {
+  const card = document.getElementById("postClaimStake");
+  if (card) card.hidden = true;
+}
+
+function stakeReceiptOk(r) {
+  return !!(r && (r.ok === true || r.status === "0x1"));
+}
+
+function onStakeNow() {
+  if (stakeBusy) { showToast(i18n("js.stake_busy")); return; }
+  const S = window.OMCStake;
+  if (!mainnetStakeReady(S)) {
+    /* No mainnet staking contract is configured. Send nothing at all. */
+    turnStakeIntoGuide();
+    return;
+  }
+
+  const amountWei = omcAmountToWei(stakeClaimAmountText);
+  if (amountWei === null || amountWei <= 0n) {
+    showToast(i18n("js.stake_failed"));
+    return;
+  }
+
+  const btn = document.getElementById("stakeNowBtn");
+  stakeBusy = true;
+  if (btn && btn.tagName === "BUTTON") btn.disabled = true;
+  showToast(i18n("js.stake_approving"));
+
+  S.send(S.CFG.token, S.enc.approve(S.CFG.staking, amountWei), 60000)
+    .then((hash) => S.rcpt(hash).then((r) => {
+      if (!stakeReceiptOk(r)) throw new Error("APPROVE_REVERTED");
+      showToast(i18n("js.stake_confirming"));
+      return S.send(S.CFG.staking, S.enc.stake(amountWei, 1n), 250000);
+    }))
+    .then((hash) => S.rcpt(hash).then((r) => {
+      if (!stakeReceiptOk(r)) throw new Error("STAKE_REVERTED");
+      return hash;
+    }))
+    .then((hash) => {
+      stakeBusy = false;
+      stakeDone = true;
+      const desc = document.querySelector("#postClaimStake .pcs-desc");
+      if (desc) desc.textContent = i18n("js.stake_done", { n: stakeClaimAmountText, t: 1 });
+      const tx = document.getElementById("stakeTxLink");
+      if (tx) {
+        tx.href = (S.CFG.explorer || "https://bscscan.com") + "/tx/" + hash;
+        tx.hidden = false;
+      }
+      if (btn) btn.hidden = true;
+      const later = document.getElementById("stakeLaterBtn");
+      if (later) later.hidden = true;
+      showToast(i18n("js.stake_done_toast", { n: stakeClaimAmountText }));
+    })
+    .catch((err) => {
+      stakeBusy = false;
+      if (btn && btn.tagName === "BUTTON") btn.disabled = false;
+      showToast(i18n("js.stake_failed"));
+      console.warn("stake failed", err);
+    });
+}
+
+(function bindStakeCard() {
+  const card = document.getElementById("postClaimStake");
+  if (!card) return;
+  card.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || typeof t.closest !== "function") return;
+    if (t.closest("#stakeNowBtn")) {
+      const el = document.getElementById("stakeNowBtn");
+      /* Already a guide link: let the browser follow it. */
+      if (el && el.tagName === "A") return;
+      e.preventDefault();
+      onStakeNow();
+    } else if (t.closest("#stakeLaterBtn")) {
+      hidePostClaimStake();
+    }
+  });
+})();
+document.addEventListener("i18n:changed", renderStakeCard);
 
 /* ---------- Live countdown — counts down to the claim window opening ---------- */
 /* Once the window is open the countdown retires: there is no closing instant

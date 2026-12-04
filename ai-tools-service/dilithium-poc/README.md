@@ -38,7 +38,14 @@ npm run               # prints a signed, transport-ready authorization payload
 - `verifyAuthorization(payload, trustedPublicKey?)` — verify; if `trustedPublicKey`
   is given it is pinned (production mode), otherwise the embedded key is trusted (demo).
 
-## How it would plug into OMC
+## How it plugs into OMC
+
+**Wired in on 2026-12-04.** `../pq-service` uses these primitives for
+dual-signed job tickets, an append-only ML-DSA receipt chain and batch
+verification tasks. `p1-service/node-worker.js` signs a receipt for each
+delivered result; `p1-service/scheduler.js` verifies the chain before
+confirming delivery. Generate the off-chain key with
+`../pq-service/keygen-cli.mjs` and keep it in a 0600 file outside the repo.
 
 1. The service that controls the message (e.g. the claim pre-authorizer or the
    ai-tools scheduler) holds a Dilithium **secret key in an HSM / cold environment** —

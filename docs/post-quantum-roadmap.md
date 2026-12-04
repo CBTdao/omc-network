@@ -149,15 +149,22 @@ sequence are specified in [`docs/mainnet-access-control.md`](mainnet-access-cont
   BNB Chain's BEP-713 / BEP-736 precompile work (proposed 2026-12-03).
   OMC's token security is bound to this.
 
-### 4.2 Off-chain signing (OMC-controlled — pilot now)
+### 4.2 Off-chain signing (OMC-controlled — shipped 2026-12-04)
 
-- **Shipped:** a working ML-DSA-65/87 keygen/sign/verify implementation with
-  tests, under `ai-tools-service/dilithium-poc`, using `@noble/post-quantum`.
-- **In progress:** wiring that implementation into `ai-tools-service` job
-  tickets and claim authorizations. The service layer ships on OMC's schedule,
-  independent of the base layer.
-- This is the one place OMC can be quantum-resistant *today*, because it does not
-  depend on the EVM.
+- **Shipped:** ML-DSA-44/65/87 keygen/sign/verify under
+  `ai-tools-service/dilithium-poc`, using `@noble/post-quantum`. ML-DSA-44 is
+  the algorithm BNB Chain selected for BSC; it is used for batch verification.
+- **Shipped:** `ai-tools-service/pq-service` wires those primitives into
+  production-shaped flows: dual-signed job tickets, hash-chained ML-DSA
+  delivery receipts, batch verification tasks and hash-based proof-of-execution
+  tasks. The node signs a receipt when it parks a result; the scheduler verifies
+  the chain before confirming delivery. Both are gated by `OMC_PQ_RECEIPTS=0`.
+- Guard: `node --test scripts/pq-service.test.mjs`. Demo:
+  `node ai-tools-service/pq-service/demo.mjs` (no chain transaction, no key
+  printed).
+- These cover messages OMC issues itself. They do not change token custody,
+  which remains the EVM's ECDSA/secp256k1. The service layer ships on OMC's
+  schedule, independent of the base layer.
 
 ### 4.3 Contract upgrade headroom
 
@@ -197,8 +204,8 @@ sequence are specified in [`docs/mainnet-access-control.md`](mainnet-access-cont
 
 | Status | Theft resistance | Post-quantum |
 |---|---|---|
-| Shipped (2026-12) | Token + vesting on BSC with no owner key; both source-verified; two Gnosis Safes hold the privileged roles; self-review published | ML-DSA-65/87 implementation and tests published; FIPS 203/204/205 tracked; BNB Chain BEP-713/736 followed |
-| In progress | Cold-key rotation SOP; address-hygiene guidance in the UI | Wiring ML-DSA into service-layer job tickets and claim authorizations |
+| Shipped (2026-12) | Token + vesting on BSC with no owner key; both source-verified; two Gnosis Safes hold the privileged roles; self-review published | ML-DSA-44/65/87 implementation published; off-chain ticket signing, receipt chain, batch verification tasks and proof-of-execution harness shipped 2026-12-04; FIPS 203/204/205 tracked; BNB Chain BEP-713/736 followed |
+| In progress | Cold-key rotation SOP; address-hygiene guidance in the UI | QRNG beacon for verifiable scheduling; BEP-736 precompile testnet tracking |
 | Roadmap | Independent audit in 2027 Q1, report published on completion; continuous CI + bounty | Follow base-layer signature agility (EIP-8141 class, BNB PQC precompiles); multi-chain hedge where a PQ roadmap is active; address-key migration as standards settle |
 
 ---

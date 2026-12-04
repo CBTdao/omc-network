@@ -27,12 +27,15 @@
  * chain as calldata: { scheme, alg, publicKey, message, signature }.
  */
 
-import { ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
+import { ml_dsa44, ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 
-// ML-DSA-65 (Dilithium) is the conservative default; 87 is the higher-security
-// parameter set. Both are FIPS 204. Pick one and pin it — the verifier must know
-// which scheme produced a signature.
+// All three parameter sets are FIPS 204. ML-DSA-44 matches the algorithm BNB
+// Chain selected for BSC (see their 2026-05 migration report and BEP-736) and
+// is the right default for batch verification; 65 stays the conservative
+// default for low-frequency control messages so existing callers do not drift.
+// The verifier must always know which scheme produced a signature.
 export const SCHEMES = {
+  "ML-DSA-44": ml_dsa44,
   "ML-DSA-65": ml_dsa65,
   "ML-DSA-87": ml_dsa87,
 };

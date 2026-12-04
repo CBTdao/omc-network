@@ -384,6 +384,22 @@ window.I18N.zh = {
   "js.claim_sending": "请在钱包中确认领取…",
   "js.toast_claim_sent": "领取已发出——{n} OMC，手续费 {fee} BNB，等待确认…",
   "js.toast_claim_done": "{n} OMC 已到账。",
+
+  /* 领取后质押引导——是否走真实交易由主网合约是否配置决定 */
+  "js.stake_after_claim_title": "领取完成，下一步参与质押",
+  "js.stake_after_claim_body": "质押将在主网开放。你领取的 OMC 可用于节点质押，查看质押说明了解详情。",
+  "js.stake_claimed_label": "本次领取",
+  "js.stake_now": "一键质押",
+  "js.stake_later": "稍后再说",
+  "js.stake_tx_link": "查看交易 ↗",
+  "js.stake_not_open": "主网质押即将开放，先查看质押说明",
+  "js.stake_approving": "请在钱包中授权 OMC…",
+  "js.stake_confirming": "请在钱包中确认质押…",
+  "js.stake_done": "已将 {n} OMC 质押至 T{t} 档。",
+  "js.stake_done_toast": "{n} OMC 已成功质押。",
+  "js.stake_failed": "质押未完成，请检查钱包或交易记录后重试。",
+  "js.stake_busy": "已有一笔质押交易正在进行。",
+
   "js.toast_claim_pending": "交易仍在确认中，最终会到账；想拿凭证可以去浏览器查看。",
   "js.err_claim_reverted": "领取交易失败，没有转账、也没有扣手续费——请重试，或到区块浏览器查看原因。",
   "js.err_not_deployed": "领取合约尚未部署，2027 年 1 月 1 日与它一起开放领取。",

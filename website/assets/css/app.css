@@ -990,6 +990,45 @@ td b { color: var(--text); }
 .claim-note .mini-copy:hover { border-color: var(--accent); }
 .claim-note b { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
+/* Post-claim staking prompt — only appears once the claim is confirmed. */
+.post-claim-stake {
+  margin-top: 22px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid rgba(94, 162, 255, 0.35);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(94, 162, 255, 0.1), var(--panel));
+}
+.post-claim-stake[hidden] { display: none; }
+.post-claim-stake .pcs-head { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+.post-claim-stake .pcs-ic { font-size: 20px; line-height: 1; }
+.post-claim-stake .pcs-desc { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.post-claim-stake .pcs-amount {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.post-claim-stake .pcs-amount b {
+  color: var(--accent-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.post-claim-stake .pcs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.post-claim-stake .pcs-actions .btn { font-size: 13.5px; padding: 9px 18px; }
+.post-claim-stake .pcs-tx {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent-2);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.post-claim-stake .pcs-tx:hover { text-decoration: underline; }
+.post-claim-stake .pcs-tx[hidden] { display: none; }
+
 /* Anti-scam banner */
 .warn-banner {
   display: flex;

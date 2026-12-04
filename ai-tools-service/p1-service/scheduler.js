@@ -73,6 +73,31 @@ async function actAssign(ctx, job, provider) {
 }
 
 /**
+ * Optional post-quantum receipt check.
+ *
+ * A receipt chain is off-chain metering: it does not replace resultHash, but
+ * if one exists it must be valid before we confirm a delivery. An absent
+ * chain keeps the legacy hash-only path working; OMC_PQ_RECEIPTS=0 disables
+ * the check entirely for operators on the old path.
+ */
+async function checkPqReceipt(job) {
+  if (process.env.OMC_PQ_RECEIPTS === "0") return { ok: true, skipped: true };
+  const pq = await import("../pq-service/index.mjs");
+  const file = path.join(store.jobDir(job.id), "receipts.jsonl");
+  const entries = pq.readReceipts(file, fs);
+  if (!entries.length) return { ok: true, skipped: true, reason: "no receipt" };
+  const pinnedEnv = process.env.OMC_PQ_PUBLIC_KEY;
+  const trustedPublicKey = pinnedEnv
+    ? new Uint8Array(Buffer.from(pinnedEnv, "base64url"))
+    : null;
+  if (!trustedPublicKey) {
+    log("WARNING: OMC_PQ_PUBLIC_KEY not set — receipt signer is not pinned");
+  }
+  const r = await pq.verifyReceiptChain(entries, { trustedPublicKey });
+  return Object.assign({}, r, { pinned: !!trustedPublicKey });
+}
+
+/**
  * Check that the provider's artefact exists and matches what it claims.
  *
  *   1. the meta the node wrote must name a digest
@@ -116,6 +141,26 @@ async function checkArtefact(ctx, job) {
     await tx.wait();
     return { status: "failed" };
   }
+
+  /* The result hash proved the bytes; this proves the metering record behind
+     them. A broken receipt chain is treated as a bad delivery, not ignored. */
+  let pqCheck;
+  try { pqCheck = await checkPqReceipt(job); }
+  catch (e) {
+    log("job #" + job.id + " PQ receipt check errored: " + (e.shortMessage || e.message));
+    const tx = await mkt.connect(signer).fail(job.id, C.FAIL_REASON.BAD_OUTPUT);
+    await tx.wait();
+    return { status: "failed" };
+  }
+  if (!pqCheck.ok) {
+    log("job #" + job.id + " PQ receipt chain failed (" + pqCheck.code +
+        (pqCheck.at !== undefined ? " at " + pqCheck.at : "") + ") — fail(BAD_OUTPUT)");
+    const tx = await mkt.connect(signer).fail(job.id, C.FAIL_REASON.BAD_OUTPUT);
+    await tx.wait();
+    return { status: "failed" };
+  }
+  if (!pqCheck.skipped) log("job #" + job.id + " PQ receipts verified (" + pqCheck.checked + ")");
+
   return { status: "ok", meta, ver };
 }
 
