@@ -607,7 +607,7 @@ the testnet staking page. As of 2026-12-04:
 | Fact | Evidence |
 |---|---|
 | `OMCToken` + `OMCVesting` on chain 56 | deployer `0x95Fd…006b9` nonce 0 and 1 |
-| **no staking contract on chain 56** | the same deployer's nonce is `2` — two CREATEs, both accounted for |
+| **no staking contract on chain 56** | as of 2026-12-04 the same deployer's nonce is `2` — two CREATEs, both accounted for. Once §8.5 runs, the nonce becomes `3` and this line is history, not a live check |
 | testnet staking still live on chain 97 | `contracts/deployments/bsc-testnet.json` |
 
 `website/assets/js/stake-core.js` now holds two profiles. `OMCStake` is the
@@ -652,8 +652,8 @@ NODE_PATH=/tmp/omc-evm/node_modules \
   node contracts/tools/deploy-staking-mainnet.cjs --dry-run \
   --emission-per-year 10000000 --funding 5000000
 
-# 2. deploy + handover (needs a fresh key, never reused for anything else)
-OMC_STAKING_DEPLOYER_KEY=$(cat ~/.omc-staking-deployer-key) \
+# 2. deploy + handover — reuses the stage-1 deployer key (nonce 2)
+OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-mainnet-deployer-key) \
   node contracts/tools/deploy-staking-mainnet.cjs --deploy \
   --emission-per-year 10000000
 
@@ -664,6 +664,23 @@ node scripts/publish.mjs
 # 4. verify the source on BscScan
 OMC_STAKING_ADDRESS=0x<deployed> node contracts/tools/verify-bscscan.cjs --only OMCStaking
 ```
+
+**Which key signs this.** The same disposable EOA that deployed `OMCToken`
+(nonce 0) and `OMCVesting` (nonce 1), so `OMCStaking` lands at nonce 2 —
+predicted `0x4349e4011425Bcc68582021E848f75368cFe4287` — and the three addresses
+read as one documented sequence. The driver reads `OMC_STAKING_DEPLOYER_KEY`
+first and falls back to `OMC_MAINNET_DEPLOYER_KEY`; either is a local 0600 file
+loaded into the environment, never a repo file.
+
+Reuse is the design, not a shortcut. The constructor sets `owner = msg.sender`
+and `verifier = msg.sender`, so whoever deploys briefly holds both roles, and
+that role must sit on the one account that is already defined as
+funds-free, privilege-free and discarded afterwards. The Safe keys A/B/C are
+the worst possible choice: loading a Safe owner key onto a networked machine
+turns a 2-of-3 into one leak away from single-key, and a Safe cannot send a
+CREATE transaction at all (it is a contract — `msg.sender` in the constructor
+would be a factory, not the Safe). Hence: EOA deploys, then hands both roles to
+the Safe in the same run. A fresh key is only needed if the stage-1 key is lost.
 
 What the driver refuses to skip:
 

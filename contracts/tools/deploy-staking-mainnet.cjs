@@ -13,10 +13,19 @@
  * So this driver does not just deploy. It deploys, hands every privileged role
  * to a Gnosis Safe, and then proves the handover on chain:
  *
- *   deployer (fresh key, nonce 0)
+ *   deployer (the stage-1 key, reused on purpose)
  *     -> deploy OMCStaking(token, treasurySafe, requesterPoolSafe)
+ *     -> setEmissionPerSecond(rate)          [optional, still owner]
  *     -> setVerifier(verifier)              [still owner]
  *     -> transferOwnership(ownerSafe)       [last, irreversible from this key]
+ *
+ * Which key? The same disposable EOA that deployed OMCToken and OMCVesting
+ * (`OMC_MAINNET_DEPLOYER_KEY`, nonce 0 and 1 already spent). Reusing it is the
+ * intended path, not a workaround: the constructor makes `msg.sender` the
+ * owner and verifier, and this key is the only one that is already understood
+ * to be single-purpose, keyless-of-funds and discarded after use. It therefore
+ * deploys at nonce 2, and the three addresses line up as one documented
+ * sequence. A brand-new key is only needed if that one is gone.
  *
  * Reward liquidity is NOT funded here. `fundRewards()` pulls OMC with
  * transferFrom, and the 400M compute reservoir sits behind SAFE_PROTOCOL, so
@@ -29,7 +38,8 @@
  *   node contracts/tools/deploy-staking-mainnet.cjs --dry-run --funding 5000000
  *
  * Env:
- *   OMC_STAKING_DEPLOYER_KEY   required for --deploy (fresh key, never reused)
+ *   OMC_STAKING_DEPLOYER_KEY   optional override; falls back to the stage-1 key
+ *   OMC_MAINNET_DEPLOYER_KEY   the disposable stage-1 deployer (0x95Fd…006b9)
  *   OMC_MAINNET_RPC            optional, defaults to bsc-dataseed
  *   OMC_SAFE_PROTOCOL          owner + verifier default (2-of-3)
  *   OMC_SAFE_TREASURY          treasury default (1-of-3)
@@ -93,6 +103,25 @@ function isAddr(a) { return /^0x[0-9a-fA-F]{40}$/.test(a || ""); }
 function fail(msg) {
   console.error("error: " + msg);
   process.exit(1);
+}
+
+/**
+ * The signing key. Prefers the dedicated staking key if one is set, otherwise
+ * reuses the stage-1 deployer — the disposable EOA that already deployed the
+ * token and vesting at nonce 0 and 1. Reuse is deliberate: the constructor
+ * makes msg.sender the owner and verifier, and this account is the only key in
+ * the project that is meant to hold no funds and no power afterwards. A
+ * separate key is only for someone who lost the original.
+ *
+ * Both variables hold a private key. They are read from the environment and
+ * never printed, logged or written.
+ */
+function deployerKey() {
+  const k = process.env.OMC_STAKING_DEPLOYER_KEY || process.env.OMC_MAINNET_DEPLOYER_KEY || "";
+  if (k && !/^0x[0-9a-fA-F]{64}$/.test(k.trim())) {
+    fail("the deployer key is not a 32-byte hex string (0x + 64 hex chars)");
+  }
+  return k.trim();
 }
 
 function checkAddresses() {
@@ -196,9 +225,13 @@ async function preflight(provider, wallet) {
   console.log(`gas: limit ${GAS_LIMIT} x ${ethers.formatUnits(price, "gwei")} gwei = ${ethers.formatEther(cost)} BNB`);
 
   if (nonce !== 0) {
+    /* Reusing the stage-1 key is the documented plan, so this is informational,
+       not a warning. It does mean the deployment is publicly linkable to the
+       token and vesting deployments — which is exactly what the deployment log
+       says happened, so it is an asset, not a leak. */
     console.log(
-      "  ! nonce is not 0. A reused account links this deployment to its history.\n" +
-        "    That is allowed but should be a deliberate choice, not an accident."
+      `  i nonce ${nonce}: this key has deployed before. The new contract is\n` +
+        "    publicly linkable to those deployments, which matches the log."
     );
   }
   if (bal < cost * MIN_GAS_MULTIPLE) {
@@ -288,8 +321,10 @@ async function main() {
     if (!isAddr(CONFIGURE_AT)) fail("--configure needs a 0x address");
     checkAddresses();
     printPlan(CONFIGURE_AT);
-    const key = process.env.OMC_STAKING_DEPLOYER_KEY;
-    if (!key) fail("OMC_STAKING_DEPLOYER_KEY is required to configure an existing contract");
+    const key = deployerKey();
+    if (!key) {
+      fail("no deployer key: set OMC_STAKING_DEPLOYER_KEY or OMC_MAINNET_DEPLOYER_KEY");
+    }
     const provider = new ethers.JsonRpcProvider(
       process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org/",
       56,
@@ -312,27 +347,32 @@ async function main() {
     const bytes = art.bin.length / 2;
     console.log(`\nbytecode: ${bytes} bytes creation, build = contracts/.mainnet-build`);
     console.log("DRY RUN — no transaction sent.");
-    if (process.env.OMC_STAKING_DEPLOYER_KEY) {
+    if (deployerKey()) {
       const provider = new ethers.JsonRpcProvider(
         process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org/",
         56,
         { staticNetwork: true }
       );
-      const wallet = new ethers.Wallet(process.env.OMC_STAKING_DEPLOYER_KEY, provider);
+      const wallet = new ethers.Wallet(deployerKey(), provider);
       try {
         await preflight(provider, wallet);
       } catch (e) {
         console.log("\npreflight failed: " + e.message);
       }
     } else {
-      console.log("no OMC_STAKING_DEPLOYER_KEY set — skipping balance/nonce preflight");
+      console.log("no deployer key set (OMC_STAKING_DEPLOYER_KEY / OMC_MAINNET_DEPLOYER_KEY) — skipping balance/nonce preflight");
     }
     fundingPlan("<staking>");
     return;
   }
 
-  const key = process.env.OMC_STAKING_DEPLOYER_KEY;
-  if (!key) fail("OMC_STAKING_DEPLOYER_KEY is required for --deploy");
+  const key = deployerKey();
+  if (!key) {
+    fail(
+      "no deployer key: set OMC_MAINNET_DEPLOYER_KEY to the stage-1 deployer key\n" +
+        "    (or OMC_STAKING_DEPLOYER_KEY for a separate account)"
+    );
+  }
   const provider = new ethers.JsonRpcProvider(
     process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org/",
     56,
