@@ -21,7 +21,8 @@ echo "=== 1/3 compile (solc 0.8.26 / via-ir / optimizer 200 / paris) ==="
 rm -rf "$BUILD" && mkdir -p "$BUILD"
 "$SOLC" --optimize --optimize-runs 200 --via-ir --abi --bin --evm-version paris \
   -o "$BUILD" \
-  contracts/OMCToken.sol contracts/OMCVesting.sol contracts/OMCAirdrop.sol
+  contracts/OMCToken.sol contracts/OMCVesting.sol contracts/OMCAirdrop.sol \
+  contracts/OMCStaking.sol
 
 echo "=== 2/4 EVM integration tests ==="
 NODE_PATH="$NODE_PATH_ENV" node contracts/tools/test-mainnet-evm.mjs "$BUILD"

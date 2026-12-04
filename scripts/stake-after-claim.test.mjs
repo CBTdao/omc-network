@@ -176,3 +176,58 @@ test("the wiring tool refuses bad addresses and reports the wired state", () => 
   assert.ok([0, 2].includes(check.status), "unexpected --check exit " + check.status);
   assert.match(check.stdout, /(wired|not wired)/);
 });
+
+test("the mainnet staking driver is ordered so the deployer ends with no power", (t) => {
+  const tool = ROOT + "contracts/tools/deploy-staking-mainnet.cjs";
+  assert.ok(existsSync(tool), "deploy-staking-mainnet.cjs is missing");
+  const src = readFileSync(tool, "utf8");
+
+  /* Key handling and the two irreversible preconditions. */
+  assert.match(src, /OMC_STAKING_DEPLOYER_KEY/, "deploy key must come from the environment");
+  assert.match(src, /1_000_000_000n \* 10n \*\* 18n|SUPPLY/, "token supply check missing");
+  assert.match(src, /getCreateAddress/, "no address prediction — a failed deploy could re-run blind");
+  assert.match(src, /already exists at/, "no guard against deploying over a used nonce slot");
+
+  /* Order matters: verifier while the deployer is still owner, ownership last. */
+  const setVerifier = src.indexOf("s.setVerifier(CFG.verifier)");
+  const transfer = src.indexOf("s.transferOwnership(CFG.owner)");
+  assert.ok(setVerifier > 0, "setVerifier call missing");
+  assert.ok(transfer > setVerifier, "ownership must be transferred after the verifier is set");
+
+  /* Funding must be the approve -> fundRewards pair, never a bare transfer. */
+  assert.match(src, /encodeFunctionData\("approve"/);
+  assert.match(src, /encodeFunctionData\("fundRewards"/);
+
+  const bin = ROOT + "contracts/.mainnet-build/OMCStaking.bin";
+  if (!existsSync(bin)) {
+    t.skip("no mainnet build artifacts in this checkout");
+    return;
+  }
+
+  const env = {
+    ...process.env,
+    NODE_PATH: WEB + "/node_modules",
+    OMC_SAFE_PROTOCOL: "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+    OMC_SAFE_TREASURY: "0x033491551A29929Ece160a8156C6D89FF5E90A3b",
+  };
+  delete env.OMC_STAKING_DEPLOYER_KEY;
+
+  const run = spawnSync(process.execPath, [tool, "--dry-run", "--funding", "1000"], {
+    encoding: "utf8",
+    env,
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /DRY RUN/);
+  assert.match(run.stdout, /constructor {4}\(token, treasury, requesterPool\)/);
+  assert.match(run.stdout, /0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B/);
+  assert.match(run.stdout, /93707a19/, "fundRewards calldata missing from the plan");
+
+  /* The token must never be accepted as a role address. */
+  const bad = spawnSync(
+    process.execPath,
+    [tool, "--dry-run", "--treasury", "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B"],
+    { encoding: "utf8", env }
+  );
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /must not be the token/);
+});

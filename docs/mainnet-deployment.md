@@ -633,3 +633,80 @@ node scripts/publish.mjs
 
 `scripts/stake-after-claim.test.mjs` pins the two-profile split (chain 56, the
 deployed token, the wiring marker) and the tool's refusal behaviour.
+
+### 8.5 Deploying `OMCStaking` to mainnet (driver built 2026-12-04)
+
+Staking is the one contract that is **not** immutable on purpose: emission, the
+APR ceiling, the heartbeat window and the tier ladder are live parameters, and
+work rewards are attested by a service key. That is the published split —
+custody frozen, operations governable — and it is why this deployment ends with
+a role handover rather than a renounce.
+
+`contracts/tools/deploy-staking-mainnet.cjs` is the whole runbook:
+
+```bash
+set -a; . contracts/.env.mainnet.local; set +a
+
+# 1. rehearse — prints the plan, the predicted address and Safe funding calldata
+NODE_PATH=/tmp/omc-evm/node_modules \
+  node contracts/tools/deploy-staking-mainnet.cjs --dry-run \
+  --emission-per-year 10000000 --funding 5000000
+
+# 2. deploy + handover (needs a fresh key, never reused for anything else)
+OMC_STAKING_DEPLOYER_KEY=$(cat ~/.omc-staking-deployer-key) \
+  node contracts/tools/deploy-staking-mainnet.cjs --deploy \
+  --emission-per-year 10000000
+
+# 3. point the site at it, then publish
+node contracts/tools/wire-staking-mainnet.cjs --staking 0x<deployed>
+node scripts/publish.mjs
+
+# 4. verify the source on BscScan
+OMC_STAKING_ADDRESS=0x<deployed> node contracts/tools/verify-bscscan.cjs --only OMCStaking
+```
+
+What the driver refuses to skip:
+
+| Check | Why it is fatal, not a warning |
+|---|---|
+| token has code and `totalSupply() == 1,000,000,000e18` | a wrong token address turns every stake into a lost deposit |
+| deployer nonce slot is empty | deploying over a predicted address is unrecoverable |
+| deployer balance ≥ 3× the deploy cost | half a deployment is worse than none |
+| `token()/treasury()/requesterPool()` read back correctly | constructor arg order is the one thing nobody re-reads |
+| owner and verifier read back as the Safe after handover | a handover that silently failed is worse than no handover |
+
+**Roles at launch** (constructor sets deployer as owner *and* verifier; the
+driver then reassigns both):
+
+| Role | Address | Can do |
+|---|---|---|
+| `owner` | SAFE_PROTOCOL (2-of-3) | retune emission / APR ceiling / heartbeat / ladder, pause |
+| `verifier` | SAFE_PROTOCOL (2-of-3) | attest verified work via `reportWork` |
+| `treasury` | SAFE_TREASURY | receive the 30% DAO share of a slash |
+| `requesterPool` | SAFE_PROTOCOL | hold the 50% share owed to harmed requesters |
+| burn | `OMCToken.burn()` | 20% of a slash, supply actually falls |
+
+The verifier starts as a Safe because launch volume is low and a bad attestation
+costs real tokens. When the compute market goes live the Safe calls
+`setVerifier(<service key>)` once and the p1-service scheduler takes over; that
+is a one-transaction change, not a redeploy.
+
+**Reward liquidity is a Safe batch, not part of the deployment.** `fundRewards()`
+pulls OMC with `transferFrom`, and the 400M compute reservoir sits behind
+SAFE_PROTOCOL, so the driver prints the two calls to batch:
+
+```
+[1] OMCToken.approve(staking, amount)
+[2] OMCStaking.fundRewards(amount)
+```
+
+Funding without the approve reverts; the approve alone is a harmless allowance.
+`rewardLiquidity` is the only money that can ever pay rewards, so an underfunded
+pool caps payouts instead of eating staked principal.
+
+**Emission default.** The contract ships `emissionPerSecond = 1e16` (864 OMC/day,
+a testnet calibration). The published schedule is 10M in year one, so pass
+`--emission-per-year 10000000`; the driver converts it and applies it *before*
+handover, because afterwards only the Safe can. With the 20% APR ceiling in
+force the cap binds on small stake anyway — the number matters once total stake
+exceeds roughly 1.6M OMC.

@@ -50,6 +50,14 @@ const JOBS = [
     source: "contracts/OMCVesting.sol",
     bin: "OMCVesting.bin",
   },
+  {
+    /* Deployed later than the first two, so the address is supplied at
+       verification time instead of being pinned here. */
+    name: "OMCStaking",
+    address: process.env.OMC_STAKING_ADDRESS || "",
+    source: "contracts/OMCStaking.sol",
+    bin: "OMCStaking.bin",
+  },
 ];
 
 const args = process.argv.slice(2);
@@ -220,6 +228,11 @@ async function poll(apiKeyValue, guid) {
 
   for (const job of JOBS) {
     if (ONLY && job.name !== ONLY) continue;
+    if (!job.address) {
+      console.log(`\n=== ${job.name} skipped ===`);
+      console.log(`  no address: set OMC_STAKING_ADDRESS=0x… after deployment`);
+      continue;
+    }
     console.log(`\n=== ${job.name} ${job.address} ===`);
 
     const input = standardJson(job);
