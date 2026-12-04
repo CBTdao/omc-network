@@ -267,3 +267,33 @@ test("the deployer key is stored once, locally, and reused by later stages", () 
     "a dedicated key must not be mandatory"
   );
 });
+
+test("the double-click entry sends nothing without an explicit DEPLOY", () => {
+  const bat = ROOT + "contracts/tools/DEPLOY-STAKING.bat";
+  const gui = ROOT + "contracts/tools/deploy-staking-gui.mjs";
+  assert.ok(existsSync(bat), "DEPLOY-STAKING.bat is missing");
+  assert.ok(existsSync(gui), "deploy-staking-gui.mjs is missing");
+
+  const batSrc = readFileSync(bat, "utf8");
+  /* A .bat is parsed as OEM text by cmd.exe; non-ASCII bytes garble the
+     commands. Keep it pure ASCII and let the node side print the prose. */
+  assert.doesNotMatch(batSrc, /[^\x00-\x7F]/, "the .bat must stay ASCII-only");
+  assert.match(batSrc, /deploy-staking-gui\.mjs/, "the .bat must call the node entry");
+  assert.match(batSrc, /USERPROFILE%\\\.workbuddy\\binaries\\node/, "no fallback to the bundled node");
+
+  const src = readFileSync(gui, "utf8");
+
+  /* The key travels in the environment, never as an argument. */
+  assert.match(src, /OMC_MAINNET_DEPLOYER_KEY: key/, "the key must be passed via env");
+  assert.doesNotMatch(
+    src,
+    /spawn\([^)]*key[^)]*\)/,
+    "the key must not appear in the spawned argv"
+  );
+
+  /* Two gates: rehearsal first, then an explicit word. */
+  assert.ok(src.includes('"--dry-run"'), "no rehearsal step");
+  assert.ok(src.includes('answer !== "DEPLOY"'), "no explicit confirmation gate");
+  assert.match(src, /stage-1 deployer/, "the address must be checked against the known deployer");
+  assert.doesNotMatch(src, /0x[0-9a-fA-F]{64}/, "a private key is hard-coded in the entry point");
+});

@@ -644,6 +644,14 @@ a role handover rather than a renounce.
 
 `contracts/tools/deploy-staking-mainnet.cjs` is the whole runbook:
 
+**If you would rather not touch a shell at all**, double-click
+`contracts/tools/DEPLOY-STAKING.bat`. It opens a console, asks for the key with
+echo off, saves it once to `~/.omc-deployer-key`, runs the rehearsal, and then
+sits at a prompt: type `DEPLOY` to send, press Enter to stop. On the next
+double-click it reuses the saved key instead of asking again. It calls the same
+driver below — there is no second deployment path — and it refuses to continue
+if the key derives to anything other than `0x95Fd16…006b9`.
+
 ```bash
 set -a; . contracts/.env.mainnet.local; set +a
 
