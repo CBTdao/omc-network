@@ -9,7 +9,8 @@
  * innocent-looking edit to the claim handler.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 
@@ -109,4 +110,69 @@ test("the zh mirror carries the same card, in Chinese", () => {
   assert.match(card[0], /\bhidden\b/, "zh card must be hidden by default");
   assert.ok(html.includes("一键质押"), "zh mirror has no Chinese label for the primary action");
   assert.ok(html.includes("稍后再说"), "zh mirror has no Chinese label for the secondary action");
+  assert.match(
+    html,
+    /src="\/assets\/js\/stake-core\.js/,
+    "zh/airdrop.html must load OMCStake too, or zh users can never one-click stake"
+  );
+});
+
+test("the staking client carries a real mainnet profile", () => {
+  const src = readFileSync(WEB + "/assets/js/stake-core.js", "utf8");
+  const mainnet = src.match(/mainnet: \{[\s\S]*?\n    \}/);
+  assert.ok(mainnet, "no mainnet profile in stake-core.js");
+  assert.match(mainnet[0], /chainId: 56/, "mainnet profile must be chain 56");
+  assert.match(mainnet[0], /chainHex: "0x38"/, "mainnet hex chain id must be 0x38");
+  assert.match(
+    src,
+    /var TOKEN_MAINNET = "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B"/,
+    "the deployed OMCToken address is not pinned"
+  );
+  assert.match(mainnet[0], /token: TOKEN_MAINNET/, "mainnet profile must use the mainnet token");
+  assert.match(
+    src,
+    /window\.OMCStake\.mainnet = client\(NETS\.mainnet\)/,
+    "the mainnet client is not exported"
+  );
+
+  /* The staking slot is either empty (not deployed) or a 40-hex address.
+     A placeholder such as "TBD" must never reach a static build. */
+  const slot = src.match(/\/\* WIRED_BY:wire-staking-mainnet \*\/\r?\n\s*staking: "([^"]*)"/);
+  assert.ok(slot, "mainnet staking slot lost its wiring marker");
+  assert.ok(
+    slot[1] === "" || /^0x[0-9a-fA-F]{40}$/.test(slot[1]),
+    "mainnet staking must be empty or a real address, got " + JSON.stringify(slot[1])
+  );
+});
+
+test("the claim card drives the mainnet client, never the testnet default", () => {
+  const src = read("assets/js/main.js");
+  assert.match(src, /function mainnetStake\(\)/, "no mainnet client resolver in main.js");
+  assert.ok(
+    !src.includes("mainnetStakeReady(window.OMCStake)"),
+    "the gate must not read the default (testnet) client"
+  );
+  const show = src.slice(
+    src.indexOf("function showPostClaimStake"),
+    src.indexOf("function hidePostClaimStake")
+  );
+  assert.match(show, /mainnetStakeReady\(mainnetStake\(\)\)/, "the card gate is not mainnet-bound");
+  const onStake = src.slice(src.indexOf("function onStakeNow"), src.indexOf("function tickCountdown"));
+  assert.match(onStake, /const S = mainnetStake\(\)/, "onStakeNow must use the mainnet client");
+});
+
+test("the wiring tool refuses bad addresses and reports the wired state", () => {
+  const tool = ROOT + "contracts/tools/wire-staking-mainnet.cjs";
+  assert.ok(existsSync(tool), "wire-staking-mainnet.cjs is missing");
+
+  /* A short address is a typo, and a typo here is an approve() to nowhere. */
+  const bad = spawnSync(process.execPath, [tool, "--staking", "0x1234", "--dry-run"], {
+    encoding: "utf8",
+  });
+  assert.equal(bad.status, 1, "a malformed address must exit 1");
+
+  /* --check is offline: 0 = wired, 2 = not wired yet. Both are legal states. */
+  const check = spawnSync(process.execPath, [tool, "--check"], { encoding: "utf8" });
+  assert.ok([0, 2].includes(check.status), "unexpected --check exit " + check.status);
+  assert.match(check.stdout, /(wired|not wired)/);
 });

@@ -606,6 +606,13 @@ function omcAmountToWei(v) {
   try { return BigInt(s.split(".")[0]) * 1000000000000000000n; } catch (e) { return null; }
 }
 
+/* The mainnet profile of the staking client. The default export is the testnet
+   client that drives /stake, so a claimed OMC must never be approved to it. */
+function mainnetStake() {
+  const S = window.OMCStake;
+  return S && S.mainnet ? S.mainnet : null;
+}
+
 function mainnetStakeReady(S) {
   if (!S || !S.CFG || typeof S.isAddr !== "function") return false;
   if (S.CFG.chainId === 56 && S.CFG.chainHex === "0x38") {
@@ -655,7 +662,7 @@ function showPostClaimStake(amountOmc) {
   if (tx) tx.hidden = true;
   /* Without a configured mainnet contract the control becomes a link, not a
      dead button that looks like it can stake. */
-  if (!mainnetStakeReady(window.OMCStake)) turnStakeIntoGuide();
+  if (!mainnetStakeReady(mainnetStake())) turnStakeIntoGuide();
   renderStakeCard();
 }
 
@@ -670,7 +677,7 @@ function stakeReceiptOk(r) {
 
 function onStakeNow() {
   if (stakeBusy) { showToast(i18n("js.stake_busy")); return; }
-  const S = window.OMCStake;
+  const S = mainnetStake();
   if (!mainnetStakeReady(S)) {
     /* No mainnet staking contract is configured. Send nothing at all. */
     turnStakeIntoGuide();

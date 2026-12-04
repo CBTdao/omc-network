@@ -597,3 +597,39 @@ Two details worth knowing before the night itself:
   26 December dry run uses it; a rehearsal file accidentally pushed to the
   airdrop module would publish a root nobody committed to, so the flag exists to
   make that mistake visible.
+
+### 8.4 Staking on mainnet (wired 2026-12-04, activates with the staking deployment)
+
+The post-claim prompt on `/airdrop` is the only place a wallet is asked to do
+something with the OMC it just received, so it has to point at mainnet — not at
+the testnet staking page. As of 2026-12-04:
+
+| Fact | Evidence |
+|---|---|
+| `OMCToken` + `OMCVesting` on chain 56 | deployer `0x95Fd…006b9` nonce 0 and 1 |
+| **no staking contract on chain 56** | the same deployer's nonce is `2` — two CREATEs, both accounted for |
+| testnet staking still live on chain 97 | `contracts/deployments/bsc-testnet.json` |
+
+`website/assets/js/stake-core.js` now holds two profiles. `OMCStake` is the
+testnet client (the `/stake` page keeps running on it unchanged);
+`OMCStake.mainnet` is chain 56 with the deployed token and a staking slot that
+is **empty** until a contract exists. `website/assets/js/main.js` reads only
+`OMCStake.mainnet` for the post-claim card, and `mainnetStakeReady()` requires
+both addresses to be well-formed, so an empty slot means zero transactions and
+the control stays a link to the staking guide.
+
+That empty slot is deliberate: an address that is not a contract would make the
+prompt's `approve()` a real allowance to a black hole, and the following
+`stake()` would revert. Do not fill it by hand.
+
+The last step, after `OMCStaking` is deployed:
+
+```bash
+# refuses malformed addresses, and refuses an address with no bytecode on 56
+node contracts/tools/wire-staking-mainnet.cjs --staking 0x<deployed>
+node contracts/tools/wire-staking-mainnet.cjs --check   # -> wired
+node scripts/publish.mjs
+```
+
+`scripts/stake-after-claim.test.mjs` pins the two-profile split (chain 56, the
+deployed token, the wiring marker) and the tool's refusal behaviour.

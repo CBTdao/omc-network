@@ -1,38 +1,80 @@
 /* ============================================================
    Omniverse Compute (OMC) — staking client
-   Dependency-free. Talks to BNB Smart Chain Testnet over the
-   user's injected EIP-1193 wallet (eth_sendTransaction) and a
-   read-only HTTPS RPC (eth_call / eth_getBalance).
+   Dependency-free. Talks to BNB Smart Chain over the user's
+   injected EIP-1193 wallet (eth_sendTransaction) and a read-only
+   HTTPS RPC (eth_call / eth_getBalance).
 
    There is no bundler, no ethers.js, no CDN: the ABI encoding and
    decoding below is written out by hand. That keeps the site a
    static, dependency-free build — and it means the only thing a
    visitor has to trust is the contract address printed on screen.
 
-   Addresses come from contracts/deployments/bsc-testnet.json.
+   Two network profiles, one implementation:
+
+     OMCStake           -> BNB Smart Chain Testnet (chain 97), used by /stake
+     OMCStake.mainnet   -> BNB Smart Chain mainnet (chain 56), used by the
+                           post-claim prompt on /airdrop
+
+   They must stay separate. The post-claim prompt is what a wallet sees right
+   after it claimed real OMC; pointing it at the testnet token (or at a
+   staking address that is not a contract) would turn a real approve() into an
+   allowance nobody can spend.
+
+   Testnet addresses come from contracts/deployments/bsc-testnet.json.
+   The mainnet token address is the deployed OMCToken; the mainnet staking
+   address is written by contracts/tools/wire-staking-mainnet.cjs once the
+   contract exists. Do not hand-edit it and never use a placeholder.
    ============================================================ */
 (function () {
   "use strict";
 
   /* ---------------- configuration ---------------- */
 
-  var CFG = {
-    chainId: 97,
-    chainHex: "0x61",
-    chainName: "BNB Smart Chain Testnet",
-    rpc: "https://data-seed-prebsc-1-s1.binance.org:8545/",
-    rpcFallback: [
-      "https://data-seed-prebsc-1-s1.binance.org:8545/",
-      "https://bsc-testnet-rpc.publicnode.com",
-      "https://endpoints.omniatech.io/v1/bsc/testnet/public"
-    ],
-    explorer: "https://testnet.bscscan.com",
-    token: "0xBEB21E40FB50A0F4ba9287C2058DC7851e450671",
-    staking: "0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6",
-    deployBlock: 135890000,
-    /* Legacy points-only contract — no transfer/stake support. Kept read-only. */
-    legacy: "0x3C7EDae9da38b72Db7AE98921eF0759d19dE7Cc5"
+  var TOKEN_MAINNET = "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B";
+
+  var NETS = {
+    testnet: {
+      key: "testnet",
+      chainId: 97,
+      chainHex: "0x61",
+      chainName: "BNB Smart Chain Testnet",
+      nativeSymbol: "tBNB",
+      rpc: "https://data-seed-prebsc-1-s1.binance.org:8545/",
+      rpcFallback: [
+        "https://data-seed-prebsc-1-s1.binance.org:8545/",
+        "https://bsc-testnet-rpc.publicnode.com",
+        "https://endpoints.omniatech.io/v1/bsc/testnet/public"
+      ],
+      explorer: "https://testnet.bscscan.com",
+      token: "0xBEB21E40FB50A0F4ba9287C2058DC7851e450671",
+      staking: "0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6",
+      deployBlock: 135890000,
+      /* Legacy points-only contract — no transfer/stake support. Kept read-only. */
+      legacy: "0x3C7EDae9da38b72Db7AE98921eF0759d19dE7Cc5"
+    },
+    mainnet: {
+      key: "mainnet",
+      chainId: 56,
+      chainHex: "0x38",
+      chainName: "BNB Smart Chain",
+      nativeSymbol: "BNB",
+      rpc: "https://bsc-dataseed.binance.org/",
+      rpcFallback: [
+        "https://bsc-dataseed.binance.org/",
+        "https://bsc-rpc.publicnode.com",
+        "https://binance.llamarpc.com"
+      ],
+      explorer: "https://bscscan.com",
+      token: TOKEN_MAINNET,
+      /* WIRED_BY:wire-staking-mainnet */
+      staking: "",
+      deployBlock: null,
+      legacy: null
+    }
   };
+
+  /* The /stake page keeps the live testnet deployment. */
+  var CFG = NETS.testnet;
 
   /* Function selectors — keccak256(signature)[0..4].
      Generated 2026-10-10 with ethers.keccak256 against the live ABI and
@@ -118,8 +160,6 @@
 
   /* ---------------- RPC ---------------- */
 
-  var rpcIdx = 0;
-
   function rpcPost(method, params, url) {
     return fetch(url, {
       method: "POST",
@@ -131,18 +171,24 @@
     });
   }
 
-  function rpc(method, params) {
-    var url = CFG.rpcFallback[rpcIdx % CFG.rpcFallback.length];
-    return rpcPost(method, params, url).catch(function (e) {
-      rpcIdx++;
-      var alt = CFG.rpcFallback[rpcIdx % CFG.rpcFallback.length];
-      if (alt === url) throw e;
-      return rpcPost(method, params, alt);
-    });
+  /* Every call takes the profile it belongs to; `net` defaults to the testnet
+     profile so the /stake page keeps calling these the way it always did. */
+  function rpc(method, params, net) {
+    var C = net || CFG;
+    var idx = 0;
+    function attempt() {
+      var url = C.rpcFallback[idx % C.rpcFallback.length];
+      return rpcPost(method, params, url).catch(function (e) {
+        idx++;
+        if (idx >= C.rpcFallback.length) throw e;
+        return attempt();
+      });
+    }
+    return attempt();
   }
 
-  function ethCall(to, data) {
-    return rpc("eth_call", [{ to: to, data: data }, "latest"]).then(function (hex) {
+  function ethCall(to, data, net) {
+    return rpc("eth_call", [{ to: to, data: data }, "latest"], net).then(function (hex) {
       return (hex || "0x").slice(2);
     });
   }
@@ -183,24 +229,26 @@
 
   function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
 
-  function ensureChain() {
+  function ensureChain(net) {
+    var C = net || CFG;
     var p = provider();
     if (!p) return Promise.reject(new Error("NO_WALLET"));
     return p.request({ method: "eth_chainId" }).then(function (id) {
-      if (String(id).toLowerCase() === CFG.chainHex) return true;
+      if (String(id).toLowerCase() === C.chainHex) return true;
       return p.request({
         method: "wallet_switchEthereumChain",
-        params: [{ chainId: CFG.chainHex }]
+        params: [{ chainId: C.chainHex }]
       }).catch(function (e) {
         if (e && (e.code === 4902 || /Unrecognized chain/i.test(e.message || ""))) {
+          var sym = C.nativeSymbol || "BNB";
           return p.request({
             method: "wallet_addEthereumChain",
             params: [{
-              chainId: CFG.chainHex,
-              chainName: CFG.chainName,
-              nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
-              rpcUrls: [CFG.rpc],
-              blockExplorerUrls: [CFG.explorer]
+              chainId: C.chainHex,
+              chainName: C.chainName,
+              nativeCurrency: { name: sym, symbol: sym, decimals: 18 },
+              rpcUrls: [C.rpc],
+              blockExplorerUrls: [C.explorer]
             }]
           });
         }
@@ -212,13 +260,13 @@
   /* The site never asks for a signature here: a stake is a plain
      eth_sendTransaction from the wallet the visitor is already signed in
      with. Nothing is delegated, nothing is approved on the user's behalf. */
-  function send(to, data, gasHint) {
+  function send(to, data, gasHint, net) {
     var p = provider();
     if (!p) return Promise.reject(new Error("NO_WALLET"));
     var from = window.OMCWallet && window.OMCWallet.address();
     if (!from) return Promise.reject(new Error("NOT_CONNECTED"));
 
-    return ensureChain().then(function () {
+    return ensureChain(net).then(function () {
       return p.request({
         method: "eth_sendTransaction",
         params: [{
@@ -232,11 +280,11 @@
     });
   }
 
-  function rcpt(hash) {
+  function rcpt(hash, net) {
     return new Promise(function (resolve, reject) {
       var tries = 0;
       (function poll() {
-        rpc("eth_getTransactionReceipt", [hash]).then(function (r) {
+        rpc("eth_getTransactionReceipt", [hash], net).then(function (r) {
           if (r) return resolve(r);
           if (++tries > 120) return reject(new Error("TIMEOUT"));
           setTimeout(poll, 1500);
@@ -384,24 +432,37 @@
 
   function toHexWei(v) { return "0x" + BigInt(v).toString(16); }
 
-  window.OMCStake = {
-    CFG: CFG,
-    SEL: SEL,
-    enc: enc,
-    rpc: rpc,
-    ethCall: ethCall,
-    send: send,
-    rcpt: rcpt,
-    ensureChain: ensureChain,
-    decNodeSummary: decNodeSummary,
-    decProtocolStats: decProtocolStats,
-    decWord: decWord,
-    decString: decString,
-    fmt: fmt,
-    fmtDuration: fmtDuration,
-    parseAmount: parseAmount,
-    short: short,
-    isAddr: isAddr,
-    provider: provider
-  };
+  /* A client bound to one profile. The callbacks close over `C`, so rpc,
+     chain switching and receipt polling can never mix the two networks. */
+  function client(C) {
+    return {
+      CFG: C,
+      SEL: SEL,
+      enc: enc,
+      rpc: function (method, params) { return rpc(method, params, C); },
+      ethCall: function (to, data) { return ethCall(to, data, C); },
+      send: function (to, data, gasHint) { return send(to, data, gasHint, C); },
+      rcpt: function (hash) { return rcpt(hash, C); },
+      ensureChain: function () { return ensureChain(C); },
+      decNodeSummary: decNodeSummary,
+      decProtocolStats: decProtocolStats,
+      decWord: decWord,
+      decString: decString,
+      fmt: fmt,
+      fmtDuration: fmtDuration,
+      parseAmount: parseAmount,
+      short: short,
+      isAddr: isAddr,
+      provider: provider
+    };
+  }
+
+  var testnetClient = client(NETS.testnet);
+
+  /* The default export stays the testnet client: /stake has been driving it
+     since phase 1 and nothing there should change behaviour. */
+  window.OMCStake = testnetClient;
+  window.OMCStake.testnet = testnetClient;
+  window.OMCStake.mainnet = client(NETS.mainnet);
+  window.OMCStake.networks = NETS;
 })();
