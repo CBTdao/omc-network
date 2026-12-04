@@ -67,7 +67,7 @@
       explorer: "https://bscscan.com",
       token: TOKEN_MAINNET,
       /* WIRED_BY:wire-staking-mainnet */
-      staking: "",
+      staking: "0x4349e4011425Bcc68582021E848f75368cFe4287",
       deployBlock: null,
       legacy: null
     }

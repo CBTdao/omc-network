@@ -29,7 +29,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const DRIVER = path.join(HERE, "deploy-staking-mainnet.cjs");
 const KEY_FILE = process.env.OMC_DEPLOYER_KEY_FILE || path.join(os.homedir(), ".omc-deployer-key");
+/* The stage-1 deployer. Its existing key must be treated as disclosed if it
+   was ever put in a chat, so --fresh generates a new account instead. */
 const EXPECTED = "0x95Fd16d3c3d577596fBC707F8A392D3d606006b9";
+const FRESH = process.argv.includes("--fresh");
 
 const require = createRequire(import.meta.url);
 
@@ -200,57 +203,94 @@ async function main() {
 
   /* ---- 1. get the key ------------------------------------------------- */
 
-  let key = existingKey();
-  let fromFile = Boolean(key);
+  let key = "";
+  let fromFile = false;
+  let deployerAddress = "";
 
-  if (key) {
-    const addr = addressOf(ethers, key);
-    if (addr.toLowerCase() !== EXPECTED.toLowerCase()) {
-      say("");
-      say("The stored key belongs to " + addr + ",");
-      say("which is not the stage-1 deployer (" + EXPECTED + ").");
-      say("Delete " + KEY_FILE + " and run this again with the right key.");
-      return 1;
-    }
+  if (FRESH) {
+    /* A disclosed key is a liability, not an asset. Generate a brand-new
+       single-purpose account right here; the operator only ever sees its
+       address and never handles the key. It starts at nonce 0, so nothing can
+       have been queued against it, and the driver still strips every role
+       before it exits. */
     say("");
-    say("Using the key already stored on this machine.");
-  } else {
+    say("A new single-use deployer account will be generated on this machine.");
+    say("The old key is disclosed, so it will not be used again.");
     say("");
-    say("Paste the deployer private key, then press Enter.");
-    say("Nothing will appear on screen while you paste — that is normal.");
-    say("The key is not sent anywhere; it is only used on this computer.");
-    say("");
-    try {
-      key = await readHidden("Key: ");
-    } catch {
-      say("");
-      say("This window cannot hide your typing. Run the .bat file by double-");
-      say("clicking it instead of through another program.");
-      return 1;
-    }
-    const k = key.replace(/\s+/g, "");
-    if (!/^0x[0-9a-fA-F]{64}$/.test(k)) {
-      say("");
-      say("That does not look like a key: expected 0x followed by 64 hex");
-      say("characters. Nothing was saved.");
-      return 1;
-    }
-    const addr = addressOf(ethers, k);
-    say("");
-    say("Address:  " + addr);
-    if (addr.toLowerCase() !== EXPECTED.toLowerCase()) {
-      say("");
-      say("This key belongs to a different account than the one that deployed");
-      say("the token and vesting contracts (" + EXPECTED + ").");
-      say("Nothing was saved. If you really mean to use a new account, stop");
-      say("here and we will look at the role setup first.");
-      return 1;
-    }
-    say("Matches the stage-1 deployer.");
-    key = k;
+
+    const wallet = ethers.Wallet.createRandom();
+    key = wallet.privateKey;
+    deployerAddress = wallet.address;
+
     if (!stash(key)) return 1;
+    say("New deployer address: " + deployerAddress);
     say("Saved to " + KEY_FILE + " (readable only by you).");
-    say("Future double-clicks will reuse it, so you paste it once.");
+    say("");
+    say("Send about 0.01 BNB to that address to pay for gas.");
+    say("No OMC, no tokens — only enough BNB for one deployment.");
+    say("");
+    await readLine("After you have funded it, press Enter to continue: ");
+
+    key = existingKey() || key;
+    if (addressOf(ethers, key).toLowerCase() !== deployerAddress.toLowerCase()) {
+      say("");
+      say("The stored key no longer matches the address shown above.");
+      say("Nothing was sent. Run this again and fund the new address.");
+      return 1;
+    }
+  } else {
+    key = existingKey();
+    fromFile = Boolean(key);
+
+    if (key) {
+      deployerAddress = addressOf(ethers, key);
+      if (deployerAddress.toLowerCase() !== EXPECTED.toLowerCase()) {
+        say("");
+        say("The stored key belongs to " + deployerAddress + ",");
+        say("which is not the stage-1 deployer (" + EXPECTED + ").");
+        say("If the old key was disclosed, use DEPLOY-NEW-WALLET.bat instead.");
+        return 1;
+      }
+      say("");
+      say("Using the key already stored on this machine.");
+    } else {
+      say("");
+      say("Paste the deployer private key, then press Enter.");
+      say("Nothing will appear on screen while you paste — that is normal.");
+      say("The key is not sent anywhere; it is only used on this computer.");
+      say("");
+      try {
+        key = await readHidden("Key: ");
+      } catch {
+        say("");
+        say("This window cannot hide your typing. Run the .bat file by double-");
+        say("clicking it instead of through another program.");
+        return 1;
+      }
+      const k = key.replace(/\s+/g, "");
+      if (!/^0x[0-9a-fA-F]{64}$/.test(k)) {
+        say("");
+        say("That does not look like a key: expected 0x followed by 64 hex");
+        say("characters. Nothing was saved.");
+        return 1;
+      }
+      deployerAddress = addressOf(ethers, k);
+      say("");
+      say("Address:  " + deployerAddress);
+      if (deployerAddress.toLowerCase() !== EXPECTED.toLowerCase()) {
+        say("");
+        say("This key belongs to a different account than the one that deployed");
+        say("the token and vesting contracts (" + EXPECTED + ").");
+        say("Nothing was saved. If the old key was disclosed, use the new-wallet");
+        say("entry instead — do not reuse a key that has appeared in a chat.");
+        return 1;
+      }
+      say("Matches the stage-1 deployer.");
+      key = k;
+      if (!stash(key)) return 1;
+      say("Saved to " + KEY_FILE + " (readable only by you).");
+      say("Future double-clicks will reuse it, so you paste it once.");
+    }
   }
 
   const envFile = path.join(ROOT, "contracts", ".env.mainnet.local");
@@ -287,8 +327,9 @@ async function main() {
   say("  STEP 2 — real deployment");
   hr();
   say("");
-  say("Check the rehearsal above: the address must be " + EXPECTED + ",");
-  say("the nonce must be 2, and the balance must cover 3x the gas cost.");
+  say("Check the rehearsal above: the deployer must be " + deployerAddress + ",");
+  if (FRESH) say("the nonce must be 0, and the balance must cover 3x the gas cost.");
+  else say("the nonce must be 2, and the balance must cover 3x the gas cost.");
   say("");
   say("Deploying spends gas and cannot be undone.");
   if (fromFile) say("(The key is already on this machine; you will not paste it again.)");

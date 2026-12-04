@@ -598,7 +598,7 @@ Two details worth knowing before the night itself:
   airdrop module would publish a root nobody committed to, so the flag exists to
   make that mistake visible.
 
-### 8.4 Staking on mainnet (wired 2026-12-04, activates with the staking deployment)
+### 8.4 Staking on mainnet (deployed and wired 2026-12-04)
 
 The post-claim prompt on `/airdrop` is the only place a wallet is asked to do
 something with the OMC it just received, so it has to point at mainnet — not at
@@ -607,20 +607,22 @@ the testnet staking page. As of 2026-12-04:
 | Fact | Evidence |
 |---|---|
 | `OMCToken` + `OMCVesting` on chain 56 | deployer `0x95Fd…006b9` nonce 0 and 1 |
-| **no staking contract on chain 56** | as of 2026-12-04 the same deployer's nonce is `2` — two CREATEs, both accounted for. Once §8.5 runs, the nonce becomes `3` and this line is history, not a live check |
+| `OMCStaking` on chain 56 | deployer `0x95Fd…006b9` nonce 2 -> `0x4349e4011425Bcc68582021E848f75368cFe4287` (deployed 2026-12-04) |
 | testnet staking still live on chain 97 | `contracts/deployments/bsc-testnet.json` |
 
 `website/assets/js/stake-core.js` now holds two profiles. `OMCStake` is the
 testnet client (the `/stake` page keeps running on it unchanged);
-`OMCStake.mainnet` is chain 56 with the deployed token and a staking slot that
-is **empty** until a contract exists. `website/assets/js/main.js` reads only
+`OMCStake.mainnet` is chain 56 with the deployed token and the deployed
+`OMCStaking` address. `website/assets/js/main.js` reads only
 `OMCStake.mainnet` for the post-claim card, and `mainnetStakeReady()` requires
 both addresses to be well-formed, so an empty slot means zero transactions and
-the control stays a link to the staking guide.
+the control stays a link to the staking guide. Now that the slot is filled,
+the post-claim card performs a real `approve` -> `stake` on chain 56.
 
-That empty slot is deliberate: an address that is not a contract would make the
-prompt's `approve()` a real allowance to a black hole, and the following
-`stake()` would revert. Do not fill it by hand.
+An empty slot used to be deliberate: an address that is not a contract would
+make the prompt's `approve()` a real allowance to a black hole, and the
+following `stake()` would revert. The wiring tool checks `eth_getCode` before
+writing, which is why the transition happened in one command.
 
 The last step, after `OMCStaking` is deployed:
 
@@ -747,3 +749,42 @@ a testnet calibration). The published schedule is 10M in year one, so pass
 handover, because afterwards only the Safe can. With the 20% APR ceiling in
 force the cap binds on small stake anyway — the number matters once total stake
 exceeds roughly 1.6M OMC.
+
+### 8.6 Deployment executed 2026-12-04
+
+`OMCStaking` is live on chain 56 at
+`0x4349e4011425Bcc68582021E848f75368cFe4287`, deploying from nonce 2 of
+`0x95Fd16d3c3d577596fBC707F8A392D3d606006b9` exactly as predicted.
+
+| Step | Tx / result |
+|---|---|
+| deploy + constructor `(token, treasury, requesterPool)` | contract at the predicted address |
+| `setEmissionPerSecond` | `0x69144d3ac3e9d48daa8c05f7ee0114e1cbbb0e9c9832e35907990b5b8c538967` — 0.01 -> 0.317097919837645865 OMC/s (10M/year) |
+| `setVerifier(SAFE_PROTOCOL)` | `0x4f075c624865b72bb47483cf02f0ac846e035458d1e8f057aa6bdb0327903d8b` |
+| `transferOwnership(SAFE_PROTOCOL)` | `0xdfb232455776bbbed2a7ca12fe61258aa1889563b0fd64ea6e118df035a2a59d` |
+| read back `owner()` / `verifier()` | both `0xaFdb…92D4`; the deployer holds nothing |
+
+Bytecode was compiled with the same production settings as the other contracts
+(solc 0.8.26, via-ir, 200 runs, Paris) and the driver verified `token()`,
+`treasury()` and `requesterPool()` on chain before handing over.
+
+The deployer key appeared in a chat during this session. That is acceptable for
+this specific account only: it holds no tokens, is not an owner of either Safe,
+and now has no role in `OMCStaking`. The worst case is a front-run of its next
+nonce, which would cost a redeployment at a different address — not access to
+the 1B supply or to any privileged role. **Do not apply this reasoning to the
+Safe owner keys A/B/C or to the airdrop custodian B.** Those keys control real
+assets and must never be shared.
+
+Remaining operational steps (not blockchain deployments, no urgency):
+
+1. Fund the reward pool from SAFE_PROTOCOL in one batch:
+   `token.approve(staking, amount)` then `staking.fundRewards(amount)`.
+2. Verify the source on BscScan:
+   `OMC_STAKING_ADDRESS=0x4349…4287 node contracts/tools/verify-bscscan.cjs --only OMCStaking`.
+3. When the compute market goes live, the Safe switches the verifier to the
+   service key with a single `setVerifier` call — no redeploy.
+
+The front end was wired in the same session via `wire-staking-mainnet.cjs`;
+`/airdrop` now performs a real approve + stake on chain 56 after a confirmed
+claim.
