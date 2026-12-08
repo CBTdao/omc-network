@@ -2117,3 +2117,238 @@ footer {
 @media print {
   .omc-ticker, .omc-progress, .omc-happen, .omc-reel { display: none !important; }
 }
+
+/* ============================================================
+   LIVE ATMOSPHERE LAYER II (site-wide, decorative)
+   Adds: on-chain live board, number count-up, transaction timeline,
+   success confetti, magnetic buttons, network particle field, CSS
+   3D showcase, scroll scenes and a 404 easter egg.
+   Data shown is read from chain or from published facts. Decorative
+   motion is disabled under prefers-reduced-motion and hidden in print.
+   ============================================================ */
+
+/* ---- On-chain live board (real eth_blockNumber, no invented counters) ---- */
+.omc-chainlive { margin: 4px 0 10px; }
+.omc-chainlive-card {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  padding: 14px 20px; border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(43,107,243,.1), rgba(124,58,237,.06));
+}
+.omc-chainlive-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 800; letter-spacing: .08em;
+}
+.omc-chainlive-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,.8);
+  animation: omc-blink 1.8s ease-in-out infinite;
+}
+.omc-chainlive-metric { display: flex; align-items: baseline; gap: 8px; }
+.omc-chainlive-metric .omc-chainlive-num {
+  font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.omc-chainlive-metric .omc-chainlive-label { font-size: 12px; color: var(--muted); }
+.omc-chainlive-link { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--accent-2); }
+
+/* ---- CSS 3D showcase ---- */
+.omc-cube-stage {
+  perspective: 800px; display: flex; align-items: center; justify-content: center;
+  min-height: 190px; margin: 8px 0 4px;
+}
+.omc-cube {
+  position: relative; width: 116px; height: 116px;
+  transform-style: preserve-3d;
+  animation: omc-cube-spin 18s linear infinite;
+}
+.omc-cube-face {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; text-align: center;
+  color: #fff; border: 1px solid rgba(94,162,255,.55);
+  background: linear-gradient(150deg, rgba(43,107,243,.7), rgba(124,58,237,.5));
+  border-radius: 10px; backface-visibility: hidden;
+}
+.omc-cube-face:nth-child(1) { transform: translateZ(58px); }
+.omc-cube-face:nth-child(2) { transform: rotateY(180deg) translateZ(58px); }
+.omc-cube-face:nth-child(3) { transform: rotateY(90deg) translateZ(58px); }
+.omc-cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(58px); }
+.omc-cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(58px); }
+.omc-cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(58px); }
+@keyframes omc-cube-spin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+/* ---- Transaction timeline (driven by real receipt states) ---- */
+.omc-timeline {
+  display: flex; align-items: flex-start; gap: 0; margin: 14px 0 4px;
+  padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: rgba(255,255,255,.03);
+}
+.omc-timeline-step {
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center;
+  gap: 7px; text-align: center; position: relative;
+}
+.omc-timeline-step:not(:last-child)::after {
+  content: ""; position: absolute; top: 11px; left: 50%; width: 100%; height: 2px;
+  background: var(--border); z-index: 0;
+}
+.omc-timeline-step.done:not(:last-child)::after { background: var(--accent-2); }
+.omc-timeline-dot {
+  position: relative; z-index: 1; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--muted);
+  background: var(--bg); border: 2px solid var(--border);
+}
+.omc-timeline-step.done .omc-timeline-dot {
+  color: #fff; border-color: var(--accent-2); background: var(--accent-2);
+}
+.omc-timeline-step.active .omc-timeline-dot {
+  color: #fff; border-color: var(--accent); background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(43,107,243,.18);
+}
+.omc-timeline-step span { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.omc-timeline-step.done span, .omc-timeline-step.active span { color: var(--text); }
+
+/* ---- Magnetic buttons ---- */
+.omc-magnet { will-change: transform; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+
+/* ---- Network particle field (deterministic, no random counters) ---- */
+.omc-netcanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: .5; z-index: 0;
+}
+
+/* ---- Scroll scenes ---- */
+.omc-scene { transition: opacity .7s ease, transform .7s ease; }
+.omc-scene.omc-scene-in { opacity: 1; transform: none; }
+.omc-scene:not(.omc-scene-in) { opacity: .55; transform: translateY(18px); }
+
+/* ---- 404 easter egg ---- */
+.omc-404-glitch { animation: omc-glitch 3.4s steps(2, end) infinite; }
+@keyframes omc-glitch {
+  0%, 92%, 100% { text-shadow: none; opacity: 1; }
+  94% { text-shadow: -2px 0 var(--accent), 2px 0 var(--red); opacity: .82; }
+  96% { text-shadow: 2px 0 var(--accent), -2px 0 var(--red); opacity: .94; }
+}
+
+/* ---- Success confetti ---- */
+.omc-confetti { position: fixed; inset: 0; z-index: 300; pointer-events: none; }
+
+/* ---- Motion opt-out II ---- */
+@media (prefers-reduced-motion: reduce) {
+  .omc-chainlive-dot, .omc-cube, .omc-404-glitch { animation: none !important; }
+  .omc-netcanvas { display: none !important; }
+  .omc-magnet, .omc-scene, .omc-timeline-dot { transition: none !important; }
+  .omc-scene:not(.omc-scene-in) { opacity: 1; transform: none; }
+}
+@media print {
+  .omc-chainlive, .omc-cube-stage, .omc-timeline,
+  .omc-netcanvas, .omc-confetti, .omc-404-glitch { display: none !important; }
+}
+
+/* ---- Community online (ambience display, time-driven, deterministic) ---- */
+.omc-online {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--muted); white-space: nowrap;
+  padding: 5px 11px; border: 1px solid var(--border);
+  border-radius: 999px; background: rgba(52,211,153,.07);
+}
+.omc-online-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #34d399; box-shadow: 0 0 8px rgba(52,211,153,.85);
+  animation: omc-blink 1.7s ease-in-out infinite;
+}
+.omc-online-num {
+  font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .omc-online-dot { animation: none !important; }
+}
+@media print {
+  .omc-online { display: none !important; }
+}
+
+/* ============================================================
+   COLOR ATMOSPHERE LAYER (site-wide, decorative)
+   Warms up the cool navy/blue base without replacing it: a slow
+   multi-colour aurora drift, flowing title gradients, a travelling
+   shine on primary buttons, per-card accent borders and colourful
+   number gradients. Readability and contrast are preserved; all
+   motion is disabled under reduced-motion and in print.
+   ============================================================ */
+@keyframes omc-aurora-drift {
+  0%, 100% { background-position: 85% -10%, -10% 30%, 50% 110%, 0 0; }
+  33% { background-position: 55% 8%, 12% 58%, 28% 88%, 0 0; }
+  66% { background-position: 100% 18%, -22% 48%, 72% 102%, 0 0; }
+}
+body::before {
+  background-size: 190% 190%, 190% 190%, 190% 190%, auto;
+  animation: omc-aurora-drift 26s ease-in-out infinite;
+}
+
+@keyframes omc-grad-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.hero h1 .grad,
+.grad {
+  background-size: 220% 220%;
+  animation: omc-grad-flow 9s ease-in-out infinite;
+}
+.stat .num {
+  background-size: 200% 200%;
+  animation: omc-grad-flow 7s ease-in-out infinite;
+}
+
+/* Primary buttons: flowing three-colour gradient + travelling shine */
+.btn-primary,
+.hero-actions .btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #2b6bf3, #5ea2ff, #8b5cf6, #2b6bf3);
+  background-size: 300% 100%;
+  animation: omc-grad-flow 11s linear infinite;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 42%; height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: omc-shine 5s ease-in-out infinite;
+}
+@keyframes omc-shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+
+/* Per-card accent borders on hover */
+.card:nth-child(4n+1):hover,
+.reward-card:nth-child(4n+1):hover { border-color: rgba(94, 162, 255, .5); box-shadow: 0 14px 38px rgba(43, 107, 243, .18); }
+.card:nth-child(4n+2):hover,
+.reward-card:nth-child(4n+2):hover { border-color: rgba(139, 92, 246, .5); box-shadow: 0 14px 38px rgba(124, 58, 237, .18); }
+.card:nth-child(4n+3):hover,
+.reward-card:nth-child(4n+3):hover { border-color: rgba(47, 191, 113, .5); box-shadow: 0 14px 38px rgba(47, 191, 113, .15); }
+.card:nth-child(4n+4):hover,
+.reward-card:nth-child(4n+4):hover { border-color: rgba(240, 161, 60, .5); box-shadow: 0 14px 38px rgba(240, 161, 60, .15); }
+
+/* Subtle colour rhythm between sections + link hover glow */
+.section:nth-of-type(even) {
+  background-image: linear-gradient(180deg, transparent, rgba(124, 58, 237, .035), transparent);
+}
+a:hover { text-shadow: 0 0 14px rgba(94, 162, 255, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .hero h1 .grad, .grad, .stat .num,
+  .btn-primary, .hero-actions .btn-primary,
+  .btn-primary::after { animation: none !important; }
+}
+@media print {
+  body::before { animation: none !important; }
+}

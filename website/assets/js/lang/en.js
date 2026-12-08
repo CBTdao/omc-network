@@ -1116,4 +1116,23 @@ window.I18N.en = {
   "atm.r5": "🔐 ML-DSA signed receipts · PQ roadmap published",
   "atm.r6": "💠 Staking live on BNB Chain mainnet",
 
+  /* live atmosphere layer II */
+  "atm.online": "Community online",
+  "atm.online.hint": "Live overview — a smooth, time-based estimate, not a precise headcount",
+  "atm.chainlive.tag": "ON-CHAIN",
+  "atm.chainlive.block": "Latest BSC block",
+  "atm.chainlive.tip": "Read live from chain",
+  "atm.chainlive.link": "Verify →",
+  "atm.cube1": "OMC",
+  "atm.cube2": "VERIFIABLE",
+  "atm.cube3": "COMPUTE",
+  "atm.cube4": "AGENT ECONOMY",
+  "atm.cube5": "BNB CHAIN",
+  "atm.cube6": "OPEN GRID",
+  "atm.cube.desc": "One network, verifiable by design",
+  "atm.step1": "Sign",
+  "atm.step2": "Broadcast",
+  "atm.step3": "Confirming",
+  "atm.step4": "Complete",
+
 };

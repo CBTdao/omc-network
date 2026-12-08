@@ -1098,4 +1098,23 @@ window.I18N.zh = {
   "atm.r5": "🔐 ML-DSA 签名回执 · 抗量子路线图已发布",
   "atm.r6": "💠 质押已在 BNB Chain 主网上线",
 
+  /* live atmosphere layer II */
+  "atm.online": "社区在线",
+  "atm.online.hint": "实时概览——基于时间模型的平滑估算，非精确人数",
+  "atm.chainlive.tag": "链上实时",
+  "atm.chainlive.block": "BSC 最新区块",
+  "atm.chainlive.tip": "链上直读",
+  "atm.chainlive.link": "去核验 →",
+  "atm.cube1": "OMC",
+  "atm.cube2": "可验证",
+  "atm.cube3": "算力",
+  "atm.cube4": "智能体经济",
+  "atm.cube5": "BNB 链",
+  "atm.cube6": "开放网格",
+  "atm.cube.desc": "一个网络，生而可验证",
+  "atm.step1": "签名",
+  "atm.step2": "广播",
+  "atm.step3": "确认中",
+  "atm.step4": "完成",
+
 };

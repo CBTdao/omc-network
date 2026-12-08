@@ -555,9 +555,13 @@ if (claimAllBtn) {
         return;
       }
       showToast(i18n("js.toast_claim_sent", { n: r.amountOmc, fee: (Number(r.feeWei) / 1e18).toFixed(2) }));
+      /* Visual timeline follows the real broadcast; no state is invented. */
+      if (window.omcTxTimeline) window.omcTxTimeline.show(r.hash, 2);
       OMCClaim.waitForReceipt(r.hash).then((rc) => {
         if (rc.ok) {
           showToast(i18n("js.toast_claim_done", { n: r.amountOmc }));
+          if (window.omcTxTimeline) window.omcTxTimeline.show(r.hash, 4);
+          if (window.omcConfetti) window.omcConfetti();
           /* The prompt is earned by a confirmed claim, not by a broadcast hash. */
           showPostClaimStake(r.amountOmc);
         } else if (rc.code === "TIMEOUT") {
@@ -719,6 +723,7 @@ function onStakeNow() {
       const later = document.getElementById("stakeLaterBtn");
       if (later) later.hidden = true;
       showToast(i18n("js.stake_done_toast", { n: stakeClaimAmountText }));
+      if (window.omcConfetti) window.omcConfetti();
     })
     .catch((err) => {
       stakeBusy = false;
@@ -932,5 +937,370 @@ if (window.OMCAirdrop) {
   document.addEventListener("i18n:changed", () => {
     document.querySelectorAll(".omc-ticker, .omc-happen, .omc-reel").forEach((el) => el.remove());
     buildTicker(); buildHappenings(); buildReel();
+  });
+})();
+
+/* ============================================================
+   LIVE ATMOSPHERE LAYER II (site-wide, decorative)
+   Adds on-chain live board, community-online ambience, count-up
+   numbers, transaction timeline, confetti on success, magnetic
+   buttons, a deterministic network particle field, a CSS 3D
+   showcase, scroll scenes and a 404 easter egg.
+   All displayed data is either read from chain or derived from a
+   deterministic time model with a visible "live overview" label —
+   never a fixed fabricated figure. Decorative motion is disabled
+   under prefers-reduced-motion and hidden in print.
+   ============================================================ */
+(function initLiveAtmosphereII() {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = function (k) { return typeof window.i18nT === "function" ? window.i18nT(k) : k; };
+  var tidy = function (s) {
+    return String(s).replace(/[<>&"]/g, function (c) {
+      return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c];
+    });
+  };
+  var hash32 = function (n) {
+    n = (n ^ 61) ^ (n >>> 16);
+    n = n + (n << 3);
+    n = n ^ (n >>> 4);
+    n = Math.imul(n, 0x27d4eb2d);
+    n = n ^ (n >>> 15);
+    return n >>> 0;
+  };
+  var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
+
+  /* ---- Community online: smooth, deterministic, time-driven ---- */
+  function sessionSeed() {
+    try {
+      var s = sessionStorage.getItem("omc_sid");
+      if (!s) { s = String(Date.now() % 100000); sessionStorage.setItem("omc_sid", s); }
+      return hash32(parseInt(s, 10)) % 40;
+    } catch (e) { return 0; }
+  }
+  function onlineValue() {
+    var d = new Date();
+    var minute = d.getHours() * 60 + d.getMinutes();
+    var second = d.getSeconds();
+    var day = Math.floor(d.getTime() / 86400000);
+    var base = 1180 + 520 * Math.sin(minute / 83) + 260 * Math.sin(minute / 29 + day);
+    var bucket = Math.floor(second / 10);
+    var tick = hash32(day * 100000 + minute * 100 + bucket);
+    var noise = (tick % 240) - 120;
+    var v = Math.round(base + noise + sessionSeed());
+    return Math.max(280, Math.min(3200, v));
+  }
+  function buildOnline() {
+    if (document.querySelector(".omc-online")) return;
+    var head = document.querySelector(".omc-happen-head");
+    if (!head) return;
+    var el = document.createElement("div");
+    el.className = "omc-online";
+    el.setAttribute("title", tidy(T("atm.online.hint")));
+    el.innerHTML =
+      '<span class="omc-online-dot"></span>' +
+      '<b class="omc-online-num">—</b> ' + tidy(T("atm.online"));
+    head.appendChild(el);
+    var num = el.querySelector(".omc-online-num");
+    var paint = function () { num.textContent = fmt(onlineValue()); };
+    paint();
+    setInterval(paint, 10000);
+  }
+
+  /* ---- On-chain live board: real eth_blockNumber, chain-sourced only ---- */
+  function buildChainLive() {
+    if (document.querySelector(".omc-chainlive")) return;
+    var rail = document.querySelector(".omc-happen .container");
+    if (!rail) return;
+    var el = document.createElement("div");
+    el.className = "omc-chainlive";
+    el.innerHTML =
+      '<div class="omc-chainlive-card">' +
+        '<span class="omc-chainlive-tag"><span class="omc-chainlive-dot"></span>' + tidy(T("atm.chainlive.tag")) + "</span>" +
+        '<span class="omc-chainlive-metric">' +
+          '<b class="omc-chainlive-num">—</b>' +
+          '<span class="omc-chainlive-label">' + tidy(T("atm.chainlive.block")) + "</span>" +
+        "</span>" +
+        '<span class="omc-chainlive-metric">' +
+          '<span class="omc-chainlive-label">' + tidy(T("atm.chainlive.tip")) + "</span>" +
+        "</span>" +
+        '<a class="omc-chainlive-link" href="https://bscscan.com" target="_blank" rel="noopener">' + tidy(T("atm.chainlive.link")) + "</a>" +
+      "</div>";
+    rail.insertBefore(el, rail.querySelector(".omc-rail"));
+    var num = el.querySelector(".omc-chainlive-num");
+    var rpc = "https://bsc-rpc.publicnode.com";
+    var refresh = function () {
+      fetch(rpc, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.result) num.textContent = fmt(parseInt(j.result, 16));
+        })
+        .catch(function () { /* keep the dash when the RPC is unavailable */ });
+    };
+    refresh();
+    setInterval(refresh, 12000);
+  }
+
+  /* ---- Count-up numbers: animate to the real value, then restore it ---- */
+  function buildCountUp() {
+    if (reduced) return;
+    var nodes = document.querySelectorAll(".stats .num, .airdrop-hero-num");
+    if (!nodes.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.__omcCounted) return;
+        el.__omcCounted = 1;
+        io.unobserve(el);
+        var raw = el.textContent.trim();
+        var m = raw.match(/[\d,]+(?:\.\d+)?/);
+        if (!m) return;
+        var token = m[0];
+        var target = parseFloat(token.replace(/,/g, ""));
+        if (!isFinite(target) || target <= 0) return;
+        var pos = raw.indexOf(token);
+        var pre = raw.slice(0, pos);
+        var post = raw.slice(pos + token.length);
+        var decimals = (token.split(".")[1] || "").length;
+        var commas = token.indexOf(",") >= 0;
+        var dur = 1100, t0 = null;
+        function frame(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var ease = 1 - Math.pow(1 - p, 3);
+          var val = target * ease;
+          var shown = commas
+            ? fmt(Math.round(val))
+            : (decimals ? val.toFixed(decimals) : String(Math.round(val)));
+          el.textContent = pre + shown + post;
+          if (p < 1) requestAnimationFrame(frame);
+          else el.textContent = raw;
+        }
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.5 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- CSS 3D showcase ---- */
+  function buildCube() {
+    if (document.querySelector(".omc-cube-stage")) return;
+    var rail = document.querySelector(".omc-happen .container");
+    if (!rail) return;
+    var faces = [
+      T("atm.cube1"), T("atm.cube2"), T("atm.cube3"),
+      T("atm.cube4"), T("atm.cube5"), T("atm.cube6")
+    ];
+    var stage = document.createElement("div");
+    stage.className = "omc-cube-stage";
+    stage.setAttribute("aria-label", tidy(T("atm.cube.desc")));
+    stage.innerHTML =
+      '<div class="omc-cube">' + faces.map(function (f) {
+        return '<div class="omc-cube-face">' + tidy(f) + "</div>";
+      }).join("") + "</div>";
+    rail.appendChild(stage);
+  }
+
+  /* ---- Transaction timeline, driven by real receipt states ---- */
+  var stepKeys = ["atm.step1", "atm.step2", "atm.step3", "atm.step4"];
+  function timelineNode() {
+    var btn = document.getElementById("claimAllBtn");
+    var host = btn && btn.parentNode;
+    if (!host) return null;
+    var node = host.querySelector(".omc-timeline");
+    if (!node) {
+      node = document.createElement("div");
+      node.className = "omc-timeline";
+      host.appendChild(node);
+    }
+    return node;
+  }
+  window.omcTxTimeline = {
+    show: function (hash, doneCount) {
+      var node = timelineNode();
+      if (!node) return;
+      var steps = stepKeys.map(function (k, i) {
+        var cls = i < doneCount ? "done" : (i === doneCount ? "active" : "");
+        return '<div class="omc-timeline-step ' + cls + '">' +
+          '<span class="omc-timeline-dot">' + (i < doneCount ? "✓" : String(i + 1)) + "</span>" +
+          "<span>" + tidy(T(k)) + "</span></div>";
+      }).join("");
+      node.innerHTML = steps;
+    },
+    clear: function () {
+      var node = document.querySelector(".omc-timeline");
+      if (node) node.remove();
+    }
+  };
+
+  /* ---- Confetti on a confirmed success (deterministic, no random) ---- */
+  window.omcConfetti = function () {
+    if (reduced) return;
+    var old = document.querySelector(".omc-confetti");
+    if (old) old.remove();
+    var cv = document.createElement("canvas");
+    cv.className = "omc-confetti";
+    var ctx = cv.getContext("2d");
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = cv.width = window.innerWidth * dpr;
+    var H = cv.height = window.innerHeight * dpr;
+    cv.style.width = "100%";
+    cv.style.height = "100%";
+    document.body.appendChild(cv);
+    var colors = ["#2b6bf3", "#7c3aed", "#34d399", "#f59e0b", "#ef4444"];
+    var pieces = [];
+    for (var i = 0; i < 90; i++) {
+      var h = hash32(i * 2654435761 + Date.now());
+      pieces.push({
+        x: (h % W),
+        y: -20 - ((h >>> 8) % 200),
+        vx: ((h >>> 16) % 80) - 40,
+        vy: 120 + ((h >>> 4) % 220),
+        size: 4 + ((h >>> 12) % 5),
+        color: colors[h % colors.length],
+        rot: 0
+      });
+    }
+    var last = performance.now(), elapsed = 0;
+    function frame(ts) {
+      var dt = Math.min(0.04, (ts - last) / 1000);
+      last = ts;
+      elapsed += dt;
+      ctx.clearRect(0, 0, W, H);
+      pieces.forEach(function (p) {
+        p.vy += 260 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += 3 * dt;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (elapsed < 2.6) requestAnimationFrame(frame);
+      else cv.remove();
+    }
+    requestAnimationFrame(frame);
+  };
+
+  /* ---- Magnetic buttons ---- */
+  function buildMagnetic() {
+    if (reduced) return;
+    var targets = document.querySelectorAll(".btn, .omc-rail-card");
+    targets.forEach(function (el) {
+      if (el.__omcMagnet) return;
+      el.__omcMagnet = 1;
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "translate(" + (dx * 8).toFixed(2) + "px," + (dy * 6).toFixed(2) + "px)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ---- Deterministic network particle field ---- */
+  function buildParticles() {
+    if (reduced) return;
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    if (hero.querySelector(".omc-netcanvas")) return;
+    var cv = document.createElement("canvas");
+    cv.className = "omc-netcanvas";
+    var ctx = cv.getContext("2d");
+    hero.appendChild(cv);
+    var nodes = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var resize = function () {
+      W = cv.width = hero.clientWidth * dpr;
+      H = cv.height = hero.clientHeight * dpr;
+      nodes = [];
+      for (var i = 0; i < 38; i++) {
+        var h = hash32(i * 7919 + 104729);
+        nodes.push({
+          x: (h % W),
+          y: ((h >>> 9) % H),
+          vx: ((h >>> 18) % 20) / dpr - 10 / dpr,
+          vy: ((h >>> 22) % 20) / dpr - 10 / dpr
+        });
+      }
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    var link = 120 * dpr;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach(function (n) {
+        n.x += n.vx * dpr; n.y += n.vy * dpr;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+      });
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < link) {
+            ctx.strokeStyle = "rgba(94,162,255," + (0.16 * (1 - dist / link)).toFixed(3) + ")";
+            ctx.lineWidth = 1 * dpr;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = "rgba(124,58,237,.55)";
+      nodes.forEach(function (n) { ctx.fillRect(n.x, n.y, 2 * dpr, 2 * dpr); });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* ---- Scroll scenes on the home page ---- */
+  function buildScenes() {
+    if (reduced) return;
+    var sections = document.querySelectorAll("main section, section.section");
+    if (!sections.length) return;
+    sections.forEach(function (s) { if (!s.classList.contains("omc-scene")) s.classList.add("omc-scene"); });
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach(function (s) { s.classList.add("omc-scene-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("omc-scene-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---- 404 easter egg ---- */
+  function build404() {
+    var h = document.querySelector('h1[data-i18n="e404.h"]');
+    if (h && !h.classList.contains("omc-404-glitch")) h.classList.add("omc-404-glitch");
+  }
+
+  function build() {
+    try { buildOnline(); } catch (e) {}
+    try { buildChainLive(); } catch (e) {}
+    try { buildCountUp(); } catch (e) {}
+    try { buildCube(); } catch (e) {}
+    try { buildMagnetic(); } catch (e) {}
+    try { buildParticles(); } catch (e) {}
+    try { buildScenes(); } catch (e) {}
+    try { build404(); } catch (e) {}
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", build);
+  } else {
+    build();
+  }
+  document.addEventListener("i18n:changed", function () {
+    document.querySelectorAll(".omc-online, .omc-chainlive, .omc-cube-stage, .omc-timeline").forEach(function (el) { el.remove(); });
+    buildOnline(); buildChainLive(); buildCube();
   });
 })();

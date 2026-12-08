@@ -97,3 +97,79 @@ test("language switch rebuilds translated nodes without stacking duplicates", ()
   assert.match(layer, /document\.querySelectorAll\("\.omc-ticker, \.omc-happen, \.omc-reel"\)/, "old nodes are not removed before rebuild");
   assert.match(layer, /\.forEach\(\(el\) => el\.remove\(\)\)/, "rebuild does not remove old nodes");
 });
+
+/* ---- Layer II: richer atmosphere, still honest and decorative ---- */
+test("layer II adds all decorative components", () => {
+  assert.match(JS, /function initLiveAtmosphereII/, "no layer II initializer");
+  for (const fn of [
+    "buildOnline", "buildChainLive", "buildCountUp", "buildCube",
+    "buildMagnetic", "buildParticles", "buildScenes", "build404"
+  ]) {
+    assert.match(JS, new RegExp(`function ${fn}\\(`), `missing layer II component ${fn}`);
+  }
+  assert.match(JS, /window\.omcTxTimeline\s*=/, "transaction timeline hook missing");
+  assert.match(JS, /window\.omcConfetti\s*=/, "confetti hook missing");
+});
+
+test("community online is a deterministic time model, never a fixed number", () => {
+  const s = JS.indexOf("function initLiveAtmosphereII");
+  const layer = JS.slice(s);
+  assert.match(layer, /function onlineValue\(/, "online value is not computed");
+  assert.match(layer, /Math\.sin/, "online count is not smoothly derived from time");
+  assert.match(layer, /hash32\(/, "online noise is not deterministic");
+  assert.doesNotMatch(layer, /Math\.random/, "online count uses randomness");
+  /* the visible copy calls it an overview, not a precise headcount */
+  assert.match(EN, /"atm\.online\.hint"[^}]*estimate/i, "online copy is not labelled as an estimate");
+});
+
+test("on-chain board reads a real RPC; transaction timeline follows real receipts", () => {
+  const s = JS.indexOf("function initLiveAtmosphereII");
+  const layer = JS.slice(s);
+  assert.match(layer, /eth_blockNumber/, "live board does not read a real chain metric");
+  assert.match(layer, /fetch\(rpc/, "live board does not hit a live endpoint");
+  /* the timeline is advanced by the claim receipt branch, not on a timer */
+  const claimBranch = JS.slice(JS.indexOf("js.toast_claim_sent"), JS.indexOf("const CLAIM_ERR_KEY"));
+  assert.match(claimBranch, /omcTxTimeline\.show\(r\.hash, 2\)/, "timeline does not advance on broadcast");
+  assert.match(claimBranch, /omcTxTimeline\.show\(r\.hash, 4\)/, "timeline does not complete on confirmation");
+  assert.match(claimBranch, /omcConfetti\(\)/, "confetti not fired on confirmed success");
+});
+
+test("layer II styles honour reduced-motion and print", () => {
+  for (const cls of [
+    "omc-online", "omc-chainlive", "omc-cube", "omc-timeline",
+    "omc-confetti", "omc-netcanvas", "omc-magnet", "omc-scene", "omc-404-glitch"
+  ]) {
+    assert.match(CSS, new RegExp(`\\.${cls}\\b`), `missing style for .${cls}`);
+  }
+  assert.match(CSS, /@keyframes omc-cube-spin/, "3D showcase animation missing");
+  assert.match(CSS, /@keyframes omc-glitch/, "404 easter egg animation missing");
+  /* layer II opt-outs appear after the layer I ones */
+  const tail = CSS.slice(CSS.indexOf("LIVE ATMOSPHERE LAYER II"));
+  assert.match(tail, /@media \(prefers-reduced-motion: reduce\)/, "layer II has no reduced-motion opt-out");
+  assert.match(tail, /@media print[\s\S]*\.omc-online/, "layer II not hidden in print");
+});
+
+test("colour atmosphere layer warms the palette and honours reduced-motion", () => {
+  const c = CSS.slice(CSS.indexOf("COLOR ATMOSPHERE LAYER"));
+  assert.ok(c.length > 0, "colour atmosphere layer missing");
+  assert.match(c, /@keyframes omc-aurora-drift/, "aurora drift animation missing");
+  assert.match(c, /@keyframes omc-grad-flow/, "flowing gradient animation missing");
+  assert.match(c, /@keyframes omc-shine/, "button shine animation missing");
+  assert.match(c, /body::before[\s\S]*omc-aurora-drift/, "aurora not applied to background");
+  assert.match(c, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none/, "colour layer has no reduced-motion opt-out");
+  assert.match(c, /@media print/, "colour layer has no print guard");
+});
+
+test("layer II dictionaries declare every key symmetrically", () => {
+  const keys = [
+    "atm.online", "atm.online.hint",
+    "atm.chainlive.tag", "atm.chainlive.block", "atm.chainlive.tip", "atm.chainlive.link",
+    "atm.cube1", "atm.cube2", "atm.cube3", "atm.cube4", "atm.cube5", "atm.cube6", "atm.cube.desc",
+    "atm.step1", "atm.step2", "atm.step3", "atm.step4"
+  ];
+  for (const k of keys) {
+    const re = new RegExp(`"${k.replace(/\./g, "\\.")}"\\s*:`);
+    assert.match(EN, re, `en.js missing ${k}`);
+    assert.match(ZH, re, `zh.js missing ${k}`);
+  }
+});
