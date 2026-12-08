@@ -792,3 +792,145 @@ if (window.OMCAirdrop) {
   });
   document.addEventListener("omc:wallet", syncServer);
 }
+
+/* ============================================================
+   LIVE ATMOSPHERE LAYER (site-wide)
+   Adds motion and ambience to every page from the shared script:
+     1. announcement marquee under the nav
+     2. scroll progress bar
+     3. breathing glow on key numbers
+     4. "Happening now" horizontal card rail
+     5. a gently scrolling pill reel above the footer
+   Every string comes from i18nT() (en/zh dictionaries) and states a
+   published, verifiable fact. No invented counters or "live" users.
+   Purely decorative: disabled under prefers-reduced-motion, hidden in print.
+   ============================================================ */
+(function initLiveAtmosphere() {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const T = (k) => (typeof window.i18nT === "function" ? window.i18nT(k) : k);
+  const tidy = (s) => String(s).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+
+  function buildTicker() {
+    if (document.querySelector(".omc-ticker")) return;
+    const nav = document.querySelector("nav.nav");
+    if (!nav) return;
+    const items = [
+      T("atm.t1"), T("atm.t2"), T("atm.t3"),
+      T("atm.t4"), T("atm.t5"), T("atm.t6")
+    ].filter(Boolean);
+    if (!items.length) return;
+    const ticker = document.createElement("div");
+    ticker.className = "omc-ticker";
+    ticker.setAttribute("aria-label", tidy(T("atm.notice")));
+    const row = items.map((s) => '<span class="omc-ticker-item">' + tidy(s) + "</span>").join("");
+    ticker.innerHTML =
+      '<span class="omc-ticker-tag"><span class="omc-ticker-dot"></span>' + tidy(T("atm.notice")) + "</span>" +
+      '<div class="omc-ticker-viewport"><div class="omc-ticker-track">' + row + row + "</div></div>";
+    nav.insertAdjacentElement("afterend", ticker);
+  }
+
+  function buildProgress() {
+    if (document.querySelector(".omc-progress")) return;
+    const bar = document.createElement("div");
+    bar.className = "omc-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      bar.style.width = p + "%";
+    };
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  function buildHappenings() {
+    if (document.querySelector(".omc-happen")) return;
+    const anchor = document.querySelector(".hero") || document.querySelector("main") || document.querySelector(".container");
+    if (!anchor) return;
+    const cards = [
+      { tag: T("atm.h1.tag"), t: T("atm.h1.t"), d: T("atm.h1.d"), cta: T("atm.h1.cta"), href: "/airdrop" },
+      { tag: T("atm.h2.tag"), t: T("atm.h2.t"), d: T("atm.h2.d"), cta: T("atm.h2.cta"), href: "/about#contracts" },
+      { tag: T("atm.h3.tag"), t: T("atm.h3.t"), d: T("atm.h3.d"), cta: T("atm.h3.cta"), href: "/stake" },
+      { tag: T("atm.h4.tag"), t: T("atm.h4.t"), d: T("atm.h4.d"), cta: T("atm.h4.cta"), href: "/post-quantum" }
+    ];
+    const rail = cards.map((c) =>
+      '<article class="omc-rail-card">' +
+        '<span class="omc-rail-tag">' + tidy(c.tag) + "</span>" +
+        "<b>" + tidy(c.t) + "</b>" +
+        "<p>" + tidy(c.d) + "</p>" +
+        '<a class="omc-rail-link" href="' + c.href + '">' + tidy(c.cta) + "</a>" +
+      "</article>"
+    ).join("");
+    const wrap = document.createElement("section");
+    wrap.className = "omc-happen";
+    wrap.setAttribute("aria-label", tidy(T("atm.happen")));
+    wrap.innerHTML =
+      '<div class="container">' +
+        '<div class="omc-happen-head">' +
+          '<span class="omc-happen-title"><span class="omc-live">' + tidy(T("atm.live")) + "</span>" + tidy(T("atm.happen")) + "</span>" +
+          '<span class="omc-happen-hint">' + tidy(T("atm.swipe")) + "</span>" +
+        "</div>" +
+        '<div class="omc-rail">' + rail + "</div>" +
+      "</div>";
+    anchor.insertAdjacentElement("afterend", wrap);
+  }
+
+  function buildReel() {
+    if (document.querySelector(".omc-reel")) return;
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const items = [
+      T("atm.r1"), T("atm.r2"), T("atm.r3"),
+      T("atm.r4"), T("atm.r5"), T("atm.r6")
+    ].filter(Boolean);
+    if (!items.length) return;
+    const pills = items.map((s) => '<span class="omc-reel-pill">' + tidy(s) + "</span>").join("");
+    const reel = document.createElement("div");
+    reel.className = "omc-reel";
+    reel.setAttribute("aria-hidden", "true");
+    reel.innerHTML =
+      '<div class="omc-reel-viewport"><div class="omc-reel-track">' + pills + pills + "</div></div>";
+    footer.insertAdjacentElement("beforebegin", reel);
+  }
+
+  function buildPulses() {
+    if (reduced) return;
+    document.querySelectorAll(".stats .num, .airdrop-hero-num, .countdown .cd-unit b").forEach((el) => {
+      if (!el.classList.contains("omc-pulse")) el.classList.add("omc-pulse");
+    });
+  }
+
+  function liftCards() {
+    if (reduced) return;
+    document.querySelectorAll(".card, .reward-card").forEach((el) => {
+      if (!el.classList.contains("omc-lift")) el.classList.add("omc-lift");
+    });
+  }
+
+  function build() {
+    try { buildTicker(); } catch (e) {}
+    try { buildProgress(); } catch (e) {}
+    try { buildPulses(); } catch (e) {}
+    try { liftCards(); } catch (e) {}
+    try { buildHappenings(); } catch (e) {}
+    try { buildReel(); } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", build);
+  } else {
+    build();
+  }
+  /* Re-render text on an explicit language switch; nodes are rebuilt lazily
+     by removing ours so the new dictionary values are picked up. */
+  document.addEventListener("i18n:changed", () => {
+    document.querySelectorAll(".omc-ticker, .omc-happen, .omc-reel").forEach((el) => el.remove());
+    buildTicker(); buildHappenings(); buildReel();
+  });
+})();
