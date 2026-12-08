@@ -434,7 +434,7 @@ def build_head(lang, slug, m):
         f'  <meta name="twitter:title" content="{title}">',
         f'  <meta name="twitter:description" content="{desc}">',
         '  <meta name="twitter:image" content="https://omc.network/og-image.png">',
-        f'  <link rel="stylesheet" href="{css}app.css?v=20261208d" />',
+        f'  <link rel="stylesheet" href="{css}app.css?v=20261208e" />',
         f'  <link rel="stylesheet" href="{css}footer-chain.css?v=20261027a" />',
         f'  <link rel="stylesheet" href="{css}net-canvas.css?v=20261027a" />',
         '  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />',

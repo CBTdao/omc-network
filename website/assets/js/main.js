@@ -1304,3 +1304,149 @@ if (window.OMCAirdrop) {
     buildOnline(); buildChainLive(); buildCube();
   });
 })();
+
+/* ============================================================
+   PAGE-SPECIFIC ATMOSPHERE (site-wide script, path-scoped)
+   Adds a distinct ambient accent per page type without touching any
+   page body or structured data. Path is normalised the same way as
+   the active-nav logic ("/compute", "/compute.html", "/zh/compute").
+   All copy comes from the dictionaries; decorative motion respects
+   prefers-reduced-motion and print.
+   ============================================================ */
+(function initPageAtmosphere() {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = function (k) { return typeof window.i18nT === "function" ? window.i18nT(k) : k; };
+  var tidy = function (s) {
+    return String(s).replace(/[<>&"]/g, function (c) {
+      return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c];
+    });
+  };
+  var norm = function (p) {
+    var s = (p || "").split("?")[0].split("#")[0].replace(/\/+$/, "").replace(/\.html$/, "");
+    return s === "" || s === "/index" ? "/" : s;
+  };
+  var path = norm(location.pathname).replace(/^\/zh(?=\/|$)/, "") || "/";
+
+  var TYPE = {
+    "/": "home", "/airdrop": "airdrop", "/stake": "stake",
+    "/compute": "compute", "/verifiable-compute": "verifiable",
+    "/calculator": "calculator", "/whitepaper": "doc", "/aup": "doc", "/privacy": "doc",
+    "/news": "news", "/press": "press", "/about": "doc", "/developers": "doc",
+    "/agent-economy": "home", "/ai-tools": "news", "/post-quantum": "compute",
+    "/tokenomics": "doc", "/testnet": "compute"
+  };
+  var type = TYPE[path] || "doc";
+  var fxClass = "omc-fx-" + type;
+  if (type === "doc" && (path === "/aup" || path === "/privacy")) fxClass = "omc-fx-legal";
+  if (document.body.classList.contains(fxClass)) return;
+  document.body.classList.add(fxClass);
+
+  function anchor() {
+    return document.querySelector(".omc-happen .container") ||
+      document.querySelector(".hero") || document.querySelector("main") ||
+      document.querySelector(".container");
+  }
+
+  function bar() {
+    if (document.querySelector(".omc-pagefx-bar")) return null;
+    var a = anchor();
+    if (!a) return null;
+    var el = document.createElement("div");
+    el.className = "omc-pagefx-bar omc-pagefx";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = "<i></i>";
+    a.insertAdjacentElement("afterbegin", el);
+    return el;
+  }
+
+  function chip(text, dotColor) {
+    var el = document.createElement("div");
+    el.className = "omc-pagefx-chip";
+    el.innerHTML = '<span class="omc-fx-dot"' + (dotColor ? ' style="background:' + dotColor + '"' : "") +
+      "></span>" + tidy(text);
+    return el;
+  }
+
+  function homeMilestones() {
+    var a = anchor();
+    if (!a) return;
+    var wrap = document.createElement("div");
+    wrap.className = "omc-home-milestones omc-pagefx";
+    var keys = ["atm.m1", "atm.m2", "atm.m3", "atm.m4"];
+    wrap.innerHTML = keys.map(function (k) {
+      return '<span class="omc-home-mile"><span class="omc-fx-dot"></span>' + tidy(T(k)) + "</span>";
+    }).join("");
+    a.insertAdjacentElement("afterend", wrap);
+    var items = wrap.querySelectorAll(".omc-home-mile");
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var i = Array.prototype.indexOf.call(items, el);
+        setTimeout(function () { el.classList.add("in"); }, i * 110);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  function stakeStream() {
+    var a = anchor();
+    if (!a) return;
+    var el = document.createElement("div");
+    el.className = "omc-stake-stream omc-pagefx";
+    el.setAttribute("aria-hidden", "true");
+    var line = tidy(T("atm.stake.stream"));
+    var unit = '<span>' + line + "</span>";
+    el.innerHTML = '<div class="omc-stake-stream-track">' + unit + unit + unit + unit + "</div>";
+    a.insertAdjacentElement("afterend", el);
+  }
+
+  function stagger() {
+    if (reduced) return;
+    var nodes = document.querySelectorAll(".card, .post-card, .news-card");
+    if (!nodes.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    nodes.forEach(function (el) { el.classList.add("omc-fx-stagger-item"); io.observe(el); });
+  }
+
+  function build() {
+    var host = bar();
+    if (!host) return;
+    if (type === "home") {
+      homeMilestones();
+      var c = chip(T("atm.fx.live"), "#34d399");
+      c.classList.add("omc-airdrop-heart");
+      host.appendChild(c);
+    } else if (type === "airdrop") {
+      var c2 = chip(T("atm.fx.airdrop"), "#34d399");
+      c2.classList.add("omc-airdrop-heart");
+      host.appendChild(c2);
+    } else if (type === "stake") {
+      host.appendChild(chip(T("atm.fx.stake"), "#34d399"));
+      stakeStream();
+    } else if (type === "compute" || type === "verifiable") {
+      host.appendChild(chip(T("atm.fx.compute"), "#34d399"));
+    } else if (type === "calculator") {
+      host.appendChild(chip(T("atm.fx.calculator"), "#f59e0b"));
+    } else if (type === "news" || type === "press") {
+      host.appendChild(chip(T("atm.fx.news"), "#7c3aed"));
+      stagger();
+    } else if (type === "legal") {
+      host.appendChild(chip(T("atm.fx.legal"), "#8b90a0"));
+    } else {
+      host.appendChild(chip(T("atm.fx.doc"), "#5ea2ff"));
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", build);
+  } else {
+    build();
+  }
+})();

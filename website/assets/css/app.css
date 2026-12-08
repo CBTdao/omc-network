@@ -2358,3 +2358,144 @@ a:hover { text-shadow: 0 0 14px rgba(94, 162, 255, .45); }
 @media print {
   body::before { animation: none !important; }
 }
+
+/* ============================================================
+   PAGE-SPECIFIC ATMOSPHERE (site-wide script, path-scoped styles)
+   Each page type gets a distinct accent so the site feels alive
+   yet context-appropriate. Injected elements use the .omc-pagefx
+   prefix; all motion respects reduced-motion and print.
+   ============================================================ */
+
+/* ---- Shared page-fx primitives ---- */
+.omc-pagefx { position: relative; }
+.omc-pagefx-bar {
+  height: 3px; border-radius: 999px; overflow: hidden;
+  background: var(--border); margin: 10px 0 18px;
+}
+.omc-pagefx-bar > i {
+  display: block; height: 100%; width: 100%; border-radius: inherit;
+  background-size: 200% 100%;
+  animation: omc-fx-flow 3.2s linear infinite;
+}
+@keyframes omc-fx-flow { from { background-position: 0 0; } to { background-position: 200% 0; } }
+
+.omc-pagefx-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; font-size: 12px; font-weight: 700;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(255,255,255,.03); color: var(--muted);
+}
+.omc-pagefx-chip b { color: var(--text); font-variant-numeric: tabular-nums; }
+.omc-pagefx-chip .omc-fx-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  animation: omc-blink 2s ease-in-out infinite;
+}
+
+/* ---- Home: milestone constellation ---- */
+.omc-fx-home .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #2b6bf3, #7c3aed, #34d399, #2b6bf3);
+}
+.omc-home-milestones {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  margin: 6px 0 4px;
+}
+.omc-home-mile {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px; font-size: 12px; font-weight: 700;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(43,107,243,.07);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.omc-home-mile.in { opacity: 1; transform: none; }
+.omc-home-mile .omc-fx-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+
+/* ---- Airdrop: claim-window heartbeat ---- */
+.omc-fx-airdrop .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #7c3aed, #f59e0b, #7c3aed);
+}
+.omc-fx-airdrop .omc-pagefx-chip .omc-fx-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.omc-airdrop-heart { animation: omc-heart 2.4s ease-in-out infinite; }
+@keyframes omc-heart { 0%,100% { transform: scale(1); } 12% { transform: scale(1.06); } 24% { transform: scale(1); } }
+
+/* ---- Stake: reward stream ---- */
+.omc-fx-stake .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #34d399, #5ea2ff, #34d399);
+}
+.omc-stake-stream {
+  position: relative; height: 46px; overflow: hidden; margin: 8px 0 4px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: rgba(52,211,153,.04);
+}
+.omc-stake-stream-track {
+  display: flex; width: max-content; height: 100%; align-items: center;
+  animation: omc-stream 26s linear infinite;
+}
+.omc-stake-stream span {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 22px; font-size: 12px; color: var(--muted); white-space: nowrap;
+}
+.omc-stake-stream span b { color: var(--green); font-variant-numeric: tabular-nums; }
+@keyframes omc-stream { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---- Compute / verifiable: node lattice pulse ---- */
+.omc-fx-compute .omc-pagefx-bar > i,
+.omc-fx-verifiable .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #5ea2ff, #2b6bf3, #34d399, #5ea2ff);
+}
+.omc-node-pulse {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 0 rgba(47,191,113,.55);
+  animation: omc-node-ping 2.2s ease-out infinite;
+}
+@keyframes omc-node-ping {
+  0% { box-shadow: 0 0 0 0 rgba(47,191,113,.5); }
+  70% { box-shadow: 0 0 0 9px rgba(47,191,113,0); }
+  100% { box-shadow: 0 0 0 0 rgba(47,191,113,0); }
+}
+
+/* ---- Calculator: live number glow ---- */
+.omc-fx-calculator .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #f59e0b, #7c3aed, #2b6bf3, #f59e0b);
+}
+.omc-fx-calculator .calc-card:focus-within {
+  border-color: rgba(94,162,255,.55);
+  box-shadow: 0 0 0 3px rgba(94,162,255,.12), 0 18px 40px rgba(0,0,0,.3);
+}
+
+/* ---- Docs (whitepaper / aup / privacy): reading progress only ---- */
+.omc-fx-doc .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #2b6bf3, #7c3aed, #2b6bf3);
+}
+
+/* ---- News / press / list pages: card stagger ---- */
+.omc-fx-news .omc-pagefx-bar > i,
+.omc-fx-press .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, #7c3aed, #5ea2ff, #7c3aed);
+}
+.omc-fx-stagger > .card,
+.omc-fx-stagger > .post-card,
+.omc-fx-stagger > .news-card {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.omc-fx-stagger > .card.in,
+.omc-fx-stagger > .post-card.in,
+.omc-fx-stagger > .news-card.in { opacity: 1; transform: none; }
+
+/* ---- Legal pages: subtle, restrained ---- */
+.omc-fx-legal .omc-pagefx-bar > i {
+  background-image: linear-gradient(90deg, var(--muted-2), var(--muted), var(--muted-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omc-pagefx-bar > i, .omc-pagefx-chip .omc-fx-dot,
+  .omc-airdrop-heart, .omc-stake-stream-track, .omc-node-pulse { animation: none !important; }
+  .omc-home-mile, .omc-fx-stagger > .card, .omc-fx-stagger > .post-card, .omc-fx-stagger > .news-card {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
+@media print {
+  .omc-pagefx-bar, .omc-pagefx-chip, .omc-stake-stream,
+  .omc-home-milestones { display: none !important; }
+}

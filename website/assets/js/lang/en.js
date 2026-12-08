@@ -1135,4 +1135,19 @@ window.I18N.en = {
   "atm.step3": "Confirming",
   "atm.step4": "Complete",
 
+  /* page-specific atmosphere */
+  "atm.m1": "Fixed 1B supply · no mint",
+  "atm.m2": "Three contracts verified on BscScan",
+  "atm.m3": "20M OMC community airdrop",
+  "atm.m4": "Post-quantum roadmap published",
+  "atm.fx.live": "Network live · real-time overview",
+  "atm.fx.airdrop": "Claim window opens 2027-01-01 UTC",
+  "atm.fx.stake": "Staking live on BNB Chain",
+  "atm.stake.stream": "Emission 10M OMC / year · rewards distributed per block",
+  "atm.fx.compute": "Node lattice · open compute",
+  "atm.fx.calculator": "Live estimates · edit inputs to recalculate",
+  "atm.fx.news": "Dispatches · updated weekly",
+  "atm.fx.doc": "Specification · v3.0",
+  "atm.fx.legal": "Policy · effective 2026",
+
 };

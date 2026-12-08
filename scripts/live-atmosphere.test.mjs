@@ -182,3 +182,27 @@ test("layer II dictionaries declare every key symmetrically", () => {
     assert.match(ZH, re, `zh.js missing ${k}`);
   }
 });
+
+test("page-specific atmosphere is path-scoped, dictionary-driven and motion-safe", () => {
+  assert.match(JS, /function initPageAtmosphere/, "no page-specific atmosphere initializer");
+  const start = JS.indexOf("function initPageAtmosphere");
+  const layer = JS.slice(start);
+  assert.match(layer, /location\.pathname/, "page fx is not scoped by path");
+  assert.match(layer, /replace\(\/\^\\\/zh/, "zh path is not normalized");
+  for (const t of ["home", "airdrop", "stake", "compute", "calculator", "news", "doc", "legal"]) {
+    assert.match(layer, new RegExp(`"${t}"`), `missing page type ${t}`);
+  }
+  for (const k of ["atm.m1", "atm.m2", "atm.m3", "atm.m4", "atm.fx.live", "atm.fx.airdrop",
+                   "atm.fx.stake", "atm.stake.stream", "atm.fx.compute", "atm.fx.calculator",
+                   "atm.fx.news", "atm.fx.doc", "atm.fx.legal"]) {
+    assert.ok(layer.includes(`"${k}"`), `page fx omits dictionary key ${k}`);
+    const re = new RegExp(`"${k.replace(/\./g, "\\.")}"\\s*:`);
+    assert.match(EN, re, `en.js missing ${k}`);
+    assert.match(ZH, re, `zh.js missing ${k}`);
+  }
+  assert.doesNotMatch(layer, /Math\.random|fake|placeholder|users?\s+online/i, "page fx uses a fabricated pattern");
+  const cStart = CSS.indexOf("PAGE-SPECIFIC ATMOSPHERE");
+  const c = CSS.slice(cStart);
+  assert.match(c, /@media \(prefers-reduced-motion: reduce\)/, "page fx has no reduced-motion opt-out");
+  assert.match(c, /@media print/, "page fx has no print guard");
+});

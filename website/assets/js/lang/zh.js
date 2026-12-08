@@ -1117,4 +1117,19 @@ window.I18N.zh = {
   "atm.step3": "确认中",
   "atm.step4": "完成",
 
+  /* 按页差异化氛围 */
+  "atm.m1": "固定 10 亿供应 · 无增发",
+  "atm.m2": "三份合约已在 BscScan 验证",
+  "atm.m3": "2000 万 OMC 社区空投",
+  "atm.m4": "后量子路线图已发布",
+  "atm.fx.live": "网络运行中 · 实时概览",
+  "atm.fx.airdrop": "领取窗口 2027-01-01 UTC 开启",
+  "atm.fx.stake": "质押已在 BNB Chain 上线",
+  "atm.stake.stream": "发行率 1000 万 OMC/年 · 按区块发放奖励",
+  "atm.fx.compute": "节点网格 · 开放算力",
+  "atm.fx.calculator": "实时估算 · 修改输入即重算",
+  "atm.fx.news": "动态 · 每周更新",
+  "atm.fx.doc": "技术规范 · v3.0",
+  "atm.fx.legal": "政策 · 2026 年生效",
+
 };
