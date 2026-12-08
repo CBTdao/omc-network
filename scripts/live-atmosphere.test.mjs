@@ -33,6 +33,15 @@ test("the site-wide script injects all five atmosphere components", () => {
   assert.match(JS, /insertAdjacentElement\("beforebegin", reel\)/, "reel is not placed above the footer");
 });
 
+test("the announcement ticker is constrained to the nav content width, not full-bleed", () => {
+  const m = CSS.match(/\.omc-ticker\s*\{([\s\S]*?)\}/);
+  assert.ok(m, "no .omc-ticker rule found");
+  const block = m[1];
+  assert.match(block, /max-width:\s*var\(--maxw\)/, "ticker is not capped to the nav container width");
+  assert.match(block, /margin:\s*0\s+auto/, "ticker is not centered like the nav content");
+  assert.match(block, /padding:\s*0\s+24px/, "ticker padding does not match .nav-inner");
+});
+
 test("all atmosphere copy is translated — no hardcoded English strings in the DOM builder", () => {
   const start = JS.indexOf("function initLiveAtmosphere");
   const layer = JS.slice(start);

@@ -1977,9 +1977,15 @@ footer {
   align-items: center;
   gap: 0;
   height: 38px;
+  /* Match the nav content width so the ticker never overflows the header */
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
   overflow: hidden;
   background: linear-gradient(90deg, rgba(43,107,243,.16), rgba(124,58,237,.12), rgba(43,107,243,.16));
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
 }
 .omc-ticker-tag {
   flex: 0 0 auto;
