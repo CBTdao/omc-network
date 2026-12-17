@@ -33,7 +33,7 @@ window.OMC_NEWS = [
     kind: "gov",
     t: "nw5.t",
     d: "nw5.d",
-    href: "whitepaper.html#s5"
+    href: "whitepaper.html#sec5"
   },
   {
     id: "n2",
