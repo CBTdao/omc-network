@@ -53,6 +53,9 @@ contracts/out/
 contracts/cache/
 __pycache__/
 
+# ---- Daily indexing state (runtime, not source) ----
+.x-indexing/
+
 # ---- Misc ----
 tmp/
 temp/
