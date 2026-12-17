@@ -2098,7 +2098,14 @@ footer {
 }
 
 /* ---- Reel (horizontal scrolling pill rail) ---- */
-.omc-reel { overflow: hidden; margin-top: 10px; }
+/* Match the nav content width so the reel never runs wider than the header. */
+.omc-reel {
+  max-width: var(--maxw);
+  margin: 10px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
 .omc-reel-track { display: flex; gap: 12px; width: max-content; animation: omc-reel 38s linear infinite; }
 .omc-reel-viewport:hover .omc-reel-track { animation-play-state: paused; }
 .omc-reel-pill {

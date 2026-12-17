@@ -1,0 +1,23 @@
+{
+  "network": "BSC mainnet",
+  "chainId": 56,
+  "contract": "OMCReferral",
+  "symbol": "OMB",
+  "address": "0x849195E35B62558436644262B568C3D1F9249Dc0",
+  "deployer": "0x95Fd16d3c3d577596fBC707F8A392D3d606006b9",
+  "txHash": "0x0af67d67d7ecdca63c633266aa8f8dbcc3aa6d5db78629cc6ae4f9048872ce76",
+  "blockNumber": 139819249,
+  "owner": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+  "signer": "0x666077ec720FF662503C75F0e96de8c32F1d81e6",
+  "airdrop": "0x0000000000000000000000000000000000000000",
+  "totalSupply": "100000",
+  "decimals": 0,
+  "verification": "Pass - Verified (BscScan, standard-json, Exact Match)",
+  "deployedAt": "2026-12-17T05:43:20.920Z",
+  "settings": {
+    "solc": "0.8.26",
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "evmVersion": "paris"
+  }
+}

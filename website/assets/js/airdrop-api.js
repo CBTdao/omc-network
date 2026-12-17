@@ -104,16 +104,27 @@
     var provider = wallet.provider ? wallet.provider() : null;
     if (!provider) return Promise.resolve({ ok: false, code: "NO_PROVIDER" });
 
-    /* An inviter address is only present on ?ref=0x… links; the short-code
-       system is carried in `code` instead. */
-    var refParam = "";
+    /* Two additive sources for the exact inviter wallet, neither touching the
+       +5 short-code mechanic:
+         1. &inviter=0x… on the share link (captured by referral.js) — the
+            canonical path, survives reloads via localStorage.
+         2. legacy ?ref=0x… links, still honoured for compatibility.
+       A short code (OMC-XXXXXXXX) is NOT an address and is never used here. */
+    var referrer = "";
     try {
-      var m = /[?&]ref=([^&#]+)/.exec(location.search);
-      if (m) refParam = normalize(decodeURIComponent(m[1]));
+      var r = window.OMCReferral;
+      if (r && typeof r.inviterAddress === "function") referrer = r.inviterAddress() || "";
     } catch (e) {}
-    var referrer = /^0x[0-9a-f]{40}$/.test(refParam) && refParam !== normalize(address)
-      ? refParam
-      : null;
+    if (!referrer) {
+      try {
+        var m = /[?&]ref=([^&#]+)/.exec(location.search);
+        if (m) {
+          var refParam = normalize(decodeURIComponent(m[1]));
+          if (/^0x[0-9a-f]{40}$/.test(refParam)) referrer = refParam;
+        }
+      } catch (e) {}
+    }
+    referrer = referrer && referrer !== normalize(address) ? referrer : null;
 
     var day = dayKeyUTC8(new Date());
     var message = buildMessage(address, day, referrer, nonce());

@@ -40,6 +40,12 @@ window.OMC_REFERRAL = {
   var LS_IN = "omc_ref_in_v1";         // { code, ts } — who invited this browser
   var LS_LEDGER = "omc_ref_ledger_v1"; // { "OMC-XXXXXXXX": n } — credits earned
   var LS_CREDITED = "omc_ref_credited_v1"; // the invitee already credited its inviter
+  /* The full inviter address travels alongside the short code. The short code
+     (OMC-XXXXXXXX) is only the first 8 hex chars and cannot be reversed into a
+     wallet; OMB referral rewards need the exact address on chain. This is an
+     ADDITIVE parameter — ?ref= stays byte-for-byte the same for the +5 entries
+     mechanic. First touch wins, same as the code. */
+  var LS_INVITER = "omc_ref_inviter_v1"; // { address, ts } — full inviter wallet
 
   var BASE_MAX = Number(CFG.baseMax) || 5;
   var MAX_BONUS = Number(CFG.bonusMax) || 5;
@@ -60,7 +66,14 @@ window.OMC_REFERRAL = {
   function address() { return window.OMCWallet ? window.OMCWallet.address() : ""; }
   function codeFor(a) { return a ? ("OMC-" + a.slice(2, 10).toUpperCase()) : ""; }
   function myCode() { return codeFor(address()); }
-  function shareLink(code) { return SHARE_URL + "?ref=" + encodeURIComponent(code) + "&" + UTM; }
+  /* ?ref= (short code) is untouched — the +5 entry mechanic reads it. We only
+     append &inviter=0x<FULL ADDRESS> so the ledger can store the exact wallet
+     for OMB. Both are present; nothing existing is replaced. */
+  function shareLink(code) {
+    var base = SHARE_URL + "?ref=" + encodeURIComponent(code) + "&" + UTM;
+    var a = address();
+    return /^0x[0-9a-fA-F]{40}$/.test(a) ? base + "&inviter=" + a.toLowerCase() : base;
+  }
 
   /* deterministic hash → stable preview numbers for a given code */
   function hash(s) {
@@ -89,17 +102,37 @@ window.OMC_REFERRAL = {
     link: function () { var c = myCode(); return shareLink(c || "OMC-XXXXXXXX"); },
     count: function () { var c = myCode(); return c ? countFor(c) : 0; },
     bonus: function () { var c = myCode(); return c ? bonusFor(c) : 0; },
-    totalCap: function () { var c = myCode(); return BASE_MAX + (c ? bonusFor(c) : 0); }
+    totalCap: function () { var c = myCode(); return BASE_MAX + (c ? bonusFor(c) : 0); },
+    /* Full inviter wallet captured from &inviter=, for the OMB referral reward.
+       Returns "" when absent. Consumed by airdrop-api.js when it signs the
+       entry, so the exact address lands in airdrop_entries.referrer. */
+    inviterAddress: function () {
+      var rec = readJSON(LS_INVITER, null);
+      var a = rec && rec.address ? String(rec.address).toLowerCase() : "";
+      return /^0x[0-9a-f]{40}$/.test(a) ? a : "";
+    }
   };
 
   /* ---------- referral capture (invitee side) ---------- */
   function captureIncoming() {
+    /* Short code drives the +5 entry credit — unchanged. */
     var m = /[?&]ref=([^&#]+)/.exec(location.search);
-    if (!m) return;
-    var code = decodeURIComponent(m[1]).trim().toUpperCase();
-    if (!CODE_RE.test(code)) return;
-    if (readJSON(LS_IN, null)) return;            /* first touch wins */
-    writeJSON(LS_IN, { code: code, ts: Date.now() });
+    if (m) {
+      var code = decodeURIComponent(m[1]).trim().toUpperCase();
+      if (CODE_RE.test(code) && !readJSON(LS_IN, null)) {
+        writeJSON(LS_IN, { code: code, ts: Date.now() }); /* first touch wins */
+      }
+    }
+    /* Full address drives OMB only — additive, first touch wins, self-invite
+       refused. Independent of the short code so an old short-code link still
+       credits +5, and a new link carries both. */
+    var im = /[?&]inviter=([^&#]+)/.exec(location.search);
+    if (im && !readJSON(LS_INVITER, null)) {
+      var inv = decodeURIComponent(im[1]).trim().toLowerCase();
+      if (/^0x[0-9a-f]{40}$/.test(inv) && inv !== address().toLowerCase()) {
+        writeJSON(LS_INVITER, { address: inv, ts: Date.now() });
+      }
+    }
   }
 
   function post(code) {
