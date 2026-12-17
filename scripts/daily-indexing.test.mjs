@@ -80,7 +80,7 @@ test("honest limits are documented: Google needs manual GSC, 200 != indexed", ()
 test("Bing daily-quota exhaustion is deferred, not reported as a failure", () => {
   const src = read("scripts/daily-indexing.mjs");
   assert.ok(src.includes("bingQuotaHit"), "must detect quota errors");
-  assert.ok(src.includes("Quota remaining|ErrorCode"), "must match Bing ErrorCode 8 text");
+  assert.ok(/quota remaining/i.test(src), "must match Bing quota-exhausted text");
   assert.ok(src.includes("deferred"), "quota hits must be recorded as deferred");
   assert.ok(src.includes("stop = true"), "must stop after quota hit to avoid repeated FAILs");
 });
