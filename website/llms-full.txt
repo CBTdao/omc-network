@@ -102,6 +102,7 @@ Read the roadmap →
 Target Audience
 
 ### Four Primary Client Segments
+Buyers are not the only demand. OMC's own AI projects also run on the network — first-party workloads paying on the same verifiable, result-settled terms.
 
 🤖
 
@@ -611,8 +612,10 @@ Segment | Typical workloads | What they need
 AI startups and independent developers | Inference, LoRA/QLoRA fine-tuning, batch embedding & vector jobs | Lower cost, no quota waits, simple APIs
 Web3 and decentralized-AI projects | Agent inference, ZK proof generation | Crypto-native payment, censorship resistance
 Rendering and 3D studios | Blender batch rendering, Unreal Engine offline rendering, 3D reconstruction | Burst capacity, per-job pricing
+OMC's own AI projects (first-party demand) | Self-developed AI tools — image upscaling, inference utilities and post-quantum tooling | Running the metering, verification and settlement path in production early; no subsidy — paid on the same terms as any buyer
 GPU owners and small data centers | Monetizing idle hardware | Predictable earnings, low operating friction
 
+First-party demand. The network does not depend on external buyers alone. OMC's own AI projects run on the same network as any requester — same verification, same result-based settlement, same fee split. Before outside demand arrives, these in-house workloads put idle GPUs to real work and take the metering, verification and settlement path through production use, so the first external customer is not the first real test. Fees from first-party jobs follow the published split (burn, stakers, treasury), exactly like any other paid job.
 Cost position. We expect savings versus hyperscale on-demand pricing for suitable workloads, but we do not publish a fixed percentage until it is measured. Published benchmarks compare delivered cost per job, including verification overhead, against named alternatives. The benchmark methodology and the underlying rate data are published with the DCF forum GPU Pricing Watch series (see Section 13); the first delivered-cost report is published alongside the mainnet release.
 
 ### 3 · Supported Workloads and Limits
@@ -1764,6 +1767,7 @@ Compute for the Agent Economy — who we are, what is live on testnet, and how t
 ### What we are building
 Omniverse Compute (OMC) is a decentralized GPU compute network. We aggregate idle and under-used GPU capacity — from independent node operators, small data centres and community hardware — and route it to workloads that need it: AI training and inference, rendering and scientific simulation.
 The network is designed around an open marketplace where committed capacity supplies guaranteed availability, and open capacity sells the hours nobody reserved. That structure, and the pricing it produces, is documented in our whitepaper and tested publicly on our testnet.
+Buyers are not the only source of demand. OMC's own AI projects also run on the network as first-party workloads, paying on the same verifiable, result-settled terms — with fees following the published split (burn, stakers, treasury).
 
 ### What is live today
 

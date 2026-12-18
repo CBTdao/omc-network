@@ -119,6 +119,7 @@ window.I18N.en = {
   "card3.d": "Per-job verification policy: spot-check re-execution, optional 2–3 node redundancy, and hardware TEE for confidential workloads. Results are checked before payment, so requesters never have to trust the provider.",
   "seg.eyebrow": "Target Audience",
   "seg.title": "Four Primary Client Segments",
+  "seg.lead": "Buyers are not the only demand. OMC's own AI projects also run on the network — first-party workloads paying on the same verifiable, result-settled terms.",
   "seg1.t": "AI Startups",
   "seg1.d": "Inference, fine-tuning and batch jobs — without enterprise discounts or GPU quota walls.",
   "seg2.t": "DeAI Projects",

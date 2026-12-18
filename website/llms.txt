@@ -4,6 +4,8 @@
 
 This site is static HTML with two fully rendered language versions: English at the root and Chinese under /zh. Neither requires JavaScript to read. A machine-readable specification of the airdrop is published at https://omc.network/airdrop.json.
 
+Demand on the network is not limited to external buyers: OMC's own self-developed AI projects also run as first-party workloads, paying on the same verifiable, result-settled terms. Fees from first-party jobs follow the same published split (50% burn, 30% stakers, 20% treasury) as any other paid job.
+
 ## Read everything in one request
 
 - [https://omc.network/llms-full.txt](https://omc.network/llms-full.txt): the full text of all 15 English pages, ~127 KB, nav and footer stripped, one `##` section per page with its URL. Read this instead of crawling.
