@@ -201,11 +201,11 @@ window.I18N.zh = {
   "wp.title": "Omniverse Compute (OMC)",
   "wp.sub": "BNB Chain 上的去中心化 GPU 算力网络——结算与治理在 L1；用于高频调度的 OP Stack L2（opBNB）处于规划阶段、尚未部署。原生代币：OMC（BEP-20）。",
   "wp.dl_en_b": "白皮书 v3.0（英文）",
-  "wp.dl_en_s": "完整文档 · PDF · 21 页",
+  "wp.dl_en_s": "完整文档 · PDF · 22 页",
   "wp.dl_deck_b": "白皮书演示版",
   "wp.dl_deck_s": "演示文稿 · PDF · 13 页",
   "toc.h": "目录",
-  "wp.note": "<b>说明。</b>本页面是 PDF 的源文档：两者由同一份文本生成，任何差异都是构建错误，而不是版本差异——<a href='assets/docs/OMC-Whitepaper-EN.pdf' target='_blank'>英文白皮书（PDF·21 页）</a> · <a href='assets/docs/OMC-Whitepaper-Deck.pdf' target='_blank'>演示版</a>。",
+  "wp.note": "<b>说明。</b>本页面是 PDF 的源文档：两者由同一份文本生成，任何差异都是构建错误，而不是版本差异——<a href='assets/docs/OMC-Whitepaper-EN.pdf' target='_blank'>英文白皮书（PDF·22 页）</a> · <a href='assets/docs/OMC-Whitepaper-Deck.pdf' target='_blank'>演示版</a>。",
 
   /* ===== 测试网 ===== */
   "tn.badge": "第一阶段——测试网已上线",

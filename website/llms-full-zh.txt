@@ -559,7 +559,7 @@ URL: https://omc.network/zh/whitepaper · lang: zh
 ## Omniverse Compute (OMC)
 BNB Chain 上的去中心化 GPU 算力网络——结算与治理在 L1；用于高频调度的 OP Stack L2（opBNB）是扩容路径的下一步。原生代币：OMC（BEP-20）。
 
-📄 白皮书 v3.0（英文）完整文档 · PDF · 21 页 📊 白皮书演示版演示文稿 · PDF · 13 页
+📄 白皮书 v3.0（英文）完整文档 · PDF · 22 页 📊 白皮书演示版演示文稿 · PDF · 13 页
 
 ### 目录
 1 · 摘要 2 · 问题与机会 3 · 支持的工作负载与限制 4 · 架构 5 · 验证与信任 6 · 安全与隐私 7 · 经济模型与 OMC 代币 8 · 治理 9 · 竞争格局 10 · 路线图 11 · 团队、审计与法律 12 · 风险因素 13 · 参考文献与数据来源 本文档仅用于信息目的。它不构成出售任何代币或证券的要约，也不构成购买要约的邀请，亦不构成投资、法律、税务或会计建议。OMC 是供 OMC 网络内部使用的实用型代币；不承诺也不暗示任何回报、价格升值或流动性。关于未来开发的陈述属于前瞻性陈述，可能无法实现。代币在部分司法辖区可能受到限制；读者有责任遵守当地法律。参与前请阅读第 12 节（风险因素）并取得独立的专业意见。
@@ -830,7 +830,7 @@ OMC 意图差异化的几点——按任务类型的验证策略、公开的硬�
 - Render vs Akash vs io.net: Cheapest DePIN GPU Networks for AI Inference 2026 — Crypto AI World，2026 年 2 月。https://cryptoaiworld.com/2026/02/22/render-vs-akash-vs-io-net-cheapest-depin-gpu-networks-for-ai-inference-2026
 OMC 自身交付成本主张（第 2 节）的基准方法随 DCF 论坛《GPU 价格观察》系列发布：https://forum.omc.network
 所有第三方数字在撰写时均已对照上述来源核实。GPU 价格变动很快；读者在依赖这些数据之前应确认当前费率。
-说明。本页面是 PDF 的源文档：两者由同一份文本生成，任何差异都是构建错误，而不是版本差异——英文白皮书（PDF·21 页） · 演示版。
+说明。本页面是 PDF 的源文档：两者由同一份文本生成，任何差异都是构建错误，而不是版本差异——英文白皮书（PDF·22 页） · 演示版。
 
 ## 质押 tOMC
 URL: https://omc.network/zh/stake · lang: zh

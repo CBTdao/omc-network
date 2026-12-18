@@ -587,7 +587,7 @@ Whitepaper · v3.0
 ## Omniverse Compute (OMC)
 Decentralized GPU Computing Network — BNB Chain Ecosystem & Layer 2 Rollup Dedicated Scaling Network. Native Token: OMC (BEP-20).
 
-📄 Whitepaper v3.0 (English)Full document · PDF · 21 pages 📊 Whitepaper DeckPresentation deck · PDF · 13 slides
+📄 Whitepaper v3.0 (English)Full document · PDF · 22 pages 📊 Whitepaper DeckPresentation deck · PDF · 13 slides
 
 ### Contents
 1 · Executive Summary 2 · Problem and Opportunity 3 · Supported Workloads and Limits 4 · Architecture 5 · Verification and Trust 6 · Security and Privacy 7 · Economics and the OMC Token 8 · Governance 9 · Competitive Landscape 10 · Roadmap 11 · Team, Audits and Legal 12 · Risk Factors 13 · References and Data Sources This document is provided for informational purposes only. It is not an offer to sell, or a solicitation of an offer to buy, any token or security, and it is not investment, legal, tax or accounting advice. OMC is a utility token intended for use within the OMC network; no return, price appreciation or liquidity is promised or implied. Statements about future development are forward-looking and may not be realized. The availability of the token may be restricted in some jurisdictions; it is the reader's responsibility to comply with local laws. Readers should review Section 12 (Risk Factors) and obtain independent professional advice before participating.
@@ -858,7 +858,7 @@ Market and infrastructure data cited in this document:
 - Render vs Akash vs io.net: Cheapest DePIN GPU Networks for AI Inference 2026 — Crypto AI World, February 2026. https://cryptoaiworld.com/2026/02/22/render-vs-akash-vs-io-net-cheapest-depin-gpu-networks-for-ai-inference-2026
 Benchmark methodology for OMC's own delivered-cost claims (Section 2) is published with the DCF forum "GPU Pricing Watch" series: https://forum.omc.network
 All third-party figures were verified against the sources above at the time of writing. GPU prices change quickly; readers should confirm current rates before relying on them.
-Note. This page reproduces the official OMC Whitepaper v3.0 (English) as a web document. The PDF versions remain the authoritative reference — English whitepaper (PDF, 21 pages) · presentation deck.
+Note. This page reproduces the official OMC Whitepaper v3.0 (English) as a web document. The PDF versions remain the authoritative reference — English whitepaper (PDF, 22 pages) · presentation deck.
 
 ## Stake tOMC
 URL: https://omc.network/stake · lang: en

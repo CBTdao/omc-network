@@ -204,11 +204,11 @@ window.I18N.en = {
   "wp.title": "Omniverse Compute (OMC)",
   "wp.sub": "A decentralized GPU computing network on BNB Chain — settlement and governance on L1; a dedicated OP Stack L2 (opBNB) for high-frequency scheduling is planned, not yet deployed. Native token: OMC (BEP-20).",
   "wp.dl_en_b": "Whitepaper v3.0 (English)",
-  "wp.dl_en_s": "Full document · PDF · 21 pages",
+  "wp.dl_en_s": "Full document · PDF · 22 pages",
   "wp.dl_deck_b": "Whitepaper Deck",
   "wp.dl_deck_s": "Presentation deck · PDF · 13 slides",
   "toc.h": "Contents",
-  "wp.note": "<b>Note.</b> This page is the source document for the PDF: both are built from the same text, so a discrepancy is a build error rather than a version difference — <a href='assets/docs/OMC-Whitepaper-EN.pdf' target='_blank'>English whitepaper (PDF, 21 pages)</a> · <a href='assets/docs/OMC-Whitepaper-Deck.pdf' target='_blank'>presentation deck</a>.",
+  "wp.note": "<b>Note.</b> This page is the source document for the PDF: both are built from the same text, so a discrepancy is a build error rather than a version difference — <a href='assets/docs/OMC-Whitepaper-EN.pdf' target='_blank'>English whitepaper (PDF, 22 pages)</a> · <a href='assets/docs/OMC-Whitepaper-Deck.pdf' target='_blank'>presentation deck</a>.",
 
   /* ===== TESTNET ===== */
   "tn.badge": "Phase 1 — Testnet is Live",
