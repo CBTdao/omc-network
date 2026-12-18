@@ -69,7 +69,7 @@
       "registrationCost": 0,
       "registrationCostNote": "Registering is free. An entry is a wallet signature, not a transaction, so it costs no gas and no payment.",
       "tokenPurchaseRequired": false,
-      "tokenPurchaseNote": "No OMC is sold and no allocation is bought. The three tasks are free social actions, and the 20,000,000 OMC is given for completing them.",
+      "tokenPurchaseNote": "No OMC is sold and no allocation is bought. The two X tasks are optional free social actions, and the 20,000,000 OMC is given for registering entries.",
       "claimFeePerEntry": 0.01,
       "claimFeeUnit": "BNB",
       "claimFeeRefundable": false,
@@ -97,16 +97,6 @@
         "action": "retweet and comment on the pinned post",
         "target": "@Omniverse_Depin",
         "url": "https://x.com/Omniverse_Depin",
-        "cost": "free",
-        "required": false
-      },
-      {
-        "step": 3,
-        "type": "social",
-        "network": "telegram",
-        "action": "join",
-        "target": "OmniverseCompute",
-        "url": "https://t.me/OmniverseCompute",
         "cost": "free",
         "required": false
       }

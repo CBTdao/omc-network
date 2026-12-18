@@ -160,8 +160,8 @@ const MAX_DAILY = 1;                                    // per UTC+8 calendar da
 /* internal only — the UI never quotes a network-fee figure */
 /* Airdrop has TWO independent gates — do not merge them:
    1) PARTICIPATION (connect a wallet, register entries, invite friends) is
-      open now. The three social tasks are OPTIONAL: they gate nothing, and a
-      wallet that never follows, retweets or joins still registers and still
+      open now. The X tasks are OPTIONAL: they gate nothing, and a
+      wallet that never follows or retweets still registers and still
       claims. Early joiners accumulate entries before the token exists; an
       entry is a reservation against the pool, not a token.
    2) CLAIM is tied to the token existing: it opens with TGE, mainnet and
@@ -177,7 +177,7 @@ const MAX_DAILY = 1;                                    // per UTC+8 calendar da
    written out as a separate literal.
    airdrop-stats.js carries the same instants for the home-page ticker. */
 const CLAIM_OPEN = new Date("2027-01-01T00:00:00Z").getTime();
-const TASK_IDS = ["follow", "retweet", "telegram"];
+const TASK_IDS = ["follow", "retweet"];
 
 function i18n(key, params) {
   return window.i18nT ? window.i18nT(key, params) : key;
@@ -346,9 +346,9 @@ function renderAirdrop() {
   /* Participate button + hint */
   const p = document.getElementById("participateBtn");
   const hint = document.getElementById("claimHint");
-  /* Participation is gated by a wallet and the caps only. The three social
+  /* Participation is gated by a wallet and the caps only. The X
      tasks are optional since the campaign went open-ended: a wallet that never
-     follows, retweets or joins still registers and still claims. Claiming is
+     follows or retweets still registers and still claims. Claiming is
      the part that waits for TGE. */
   const ready = !ended && connected && total < cap && today < MAX_DAILY;
   if (p) p.disabled = !ready;

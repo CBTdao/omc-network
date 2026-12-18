@@ -93,10 +93,11 @@ test("airdrop.json vesting is 100% at claim, matching params", () => {
   assert.equal(f.vestingSchedule, undefined);
 });
 
-test("airdrop.json lists the three real tasks", () => {
-  assert.equal(f.tasks.length, 3);
-  assert.deepEqual(f.tasks.map(t => t.network), ["x", "x", "telegram"]);
+test("airdrop.json lists the two optional X tasks", () => {
+  assert.equal(f.tasks.length, 2);
+  assert.deepEqual(f.tasks.map(t => t.network), ["x", "x"]);
   for (const t of f.tasks) {
+    assert.equal(t.required, false);
     assert.equal(t.cost, "free");
     assert.match(t.url, /^https:\/\//);
   }
@@ -136,14 +137,14 @@ test("llms.txt describes both language versions and points at the feed", () => {
   }
 });
 
-test("the airdrop page carries HowTo markup with five steps", () => {
+test("the airdrop page carries HowTo markup with four steps", () => {
   const html = readFileSync(WEB + "/airdrop.html", "utf8");
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(m => JSON.parse(m[1]));
   const howto = blocks.find(b => b["@type"] === "HowTo");
   assert.ok(howto, "/airdrop must publish a HowTo block");
-  assert.equal(howto.step.length, 5);
-  assert.deepEqual(howto.step.map(s => s.position), [1, 2, 3, 4, 5]);
+  assert.equal(howto.step.length, 4);
+  assert.deepEqual(howto.step.map(s => s.position), [1, 2, 3, 4]);
   assert.ok(blocks.some(b => b["@type"] === "FAQPage"), "FAQPage must stay alongside HowTo");
 });
 
