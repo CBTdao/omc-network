@@ -99,7 +99,7 @@
           <h3 class="as-h5" data-i18n="footer.h_protocol">Protocol</h2>
           <a href="/whitepaper" data-i18n="f.wp">Whitepaper</a>
           <a href="/testnet" data-i18n="f.testnet">Testnet</a>
-          <a href="/news#about" data-i18n="f.arch">Architecture</a>
+          <a href="/about#about" data-i18n="f.arch">Architecture</a>
           <a href="/tokenomics" data-i18n="f.tokenomics">Tokenomics</a>
         </div>
         <div class="f-col">
@@ -120,7 +120,7 @@
           <a href="/calculator" data-i18n="f.calculator">GPU Cost Calculator</a>
           <a href="/compute" data-i18n="f.compute">AI Compute Station</a>
           <a href="/ai-tools" data-i18n="f.aitools">Image Upscaler</a>
-          <a href="assets/docs/OMC-Whitepaper-EN.pdf" target="_blank" data-i18n="f.wppdf">Whitepaper PDF</a>
+          <a href="/assets/docs/OMC-Whitepaper-EN.pdf" target="_blank" data-i18n="f.wppdf">Whitepaper PDF</a>
           <a href="/testnet#endpoints" data-i18n="f.rpc">RPC Endpoints</a>
           <a href="/about" data-i18n="f.about">About &amp; Contact</a>
           <a href="/press" data-i18n="f.press">Press Kit</a>

@@ -565,6 +565,8 @@ window.I18N.en = {
   "nw26.d": "New on forum.omc.network: the announced enterprise value is about $3.68B against roughly $12B paid in 2021, while Mailchimp revenue has stayed flat since 2024. The deal is a public data point on how standalone subscription software was repriced as AI absorbed growth budgets. Read →",
   "nw27.t": "OMCStaking deployed on BSC mainnet",
   "nw27.d": "The staking contract is live and the post-claim card now points to it, with ownership handed over to the protocol Safe. No contract addresses are published in this feed.",
+  "nw28.t": "OMB referral reward token live on BSC mainnet",
+  "nw28.d": "OMB (OMC Bonus) is now on chain: 100,000 fixed supply, one token per invited address that claims its airdrop, freely transferable, with source verified on BscScan and ownership held by the protocol multisig. The existing invitation mechanism is unchanged. Details →",
 
   "f.about": "About & Contact",
   "f.press": "Press Kit",

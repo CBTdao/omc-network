@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>OMB referral reward token live on BSC mainnet</title>
+      <link>https://omc.network/omb</link>
+      <guid isPermaLink="false">omc-news-en-n28</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>OMB (OMC Bonus) is now on chain: 100,000 fixed supply, one token per invited address that claims its airdrop, freely transferable, with source verified on BscScan and ownership held by the protocol multisig. The existing invitation mechanism is unchanged. Details →</description>
+    </item>
     <item>
       <title>OMCStaking deployed on BSC mainnet</title>
       <link>https://omc.network/airdrop</link>

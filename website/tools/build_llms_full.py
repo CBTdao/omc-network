@@ -53,6 +53,7 @@ PAGES_EN = [
     ("agent-economy.html", "https://omc.network/agent-economy"),
     ("verifiable-compute.html", "https://omc.network/verifiable-compute"),
     ("post-quantum.html", "https://omc.network/post-quantum"),
+    ("omb.html", "https://omc.network/omb"),
 ]
 
 # build_news.py renders one detail page per externally linked post. Discover

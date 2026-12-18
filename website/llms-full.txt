@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-08 from contracts/params.json v9 (2026-12-01) by
+Generated 2026-12-18 from contracts/params.json v9 (2026-12-01) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -1496,7 +1496,7 @@ Project Updates
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-26 posts
+27 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
 #### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
@@ -1511,6 +1511,11 @@ Engineering Oct 1, 2026 📌 Pinned
 
 #### OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist
 The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.
+
+Engineering Dec 18, 2026
+
+#### OMB referral reward token live on BSC mainnet
+OMB (OMC Bonus) is now on chain: 100,000 fixed supply, one token per invited address that claims its airdrop, freely transferable, with source verified on BscScan and ownership held by the protocol multisig. The existing invitation mechanism is unchanged. Details →
 
 Engineering Dec 4, 2026
 
@@ -2164,6 +2169,60 @@ Follow the address-hygiene guidance: avoid reuse, rotate keys where practical, a
 - Mainnet access control
 - Post-quantum roadmap
 - Whitepaper §6
+- Project news
+
+## OMB Referral Reward Token
+URL: https://omc.network/omb · lang: en
+
+Referral reward · OMB
+
+## OMB — the referral reward token
+One person, one token. Invite a friend; when they claim, you earn a transferable OMB.
+
+OMB (OMC Bonus) is OMC's referral reward token — a transferable on-chain keepsake that goes to the person who brings a friend to the network. When someone you invited claims their airdrop, one OMB is sent to you automatically. It is an extra reward, layered on top of the existing entry bonus; the invitation mechanism you already know does not change.
+
+### What OMB is
+OMB is a standard ERC-20 token on BNB Chain. Supply is fixed at 100,000, minted once at deployment, with no mint function and no upgrade path. One token represents one successful referral — a real person joining and claiming, not a signup. It is freely transferable, so it can move the same way any other token does.
+The name keeps the family: OM from OMC, B for Bonus. Every OMB marks one verified contribution to growing the network.
+
+### One person, one token
+Rewards are counted by the invited address, not by the number of claims. A friend who claims five days in a row still earns you exactly one OMB. Invite ten different people who each claim, and you receive ten. Self-invites are rejected, and the reward only goes to the inviter — never to the invited person.
+Two independent conditions must be met before a token moves: the invited address must have a real claim recorded on chain, and the invitation itself must be backed by the project's signed ledger. That pairing is what makes the reward both automatic and verifiable.
+
+### On-chain by construction
+The contract was deployed to BNB Chain mainnet and its source verified on BscScan. Ownership was handed to the protocol multisig at deployment — the deploying account never held a privileged role. The signer that endorses invitations holds no tokens and cannot transfer any; it only signs.
+Airdrop claims open on 1 January 2027. As claims come in, rewards settle in batches against the on-chain record. No action is needed from the inviter beyond the original invitation.
+
+### The parameters
+Token | OMC Bonus (OMB) · ERC-20 on BNB Chain
+Supply | 100,000 fixed · minted once at deployment
+Decimals | 0 — one reward is exactly one token
+Transferable | yes — standard ERC-20 transfer
+Earned when | an invited address claims its airdrop
+Counting | one invited address = one OMB, regardless of claim count
+Ownership | protocol multisig from deployment
+Contract | 0x849195E35B62558436644262B568C3D1F9249Dc0 · source verified
+
+### Questions
+
+#### How do I earn OMB?
+Share your invitation link. When a friend you invited claims their airdrop, one OMB is sent to you automatically — no separate claim step.
+
+#### Can the same friend earn me more than one?
+No. One invited address produces at most one OMB, however many days that address claims. The reward follows the person, not the number of claims.
+
+#### Is this the same as the extra airdrop entries?
+No. The entry bonus on a successful invitation is unchanged. OMB is an additional token, on its own contract, awarded for the same event.
+
+#### When does it start?
+With airdrop claims on 1 January 2027. Rewards settle in batches against the on-chain claim record as claims arrive.
+
+### Verify it yourself
+
+- OMB contract on BscScan — verified source
+- Airdrop and the existing invitation bonus
+- Tokenomics
+- Whitepaper
 - Project news
 
 ## 800V is retiring the 54V busbar data centers used for a decade

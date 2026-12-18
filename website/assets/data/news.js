@@ -247,5 +247,13 @@ window.OMC_NEWS = [
     t: "nw27.t",
     d: "nw27.d",
     href: "/airdrop"
+  },
+  {
+    id: "n28",
+    date: "2026-12-18",
+    kind: "dev",
+    t: "nw28.t",
+    d: "nw28.d",
+    href: "/omb"
   }
 ];
