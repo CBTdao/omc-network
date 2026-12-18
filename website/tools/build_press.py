@@ -177,7 +177,9 @@ EN_BODY = f"""
         <li><b>BEP-20, not ERC-20.</b> OMC is issued on BNB Smart Chain.</li>
         <li><b>There is no price.</b> OMC is not listed anywhere and is not sold by the
             project. Any figure quoted as "the OMC price" is invented.</li>
-        <li><b>The airdrop is free to join.</b> Three social actions and a wallet signature.
+        <li><b>The airdrop is free to join.</b> A wallet signature is enough — the two X tasks
+            (follow, retweet) are optional and gate nothing; skipping them does not affect
+            registration or claiming.
             A separate 0.01 BNB per entry is charged at claim time, inside the claim
             transaction — a processing charge, not a purchase, and not a discount on OMC.</li>
         <li><b>Say "testnet" when describing what runs today.</b> Mainnet, the token contract
@@ -321,7 +323,7 @@ ZH_BODY = f"""
         <li><b>它是一个网络，不是一枚币。</b>OMC 是网络上结算算力的单位。值得写的是协议费流向，不是代码。</li>
         <li><b>BEP-20，不是 ERC-20。</b>OMC 发行在 BNB Smart Chain 上。</li>
         <li><b>目前没有价格。</b>OMC 未在任何地方上线，项目方也不出售。任何被称为「OMC 价格」的数字都是编的。</li>
-        <li><b>空投是免费参与的。</b>三个社交动作加一次钱包签名。每份 0.01 BNB 在领取时、在领取交易内收取，
+        <li><b>空投是免费参与的。</b>一次钱包签名就够——两项 X 任务（关注、转推）为选做，不做也不影响登记和领取。每份 0.01 BNB 在领取时、在领取交易内收取，
             是处理手续费，不是购买，也不是对 OMC 的折价。</li>
         <li><b>描述「今天在跑的」请说测试网。</b>主网、代币合约与交易所上线都在 2027 年 1 月 1 日；独立审计在主网后首个季度。</li>
         <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，上限 100%，网络没有费收时为零。

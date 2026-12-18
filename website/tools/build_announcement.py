@@ -73,7 +73,7 @@ EN_FACTS = table([
 ])
 
 EN_TIMELINE = table([
-    ('<time datetime="2026-10-27">27 October 2026</time>', "Registration opens. Three social tasks, one wallet, no payment."),
+    ('<time datetime="2026-10-27">27 October 2026</time>', "Registration opens. One wallet, two optional X tasks, no payment."),
     ('<time datetime="2027-01-01">1 January 2027</time>', "Mainnet and TGE. The claim window opens; the first entries are claimed."),
     ('<span>When the pool empties</span>', "The 1,000,000th entry is claimed and the campaign ends. No closing date exists before that, and no switch can be flipped early."),
 ])
@@ -95,8 +95,8 @@ EN_BODY = f"""
       <p style="font-size: 17px; line-height: 1.75;">Omniverse Compute has opened its
       community airdrop. <b>20,000,000 OMC</b> — two percent of the fixed 1,000,000,000
       supply — is reserved for <b>1,000,000 slots of 20 OMC each</b>, distributed first
-      come, first served. Joining is free: three social actions, no payment, no token
-      purchase, no deposit. Claiming opens with mainnet on <b>1 January 2027</b>, and each
+      come, first served. Joining is free: a wallet signature is enough — two optional X
+      tasks, no payment, no token purchase, no deposit. Claiming opens with mainnet on <b>1 January 2027</b>, and each
       entry carries a flat <b>0.01 BNB</b> processing fee at that point.</p>
 
       <h2>Key facts</h2>
@@ -104,17 +104,16 @@ EN_BODY = f"""
 
       <h2>How to take part</h2>
       <ol style="line-height: 1.9; font-size: 16px;">
-        <li>Follow <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a> on X.</li>
-        <li>Retweet and comment on the pinned post. Both are verified on the airdrop page, not on X.</li>
-        <li>Join the <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">Telegram group</a>.</li>
         <li>Connect a BNB Smart Chain wallet on <a href="/airdrop">omc.network/airdrop</a> and register
             up to 5 base entries. Registering is a signature, not a transaction — it costs no gas.
             Each invited wallet that registers its first entry adds one entry, up to 5 more.</li>
+        <li><b>Optional, not a gate:</b> follow <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a> on X and retweet the pinned post (both are verified on the airdrop page, not on X).
+            Skipping these two X tasks does not affect registration or claiming.</li>
       </ol>
 
       <h2>What is free, and what the 0.01 BNB covers</h2>
-      <p style="line-height: 1.75;">Free is the whole participation layer. The three tasks
-      are ordinary social actions, registering is a wallet signature that costs no gas, and
+      <p style="line-height: 1.75;">Free is the whole participation layer. The two X tasks
+      are optional ordinary social actions, registering is a wallet signature that costs no gas, and
       no OMC is sold at any point — there is no presale, no private round, and nothing to buy
       to become eligible.</p>
       <p style="line-height: 1.75;">The 0.01 BNB per entry is charged once, when you claim,
@@ -184,7 +183,7 @@ ZH_FACTS = table([
 ])
 
 ZH_TIMELINE = table([
-    ('<time datetime="2026-10-27">2026 年 10 月 27 日</time>', "报名开放。三步社交任务、一个钱包，无需支付。"),
+    ('<time datetime="2026-10-27">2026 年 10 月 27 日</time>', "报名开放。一个钱包、两项选做的 X 任务，无需支付。"),
     ('<time datetime="2027-01-01">2027 年 1 月 1 日</time>', "主网上线与 TGE。领取窗口开启，开始处理第一批领取。"),
     ('<span>奖池领完之时</span>', "第 1,000,000 份被领走，活动结束。在此之前没有关闭日期，也没有任何开关可以提前把它关掉。"),
 ])
@@ -205,7 +204,7 @@ ZH_BODY = f"""
 
       <p style="font-size: 17px; line-height: 1.8;">Omniverse Compute 的社区空投已经开放。
       <b>20,000,000 OMC</b>——占固定总量 10 亿的 2%——分为 <b>1,000,000 份、每份 20 OMC</b>，
-      先到先得。参与是免费的：三个社交动作，无需付款、无需买币、无需押金。
+      先到先得。参与是免费的：一次钱包签名即可登记，两项 X 任务为选做，无需付款、无需买币、无需押金。
       领取随主网于 <b>2027 年 1 月 1 日</b>开启，届时每份收取固定的 <b>0.01 BNB</b> 领取手续费。</p>
 
       <h2>关键数据</h2>
@@ -213,15 +212,14 @@ ZH_BODY = f"""
 
       <h2>如何参与</h2>
       <ol style="line-height: 1.9; font-size: 16px;">
-        <li>在 X 上关注 <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a>。</li>
-        <li>转发置顶推文并留言。这两项在空投页内验证，不在 X 上验证。</li>
-        <li>加入 <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">Telegram 群</a>。</li>
         <li>在 <a href="/zh/airdrop">omc.network/zh/airdrop</a> 连接 BNB Smart Chain 钱包，登记最多 5 份基础名额。
             登记是钱包签名、不是交易，不消耗 gas。每有一个受邀钱包完成首次登记，邀请人多得 1 份，最多 5 份。</li>
+        <li><b>选做，不是门槛：</b>在 X 上关注 <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a>，并转发置顶推文（两项都在空投页内验证，不在 X 上验证）。
+            不做这两项 X 任务，不影响登记，也不影响领取。</li>
       </ol>
 
       <h2>哪些是免费的，0.01 BNB 又是什么</h2>
-      <p style="line-height: 1.8;">免费覆盖的是整个参与环节。三个任务都是普通的社交动作，
+      <p style="line-height: 1.8;">免费覆盖的是整个参与环节。两项 X 任务都是普通的选做社交动作，
       登记是钱包签名、不消耗 gas，全程不出售任何 OMC——没有预售、没有私募，
       也不需要买任何东西才具备资格。</p>
       <p style="line-height: 1.8;">每份 0.01 BNB 只在领取时收取一次，包含在领取交易里。
