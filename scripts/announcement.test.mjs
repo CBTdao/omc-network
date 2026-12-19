@@ -90,10 +90,19 @@ test("the announcement leads with free and does not call itself paid", () => {
   assert.ok(enLower.includes("processing fee"), "en: the claim fee is not named as a processing fee");
 });
 
-test("the announcement does not promise a shipped token", () => {
+test("the announcement separates what is live from what has not shipped yet", () => {
   const enLower = en.toLowerCase();
-  assert.ok(enLower.includes("no mainnet"), "en: the pre-launch state must be stated");
-  assert.ok(enLower.includes("no token contract") || enLower.includes("token contract"), "en: token contract status not stated");
+  // Since 1 December 2026 the token, the vesting vault and the staking contract
+  // are live on mainnet. The claim contract is still ahead, so the page must
+  // say both halves: what can be checked on chain today and what cannot.
+  assert.ok(enLower.includes("token contract") && enLower.includes("live on bnb smart chain mainnet"),
+    "en: what is live on mainnet must be stated");
+  assert.ok(enLower.includes("still to come"), "en: what has not shipped yet must be stated");
+  assert.ok(enLower.includes("deploys on"), "en: the claim contract's deployment date must be stated");
+  assert.ok(zh.includes("已经上线") && zh.includes("尚未"), "zh: live and not-yet-live status must be stated");
+  assert.ok(zh.includes("空投合约在 2026 年 12 月 31 日"), "zh: the claim contract's deployment date must be stated");
+  assert.ok(!enLower.includes("airdrop contract is live") && !enLower.includes("claim contract is live"),
+    "en: the claim contract must not be described as live yet");
 });
 
 test("hreflang points both ways between the two pages", () => {

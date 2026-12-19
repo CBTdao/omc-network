@@ -11,7 +11,7 @@ from pathlib import Path
 WEB = Path("website")
 URL_EN = "https://omc.network/press"
 URL_ZH = "https://omc.network/zh/press"
-UPDATED = "2026-11-01"
+UPDATED = "2026-12-19"
 
 
 def slice_between(text, start, end):
@@ -94,11 +94,16 @@ EN_FACTS = table([
     ("Airdrop", "20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, "
                 "first served. Claiming opens 1 January 2027 with a 0.01 BNB processing "
                 "charge per entry."),
-    ("Mainnet / TGE", '<time datetime="2027-01-01">1 January 2027</time> — scheduled, not shipped'),
-    ("Live today", "Public testnet (chainId 97), node client, staking and compute-market "
-                   "contracts, airdrop registration, published security self-review"),
-    ("Not live", "Mainnet, OMC token contract, exchange listing, "
-                 "token price. Any contract naming OMC today is fraudulent."),
+    ("Mainnet contracts", "Live on BNB Smart Chain (chainId 56), verified on BscScan: OMCToken "
+                          "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B and OMCVesting "
+                          "0x4CC009E8211D9670263dC9dc0c7671D6265EC788 (1 December 2026); OMCStaking "
+                          "0x4349e4011425Bcc68582021E848f75368cFe4287 (4 December 2026)"),
+    ("TGE", '<time datetime="2027-01-01">1 January 2027</time> — claim window opens; not yet'),
+    ("Live today", "Mainnet token, vesting vault and staking contract; public testnet (chainId 97) "
+                   "compute market; node client; airdrop registration; published security self-review"),
+    ("Not live yet", "Compute market on mainnet (scheduled ahead of TGE), airdrop claim contract "
+                     "(deploys 31 December 2026), exchange listing, token price. Any contract naming "
+                     "OMC that is not listed at omc.network is fraudulent."),
     ("Source", '<a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">'
                "github.com/CBTdao/omc-network</a> — public, including every number on this page"),
 ])
@@ -183,11 +188,14 @@ EN_BODY = f"""
             registration or claiming.
             A separate 0.01 BNB per entry is charged at claim time, inside the claim
             transaction — a processing charge, not a purchase, and not a discount on OMC.</li>
-        <li><b>Say "testnet" when describing what runs today.</b> Mainnet, the token contract
-            and any listing are scheduled for 1 January 2027; an independent audit follows in
-            the first quarter after mainnet.</li>
+        <li><b>Check the chain before calling something live.</b> On mainnet (chain 56) the token
+            and vesting vault went live on 1 December 2026 and the staking contract on 4 December
+            2026. The compute market still runs on testnet (chain 97), the airdrop claim contract
+            deploys on 31 December 2026, and any exchange listing or token price is not ours to
+            announce. The independent audit is scheduled for the first quarter of 2027.</li>
         <li><b>Staking APR is a division, not a promise.</b> It is annual emission divided by
-            total staked, capped at 100%, and it is zero until the staking reward pool is
+            total staked, capped by the contract's maxAprBps — 2,000 bps (20%) on mainnet, the
+            10,000 bps bound (100%) on testnet — and it is zero until the staking reward pool is
             funded. Do not quote an APR as a yield.</li>
       </ul>
 
@@ -229,7 +237,7 @@ EN_BODY = f"""
         ("Site", '<a href="/about">About &amp; contact</a> &middot; <a href="/whitepaper">Whitepaper</a> &middot; <a href="/tokenomics">Tokenomics</a>'),
       ])}
       <p style="line-height: 1.75; opacity: .75; font-size: 14px;">Suggested citation:
-      Omniverse Compute (OMC). <i>Press Kit</i>. omc.network/press. Accessed 1 November 2026.</p>
+      Omniverse Compute (OMC). <i>Press Kit</i>. omc.network/press. Accessed 19 December 2026.</p>
 
       <p style="margin-top: 34px;"><a class="btn btn-primary btn-lg" href="/airdrop">See the airdrop →</a></p>
     </div>
@@ -247,10 +255,13 @@ ZH_FACTS = table([
     ("节点做什么", "质押 OMC、登记硬件、执行算力任务、提交完成证明，从奖励池获得奖励"),
     ("空投", "20,000,000 OMC —— 1,000,000 份、每份 20 OMC。免费参与，先到先得。"
              "2027 年 1 月 1 日起可领取，每份收取 0.01 BNB 领取手续费。"),
-    ("主网 / TGE", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> —— 计划中，尚未上线'),
-    ("今天已上线", "公开测试网（chainId 97）、节点客户端、质押与算力市场合约、空投报名、已公开的安全自审报告"),
-    ("尚未上线", "主网、OMC 代币合约、交易所上线、代币价格。"
-                 "今天任何以 OMC 为名的合约都是诈骗。"),
+    ("主网合约", "已在 BNB 智能链（chainId 56）上线并于 BscScan 验证：OMCToken 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B "
+                 "与 OMCVesting 0x4CC009E8211D9670263dC9dc0c7671D6265EC788（2026 年 12 月 1 日）；OMCStaking "
+                 "0x4349e4011425Bcc68582021E848f75368cFe4287（2026 年 12 月 4 日）"),
+    ("TGE", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> —— 领取窗口开启，尚未发生'),
+    ("今天已上线", "主网代币、归属金库与质押合约；公开测试网（chainId 97）的算力市场；节点客户端；空投报名；已公开的安全自审报告"),
+    ("尚未上线", "主网算力市场（排在 TGE 之前）、空投领取合约（2026 年 12 月 31 日部署）、交易所上线、代币价格。"
+                 "任何以 OMC 为名、却不在 omc.network 公布名单里的合约都是诈骗。"),
     ("源码", '<a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">'
              "github.com/CBTdao/omc-network</a> —— 公开，包含本页每一个数字的来源"),
 ])
@@ -325,8 +336,8 @@ ZH_BODY = f"""
         <li><b>目前没有价格。</b>OMC 未在任何地方上线，项目方也不出售。任何被称为「OMC 价格」的数字都是编的。</li>
         <li><b>空投是免费参与的。</b>一次钱包签名就够——两项 X 任务（关注、转推）为选做，不做也不影响登记和领取。每份 0.01 BNB 在领取时、在领取交易内收取，
             是处理手续费，不是购买，也不是对 OMC 的折价。</li>
-        <li><b>描述「今天在跑的」请说测试网。</b>主网、代币合约与交易所上线都在 2027 年 1 月 1 日；独立审计在主网后首个季度。</li>
-        <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，上限 100%，在奖励池注资之前为零。
+        <li><b>说「已上线」之前先看链上。</b>主网（chain 56）的代币与归属金库于 2026 年 12 月 1 日上线，质押合约于 12 月 4 日上线；算力市场仍运行在测试网（chain 97），空投领取合约于 2026 年 12 月 31 日部署；交易所上线与代币价格不由我们宣布。独立审计排在 2027 年第一季度。</li>
+        <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，并受合约 maxAprBps 约束——主网 2,000 基点（20%）、测试网为其上限 10,000 基点（100%）；在奖励池注资之前为零。
             请不要把年化当作收益率引用。</li>
       </ul>
 
@@ -361,7 +372,7 @@ ZH_BODY = f"""
         ("站内", '<a href="/zh/about">关于与联系</a> &middot; <a href="/whitepaper">白皮书</a> &middot; <a href="/zh/tokenomics">代币经济学</a>'),
       ])}
       <p style="line-height: 1.8; opacity: .75; font-size: 14px;">建议引用格式：
-      泛宇宙算力（Omniverse Compute，OMC）。《媒体资料包》。omc.network/zh/press。2026 年 11 月 1 日访问。</p>
+      泛宇宙算力（Omniverse Compute，OMC）。《媒体资料包》。omc.network/zh/press。2026 年 12 月 19 日访问。</p>
 
       <p style="margin-top: 34px;"><a class="btn btn-primary btn-lg" href="/zh/airdrop">查看空投 →</a></p>
     </div>

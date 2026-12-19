@@ -29,7 +29,7 @@
 
 {"@context":"https://schema.org","@type":"WebPage","name":"About","url":"https://omc.network/about","description":"About Omniverse Compute (OMC) and how to reach the team.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
 
-  "dateModified": "2026-12-18"
+  "dateModified": "2026-12-19"
 
 }
 
@@ -47,7 +47,7 @@
 
   <meta property="og:title" data-i18n-content="meta.title_about" content="关于与联系 — Omniverse Compute (OMC)">
 
-  <meta property="og:description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁：我们在做什么、今天已上线什么、编辑准则，以及如何联系团队。">
+  <meta property="og:description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁、主网与测试网上已上线什么、我们的编辑准则，以及如何联系团队。">
 
   <meta property="og:url" content="https://omc.network/zh/about">
 
@@ -67,13 +67,13 @@
 
   <meta name="twitter:title" data-i18n-content="meta.title_about" content="关于与联系 — Omniverse Compute (OMC)">
 
-  <meta name="twitter:description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁：我们在做什么、今天已上线什么、编辑准则，以及如何联系团队。">
+  <meta name="twitter:description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁、主网与测试网上已上线什么、我们的编辑准则，以及如何联系团队。">
 
   <meta name="twitter:image" content="https://omc.network/og-image.png">
 
   <meta name="twitter:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
 
-  <meta name="description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁：我们在做什么、今天已上线什么、编辑准则，以及如何联系团队。">
+  <meta name="description" data-i18n-content="meta.desc_about" content="面向智能体经济的算力——OMC 背后是谁、主网与测试网上已上线什么、我们的编辑准则，以及如何联系团队。">
 
   <link rel="stylesheet" href="/assets/css/app.css?v=20261208f">
 
@@ -199,7 +199,7 @@
 
       <h1 data-i18n="pg.h_about">关于与联系</h1>
 
-      <p class="sub">面向智能体经济的算力——我们是谁、测试网已经上线了什么，以及如何联系我们。</p>
+      <p class="sub">面向智能体经济的算力——我们是谁、主网与测试网上已经上线了什么，以及如何联系我们。</p>
 
     </div>
 
@@ -223,13 +223,15 @@
 
         <p>这个网络围绕一个开放市场设计：承诺型算力提供有保障的可用性，开放型算力出售无人预留的机时。这套结构以及它产生的定价，都写进了白皮书，并在测试网上公开验证。</p>
 
-        <p>买家不是唯一的需求来源。OMC 自研的 AI 项目也作为第一方负载在同一张网络上运行，按同样的可验证、按结果结算规则付费——费用按公开规则分配（销毁、质押者、金库）。</p>
+        <p>买家不是唯一的需求来源。OMC 自研的 AI 项目也作为第一方负载在同一张网络上运行，按同样的可验证、按结果结算规则付费——费用按公开规则分配（销毁、声誉奖励池）。</p>
 
 
 
         <h2 class="as-h3">今天已经上线的东西</h2>
 
         <ul>
+
+          <li><strong>BNB 智能链（chainId 56）上的主网合约</strong>——代币（OMCToken）与归属金库（OMCVesting）自 2026 年 12 月 1 日起、质押合约（OMCStaking）自 2026 年 12 月 4 日起上线，均已在 BscScan 验证通过；地址见<a href="/zh/tokenomics">代币经济学页面</a>。</li>
 
           <li><strong>币安智能链上的公共测试网</strong>——已验证的测试合约、已公布的 RPC 端点，以及测试网页面上的节点接入指南。</li>
 
@@ -245,7 +247,7 @@
 
         </ul>
 
-        <p>主网与算力挖矿计划在测试网阶段之后推进；当前路线图发布在动态页面与白皮书中。</p>
+        <p>代币、归属金库与质押合约已在主网上线。算力市场的主网部署排在 2027 年 1 月 1 日 TGE 之前，算力挖矿随后跟进；当前路线图发布在动态页面与白皮书中。</p>
 
 
 
@@ -362,41 +364,72 @@
       </div>
 
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
+
       <div class="footer-chain">
+
         <div class="fc-head">
+
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
+
           <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
+
         </div>
+
         <div class="fc-rows">
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+
             <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+
             <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+
             <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
+
           </div>
+
         </div>
+
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
+
       </div>
+
+
 
       <div class="footer-bottom">
 
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

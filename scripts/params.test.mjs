@@ -49,7 +49,7 @@ test("year one is a real reduction, not a rounding difference", () => {
 
 test("the fee is split in full", () => {
   const s = params.fees.split;
-  assert.equal(s.burnBps + s.stakersBps + s.treasuryBps, 10_000);
+  assert.equal(s.burnBps + s.rewardPoolBps, 10_000);
 });
 
 test("the fee split covers the entire fee, not more", () => {
@@ -68,8 +68,8 @@ test("fee, burn and reward shares match OMCComputeMarket's constants", () => {
   assert.equal(params.fees.split.burnBps, constOf("FEE_BURN_BPS"));
   /* The remainder of the 3% fee goes to the reputation reward pool (requesterPool). */
   assert.equal(constOf("FEE_BURN_BPS") + constOf("FEE_REWARD_BPS"), 10_000);
-  assert.equal(params.fees.split.treasuryBps, constOf("FEE_REWARD_BPS"));
-  assert.equal(params.fees.split.stakersBps, 0);
+  assert.equal(params.fees.split.rewardPoolBps, constOf("FEE_REWARD_BPS"));
+  assert.equal(params.fees.split.stakersBps, undefined, "no staker fee slice exists in the deployed contract");
   /* Burn as a fraction of GMV: 3% x 30% = 0.9%. */
   const burnOfGmv = (params.fees.protocolFeeBps * params.fees.split.burnBps) / 1e8;
   assert.ok(Math.abs(burnOfGmv - 0.009) < 1e-12, `burn is ${(burnOfGmv * 100).toFixed(2)}% of GMV, expected 0.9%`);

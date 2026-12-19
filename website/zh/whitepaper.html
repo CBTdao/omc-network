@@ -199,7 +199,7 @@
 
         <h1 data-i18n="wp.title">Omniverse Compute (OMC)</h1>
 
-        <p data-i18n="wp.sub">BNB Chain 上的去中心化 GPU 算力网络——结算与治理在 L1；用于高频调度的 OP Stack L2（opBNB）是扩容路径的下一步。原生代币：OMC（BEP-20）。</p>
+        <p data-i18n="wp.sub">BNB Chain 上的去中心化 GPU 算力网络——结算与治理在 L1；用于高频调度的 OP Stack L2（opBNB）处于规划阶段、尚未部署。原生代币：OMC（BEP-20）。</p>
 
       </div>
 
@@ -323,7 +323,7 @@
 
           </tbody></table></div>
 
-          <p><strong>第一方需求。</strong>网络不只依赖外部买家。OMC 自研的 AI 项目与任何请求方一样在同一张网络上运行——同样的验证、同样的按结果结算、同样的费用拆分。外部需求到来之前，这些自有负载让闲置 GPU 有真实工作可做，也让计量、验证与结算链路先经过生产使用，第一位外部客户不会是第一次真实考验。第一方任务产生的费用与任何付费任务一样，按公开规则分配（销毁、质押者、金库）。</p>
+          <p><strong>第一方需求。</strong>网络不只依赖外部买家。OMC 自研的 AI 项目与任何请求方一样在同一张网络上运行——同样的验证、同样的按结果结算、同样的费用拆分。外部需求到来之前，这些自有负载让闲置 GPU 有真实工作可做，也让计量、验证与结算链路先经过生产使用，第一位外部客户不会是第一次真实考验。第一方任务产生的费用与任何付费任务一样，按公开规则分配（销毁、声誉奖励池）。</p>
 
           <p><strong>成本位置。</strong>对适合的负载，我们预计相对超大规模云按需价存在节省，但在实测之前不公布固定百分比。已公布的基准比较的是每个任务的交付成本（含验证开销），并与具名替代方案对照。基准方法与底层费率数据随 DCF 论坛《GPU 价格观察》系列一并发布（见第 13 节）；首份交付成本报告与主网上线同步发布。</p>
 
@@ -463,16 +463,23 @@
 
           <p><strong>提供方保护。</strong>资源限制与滥用检测保护提供方免受恶意容器侵害。被禁止的内容与负载在官网发布的《可接受使用政策》中定义。</p>
 
-          <p><strong>保障。</strong>团队已公开完整安全自审（见第 11 节），独立审计安排在主网后首个季度，报告完成后即公布。漏洞赏金计划拟自主网上线起运行，在公开赏金平台上按严重程度发放奖励，关键发现的起始金额为 50,000 美元（<strong>拟议</strong>）。目前合约仅在测试网上经过自审——见 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。</p>
+          <p><strong>保障。</strong>团队已公开完整安全自审（见第 11 节），独立审计安排在主网后首个季度，报告完成后即公布。漏洞赏金计划拟自主网上线起运行，在公开赏金平台上按严重程度发放奖励，关键发现的起始金额为 50,000 美元（<strong>拟议</strong>）。已部署合约的地址与 BscScan 验证状态见 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。</p>
+
+
 
           <h3>6.1 主网访问控制：多签与 Timelock</h3>
-          <p>主网前，合约的特权角色——owner、verifier、market、treasury 与 requesterPool——将由 Gnosis Safe 多签持有，而非单一私钥；敏感操作（参数变更、国库提现、角色转让与主网紧急暂停）将经过 TimelockController，在执行前有一段公开可见的延迟窗口。这是安全叙事中<strong>当下就已真实</strong>的部分：它消除了多数协议损失的真正来源——不是什么 exotic 密码学，而是一台被入侵的笔记本或一个泄露的密钥。合约本就接受普通地址作为角色持有者，因此这次过渡无需改动 ABI。上线后，实时地址与签名门槛将公布在 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。</p>
+
+          <p>合约的特权角色——owner、verifier、market、treasury 与需求方池——由 Gnosis Safe 多签持有，而非单一私钥：在主网 <code>OMCStaking</code> 上，owner、verifier 与 requesterPool 已经由协议多签持有（地址与门槛见 <code>docs/mainnet-deployment.md</code> §7），市场合约部署时同样照此办理。敏感操作（参数变更、国库提现、角色转让与紧急暂停）按规范应经过 TimelockController，使每项变更在执行前有一段公开可见的延迟窗口；具体规范见 <code>docs/mainnet-access-control.md</code>。这是安全叙事中<strong>当下就已真实</strong>的部分：它消除了多数协议损失的真正来源——不是什么 exotic 密码学，而是一台被入侵的笔记本或一个泄露的密钥。合约本就接受普通地址作为角色持有者，因此无需改动 ABI。实时地址与签名门槛公布在 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。</p>
+
+
 
           <h3>6.2 抗量子准备（前瞻性）</h3>
+
           <p>OMC 把必须写死的与必须能演进的分开：代币与归属规则写死在链上——没有 owner 私钥、没有升级路径，约定无法被改写。面对标准演进的层则按可演进设计：项目签发的链下签名采用 <strong>ML-DSA（Dilithium，FIPS 204）</strong>，可运行验证实现见 <code>ai-tools-service/dilithium-poc</code>；签名层按接纳新方案设计，随 BNB Chain 采纳抗量子标准同步跟进。代币托管沿用底层 ECDSA / secp256k1，与 BSC 资产一致；迁移节奏与地址卫生指引见 <a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">docs/post-quantum-roadmap.md</a>。</p>
+
           <h2 id="sec7">7 · 经济模型与 OMC 代币</h2>
 
-          <p>本节标注为<strong>拟议</strong>的参数是设计目标：它们将在测试网上验证，并可能在主网前通过治理调整。</p>
+          <p>本节标注为<strong>拟议</strong>的参数是尚未写入已部署合约的设计目标。未标注的数字是所引用已验证合约中的常量或链上状态。</p>
 
           <h3>7.1 支付与费用流向</h3>
 
@@ -508,15 +515,15 @@
 
           <tr><td>算力挖矿与节点奖励</td><td>50%</td><td>500,000,000</td><td>TGE 时 0%，按 7.4 节的释放计划在 10 年内释放</td></tr>
 
-          <tr><td>机构储备（未售出）</td><td>10%</td><td>100,000,000</td><td>TGE 时 5%，6 个月锁仓期，之后 24 个月按月线性释放</td></tr>
+          <tr><td>机构储备（未售出）</td><td>10%</td><td>100,000,000</td><td>TGE 时 5%，6 个月锁仓期，之后 24 个月内按秒线性释放</td></tr>
 
-          <tr><td>私募储备（未售出）</td><td>8%</td><td>80,000,000</td><td>TGE 时 10%，3 个月锁仓期，之后 18 个月按月线性释放</td></tr>
+          <tr><td>私募储备（未售出）</td><td>8%</td><td>80,000,000</td><td>TGE 时 10%，3 个月锁仓期，之后 18 个月内按秒线性释放</td></tr>
 
           <tr><td>社区空投</td><td>2%</td><td>20,000,000</td><td>领取时 100% 到账——无锁仓期，无线性释放尾巴</td></tr>
 
-          <tr><td>生态与资助</td><td>15%</td><td>150,000,000</td><td>TGE 时 5%，6 个月锁定，之后 36 个月按月线性释放</td></tr>
+          <tr><td>生态与资助</td><td>15%</td><td>150,000,000</td><td>TGE 时 5%，6 个月锁定，之后 36 个月内按秒线性释放</td></tr>
 
-          <tr><td>团队与核心贡献者</td><td>10%</td><td>100,000,000</td><td>TGE 时 0%，12 个月锁仓期，之后 24 个月按月线性释放</td></tr>
+          <tr><td>团队与核心贡献者</td><td>10%</td><td>100,000,000</td><td>TGE 时 0%，12 个月锁仓期，之后 24 个月内按秒线性释放</td></tr>
 
           <tr><td>国库与流动性</td><td>5%</td><td>50,000,000</td><td>TGE 时 50% 用于初始流动性；其余由 DAO 国库管理</td></tr>
 
@@ -526,7 +533,7 @@
 
           <p><strong>为什么领取时全额支付。</strong>一份既不是折扣，也不是由他人出资的预留：它需要 0.01 BNB，不可退还，20 OMC 就是参与者为此付费并完成任务后所得到的。扣留其中的 75%，等于宣传一个领取者在当天永远看不到的数字——这个差额会把领取窗口变成投诉队列。限制撸羊毛的是价格与上限，而不是锁仓期：每个钱包按份付费，每钱包上限为十份，池子先到先得。空投能在首日造成的全部抛压是 20,000,000 OMC——供应量的 2%——而每一个把它卖掉的钱包，都为这个仓位按份付过 0.01 BNB。锁仓期设在其他份额上：私募储备 TGE 时 10% 之后 18 个月，机构储备 5% 之后 24 个月，生态 5% 之后 36 个月，团队第一年一无所获。</p>
 
-          <p><strong>空投机制。</strong>20,000,000 OMC 的空投池固定，并以<strong>每份 20 OMC、共 1,000,000 份</strong>的形式发放。报名在正式上线之前就开放：活动页面上线起即可登记份数，因为一份是对池子的预留而非代币——主网之前不存在任何 OMC。参与者可通过活动本身登记最多 <strong>5 份（100 OMC）</strong>，再加上通过邀请新参与者获得的至多 <strong>5 份</strong>——每个钱包最多 <strong>10 份（200 OMC）</strong>。两项 X 任务（关注、转推）为选做，不做也不影响登记与领取。登记按<strong>每个自然日 1 份</strong>的节奏进行（每日 00:00 UTC+8 重置），因此上限是十天的累计，而不是一次登记就能拿满。邀请所得份数同样出自这个固定池：邀请计划改变的是份数的分配方式，永远不改变总量。邀请奖励只在被邀请地址完成自己的首份登记后发放，且仅限<strong>直接邀请</strong>——该计划严格单层，无递归、无下线、无团队佣金。整个登记过程免费：一份是一次签名，不是一笔交易，因此在领取之前没有 gas、没有付款。<strong>领取不是免费的。</strong>领取交易对每份收取 <strong>0.01 BNB</strong>（按 BNB 约 550 美元计约合 5.50 美元，因此五份的基础领取为 <strong>0.05 BNB</strong>，十份上限时为 0.1 BNB），由国库保留，其中 <strong>60% 用于生态开发</strong>——审计、测试网激励、RPC 与索引服务成本、节点客户端与各子站——以及 <strong>40% 用于团队运营</strong>。收取这笔费用有两个明确原因：零成本的领取会被那些永远不会运行 GPU 的钱包批量刷取；而本项目不进行私募轮，因此这笔费用就是剩余工作的资金来源。这笔费用是固定的处理手续费，不是价格：它不随 OMC 价格变动，也不按空投价值的比例设定，因为参数确定时上线价格是不可知的。它连同美元等值一并公布，以免有人在钱包里才第一次看到它。每一份在领取时<strong>全额交付</strong>：每份 20 OMC 就是 20 OMC，无锁仓期、无线性释放尾巴。领取在链上完成：<code>OMCAirdrop</code> 校验由冻结台账生成的 Merkle 证明，按份支付 20 OMC，把手续费拆成两笔（60/40）转给部署时固定的地址，并记录 <code>claimed(wallet)</code>，因此一个钱包可以分次领取。池子里的代币只有通过 <code>claim()</code> 才会离开合约。</p>
+          <p><strong>空投机制。</strong>20,000,000 OMC 的空投池固定，并以<strong>每份 20 OMC、共 1,000,000 份</strong>的形式发放。报名在正式上线之前就开放：活动页面上线起即可登记份数，因为一份是对池子的预留而非代币——代币在主网上线前不流通。参与者可通过活动本身登记最多 <strong>5 份（100 OMC）</strong>，再加上通过邀请新参与者获得的至多 <strong>5 份</strong>——每个钱包最多 <strong>10 份（200 OMC）</strong>。两项 X 任务（关注、转推）为选做，不做也不影响登记与领取。登记按<strong>每个自然日 1 份</strong>的节奏进行（每日 00:00 UTC+8 重置），因此上限是十天的累计，而不是一次登记就能拿满。邀请所得份数同样出自这个固定池：邀请计划改变的是份数的分配方式，永远不改变总量。邀请奖励只在被邀请地址完成自己的首份登记后发放，且仅限<strong>直接邀请</strong>——该计划严格单层，无递归、无下线、无团队佣金。整个登记过程免费：一份是一次签名，不是一笔交易，因此在领取之前没有 gas、没有付款。<strong>领取不是免费的。</strong>领取交易对每份收取 <strong>0.01 BNB</strong>（按 BNB 约 742 美元计约合 7.42 美元，因此五份的基础领取为 <strong>0.05 BNB</strong>，十份上限时为 0.1 BNB），由国库保留，其中 <strong>60% 用于生态开发</strong>——审计、测试网激励、RPC 与索引服务成本、节点客户端与各子站——以及 <strong>40% 用于团队运营</strong>。收取这笔费用有两个明确原因：零成本的领取会被那些永远不会运行 GPU 的钱包批量刷取；而本项目不进行私募轮，因此这笔费用就是剩余工作的资金来源。这笔费用是固定的处理手续费，不是价格：它不随 OMC 价格变动，也不按空投价值的比例设定，因为参数确定时上线价格是不可知的。它连同美元等值一并公布，以免有人在钱包里才第一次看到它。每一份在领取时<strong>全额交付</strong>：每份 20 OMC 就是 20 OMC，无锁仓期、无线性释放尾巴。领取在链上完成：<code>OMCAirdrop</code> 校验由冻结台账生成的 Merkle 证明，按份支付 20 OMC，把手续费拆成两笔（60/40）转给部署时固定的地址，并记录 <code>claimed(wallet)</code>，因此一个钱包可以分次领取。池子里的代币只有通过 <code>claim()</code> 才会离开合约。</p>
 
           <p><strong>TGE、主网上线、质押与空投领取窗口在同一日期开启（2027 年 1 月 1 日，UTC+8）。</strong>相比之下，报名更早开放，因此社区在代币存在之前就已聚合。把领取绑定在 TGE 日期上是有意为之：参与者用来质押的 OMC，正是他们在活动中积累的 OMC，而这些 OMC 只有随着主网才会产生。主网与质押开放的那一刻份数即可领取，因此参与者赚到的在第一天就能质押。完成活动本身的钱包持有 100 OMC；还邀请了其他人的参与者最多可累计 200 OMC。以这个代币可能成交的任何价格计，两者都不足以购买一笔质押保证金，这也是有意设计的：空投分配的是对网络的一份索取权，它并不资助一台节点。领取窗口不设截止日期：随主网开启，一直开放到 1,000,000 份奖池领完为止。</p>
 
@@ -590,19 +597,19 @@
 
           <th>目标保证金（美元）</th>
 
-          <th>当前测试网上的 OMC</th>
+          <th>合约当前存储的 OMC</th>
 
           </tr></thead><tbody>
 
-          <tr><td>1</td><td>消费级 GPU，显存最高 24 GB（RTX 3090 / 4090 级）</td><td><strong>250 美元</strong></td><td>20（占位值）</td></tr>
+          <tr><td>1</td><td>消费级 GPU，显存最高 24 GB（RTX 3090 / 4090 级）</td><td><strong>250 美元</strong></td><td>20（构造函数阶梯）</td></tr>
 
-          <tr><td>2</td><td>工作站 / 专业级 GPU（RTX A6000、L40S 级）</td><td><strong>1,000 美元</strong></td><td>100（占位值）</td></tr>
+          <tr><td>2</td><td>工作站 / 专业级 GPU（RTX A6000、L40S 级）</td><td><strong>1,000 美元</strong></td><td>100（构造函数阶梯）</td></tr>
 
-          <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>5,000 美元</strong></td><td>500（占位值）</td></tr>
+          <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>5,000 美元</strong></td><td>500（构造函数阶梯）</td></tr>
 
-          <tr><td>4</td><td>多 GPU 数据中心节点（2–8 张加速卡）</td><td><strong>15,000 美元</strong></td><td>1,000（占位值）</td></tr>
+          <tr><td>4</td><td>多 GPU 数据中心节点（2–8 张加速卡）</td><td><strong>15,000 美元</strong></td><td>1,000（构造函数阶梯）</td></tr>
 
-          <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>50,000 美元</strong></td><td>5,000（占位值）</td></tr>
+          <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>50,000 美元</strong></td><td>5,000（构造函数阶梯）</td></tr>
 
           </tbody></table></div>
 
@@ -610,7 +617,7 @@
 
           <p><strong>为什么用美元，以及它修好了什么。</strong>此前的阶梯是固定的 20 / 100 / 500 / 1 000 / 5 000 OMC。两个问题，都是算术问题。第一，在一美元代币的情况下，这相当于用 <strong>20 美元保证金</strong>担保一台 1,500 美元的 GPU 和一个可能比两者都值钱的任务——卖方的质押只在字面上是担保，真正的验证压力又回到了协议身上。第二，第 1 档恰好等于一份空投，第 2 档恰好等于一整份空投（十份），于是钱包可以凭空造出质押、收取释放、永远不买 OMC。美元计价顺带解决了第二个问题：空投上限是 100 OMC，用它凑到 250 美元的第 1 档保证金需要 OMC 成交在 2.50 美元，因此无需对空投代币另设锁定。</p>
 
-          <p>当前测试网上的 OMC 数量（20 / 100 / 500 / 1 000 / 5 000）是<strong>占位值，不是阶梯本身</strong>——tOMC 没有可用于锚定的价格，也就没有可折算的对象。上述目标值才是公开政策。每次重新锚定时，当 30 天成交量加权均价偏离上一次锚定所用参考价 ±25% 区间时，阶梯按该均价重新折算；<code>contracts/params.json</code> 同时记录目标值与最近一次实际应用的数值，而 <code>contracts/tools/set-params.js</code> 是唯一把它们写入链上的工具。合约中存储的 OMC 数量具有权威性：<code>/stake</code> 实时从合约读取，从不缓存副本，因此页面不会与链上数据脱节。</p>
+          <p>目前写入合约的 OMC 数量（20 / 100 / 500 / 1 000 / 5 000——构造函数阶梯，测试网与主网相同）<strong>尚未重述为美元阶梯</strong>：tOMC 没有可用于锚定的价格；主网上则在代币开始交易后由 owner 通过 <code>setTierMinStake</code> 逐档重述。上述目标值才是公开政策。每次重新锚定时，当 30 天成交量加权均价偏离上一次锚定所用参考价 ±25% 区间时，阶梯按该均价重新折算；<code>contracts/params.json</code> 同时记录目标值与最近一次实际应用的数值，而 <code>contracts/tools/set-params.js</code> 是唯一把它们写入链上的工具。合约中存储的 OMC 数量具有权威性：<code>/stake</code> 实时从合约读取，从不缓存副本，因此页面不会与链上数据脱节。</p>
 
           <p><strong>退出是即时的。</strong>节点可随时调用 <code>unstake()</code>，质押的 OMC 在同一笔交易中退回：没有锁仓期，也没有冷却期。质押的约束力来自任务在途期间所承担的风险——提供方违约时罚没从其自身质押中扣除，并直接赔付给受损的需求方。节点一旦退出即不再具备承接新任务的资格，因为任务分派会在链上校验档位最低质押。</p>
 
@@ -638,13 +645,13 @@
 
           </tbody></table></div>
 
-          <p>被罚没的代币分配为：50% 补偿受影响的请求方，30% 进入 DAO 国库，20% 销毁（销毁 = 罚没额 × 20%）。惩罚规模将在测试网上校准，并在主网前公布。</p>
+          <p>被罚没的代币分配为：50% 补偿受影响的请求方，30% 进入 DAO 国库，20% 销毁（销毁 = 罚没额 × 20%）。这些惩罚比例是算力市场合约中的常量；该合约已在测试网上线，尚未部署到主网。</p>
 
           <p><strong>质押奖励带有一个公开的上限。</strong>奖励释放是一个每秒速率（§7.4），而固定速率无论质押量多小都支付相同的绝对金额。因此一个近乎空的池子会意味着毫无意义的年化回报。合约会对实际支付额做钳制：</p>
 
           <p><code>实际生效速率 = min(emissionPerSecond, 总质押量 × maxAprBps ÷ 10,000 ÷ 365 天)</code></p>
 
-          <p><code>maxAprBps</code> 是合约参数，合约自身将其上限约束为 10,000 个基点——即每年 100%。当前测试网部署配置为 2,000 个基点（每年 20%）；生效值可从合约读取，并可在 10,000 基点范围内变更。有三点性质很重要。第一，上限由合约执行，而不是由政策执行：上限与生效速率都可以随时从合约读到。第二，它不需要价格预言机，因为奖励与质押用同一种代币计价，因此这个边界是算术性的，无法通过移动价格来规避。第三，它是上限，不是承诺——它约束每单位质押最多能拿到多少，从不提高这一值。质押量小时上限起约束作用，固定计划无关紧要；质押量增长后上限自动不再绑定，§7.4 的计划接手。在当前参数下，交叉点大约在 315,360 OMC 全网质押量。</p>
+          <p><code>maxAprBps</code> 是合约参数，合约自身将其上限约束为 10,000 个基点——即每年 100%。两个已部署的质押合约各有各的取值：主网（chain 56）配置为 2,000 个基点（每年 20%），测试网（chain 97）配置为 10,000 基点的上限（每年 100%）。生效值可从合约读取，并可在 10,000 基点范围内变更。有三点性质很重要。第一，上限由合约执行，而不是由政策执行：上限与生效速率都可以随时从合约读到。第二，它不需要价格预言机，因为奖励与质押用同一种代币计价，因此这个边界是算术性的，无法通过移动价格来规避。第三，它是上限，不是承诺——它约束每单位质押最多能拿到多少，从不提高这一值。质押量小时上限起约束作用，固定计划无关紧要；质押量增长后上限自动不再绑定，§7.4 的计划接手。在主网当前参数下（第 1 年 10,000,000 OMC 的释放计划、20% 的上限），交叉点位于全网质押 50,000,000 OMC；在测试网 0.01 OMC/s 的释放计划（每年 315,360 OMC）与 100% 上限下，交叉点位于 315,360 OMC。</p>
 
           <h3>7.6 算力市场：质押到底用来做什么</h3>
 
@@ -654,13 +661,13 @@
 
           <p><strong>2. 质押是买方退款的来源。</strong>任务创建时，付款被托管而非转出。结算只在结果被接受后释放，且合约按买方声明的上限或更低金额结算，差额退回。如果提供方失败——错过截止时间、任务中途掉线、交付的输出未通过验证——罚金取自<em lang="en">该提供方</em>的质押，绝不来自其他用户的托管，且大部分直接支付给买方。<strong>退款是卖方的债务，而不是对他人押金的重分配。</strong>正是这一性质让托管可信：能在事后赔付买方的钱，在任务开始前就已锁定。</p>
 
-          <p><strong>3. 质押带来结算折扣。</strong>以 OMC 而非稳定币付款的买方，在 §7.1 所述的协议费用上获得减免。折扣是治理参数，不是收益：它改变买方付多少，不改变质押者赚多少。它被有意设得温和，因为激进的折扣会把一笔保证金变成一款收益产品，吸引并无意运行硬件的资金。</p>
+          <p><strong>3. 质押带来结算折扣。</strong>以 OMC 而非稳定币付款的买方，在 §7.1 所述的协议费用上获得减免。折扣是合约常量（<code>OMC_FEE_DISCOUNT_BPS = 1000</code>），不是收益：它改变买方付多少，不改变质押者赚多少。它被有意设得温和，因为激进的折扣会把一笔保证金变成一款收益产品，吸引并无意运行硬件的资金。</p>
 
           <p><strong>任务生命周期。</strong>任务经过一个固定状态机：托管理管 → 已分配 → 已交付 → 已结算，<code>disputed</code>、<code>refunded</code> 与 <code>cancelled</code> 为终态分支。买方可取消未分配的任务并全额取回托管。结果交付后，买方有 <strong>48 小时争议窗口</strong>（§5）提出异议；无争议的结果自动释放，因此付款不会因买方不作为而被无限期拖延。</p>
 
           <p><strong>验证策略按任务选择。</strong>买方按其负载所需选择保证级别——样本抽检重算、跨独立节点的完全冗余执行，或硬件证明（TEE）——成本随之变化。这让低价、低风险的任务保持便宜，而不是强迫每个买方为他们并不需要的冗余执行付费。</p>
 
-          <p><strong>上线时的范围。</strong>该市场是测试网工具。它不出售生产算力，也不发布价目表或费率；买方自报上限，页面展示的是算术过程，而不是报价。主网部署与质押遵循同一时间表（§10）。</p>
+          <p><strong>上线时的范围。</strong>该市场部署在测试网（chain 97），在那里结算测试任务；它不出售生产算力，也不发布价目表或费率——买方自报上限，页面展示的是算术过程，而不是报价。代币、归属金库与质押合约已在主网（chain 56）上线；市场合约的主网部署排期在 TGE（2027 年 1 月 1 日）之前。</p>
 
           <h2 id="sec8">8 · 治理</h2>
 
@@ -886,7 +893,7 @@
 
           <a href="/zh/about" data-i18n="f.about">关于与联系</a>
 
-          <a href="/press" data-i18n="f.press">媒体资料包</a>
+          <a href="/zh/press" data-i18n="f.press">媒体资料包</a>
 
           <a href="/zh/privacy" data-i18n="f.privacy">隐私政策</a>
 
@@ -897,41 +904,72 @@
       </div>
 
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
+
       <div class="footer-chain">
+
         <div class="fc-head">
+
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
+
           <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
+
         </div>
+
         <div class="fc-rows">
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+
             <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+
             <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+
             <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
+
           </div>
+
         </div>
+
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
+
       </div>
+
+
 
       <div class="footer-bottom">
 
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

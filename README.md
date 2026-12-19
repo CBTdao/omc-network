@@ -98,10 +98,10 @@ Re-allocation: **50%** to affected requesters · **30%** to DAO Treasury · **20
 | Category | Allocation | Amount (OMC) | Vesting |
 |---|---|---|---|
 | Compute Mining & Node Rewards | 50% | 500,000,000 | 0% at TGE; **400M scheduled + 100M DAO reserve (2037+)**. Ceilings 10M / 20M / 30M / 40M / 50M ×6 = 400M; the on-chain rate is set by the DAO one year at a time (mainnet year 1: 10,000,000 OMC/year) |
-| Ecosystem & Grants | 15% | 150,000,000 | 5% at TGE, 6m lockup, then 36m monthly linear |
-| Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6m cliff, then 24m monthly linear |
-| Team & Core Contributors | 10% | 100,000,000 | 0% at TGE, 12m cliff, then 24m monthly linear |
-| Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3m cliff, then 18m monthly linear |
+| Ecosystem & Grants | 15% | 150,000,000 | 5% at TGE, 6m lockup, then linear by the second over 36 months |
+| Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6m cliff, then linear by the second over 24 months |
+| Team & Core Contributors | 10% | 100,000,000 | 0% at TGE, 12m cliff, then linear by the second over 24 months |
+| Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3m cliff, then linear by the second over 18 months |
 | Treasury & Liquidity | 5% | 50,000,000 | 50% at TGE for DEX/CEX liquidity |
 | Community Airdrop | 2% | 20,000,000 | 100% at claim, no vesting tail — 0.01 BNB per entry claim fee, not refunded |
 | **Total** | **100%** | **1,000,000,000** | Circulating at TGE ≈ 65,500,000 OMC (6.55%) |
@@ -126,23 +126,24 @@ OMC runs on **BNB Smart Chain Testnet**.
 | Native Symbol | `tBNB` |
 | Gas faucet (tBNB) | https://testnet.bnbchain.org/faucet-smart |
 | **tOMC (test token)** | [`0xBEB21E40FB50A0F4ba9287C2058DC7851e450671`](https://testnet.bscscan.com/token/0xbeb21e40fb50a0f4ba9287c2058dc7851e450671) — transferable ERC-20. **The faucet pays 20 tOMC per claim, once per day, five claims per address maximum** (enforced on-chain by the token contract). Five claims = 100 tOMC, exactly the tier-2 staking minimum. |
-| **OMCStaking** | [`0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6`](https://testnet.bscscan.com/address/0xa70b8506a1a614fd83d0c70d73da1e21fdcf1fb6) — tier staking, node heartbeat liveness (24 h window + 6 h grace), per-tier minimums (20 / 100 / 500 / 1 000 / 5 000 tOMC), slashing split 50% requesters / 30% treasury / 20% burn. Emission is clamped by a published ceiling: `min(emissionPerSecond, totalStake × maxAprBps ÷ 10 000 ÷ 365 days)`. |
+| **OMCStaking** | [`0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6`](https://testnet.bscscan.com/address/0xa70b8506a1a614fd83d0c70d73da1e21fdcf1fb6) — tier staking, node heartbeat liveness (24 h window + 6 h grace), per-tier minimums (20 / 100 / 500 / 1 000 / 5 000 tOMC), slashing split 50% requesters / 30% treasury / 20% burn. Emission is clamped by a published ceiling: `min(emissionPerSecond, totalStake × maxAprBps ÷ 10 000 ÷ 365 days)`; the testnet contract's `maxAprBps` is 10 000 (100%). |
 | **OMCComputeMarket** | [`0x7664f1e73c2CBCbaFE636a653C173378C369C40A`](https://testnet.bscscan.com/address/0x7664f1e73c2cbcbaafe636a653c173378c369c40a) — job escrow, assignment, settlement and dispute resolution. 3% protocol fee (2.7% when paid in OMC), 48-hour dispute window. |
 | Legacy points contract | `0x3C7EDae9da38b72Db7AE98921eF0759d19dE7Cc5` — points only, **cannot transfer or stake**; kept for reference |
 | Retired addresses | `0x8B6a8A46cB2779688212f033e6a4Fc8e604363f6` (earlier test token), `0xD4b1bB57637eFb62016a81B584fa8BE66Fb482d6` / `0xA49537fA46172693c553E9A1824CdF7CA810AAFc` (earlier staking), `0xBd1575bE1b0b9349468482eA2B1D4611fcD13CaE` / `0x5795393f33F6E27797499b1C61422ACeF0555709` (earlier markets), `0x3226dffED51e28CEf526F8c078B2EC9a092E36e6` / `0x3B81E6edfbA775B4E53694F531C3b0236D77FEF1` (pre-fix staking / market — superseded 2026-10-11) — **do not use** |
 
 ### Mainnet — live on BNB Smart Chain
 
-The OMC token is deployed. These are the only official mainnet addresses; anything
-else claiming to be OMC is not ours.
+The OMC token, its vesting vault and the staking contract are deployed. These are
+the only official mainnet addresses; anything else claiming to be OMC is not ours.
 
 | Contract | Address | What it does |
 |---|---|---|
 | **OMCToken** | [`0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`](https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) | the token: fixed supply, transferable |
 | **OMCVesting** | [`0x4CC009E8211D9670263dC9dc0c7671D6265EC788`](https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788) | holds 530,000,000 OMC and releases it on the published cliffs |
+| **OMCStaking** | [`0x4349e4011425Bcc68582021E848f75368cFe4287`](https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287) | deployed 2026-12-04: tier staking and heartbeat liveness. Emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, stored tier minimums 20 / 100 / 500 / 1 000 / 5 000 OMC (constructor ladder; the USD targets are applied by the owner via `setTierMinStake`). Owner, verifier and requesterPool: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b`; `market` unset until the compute market deploys |
 
-Both are **verified on BscScan** — Exact Match against Solidity 0.8.26
-(optimizer 200, via-ir, EVM paris) — so the bytecode on chain can be rebuilt from
+All three are **verified on BscScan** — Exact Match against Solidity 0.8.26
+(optimizer 200, via-ir, EVM Paris) — so the bytecode on chain can be rebuilt from
 the committed source in `contracts/`. Verifiable by anyone, right now, without
 trusting this page:
 
@@ -216,7 +217,7 @@ redeploy. Every applied change is appended to
 **Security review is public.** Static analysis, property-based tests and a line-by-line
 manual read are published in [`SECURITY.md`](SECURITY.md) and
 [`docs/security-review.md`](docs/security-review.md). An independent audit is scheduled
-for the first quarter after mainnet; the report will be published here on completion.
+for the first quarter after TGE (Q1 2027); the report will be published here on completion.
 
 One **High-severity defect** was found in that self-review and is fixed in this repository:
 `OMCComputeMarket.fail()` applied the published slashing split twice and therefore reverted
@@ -228,7 +229,7 @@ the deployed bytecode of `OMCStaking` and `OMCComputeMarket` against the reviewe
 
 - [x] Redeploy `OMCStaking` + `OMCComputeMarket` to testnet with the fix — done 2026-10-11, verified on-chain
 - [ ] Independent audit — first quarter after mainnet (report published on completion)
-- [ ] Move owner / scheduler / verifier off a single EOA
+- [ ] Move owner / scheduler / verifier off a single EOA — done for mainnet `OMCStaking` (protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`); applies to `OMCComputeMarket` on deployment
 
 ### Run a Node
 
@@ -331,7 +332,8 @@ feed drifts from the parameter file, so the two cannot silently diverge.
 - [x] 2% community airdrop campaign — participation open; claiming opens 1 January 2027
 
 **Phase 2 · 2027 Q1 (1 January) — Mainnet, TGE & Staking**
-- [x] Mainnet contracts deployed — **1 December 2026**
+- [x] Mainnet contracts deployed — token + vesting **1 December 2026**, staking **4 December 2026**
+- [ ] Compute market on mainnet — scheduled ahead of TGE **1 January 2027**
 - [ ] Airdrop contract + TGE — **1 January 2027**
 - [ ] Airdrop participation and claims open — **1 January 2027**
 - [ ] Compute mining activation

@@ -176,9 +176,9 @@ GLOBAL_MANUAL = {
     "6 months": "6 个月",
     "12 months": "12 个月",
     "6 months lock": "锁定 6 个月",
-    "Monthly linear over 18 months": "18 个月按月线性释放",
-    "Monthly linear over 24 months": "24 个月按月线性释放",
-    "Monthly linear over 36 months": "36 个月按月线性释放",
+    "Linear by the second over 18 months": "18 个月内按秒线性释放",
+    "Linear by the second over 24 months": "24 个月内按秒线性释放",
+    "Linear by the second over 36 months": "36 个月内按秒线性释放",
     "Paid in full at claim; 0.01 BNB per entry, not refundable":
         "领取时全额到账；每份 0.01 BNB，不退还",
     "Remainder managed by the DAO Treasury": "其余由 DAO 国库管理",
@@ -486,11 +486,17 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# Pages that have their own /zh/ mirror but are written by other builders
+# (topic pillars, OMB, developers, press). Without them here, links to them
+# from a rebuilt zh page would drop the visitor back to the English page.
+EXTRA_MIRRORS = ("agent-economy", "verifiable-compute", "post-quantum", "omb", "developers", "press")
+
+
 def zh_href_map():
     """Both forms: body links are root-relative ("/airdrop"), but some
     generated blocks use absolute URLs."""
     m = {}
-    for slug in BATCH.values():
+    for slug in list(BATCH.values()) + list(EXTRA_MIRRORS):
         en = en_url(slug)
         zh = zh_url(slug)
         m[en] = zh

@@ -1,13 +1,13 @@
 # Mainnet deployment runbook — OMC contracts
 
-**Status:** stage 1 ready to deploy (addresses fixed 2026-12-01); **nothing on chain yet**.
+**Status:** stage 1 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04 (addresses in §8). Stage 2 `OMCAirdrop` deploys once the ledger freezes (~2026-12-31); `OMCComputeMarket` mainnet deployment is scheduled ahead of TGE.
 **Network:** BNB Smart Chain mainnet, chainId `56`.
 **Deployment:** two stages — token + vesting now, airdrop after the ledger freezes.
 **TGE:** 2027-01-01.
 
 This is the operational checklist for turning the three reviewed mainnet
 contracts into live addresses. Every number below is derived from
-`contracts/params.json` (version 8) or the whitepaper allocation table, and is
+`contracts/params.json` (version 11) or the whitepaper allocation table, and is
 verified by `contracts/tools/verify-mainnet.sh`.
 
 ---
@@ -17,7 +17,9 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | Item | State |
 |---|---|
 | **stage 1 on chain — `OMCToken` + `OMCVesting`** | **LIVE 2026-12-01.** Token `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`, vault `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` (§8) |
+| **`OMCStaking`** | **LIVE 2026-12-04** — `0x4349e4011425Bcc68582021E848f75368cFe4287` (§8.6) |
 | **stage 2 — `OMCAirdrop`** | **NOT DEPLOYED** — needs the frozen ledger's Merkle root, i.e. ~2026-12-31 |
+| `OMCComputeMarket` | **NOT DEPLOYED on mainnet** — live on testnet (chain 97); mainnet deployment scheduled ahead of TGE |
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
@@ -746,9 +748,10 @@ pool caps payouts instead of eating staked principal.
 **Emission default.** The contract ships `emissionPerSecond = 1e16` (864 OMC/day,
 a testnet calibration). The published schedule is 10M in year one, so pass
 `--emission-per-year 10000000`; the driver converts it and applies it *before*
-handover, because afterwards only the Safe can. With the 20% APR ceiling in
-force the cap binds on small stake anyway — the number matters once total stake
-exceeds roughly 1.6M OMC.
+handover, because afterwards only the Safe can. With the mainnet configuration
+(10,000,000 OMC/year under `maxAprBps = 2,000`, i.e. 20%) the ceiling binds for any
+total stake below 50,000,000 OMC — `totalStake × 20%` stays under 10M there — and
+the annual schedule binds above it: `50,000,000 × 20% = 10,000,000 OMC`.
 
 ### 8.6 Deployment executed 2026-12-04
 

@@ -1,9 +1,12 @@
 # Security
 
-**These contracts are testnet-only.** They are deployed to BNB Smart Chain testnet
-(chainId 97), hold no value, and nothing here promises or implies a return. The
-mainnet deployment and TGE are scheduled for **1 January 2027**, alongside the opening
-of the community airdrop.
+**Deployment status.** On BNB Smart Chain mainnet (chainId 56) the token
+(`OMCToken`), the vesting vault (`OMCVesting`) and the staking contract
+(`OMCStaking`) are live and verified — deployed 2026-12-01 and 2026-12-04. The
+compute market (`OMCComputeMarket`) runs on testnet (chainId 97); its mainnet
+deployment and TGE are scheduled for **1 January 2027**, with the community
+airdrop contract (`OMCAirdrop`) deploying on 2026-12-31 once the claim ledger is
+frozen. Nothing here promises or implies a return.
 
 ## Security review and independent audit
 
@@ -71,20 +74,26 @@ and the two defects this second pass *also* turned up off-chain.
 
 ## Mainnet deployments (live)
 
-BNB Smart Chain mainnet, chainId 56, deployed 2026-12-01. These two contracts have
-**no owner, no admin role and no upgrade path**; there is no key that can change
-them, which also means there is no key to steal that could change them.
+BNB Smart Chain mainnet, chainId 56. `OMCToken` and `OMCVesting` were deployed
+2026-12-01 and have **no owner, no admin role and no upgrade path**; there is no
+key that can change them, which also means there is no key to steal that could
+change them. `OMCStaking` was deployed 2026-12-04 and has an owner (the protocol
+multisig listed below) for tuning emission, the APR ceiling, the heartbeat window
+and the tier ladder, plus pause; it holds no user funds beyond staked OMC.
 
 | Contract | Address | Supply / holdings |
 |---|---|---|
 | `OMCToken` | `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B` | 1,000,000,000 fixed; no `mint`; `burn()` reduces `totalSupply` |
 | `OMCVesting` | `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` | 530,000,000, released on five published cliffs; `release()` is permissionless |
+| `OMCStaking` | `0x4349e4011425Bcc68582021E848f75368cFe4287` | staking and heartbeat liveness; emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, ladder 20 / 100 / 500 / 1,000 / 5,000 OMC |
 
-Both sources are published on BscScan as **Exact Match** (Solidity 0.8.26,
-optimizer 200, via-ir, EVM paris), so the deployed bytecode can be rebuilt from
+All three sources are published on BscScan as **Exact Match** (Solidity 0.8.26,
+optimizer 200, via-ir, EVM Paris), so the deployed bytecode can be rebuilt from
 `contracts/` and compared hash for hash. The constructor arguments shown on
 BscScan are the ones lifted straight out of each creation transaction, not
-retyped.
+retyped. The mainnet staking contract's stored tier ladder is still the
+constructor ladder (20 / 100 / 500 / 1,000 / 5,000 OMC); the USD-denominated
+targets are published policy that the owner applies with `setTierMinStake`.
 
 `OMCAirdrop` goes live on 2026-12-31, once the claim ledger is frozen and its
 Merkle root can be computed. Until then the 20M airdrop slice sits in a custodian
@@ -129,19 +138,24 @@ a multisig:
   `0xc35711aa6128B8208FA534dbf94d3aF24BA22B4B`
 
 Read directly from the chain rather than from the deployment record, which names a
-different address in its `owner` key. Acceptable for a testnet, and it has to change
-before mainnet — a single key that can retune emission and reassign the scheduler is
-the largest remaining risk in this system, larger than anything the automated tooling
-can see.
+different address in its `owner` key. Acceptable for a testnet — a single key that
+can retune emission and reassign the scheduler would be the largest remaining risk
+in this system, larger than anything the automated tooling can see. On mainnet
+`OMCStaking`'s owner, verifier and requesterPool are the protocol multisig
+`0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4` (safe threshold 2), its treasury is
+`0x033491551A29929Ece160a8156C6D89FF5E90A3b`, and its `market` is unset (zero
+address) until the compute market deploys.
 
 ## Mainnet access control (multisig + timelock)
 
-The three contracts already live on BSC mainnet — `OMCToken` and `OMCVesting`
-since 2026-12-01, `OMCAirdrop` at stage 2 — carry **no configurable role**:
-there is no owner on the token or the vesting vault, and the airdrop owner can
-only rotate the claim ledger, transfer ownership or renounce. This section
-therefore applies to `OMCStaking` and `OMCComputeMarket` if and when they are
-deployed to mainnet.
+Of the contracts live on BSC mainnet, `OMCToken` and `OMCVesting` (since
+2026-12-01) carry **no configurable role**: there is no owner on either.
+`OMCStaking` (since 2026-12-04) has an owner for tuning emission, the APR
+ceiling, heartbeat window and tier ladder, plus pause; ownership, verifier and
+requesterPool already sit on the protocol multisig, and the airdrop owner (once
+`OMCAirdrop` deploys) can only rotate the claim ledger, transfer ownership or
+renounce. This section therefore applies in full to `OMCComputeMarket` when it
+is deployed to mainnet, and the timelock/cold-key parts to `OMCStaking`.
 
 The testnet deployment of those two uses single-signature keys. That is
 acceptable for a testnet but is the largest remaining risk (see
@@ -205,6 +219,5 @@ Static analysis and the primary Foundry suite are documented in
 
 ## Reporting a vulnerability
 
-Please open a GitHub issue on this repository. A dedicated security contact channel
-will be published before the mainnet deployment. Please do not disclose an
+Please open a GitHub issue on this repository. Please do not disclose an
 unpatched issue publicly before it has been addressed.

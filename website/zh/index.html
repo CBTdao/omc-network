@@ -361,7 +361,7 @@
 
         <h2 data-i18n="about.title">智能体时代的「可验证算力」</h2>
 
-        <p data-i18n="about.sub">AI 需求已从训练转向常驻推理——自主智能体在规划、调用工具、编写代码时持续消耗 Token。中心化云的答案是资本开支、配额墙与厂商锁定，而 OMC 的答案是可验证、低信任依赖的 GPU 网格，智能体可直接按任务用加密资产支付。</p>
+        <p data-i18n="about.sub">面向智能体经济的算力——AI 需求已从训练转向常驻推理——自主智能体在规划、调用工具、编写代码时持续消耗 Token。中心化云的答案是资本开支、配额墙与厂商锁定，而 OMC 的答案是可验证、低信任依赖的 GPU 网格，智能体可直接按任务用加密资产支付。</p>
 
       </div>
 
@@ -912,15 +912,26 @@
 
 
   <!-- ===== SECURITY POSTURE ===== -->
+
   <section class="section" style="padding-top: 0;">
+
     <div class="container">
+
       <div class="sec-band reveal">
+
         <span class="sec-tag" data-i18n="sec.posture.tag">安全路线图</span>
+
         <h3 data-i18n="sec.posture.title">资产托管、权限控制与签名演进</h3>
+
         <p data-i18n="sec.posture.body">主网合约几乎没有可被夺取的权力：<b>代币与归属金库根本没有 owner 私钥</b>，空投合约的私钥只能轮换领取台账——碰不到费率、份数上限、代币与收款地址。这把钥匙由多签持有，台账定稿后即弃权。安全自审报告已公开可查，独立审计安排在主网后首个季度。OMC 签发的链下服务流量已采用 <b>ML-DSA（FIPS 204）</b> 签名——迁移节奏见<a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>。</p>
+
       </div>
+
     </div>
+
   </section>
+
+
 
   <!-- ===== FOOTER ===== -->
 
@@ -1012,7 +1023,7 @@
 
           <a href="/zh/about" data-i18n="f.about">关于与联系</a>
 
-          <a href="/press" data-i18n="f.press">媒体资料包</a>
+          <a href="/zh/press" data-i18n="f.press">媒体资料包</a>
 
           <a href="/zh/privacy" data-i18n="f.privacy">隐私政策</a>
 
@@ -1023,41 +1034,72 @@
       </div>
 
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
+
       <div class="footer-chain">
+
         <div class="fc-head">
+
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
+
           <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
+
         </div>
+
         <div class="fc-rows">
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+
             <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+
             <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+
             <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
+
           </div>
+
         </div>
+
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
+
       </div>
+
+
 
       <div class="footer-bottom">
 
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

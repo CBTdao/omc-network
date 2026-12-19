@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-19 from contracts/params.json v10 (2026-12-19) by
+Generated 2026-12-19 from contracts/params.json v11 (2026-12-19) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -327,24 +327,24 @@ Connect your wallet to get your personal invite link.
 · Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.
 · Participation is open now: the page displays your accumulated amount and keeps your registered entries in this browser. The claim window opens at TGE (1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in one claim on this page and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.
 · Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.
-· Claim fee — read this before you rely on the balance above. This is an airdrop: the 20 OMC per entry is earned by doing the tasks, not bought, and no price was ever set for it. Claiming carries a 0.01 BNB processing fee per entry, not per transaction: a base claim of 5 entries costs 0.05 BNB (about $28 at a BNB price near $550) and a full 10-entry claim costs 0.10 BNB (~$55), paid to the treasury in the claim transaction and not returned; network gas (~0.0004 BNB) is on top. The fee is flat and per entry: it does not move with the OMC price and it is not a percentage of the airdrop — the same 0.01 BNB whether OMC trades at $0.01 or $1. A claim fee is ordinary on BSC, where the claimer already pays gas; ours is fixed, per entry, and published here rather than discovered at the wallet. The money funds development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites (60%) — and team operations (40%). It exists because a free claim is farmed by wallets that will never run a GPU, and because this project is not running a private round. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
+· Claim fee — read this before you rely on the balance above. This is an airdrop: the 20 OMC per entry is earned by doing the tasks, not bought, and no price was ever set for it. Claiming carries a 0.01 BNB processing fee per entry, not per transaction: a base claim of 5 entries costs 0.05 BNB (about $37.10 at a BNB price near $742) and a full 10-entry claim costs 0.10 BNB (~$74.20), paid to the treasury in the claim transaction and not returned; network gas (~0.0004 BNB) is on top. The fee is flat and per entry: it does not move with the OMC price and it is not a percentage of the airdrop — the same 0.01 BNB whether OMC trades at $0.01 or $1. A claim fee is ordinary on BSC, where the claimer already pays gas; ours is fixed, per entry, and published here rather than discovered at the wallet. The money funds development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites (60%) — and team operations (40%). It exists because a free claim is farmed by wallets that will never run a GPU, and because this project is not running a private round. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
 
 ### What 20 OMC is actually for
 The airdrop does not pay out cash — it hands out a share of a compute network. Here is what one entry, and a full claim, actually buys.
 · A share, not an amount. One entry is 20 OMC — 0.000002% of the fixed 1,000,000,000 supply. A full claim of 10 entries is 200 OMC — 0.00002%.
 · A down payment on a node. Receiving jobs requires a bond, and tier 1 is $250 for a consumer GPU (RTX 3090 / 4090 class). At the $0.371 reference price a full claim covers about 30% of that bond — 674 OMC — and the rest is bought on the market. That is the honest value of the airdrop: it is not pocket money, it is the difference between being interested in running a node and being 30% of the way to affording one.
-· A claim on emissions. Staked OMC earns from what the network emits, and the rate is a division, not a promise: APR = min(100%, annual emission ÷ total staked). More stake means a lower rate for everyone, which is why no headline number is published.
+· A claim on emissions. Staked OMC earns from what the network emits, and the rate is a division, not a promise: APR = min(20%, annual emission ÷ total staked). The 20% is the mainnet contract's own ceiling (maxAprBps = 2000; the testnet contract is set to its 10,000 bps bound, 100%). More stake means a lower rate for everyone, which is why no headline number is published.
 · A vote, not a veto. In the transition stage holders vote on fees, audit rates, slashing sizes and treasury spending. The proposal threshold is 100,000 OMC, so a full claim casts a vote rather than setting the agenda.
 
-What the rate looks like at different stake levels Total staked network-wide | Rate, year-one schedule (ceiling 100%)
+What the rate looks like at different stake levels Rate, year-one schedule (ceiling 20%)
 
-10,000,000 OMC | 100% — the ceiling binds here
-20,000,000 OMC | 50%
-50,000,000 OMC | 20%
-100,000,000 OMC | 10%
-20% of the 65,500,000 OMC TGE float (13,100,000) | 76%
+10,000,000 OMC | 20% — the ceiling binds here (the division alone would say 100%)
+20,000,000 OMC | 20% — ceiling binds (division: 50%)
+50,000,000 OMC | 20% — division meets the ceiling (10M ÷ 50M)
+100,000,000 OMC | 10% — the division binds from here on
+20% of the 65,500,000 OMC TGE float (13,100,000) | 20% — ceiling binds (division: 76%)
 
-⚠️ The ceiling is not a promise. Annual emission ceilings are set on chain by the DAO (the staking contract owner) one year at a time, and rewards are paid only from the reward pool the Treasury has funded. An unfunded pool pays nothing, so the actual rate can be lower — including zero — regardless of the table above. Nobody should quote a return before the reward pool exists.
+⚠️ The ceiling is not a promise. The emission schedule and the ceiling (maxAprBps) are set on chain by the staking contract owner — the protocol multisig — and rewards are paid only from the reward pool the Treasury has funded. An unfunded pool pays nothing, so the actual rate can be lower — including zero — regardless of the table above. Nobody should quote a return before the reward pool exists.
 
 ### Done claiming? Go deeper.
 Read the technical architecture or run a testnet node to stack rewards before mainnet.
@@ -361,7 +361,7 @@ Announcement · Airdrop
 
 ## OMC Airdrop Is Open
 20,000,000 OMC across 1,000,000 slots of 20 OMC each. Free to join — no purchase, no presale. Claiming opens 1 January 2027.
-Published 27 October 2026 · updated 30 October 2026
+Published 27 October 2026 · updated 19 December 2026
 
 Omniverse Compute has opened its
 community airdrop. 20,000,000 OMC — two percent of the fixed 1,000,000,000
@@ -424,19 +424,25 @@ sold (no private round closed, no institutional investor to date).
 Full detail: Tokenomics and
 Whitepaper.
 
-### What is not live yet
-Stated plainly, because a launch post that omits this is
-not worth reading: there is no mainnet deployment, no token contract, no audit, and no
-exchange listing. Those arrive on 1 January 2027 or later. Today there is a public
-testnet, a working node client, and a registration flow. Treat everything else as
-scheduled, not shipped.
+### What is live, and what is not yet
+Updated 19 December 2026. The token contract and
+the vesting vault (both 1 December 2026) and the staking contract (4 December 2026) are
+live on BNB Smart Chain mainnet and verified on BscScan — the addresses are on the
+Tokenomics page and in the repository. The airdrop contract
+deploys on 31 December 2026, once the claim ledger is frozen; the claim window opens
+with TGE on 1 January 2027. Still to come: the compute market on mainnet (scheduled
+ahead of TGE), an exchange listing, and an independent audit (scheduled for Q1 2027).
+Today the compute market runs on a public testnet, alongside a working node client and
+this registration flow. When this announcement was first published on 27 October 2026
+none of the mainnet contracts existed; this paragraph records what has shipped since.
 
 ### Scam warning
-No OMC token exists before TGE. Any contract, presale,
-or "claim portal" naming OMC today is fraudulent, including any that asks you to send
-BNB to a wallet for gas. The team will never ask for a seed phrase or a private key.
-The only addresses that matter are published on omc.network and in the
-repository.
+No airdrop claim contract exists before 31 December 2026.
+Any contract, presale, or "claim portal" naming OMC that is not listed on omc.network
+or in the repository
+is fraudulent, including any that asks you to send BNB to a wallet for gas. The team
+will never ask for a seed phrase or a private key. The only addresses that matter are
+the ones published on omc.network and in the repository.
 
 ### Where to check any number in this post
 Every figure here is generated from
@@ -456,7 +462,7 @@ Tokenomics
 1,000,000,000 OMC, fixed at deployment. Here is where every token sits, who can move it, and when.
 🪙 Token OMC · BEP-20 🔥 Maximum supply 1,000,000,000 📈 At TGE 6.55% circulating ⛓ Chain BNB Chain
 
-Every number on this page is a design target published in advance, not a promise of performance. Parameters marked proposed in the whitepaper are validated on the testnet and may change through governance before mainnet. Where a figure can be read directly from a contract, this page links to it so you can check it yourself rather than take our word for it.
+Every projected figure on this page is a design target published in advance, not a promise of performance. Parameters marked proposed in the whitepaper are design targets not yet fixed in a deployed contract. Figures that are contract constants or stored on-chain state are listed with the address so you can read them yourself rather than take our word for it.
 
 ### 1 · Supply
 OMC is a BEP-20 token on BNB Chain with a fixed maximum supply of 1,000,000,000. There is no inflation parameter and no mechanism that can raise the cap.
@@ -502,10 +508,10 @@ Category | At TGE | Cliff | Then
 
 Community airdrop | 100% | — | Paid in full at claim; 0.01 BNB per entry, not refundable
 Treasury and liquidity | 50% | — | Remainder managed by the DAO Treasury
-Private reserve (unsold) | 10% | 3 months | Monthly linear over 18 months
-Institutional reserve (unsold) | 5% | 6 months | Monthly linear over 24 months
-Ecosystem and grants | 5% | 6 months lock | Monthly linear over 36 months
-Team and core contributors | 0% | 12 months | Monthly linear over 24 months
+Private reserve (unsold) | 10% | 3 months | Linear by the second over 18 months
+Institutional reserve (unsold) | 5% | 6 months | Linear by the second over 24 months
+Ecosystem and grants | 5% | 6 months lock | Linear by the second over 36 months
+Team and core contributors | 0% | 12 months | Linear by the second over 24 months
 Compute mining and node rewards | 0% | — | Emission schedule, section 5
 
 ### 5 · Emission schedule for node rewards
@@ -514,14 +520,14 @@ The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is 76% of
 Emission is a ceiling, not an entitlement. The annual ceilings above are published policy; on chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time. The mainnet staking contract is currently set to the year-1 rate of 10,000,000 OMC per year. Rewards are paid only out of the reward pool the Treasury has funded, so an unfunded pool pays nothing, and the APR ceiling in the staking contract caps what any period can distribute.
 
 ### 6 · Staking ladder and slashing
-Nodes stake OMC before they may accept jobs. The required amount is a published five-rung ladder. Rungs are denominated in USD and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The amounts on the testnet are placeholders; /stake reads the live OMC figure from the contract.
-Tier | Hardware class | Target bond (USD) | OMC on the testnet today
+Nodes stake OMC before they may accept jobs. The required amount is a five-rung ladder whose targets are denominated in USD (250 / 1,000 / 5,000 / 15,000 / 50,000) and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The contract stores an OMC minimum per tier (tierMinStake); both deployed staking contracts — mainnet chain 56 and testnet chain 97 — currently hold the constructor ladder 20 / 100 / 500 / 1,000 / 5,000 OMC, so the USD figures are published policy until the owner applies them with setTierMinStake. /stake reads whatever the contract stores, live.
+Tier | Hardware class | Target bond (USD) | OMC stored in the contract today
 
-1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20 (placeholder)
-2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100 (placeholder)
-3 | Data-centre GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500 (placeholder)
-4 | Multi-GPU data-centre node (2–8 accelerators) | $15,000 | 1,000 (placeholder)
-5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000 (placeholder)
+1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20
+2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100
+3 | Data-centre GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500
+4 | Multi-GPU data-centre node (2–8 accelerators) | $15,000 | 1,000
+5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000
 
 The steps are non-linear by design: the rungs separate provider classes rather than pricing a small step up in hardware. Two problems in the old fixed-OMC ladder are worth stating, because both were arithmetic. First, 20 OMC per tier-1 machine was a $20 deposit behind a $1,500 GPU at a one-dollar token — a guarantee in wording only. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing and draw emissions without ever buying OMC. USD pricing fixes the first outright and the second as a side effect: a maximum airdrop is 100 OMC, and turning that into a $250 tier-1 bond would need OMC at $2.50. Targets and the amounts last applied are recorded in contracts/params.json.
 Slashing penalties, as a percentage of the stake:
@@ -538,20 +544,21 @@ Slashed tokens are split 50% to compensate affected requesters, 30% to the DAO T
 Node rewards are emitted at a rate per second, and a fixed rate pays the same absolute amount however little is staked — which, over a nearly empty pool, would imply a meaningless annualised figure. The scope of that problem is bounded by arithmetic, not by policy: the staking contract clamps the rate it actually pays to a ceiling derived from the total amount staked, and both the ceiling and the rate in force are readable from the contract at any time.
 Three properties matter, and all three are enforced on-chain:
 
-- It is a maximum, not a promise. It bounds what a staker can be paid per unit of stake. It never raises that bound, and it never guarantees a payout.
+- It is a maximum, not a promise. It bounds what a staker can be paid per unit of stake. It never raises that bound, and it never guarantees a payout. The bound maxAprBps is capped at 10,000 bps by the contract: the mainnet staking contract is set to 2,000 bps (20% per year) against the 10,000,000 OMC year-one schedule, and the testnet contract to 10,000 bps (100%).
 - It needs no price oracle. Rewards and stake are denominated in the same token, so the bound is pure arithmetic and cannot be dodged by moving a price.
 - It releases itself. While total stake is small the ceiling binds and the emission schedule is irrelevant; as stake grows the ceiling stops binding on its own and the schedule in section 5 takes over.
 This site publishes no advertised rate of return, because none exists. Staking on OMC is a security deposit that can be partially or fully slashed, not a yield product. The live rate in force is shown on the Staking page, read from the contract.
 
 ### 8 · Contracts
-The token is live on BNB Smart Chain mainnet (chainId 56), with the vesting vault beside it. Everything above can be checked against these two addresses rather than against this page.
+The token, the vesting vault and the staking contract are live on BNB Smart Chain mainnet (chainId 56). Everything above can be checked against these addresses rather than against this page.
 Contract | Address
 
 OMC token (OMCToken) | 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B
 Vesting vault (OMCVesting) | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788
+Staking (OMCStaking) | 0x4349e4011425Bcc68582021E848f75368cFe4287
 
 The supply is fixed at 1,000,000,000 in the token constructor. There is no mint function, no owner and no admin role, so no key anywhere can issue more OMC or move an allocation. The vault holds 530,000,000 and releases it on the cliffs in section 5; the release function is permissionless, so anyone can trigger a due unlock and the tokens go straight to the beneficiary.
-Staking and the compute market are still the testnet deployments listed on the Testnet page, and the community airdrop contract goes live on 31 December 2026 once the claim ledger is frozen. tOMC has no monetary value, is not sold or listed anywhere, and will not carry over to mainnet — never send real funds to a testnet address.
+The compute market is live on testnet (chain 97, listed on the Testnet page); its mainnet deployment is scheduled ahead of TGE on 1 January 2027. The community airdrop contract follows the frozen claim ledger and deploys on 31 December 2026. tOMC has no monetary value, is not sold or listed anywhere, and will not carry over to mainnet — never send real funds to a testnet address.
 
 ### 9 · Where to verify all of this
 
@@ -599,7 +606,7 @@ Rendering and 3D studios | Blender batch rendering, Unreal Engine offline render
 OMC's own AI projects (first-party demand) | Self-developed AI tools — image upscaling, inference utilities and post-quantum tooling | Running the metering, verification and settlement path in production early; no subsidy — paid on the same terms as any buyer
 GPU owners and small data centers | Monetizing idle hardware | Predictable earnings, low operating friction
 
-First-party demand. The network does not depend on external buyers alone. OMC's own AI projects run on the same network as any requester — same verification, same result-based settlement, same fee split. Before outside demand arrives, these in-house workloads put idle GPUs to real work and take the metering, verification and settlement path through production use, so the first external customer is not the first real test. Fees from first-party jobs follow the published split (burn, stakers, treasury), exactly like any other paid job.
+First-party demand. The network does not depend on external buyers alone. OMC's own AI projects run on the same network as any requester — same verification, same result-based settlement, same fee split. Before outside demand arrives, these in-house workloads put idle GPUs to real work and take the metering, verification and settlement path through production use, so the first external customer is not the first real test. Fees from first-party jobs follow the published split (burn, reputation reward pool), exactly like any other paid job.
 Cost position. We expect savings versus hyperscale on-demand pricing for suitable workloads, but we do not publish a fixed percentage until it is measured. Published benchmarks compare delivered cost per job, including verification overhead, against named alternatives. The benchmark methodology and the underlying rate data are published with the DCF forum GPU Pricing Watch series (see Section 13); the first delivered-cost report is published alongside the mainnet release.
 
 ### 3 · Supported Workloads and Limits
@@ -663,16 +670,16 @@ Encryption. Inputs, outputs and images are encrypted in transit and at rest. Key
 Data-protection levels. Standard (public or non-sensitive data), Protected (encrypted, ephemeral storage wiped after the job), and Confidential (TEE-only nodes).
 Honest limitation. On non-TEE nodes, a malicious provider could in principle observe data or model weights in GPU memory. Requesters with proprietary models or regulated data should choose the Confidential level or not use the network.
 Provider protection. Resource limits and abuse detection protect providers from malicious containers. Prohibited content and workloads are defined in the Acceptable Use Policy published on the official website.
-Assurance. The team's full security self-review is published, covering static analysis, property-based tests and a line-by-line read (see Section 11); an independent audit is scheduled for the first quarter after mainnet and the report will be published as soon as it is complete. A bug bounty program is proposed to run from mainnet, paying severity-based rewards starting at $50,000 for critical findings on a public bounty platform (proposed). The contracts are currently self-reviewed on testnet — see SECURITY.md.
+Assurance. The team's full security self-review is published, covering static analysis, property-based tests and a line-by-line read (see Section 11); an independent audit is scheduled for the first quarter after TGE (Q1 2027) and the report will be published as soon as it is complete. A bug bounty program is proposed to run from mainnet, paying severity-based rewards starting at $50,000 for critical findings on a public bounty platform (proposed). The contracts are self-reviewed — the deployed addresses and their verification status are listed in SECURITY.md.
 
 #### 6.1 Mainnet access control: multisig and timelock
-Before mainnet, privileged contract roles — owner, verifier, market, treasury and the requester pool — will be held by a Gnosis Safe multisig rather than a single key, and sensitive operations (parameter changes, treasury withdrawals, role transfers and the emergency pause) will pass through a TimelockController so every change is publicly visible for a delay window before it executes. This is the part of the security story that is real today: it removes the single-key risk that most protocol losses actually come from — not exotic cryptography, but one compromised laptop or one leaked secret. The contracts already accept a plain address as the role holder, so this transition needs no ABI change. Live addresses and the signing threshold will be published in SECURITY.md once deployed.
+Privileged contract roles — owner, verifier, market, treasury and the requester pool — are held by a Gnosis Safe multisig rather than a single key: on mainnet OMCStaking, owner, verifier and requesterPool already sit on the protocol multisig (address and thresholds in docs/mainnet-deployment.md §7), and the same applies to the market on deployment. Sensitive operations (parameter changes, treasury withdrawals, role transfers and the emergency pause) are specified to pass through a TimelockController so every change is publicly visible for a delay window before it executes; the concrete spec is docs/mainnet-access-control.md. This is the part of the security story that is real today: it removes the single-key risk that most protocol losses actually come from — not exotic cryptography, but one compromised laptop or one leaked secret. The contracts already accept a plain address as the role holder, so this needs no ABI change. Live addresses and signing thresholds are published in SECURITY.md.
 
 #### 6.2 Post-quantum readiness (forward-looking)
 OMC separates what must stay fixed from what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path — so the deal cannot be rewritten. The layers facing a moving standards landscape are built to evolve: off-chain signatures issued by the project use ML-DSA (Dilithium, FIPS 204), with a working verification implementation in ai-tools-service/dilithium-poc, and the signature layer is designed to accept new schemes as BNB Chain adopts post-quantum standards. Token custody uses the base layer's ECDSA / secp256k1, the same assumption shared by BSC assets; the migration timeline and address-hygiene guidance are published in docs/post-quantum-roadmap.md.
 
 ### 7 · Economics and the OMC Token
-Parameters marked proposed in this section are design targets: they will be validated on testnet and may change through governance before mainnet.
+Parameters marked proposed in this section are design targets not yet fixed in a deployed contract. Unmarked figures are constants or stored state in the verified contracts cited.
 
 #### 7.1 Payments and Fee Flows
 Requesters pay per job in OMC or in supported stablecoins (USDT and USDC on BNB Chain). Paying in OMC receives a 10% fee discount. A protocol fee of 3% is applied at each job settlement and is split as follows:
@@ -693,16 +700,16 @@ OMC has a fixed maximum supply of 1,000,000,000 tokens on BNB Chain (BEP-20). Th
 Category | Share | Amount (OMC) | Vesting
 
 Compute mining and node rewards | 50% | 500,000,000 | 0% at TGE. Released over 10 years according to the emission schedule in 7.4
-Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6-month cliff, then 24 months monthly linear
-Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3-month cliff, then 18 months monthly linear
+Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6-month cliff, then linear by the second over 24 months
+Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3-month cliff, then linear by the second over 18 months
 Community airdrop | 2% | 20,000,000 | 100% at claim — no cliff, no vesting tail
-Ecosystem and grants | 15% | 150,000,000 | 5% at TGE, 6-month lock, then 36 months monthly linear
-Team and core contributors | 10% | 100,000,000 | 0% at TGE, 12-month cliff, then 24 months monthly linear
+Ecosystem and grants | 15% | 150,000,000 | 5% at TGE, 6-month lock, then linear by the second over 36 months
+Team and core contributors | 10% | 100,000,000 | 0% at TGE, 12-month cliff, then linear by the second over 24 months
 Treasury and liquidity | 5% | 50,000,000 | 50% at TGE for initial liquidity; the remainder managed by the DAO Treasury
 
 The airdrop is listed separately from the other allocations. Circulating supply at TGE is about 65.5 million OMC (6.55% of maximum supply): 20M of the airdrop (the pool is delivered in full at claim), 5M of the institutional reserve, 8M of the private reserve, 7.5M ecosystem and 25M treasury liquidity. Neither reserve has been sold: no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary, and the amounts unlocked at TGE go to that multisig, not to any investor. A public vesting dashboard shows locked and unlocked balances for every category.
 Why the claim pays in full. An entry is not a discount and not a reservation somebody else funded: it costs 0.01 BNB, it is not refundable, and the 20 OMC is what the participant receives for paying that and doing the tasks. Withholding 75% of it would mean advertising a number the claimer never sees on the day — the gap that turns a claim window into a complaint queue. What limits farming is the price and the caps, not a cliff: every wallet pays per entry, the per-wallet cap is ten entries, and the pool is first come, first served. The whole of the day-one pressure the airdrop can create is 20,000,000 OMC — 2% of supply — and every wallet that sells into it paid 0.01 BNB per entry for the position. The lock-ups sit on the other buckets: private reserve 10% at TGE then 18 months, institutional reserve 5% then 24 months, ecosystem 5% then 36 months, and the team receives nothing for a year.
-Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: entries can be registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — no OMC exists before mainnet. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Two X tasks (follow, retweet) are offered as optional extras; they gate nothing, and skipping them does not affect registration or claiming. Registration is paced at 1 entry per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over ten days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address completes its own first entry, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $5.50 at a BNB price near $550, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
+Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: entries can be registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — the token does not circulate before launch. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Two X tasks (follow, retweet) are offered as optional extras; they gate nothing, and skipping them does not affect registration or claiming. Registration is paced at 1 entry per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over ten days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address completes its own first entry, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $7.42 at a BNB price near $742, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
 TGE, mainnet launch, staking and the airdrop claim window open on the same date (1 January 2027, UTC+8). Registration, by contrast, is open earlier, so the community is assembled before the token exists. Holding the claim to the TGE date is deliberate: the OMC a participant needs in order to stake is the OMC they accumulate during the campaign, and that OMC only comes into existence with mainnet. Entries become claimable the moment mainnet and staking open, so what a participant earns is stakeable from day one. A wallet that completes the campaign itself holds 100 OMC; a participant who also invites others can accumulate up to 200 OMC. Neither is enough to buy a staking bond at any price this token is likely to trade at, which is deliberate: the airdrop distributes a claim on the network, it does not fund a node. The claim window has no closing date: it opens with mainnet and stays open until the 1,000,000-slot pool is empty.
 
 #### 7.4 Emission Schedule for Node Rewards
@@ -726,17 +733,17 @@ The curve is deliberately back-loaded, and the reason is arithmetic rather than 
 
 #### 7.5 Staking and Slashing
 Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum. Tier minimums are denominated in USD and restated into OMC at each re-peg, because a bond only deters if it is worth more than the damage an operator can do — and a fixed OMC figure stops being that the moment the token moves.
-Tier | Hardware | Target bond (USD) | OMC on the testnet today
+Tier | Hardware | Target bond (USD) | OMC stored in the contract today
 
-1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20 (placeholder)
-2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100 (placeholder)
-3 | Data-center GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500 (placeholder)
-4 | Multi-GPU data-center node (2–8 accelerators) | $15,000 | 1,000 (placeholder)
-5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000 (placeholder)
+1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20 (constructor ladder)
+2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100 (constructor ladder)
+3 | Data-center GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500 (constructor ladder)
+4 | Multi-GPU data-center node (2–8 accelerators) | $15,000 | 1,000 (constructor ladder)
+5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000 (constructor ladder)
 
 The steps are deliberately non-linear, because the tiers separate provider classes rather than pricing a small step up in hardware: a node at tier 4 or 5 is underwriting data-center and cluster-scale capacity, and a proportionally larger slashing exposure.
 Why USD, and what it fixes. The previous ladder was a fixed 20 / 100 / 500 / 1 000 / 5 000 OMC. Two problems, both arithmetic. First, at a one-dollar token that put a $20 deposit behind a $1,500 GPU and a job that could be worth more than both — the seller's stake was a guarantee in wording only, and the real verification pressure fell back on the protocol. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing, collect emissions and never buy OMC. USD pricing closes the second one as a side effect: a maximum airdrop is 100 OMC, and reaching a $250 tier-1 bond with it would require OMC to trade at $2.50, so no separate lock is needed on airdropped tokens.
-The OMC amounts currently on the testnet (20 / 100 / 500 / 1 000 / 5 000) are placeholders, not the ladder — tOMC has no price to anchor to, so there is nothing to restate against. The targets above are the published policy. At each re-peg the ladder is restated at the 30-day volume-weighted average price when that price leaves a ±25% band around the reference used at the previous restatement; contracts/params.json records both the targets and the amounts last applied, and contracts/tools/set-params.js is the only thing that writes them on chain. The OMC amount stored in the contract is authoritative: /stake reads it live from the contract and never caches a copy, so the page cannot drift from the chain.
+The OMC amounts stored in the contracts today (20 / 100 / 500 / 1 000 / 5 000 — the constructor ladder, identical on testnet and mainnet) are not yet the USD ladder: tOMC has no price to anchor to, and on mainnet the owner restates each tier with setTierMinStake once the token trades. The targets above are the published policy. At each re-peg the ladder is restated at the 30-day volume-weighted average price when that price leaves a ±25% band around the reference used at the previous restatement; contracts/params.json records both the targets and the amounts last applied, and contracts/tools/set-params.js is the only thing that writes them on chain. The OMC amount stored in the contract is authoritative: /stake reads it live from the contract and never caches a copy, so the page cannot drift from the chain.
 Exit is immediate. A node can call unstake() at any time and the staked OMC is returned in the same transaction: there is no lock-up and no cooldown. The bond deters through what it puts at risk while a job is in flight — a failing provider is slashed from its own stake, and the wronged requester is paid from it directly. A node that exits simply stops qualifying for new work, because assignment checks the tier minimum on chain.
 Slashing triggers and proposed penalties (percent of stake):
 Offense | Penalty
@@ -746,19 +753,19 @@ Unexpected offline during an active job | 5%
 Incorrect output (failed verification) | 30%
 Proven fraud or fake heartbeat | 100%
 
-Slashed tokens are allocated 50% to compensate affected requesters, 30% to the DAO Treasury and 20% burned (Burn = Slashed × 20%). Penalty sizes will be calibrated on testnet and published before mainnet.
+Slashed tokens are allocated 50% to compensate affected requesters, 30% to the DAO Treasury and 20% burned (Burn = Slashed × 20%). These penalty sizes are constants in the compute-market contract, which is live on testnet and not yet deployed on mainnet.
 Staking rewards carry a published ceiling. Reward emission is a rate per second (§7.4), and a fixed rate pays the same absolute amount however little is staked. A nearly empty pool would therefore imply a meaningless annualised return. The contract clamps what it actually pays:
 > rate in force = min( emissionPerSecond , total staked × maxAprBps ÷ 10,000 ÷ 365 days )
-maxAprBps is a contract parameter, and the contract itself bounds it to a maximum of 10,000 basis points — 100% per year. The current testnet deployment is configured at 2,000 basis points (20% per year); the value in force is readable from the contract and may be changed within the 10,000 bps bound. Three properties matter. First, the ceiling is enforced by the contract, not by policy: both the ceiling and the rate in force are readable from it at any time. Second, it needs no price oracle, because rewards and stake are denominated in the same token, so the bound is arithmetic and cannot be dodged by moving the price. Third, it is a maximum, not a promise — it bounds what a staker can be paid per unit of stake and never raises it. While stake is small the ceiling binds and the flat schedule is irrelevant; as stake grows the ceiling stops binding on its own and the schedule in §7.4 takes over. With the parameter in force the crossover sits at roughly 315,360 OMC staked across the network.
+maxAprBps is a contract parameter, and the contract itself bounds it to a maximum of 10,000 basis points — 100% per year. The two deployed staking contracts carry their own values: mainnet (chain 56) is configured at 2,000 basis points (20% per year) and testnet (chain 97) at the 10,000 bps bound (100% per year). The value in force is readable from the contract and may be changed within the 10,000 bps bound. Three properties matter. First, the ceiling is enforced by the contract, not by policy: both the ceiling and the rate in force are readable from it at any time. Second, it needs no price oracle, because rewards and stake are denominated in the same token, so the bound is arithmetic and cannot be dodged by moving the price. Third, it is a maximum, not a promise — it bounds what a staker can be paid per unit of stake and never raises it. While stake is small the ceiling binds and the flat schedule is irrelevant; as stake grows the ceiling stops binding on its own and the schedule in §7.4 takes over. With the mainnet parameters in force (a 10,000,000 OMC year-one schedule under a 20% ceiling) the crossover sits at 50,000,000 OMC staked across the network; on the testnet's 0.01 OMC/s schedule (315,360 OMC per year) under the 100% bound it sits at 315,360 OMC.
 
 #### 7.6 The Compute Market: What the Stake Is Actually For
 Staking only has meaning if the stake is doing work. In OMC it performs three concrete jobs, all of them enforced by a contract rather than by policy. The mechanism is the Compute Market — the buyer-facing half of the network. Suppliers register GPUs and stake; buyers post jobs and escrow payment. The market contract sits between them.
 1. The stake is the right to accept work. A provider cannot be assigned a job unless its staked balance clears the hardware tier that job requires. The check reads the same ladder defined in §7.5 — the market contract does not keep its own copy. There is no separate reputation score gating assignment: eligibility is stake, and it is verified on chain at the moment of assignment. Below the tier minimum, the assignment reverts.
 2. The stake is the source of the buyer's refund. When a job is created the payment is escrowed, not transferred. Settlement releases it only against an accepted result, and the contract settles at or below the buyer's stated ceiling, returning the difference. If a provider fails — missing the deadline, dropping offline mid-job, delivering output that fails verification — the penalty is taken from that provider's stake, never from another user's escrow, and the majority share is paid directly to the buyer. A refund is the seller's debt, not a redistribution of someone else's deposit. This is the property that makes the escrow trustworthy: the money that can pay the buyer back is locked before the job starts.
-3. The stake earns a settlement discount. A buyer paying in OMC rather than a stablecoin receives a reduction on the protocol fee described in §7.1. The discount is a governance parameter, not a return: it changes what a buyer pays, not what a staker earns. It is deliberately modest, because an aggressive discount would convert a security deposit into a yield product and attract capital with no intention of running hardware.
+3. The stake earns a settlement discount. A buyer paying in OMC rather than a stablecoin receives a reduction on the protocol fee described in §7.1. The discount is a contract constant (OMC_FEE_DISCOUNT_BPS = 1000), not a return: it changes what a buyer pays, not what a staker earns. It is deliberately modest, because an aggressive discount would convert a security deposit into a yield product and attract capital with no intention of running hardware.
 Job lifecycle. A job moves through a fixed state machine: escrowed → assigned → delivered → settled, with disputed, refunded and cancelled as terminal branches. The buyer may cancel an unassigned job and recover the escrow in full. Once a result is delivered, the buyer has a 48-hour dispute window (§5) to contest it; uncontested results release automatically, so payment cannot be stalled indefinitely by buyer inaction.
 Verification policy is chosen per job. Buyers pick the assurance level their workload justifies — spot-check re-execution of a sample, full redundant execution across independent nodes, or hardware attestation (TEE) — and the cost scales with it. This keeps cheap, low-risk jobs cheap rather than forcing every buyer to pay for redundant execution they do not need.
-Scope at launch. The market is a testnet tool. It does not sell production compute and publishes no price list or rate; buyers quote their own ceiling and the arithmetic is shown, not an offer. Mainnet deployment follows the same schedule as staking (§10).
+Scope at launch. The market is deployed on testnet (chain 97), where it settles test jobs; it does not sell production compute and publishes no price list or rate — buyers quote their own ceiling and the arithmetic is shown, not an offer. The token, vesting vault and staking contract are live on mainnet (chain 56); the market contract's mainnet deployment is scheduled ahead of TGE (1 January 2027).
 
 ### 8 · Governance
 Governance moves from team-led to community-led in stages.
@@ -929,7 +936,7 @@ min = base × tier
 
 ### Liveness clock
 Each heartbeat buys a fixed window. Miss it, and anyone — not just the team — can permissionlessly trigger the slash.
-30 min + 10 min grace
+24 h window + 6 h grace
 ✂️
 
 ### Slashing split
@@ -1654,9 +1661,10 @@ Emission | 400,000,000 OMC over ten years from 1 January 2027: annual ceilings o
 Protocol fee | 3% of settled job volume, charged to the requester: 30% burned, 70% to the reputation reward pool
 What a node does | Stakes OMC, registers hardware, executes compute jobs, proves completion, earns rewards from the reward pool
 Airdrop | 20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, first served. Claiming opens 1 January 2027 with a 0.01 BNB processing charge per entry.
-Mainnet / TGE | 1 January 2027 — scheduled, not shipped
-Live today | Public testnet (chainId 97), node client, staking and compute-market contracts, airdrop registration, published security self-review
-Not live | Mainnet, OMC token contract, exchange listing, token price. Any contract naming OMC today is fraudulent.
+Mainnet contracts | Live on BNB Smart Chain (chainId 56), verified on BscScan: OMCToken 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B and OMCVesting 0x4CC009E8211D9670263dC9dc0c7671D6265EC788 (1 December 2026); OMCStaking 0x4349e4011425Bcc68582021E848f75368cFe4287 (4 December 2026)
+TGE | 1 January 2027 — claim window opens; not yet
+Live today | Mainnet token, vesting vault and staking contract; public testnet (chainId 97) compute market; node client; airdrop registration; published security self-review
+Not live yet | Compute market on mainnet (scheduled ahead of TGE), airdrop claim contract (deploys 31 December 2026), exchange listing, token price. Any contract naming OMC that is not listed at omc.network is fraudulent.
 Source | github.com/CBTdao/omc-network — public, including every number on this page
 
 ### Brand assets
@@ -1680,11 +1688,14 @@ project. Any figure quoted as "the OMC price" is invented.
 registration or claiming.
 A separate 0.01 BNB per entry is charged at claim time, inside the claim
 transaction — a processing charge, not a purchase, and not a discount on OMC.
-- Say "testnet" when describing what runs today. Mainnet, the token contract
-and any listing are scheduled for 1 January 2027; an independent audit follows in
-the first quarter after mainnet.
+- Check the chain before calling something live. On mainnet (chain 56) the token
+and vesting vault went live on 1 December 2026 and the staking contract on 4 December
+2026. The compute market still runs on testnet (chain 97), the airdrop claim contract
+deploys on 31 December 2026, and any exchange listing or token price is not ours to
+announce. The independent audit is scheduled for the first quarter of 2027.
 - Staking APR is a division, not a promise. It is annual emission divided by
-total staked, capped at 100%, and it is zero until the staking reward pool is
+total staked, capped by the contract's maxAprBps — 2,000 bps (20%) on mainnet, the
+10,000 bps bound (100%) on testnet — and it is zero until the staking reward pool is
 funded. Do not quote an APR as a yield.
 
 ### Airdrop, stated correctly
@@ -1724,7 +1735,7 @@ Code & issues | github.com/CBTdao/omc-network
 Site | About & contact · Whitepaper · Tokenomics
 
 Suggested citation:
-Omniverse Compute (OMC). Press Kit. omc.network/press. Accessed 1 November 2026.
+Omniverse Compute (OMC). Press Kit. omc.network/press. Accessed 19 December 2026.
 
 ## About & Contact
 URL: https://omc.network/about · lang: en
@@ -1732,22 +1743,23 @@ URL: https://omc.network/about · lang: en
 About
 
 ## About & Contact
-Compute for the Agent Economy — who we are, what is live on testnet, and how to reach us.
+Compute for the Agent Economy — who we are, what is live on mainnet and testnet, and how to reach us.
 
 ### What we are building
 Omniverse Compute (OMC) is a decentralized GPU compute network. We aggregate idle and under-used GPU capacity — from independent node operators, small data centres and community hardware — and route it to workloads that need it: AI training and inference, rendering and scientific simulation.
 The network is designed around an open marketplace where committed capacity supplies guaranteed availability, and open capacity sells the hours nobody reserved. That structure, and the pricing it produces, is documented in our whitepaper and tested publicly on our testnet.
-Buyers are not the only source of demand. OMC's own AI projects also run on the network as first-party workloads, paying on the same verifiable, result-settled terms — with fees following the published split (burn, stakers, treasury).
+Buyers are not the only source of demand. OMC's own AI projects also run on the network as first-party workloads, paying on the same verifiable, result-settled terms — with fees following the published split (burn, reputation reward pool).
 
 ### What is live today
 
+- Mainnet contracts on BNB Smart Chain (chainId 56) — the token (OMCToken) and the vesting vault (OMCVesting) since 1 December 2026, and the staking contract (OMCStaking) since 4 December 2026, all verified on BscScan; addresses on the Tokenomics page.
 - Public testnet on BNB Smart Chain — verified test contracts, published RPC endpoints and a node onboarding guide on the Testnet page.
 - Whitepaper v3.0 — architecture, verification and slashing rules, matching engine and full tokenomics, on the Whitepaper page.
 - Open-source repository — website and documentation sources under an MIT licence at github.com/CBTdao/omc-network.
 - Developer documentation — the public airdrop API, the canonical wallet-signature message and the node onboarding path, documented from the running code, on the Developers page.
 - Community airdrop — participation is open now; claiming opens with mainnet on 1 January 2027 (2% of supply; registering is free, each entry costs a non-refundable 0.01 BNB at claim — 0.05 BNB for a base claim of five, 0.1 BNB at the ten-entry cap — and the money funds development and operations; each entry is delivered in full when you claim it, with no cliff and no vesting tail). Details on the Airdrop page.
 - Companion sites — AITop for AI tool comparisons and the DCF forum for long-form compute research.
-Mainnet and compute mining are planned after the testnet phase; the current roadmap is published on the News page and in the whitepaper.
+The token, the vesting vault and the staking contract are live on mainnet. The compute market's mainnet deployment is scheduled ahead of TGE on 1 January 2027, and compute mining follows it; the current roadmap is published on the News page and in the whitepaper.
 
 ### How we work
 We publish the engineering roadmap and the repository in public, and we ship in small increments that anyone can verify. Where we make a factual claim about pricing, performance or market structure, we publish the methodology alongside it so it can be checked.

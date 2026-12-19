@@ -30,7 +30,7 @@ const maxEntries = feed.entryCaps.maxEntriesPerWallet;
 const maxPerWallet = feed.entryCaps.maxPerWallet;
 const price = feed.disclosures.impliedPricePerOmcUsd;
 const bondUsd = params.staking.tiers[0].usdTarget;
-const ceiling = params.staking.aprCeilingPct;
+const ceiling = params.staking.aprCeilingBps.mainnet / 100;
 const yearOne = params.emission.scheduleOMC[0];
 
 /** 0.000002 — keep the significant digits, do not round the share to 0%. */
@@ -80,11 +80,12 @@ test("the rate table is the schedule divided by stake, capped", () => {
 });
 
 test("the ceiling is declared as a parameter, not implied by copy", () => {
-  assert.equal(params.staking.aprCeilingPct, 100, "aprCeilingPct must be a stated parameter");
+  assert.equal(params.staking.aprCeilingBps.mainnet, 2000, "the mainnet ceiling (maxAprBps = 2000) must be a stated parameter");
+  assert.equal(params.staking.aprCeilingBps.testnet, 10000, "the testnet ceiling (maxAprBps = 10000) must be a stated parameter");
   assert.match(params.staking.aprFormula, /min\(/, "the formula must express the cap");
   assert.ok(params.staking.aprCeilingRationale.length > 200,
     "a ceiling without a rationale reads as a promised yield");
-  assert.ok(EN.includes("ceiling 100%"), "the table header must name the ceiling");
+  assert.ok(EN.includes("ceiling 20%"), "the table header must name the mainnet ceiling");
 });
 
 test("the section refuses to publish a headline rate", () => {
@@ -94,9 +95,10 @@ test("the section refuses to publish a headline rate", () => {
   // of claim that gets screenshotted and used against the project when January
   // arrives and nothing is paid.
   assert.match(EN, /ceiling is not a promise/i);
-  assert.match(EN, /set on chain by the DAO/i);
+  assert.match(EN, /set on chain by the (staking )?contract owner/i);
   assert.match(EN, /unfunded pool pays nothing/i);
   assert.match(ZH, /上限不是承诺/);
+  assert.match(ZH, /合约 owner/);
   assert.match(ZH, /奖励池/);
   for (const page of [EN, ZH]) {
     assert.doesNotMatch(page, /guaranteed (return|apy|apr)/i);

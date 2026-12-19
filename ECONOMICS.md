@@ -44,7 +44,11 @@ effective rate by a published APR ceiling:
 rate_in_force = min(emissionPerSecond, totalStake × maxAprBps ÷ 10,000 ÷ 365 days)
 ```
 
-`maxAprBps` is owner-settable and bounded at 10,000 bps (100% per year).
+`maxAprBps` is owner-settable and bounded at 10,000 bps (100% per year). The mainnet
+staking contract is set to **2,000 bps (20% per year)** and the testnet contract to
+the 10,000 bps bound (100%). With the mainnet year-one schedule (10,000,000 OMC/year)
+the 20% ceiling binds below 50,000,000 OMC staked; above that the schedule is the
+binding constraint.
 
 ## 3. Distribution and TGE float
 
@@ -68,9 +72,18 @@ the treasury multisig as beneficiary.
 
 ## 4. Staking and slashing
 
-Node operators stake OMC as collateral. Tier minimums are denominated in USD and
-restated into OMC at each re-peg; `/stake` reads the live amounts from the contract.
-Slashing is split **50% to affected requesters / 30% to the DAO treasury / 20% burned**.
+Node operators stake OMC as collateral. Tier minimums are denominated in USD
+(250 / 1,000 / 5,000 / 15,000 / 50,000) and restated into OMC at each re-peg. The
+contract stores an OMC minimum per tier (`tierMinStake`): both the mainnet (chain 56)
+and testnet (chain 97) staking contracts currently hold the constructor ladder
+**20 / 100 / 500 / 1,000 / 5,000 OMC**, so the USD figures are published policy until
+the owner applies them with `setTierMinStake`. `/stake` reads whatever the contract
+stores, live. Heartbeat liveness: mainnet **30 min + 10 min grace**, testnet
+**24 h + 6 h grace**. Exit is immediate — `unstake()` has no lock-up and no cooldown.
+
+Slashing is split **50% to the requester pool / 30% to the DAO treasury / 20% burned**.
+Each slashed stake is cleared in full by the staking contract; the market contract
+does not pay the split a second time.
 
 ## 5. Airdrop claim
 

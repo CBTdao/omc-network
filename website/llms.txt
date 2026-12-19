@@ -4,7 +4,7 @@
 
 This site is static HTML with two fully rendered language versions: English at the root and Chinese under /zh. Neither requires JavaScript to read. A machine-readable specification of the airdrop is published at https://omc.network/airdrop.json.
 
-Demand on the network is not limited to external buyers: OMC's own self-developed AI projects also run as first-party workloads, paying on the same verifiable, result-settled terms. Fees from first-party jobs follow the same published split (50% burn, 30% stakers, 20% treasury) as any other paid job.
+Demand on the network is not limited to external buyers: OMC's own self-developed AI projects also run as first-party workloads, paying on the same verifiable, result-settled terms. Fees from first-party jobs follow the same published split as any other paid job: 3% of settled volume, of which 30% is burned by the contract and 70% goes to the reputation reward pool.
 
 ## Read everything in one request
 
@@ -22,7 +22,7 @@ Demand on the network is not limited to external buyers: OMC's own self-develope
 - Claim processing fee: claiming carries a flat 0.01 BNB per entry, paid inside the claim transaction and not refunded — 0.05 BNB for a five-entry base claim, 0.1 BNB for a capped ten-entry claim. It is a processing charge for the transaction, in the way the network charges gas: it is not a price for OMC, not a percentage of anything, and not indexed to the OMC price. It funds development (60%) and team operations (40%).
 - Delivery: 100% at claim. An entry is 20 OMC and delivers 20 OMC in the claim transaction. There is no cliff and no vesting tail on the airdrop. The lock-ups sit on the other allocations instead: private reserve 10% at TGE then 18 months, institutional reserve 5% at TGE then 24 months, ecosystem 5% at TGE then 36 months, team 12-month cliff then zero. Neither reserve has been sold: no private round has closed and no institutional investor has committed to date.
 - Caps: 5 base entries plus up to 5 referral entries per wallet, so 10 entries or 200 OMC maximum. One entry per calendar day.
-- Timing: registration is open now. The claim window opens 2027-01-01. OMCToken and OMCVesting are deployed on BNB Smart Chain mainnet and verified on BscScan; the official addresses are published in the project README. The community airdrop claim contract is deployed on 2026-12-31, when the claim ledger is frozen. Trading opens at TGE on 2027-01-01. Any contract or "claim portal" claiming to be OMC outside the official README and omc.network announcement is a scam.
+- Timing: registration is open now. The claim window opens 2027-01-01. OMCToken and OMCVesting (2026-12-01) and OMCStaking (2026-12-04) are deployed on BNB Smart Chain mainnet and verified on BscScan; the official addresses are published in the project README. The community airdrop claim contract is deployed on 2026-12-31, when the claim ledger is frozen. Trading opens at TGE on 2027-01-01. Any contract or "claim portal" claiming to be OMC outside the official README and omc.network announcement is a scam.
 - Claim page: https://omc.network/airdrop (English) or https://omc.network/zh/airdrop (Chinese).
 
 ## Site pages
@@ -32,7 +32,7 @@ Demand on the network is not limited to external buyers: OMC's own self-develope
 - [https://omc.network/tokenomics](https://omc.network/tokenomics): OMC supply, distribution and emission schedule
 - [https://omc.network/whitepaper](https://omc.network/whitepaper): Whitepaper
 - [https://omc.network/compute](https://omc.network/compute): AI Compute Station — buying GPU compute with staked collateral
-- [https://omc.network/stake](https://omc.network/stake): Staking — tiers, lock-ups and the revenue share
+- [https://omc.network/stake](https://omc.network/stake): Staking — hardware tiers, heartbeat liveness, slashing and the APR ceiling
 - [https://omc.network/testnet](https://omc.network/testnet): Public testnet — what runs today and what does not
 - [https://omc.network/calculator](https://omc.network/calculator): GPU cloud cost calculator, H100 and H200
 - [https://omc.network/ai-tools](https://omc.network/ai-tools): In-browser 4x image upscaler
@@ -67,7 +67,7 @@ Demand on the network is not limited to external buyers: OMC's own self-develope
 - Circulating supply at TGE: 65,500,000 OMC, 6.55% of the maximum supply.
 - Settlement: BNB Chain. A dedicated L2 for task scheduling is planned and not deployed; today the testnet contracts run directly on BNB Chain.
 - Repository: https://github.com/CBTdao/omc-network, MIT licensed. Contract parameters live in contracts/params.json, the single source of truth that every page and every test reads from.
-- Status, stated precisely (2026-12-01): OMCToken and OMCVesting are deployed on BNB Smart Chain mainnet and verified on BscScan — official addresses in the README; the airdrop claim contract deploys 2026-12-31. No published independent audit yet (self-review in SECURITY.md; independent audit scheduled for Q1 after mainnet), no exchange listing, no compute revenue. TGE and trading open 2027-01-01.
+- Status, stated precisely (2026-12-19): OMCToken and OMCVesting (deployed 2026-12-01) and OMCStaking (deployed 2026-12-04) are live on BNB Smart Chain mainnet (chain 56) and verified on BscScan — official addresses in the README. The compute market runs on testnet (chain 97) and is not yet deployed on mainnet. The airdrop claim contract deploys 2026-12-31. Staking on mainnet: emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), maxAprBps 2,000 (20%), heartbeat 30 min + 10 min grace, stored tier minimums 20 / 100 / 500 / 1,000 / 5,000 OMC; the testnet staking contract is set to maxAprBps 10,000 (100%) with a 24 h + 6 h heartbeat. No published independent audit yet (self-review in SECURITY.md; independent audit scheduled for Q1 2027), no exchange listing, no compute revenue. TGE and trading open 2027-01-01.
 
 ## Citing this project
 

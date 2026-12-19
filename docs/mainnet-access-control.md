@@ -1,6 +1,8 @@
 # Mainnet Access Control — Multisig + Timelock
 
-**Status:** mandatory before mainnet. This document is the concrete spec for OMC's
+**Status:** applied as the mainnet contracts go live — `OMCStaking` already runs
+with the protocol multisig as owner/verifier/requesterPool; the same applies to
+`OMCComputeMarket` on deployment. This document is the concrete spec for OMC's
 anti-theft main line. See [`docs/post-quantum-roadmap.md`](../docs/post-quantum-roadmap.md)
 for the forward-looking post-quantum track and the honest boundary between what OMC
 controls and what it does not.
@@ -9,9 +11,11 @@ controls and what it does not.
 
 Most protocol losses do **not** come from exotic cryptography. They come from **one
 compromised key** — a leaked deployer key, a single signer's laptop, a reused
-mnemonic. OMC's testnet deployment today uses single-signature keys, and
-`SECURITY.md` already names this as the largest remaining risk. Closing it is the
-highest-leverage, lowest-uncertainty security work OMC can do before mainnet.
+mnemonic. OMC's testnet deployments use single-signature keys, and `SECURITY.md`
+names that as the largest remaining risk there. On mainnet `OMCStaking` already
+holds owner, verifier and requesterPool on the protocol multisig; closing the same
+gap for `OMCComputeMarket` is the highest-leverage, lowest-uncertainty security
+work left before it deploys.
 
 This is also the part of the security story that is **real today**, unlike the
 post-quantum track (which is preparation, not a shipped property).
@@ -23,8 +27,8 @@ post-quantum track (which is preparation, not a shipped property).
 | `owner` (staking + market) | retune emission, APR ceiling, heartbeat window, tier ladder; pause staking/market | **Yes** |
 | `verifier` | attest verified work on staking | **Yes** |
 | `market` | register/approve providers, resolve disputes | **Yes** |
-| `treasury` | receive the 20% fee share | **Yes** |
-| `requesterPool` | hold requester escrow/fee accounting | **Yes** |
+| `treasury` | receive the 30% treasury share of slashed stake | **Yes** |
+| `requesterPool` | receive the 50% requester share of slashed stake; hold the 70% reputation reward share of protocol fees and fund work rewards | **Yes** |
 | `scheduler` | off-chain job assignment/settlement/fail/resolve | Off-chain; protect via key custody, not a chain multisig |
 
 ## 2. Multisig

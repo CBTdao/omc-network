@@ -65,15 +65,15 @@ Claimed tokens are liquid from the first block. If the point is to bootstrap rea
 | **1 January 2027** | Mainnet and TGE. The claim window opens. |
 | **When the pool empties** | The 1,000,000th entry is claimed and the campaign ends. |
 
-## What is not live yet
+## What is live, and what is not yet
 
-Stated plainly, because a launch post that omits this is not worth reading: there is **no mainnet deployment, no token contract, no audit, and no exchange listing**. Those arrive on 1 January 2027 or later.
+**Updated 19 December 2026.** The token contract and the vesting vault (both 1 December 2026) and the staking contract (4 December 2026) are live on BNB Smart Chain mainnet and verified on BscScan — addresses on the Tokenomics page and in the repository. The airdrop contract deploys on 31 December 2026, once the claim ledger is frozen; the claim window opens with TGE on 1 January 2027. Still to come: the compute market on mainnet (scheduled ahead of TGE), an exchange listing, and an independent audit (scheduled for Q1 2027). When this announcement was first published on 27 October 2026 none of the mainnet contracts existed.
 
 Today there is a public testnet, a working node client, and a registration flow. The protocol fee is set at 3% of settled compute volume — 30% burned, 70% to the reputation reward pool — and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1), paid from a reward pool the Treasury funds. All of that is design, not revenue. Treat it as scheduled rather than shipped.
 
 ## Scam warning
 
-No OMC token exists before TGE. Any contract, presale, or "claim portal" using the OMC name today is fraudulent — including any that asks you to send BNB to a wallet address "for gas". We will never ask for a seed phrase or a private key, in any channel, for any reason.
+No airdrop claim contract exists before 31 December 2026. Any contract, presale, or "claim portal" using the OMC name that is not listed on omc.network or in the repository is fraudulent — including any that asks you to send BNB to a wallet address "for gas". We will never ask for a seed phrase or a private key, in any channel, for any reason.
 
 The only addresses that matter are published at **omc.network** and in the GitHub repository, with the deployment transaction alongside them.
 

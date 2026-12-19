@@ -85,7 +85,7 @@ EN_BODY = f"""
       <div class="hero-badge"><span class="dot"></span><span>Announcement &middot; Airdrop</span></div>
       <h1 style="max-width: 20ch;">OMC Airdrop Is Open</h1>
       <p class="sub">20,000,000 OMC across 1,000,000 slots of 20 OMC each. Free to join — no purchase, no presale. Claiming opens 1 January 2027.</p>
-      <p class="claim-note" style="margin-top: 14px;">Published 27 October 2026 &middot; updated 30 October 2026</p>
+      <p class="claim-note" style="margin-top: 14px;">Published 27 October 2026 &middot; updated 19 December 2026</p>
     </div>
   </header>
 
@@ -143,19 +143,25 @@ EN_BODY = f"""
       Full detail: <a href="/tokenomics">Tokenomics</a> and
       <a href="/whitepaper">Whitepaper</a>.</p>
 
-      <h2>What is not live yet</h2>
-      <p style="line-height: 1.75;">Stated plainly, because a launch post that omits this is
-      not worth reading: there is no mainnet deployment, no token contract, no audit, and no
-      exchange listing. Those arrive on 1 January 2027 or later. Today there is a public
-      testnet, a working node client, and a registration flow. Treat everything else as
-      scheduled, not shipped.</p>
+      <h2>What is live, and what is not yet</h2>
+      <p style="line-height: 1.75;"><b>Updated 19 December 2026.</b> The token contract and
+      the vesting vault (both 1 December 2026) and the staking contract (4 December 2026) are
+      live on BNB Smart Chain mainnet and verified on BscScan — the addresses are on the
+      <a href="/tokenomics">Tokenomics page</a> and in the repository. The airdrop contract
+      deploys on 31 December 2026, once the claim ledger is frozen; the claim window opens
+      with TGE on 1 January 2027. Still to come: the compute market on mainnet (scheduled
+      ahead of TGE), an exchange listing, and an independent audit (scheduled for Q1 2027).
+      Today the compute market runs on a public testnet, alongside a working node client and
+      this registration flow. When this announcement was first published on 27 October 2026
+      none of the mainnet contracts existed; this paragraph records what has shipped since.</p>
 
       <h2>Scam warning</h2>
-      <p style="line-height: 1.75;">No OMC token exists before TGE. Any contract, presale,
-      or "claim portal" naming OMC today is fraudulent, including any that asks you to send
-      BNB to a wallet for gas. The team will never ask for a seed phrase or a private key.
-      The only addresses that matter are published on omc.network and in the
-      <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">repository</a>.</p>
+      <p style="line-height: 1.75;">No airdrop claim contract exists before 31 December 2026.
+      Any contract, presale, or "claim portal" naming OMC that is not listed on omc.network
+      or in the <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">repository</a>
+      is fraudulent, including any that asks you to send BNB to a wallet for gas. The team
+      will never ask for a seed phrase or a private key. The only addresses that matter are
+      the ones published on omc.network and in the repository.</p>
 
       <h2>Where to check any number in this post</h2>
       <p style="line-height: 1.75;">Every figure here is generated from
@@ -198,7 +204,7 @@ ZH_BODY = f"""
       <div class="hero-badge"><span class="dot"></span><span>公告 &middot; 空投</span></div>
       <h1 style="max-width: 24ch;">OMC 空投已开放</h1>
       <p class="sub">20,000,000 OMC，共 1,000,000 份、每份 20 OMC。免费参与——无需购买，无预售。2027 年 1 月 1 日起可领取。</p>
-      <p class="claim-note" style="margin-top: 14px;">发布于 2026 年 10 月 27 日 &middot; 更新于 2026 年 10 月 30 日</p>
+      <p class="claim-note" style="margin-top: 14px;">发布于 2026 年 10 月 27 日 &middot; 更新于 2026 年 12 月 19 日</p>
     </div>
   </header>
 
@@ -244,18 +250,19 @@ ZH_BODY = f"""
       锁仓安排在其他份额上——包括机构储备与私募储备，两者均未出售（没有完成任何私募轮，也没有任何机构投资者）。详见 <a href="/zh/tokenomics">代币经济学</a> 与
       <a href="/whitepaper">白皮书</a>。</p>
 
-      <h2>目前还没有上线的部分</h2>
-      <p style="line-height: 1.8;">直说，因为一篇隐去这些的发布稿不值得读：
-      主网尚未部署、代币合约尚未创建、代码尚未审计、也尚未上任何交易所。
-      这些会在 2027 年 1 月 1 日或之后陆续发生。今天有的是公开测试网、可用的节点客户端，
-      以及一套报名流程。其余请当作计划，而不是既成事实。</p>
+      <h2>已经上线什么，还没有上线什么</h2>
+      <p style="line-height: 1.8;"><b>2026 年 12 月 19 日更新。</b>代币合约与归属金库（均为 2026 年 12 月 1 日）
+      以及质押合约（2026 年 12 月 4 日）已在 BNB 智能链主网上线，并在 BscScan 验证通过——地址见
+      <a href="/zh/tokenomics">代币经济学页面</a>与代码仓库。空投合约在 2026 年 12 月 31 日台账冻结后部署；
+      领取窗口随 TGE 于 2027 年 1 月 1 日开启。尚未到来的：主网的算力市场（排在 TGE 之前）、交易所上线、
+      以及独立审计（排在 2027 年第一季度）。目前算力市场运行在公开测试网上，同时有可用的节点客户端与本报名流程。
+      本文最初发布于 2026 年 10 月 27 日时，主网合约都还不存在；本段记录此后已经交付的部分。</p>
 
       <h2>防骗提示</h2>
-      <p style="line-height: 1.8;">TGE 之前不存在 OMC 代币。今天任何以 OMC 为名的合约、预售、
-      「领取门户」都是诈骗，包括要求你为 gas 向某钱包转 BNB 的。团队不会索要助记词或私钥。
-      只有 omc.network 与
+      <p style="line-height: 1.8;">2026 年 12 月 31 日之前不存在空投领取合约。任何以 OMC 为名、又不在 omc.network 或
       <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">代码仓库</a>
-      公布的地址才算数。</p>
+      公布的合约、预售、「领取门户」都是诈骗，包括要求你为 gas 向某钱包转 BNB 的。团队不会索要助记词或私钥。
+      只有 omc.network 与代码仓库公布的地址才算数。</p>
 
       <h2>这篇里的数字去哪核对</h2>
       <p style="line-height: 1.8;">文中每个数字都来自

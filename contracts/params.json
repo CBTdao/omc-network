@@ -7,15 +7,14 @@
     "if you change it on chain and nowhere else, this file is wrong. Both are",
     "checked by scripts/params.test.mjs and models/economics.test.mjs."
   ],
-  "version": 10,
+  "version": 11,
   "updatedAt": "2026-12-19",
   "fees": {
     "protocolFeeBps": 300,
     "omcPaymentDiscountBps": 1000,
     "split": {
       "burnBps": 3000,
-      "stakersBps": 0,
-      "treasuryBps": 7000
+      "rewardPoolBps": 7000
     },
     "rationale": [
       "These are the parameters the deployed contract runs, not a proposal.",
@@ -24,10 +23,10 @@
       "(3% -> 2.7%). 30% of the fee is destroyed at settlement (FEE_BURN_BPS = 3000),",
       "which is 0.9% of settled GMV burned outright with no market purchase. The",
       "remaining 70% (FEE_REWARD_BPS = 7000) is sent to the reputation reward pool",
-      "(requesterPool in the contract), held on the treasury side and paid out as",
-      "reputation rewards. Slashing is separate: 50% to the wronged requester, 30% to",
-      "the DAO treasury and 20% burned. All three fee constants are compile-time values",
-      "in OMCComputeMarket; these entries mirror the deployed code."
+      "(requesterPool in the contract), held on the treasury side. Slashing is",
+      "separate: 50% to the wronged requester, 30% to the DAO treasury and 20% burned.",
+      "All three fee constants are compile-time values in OMCComputeMarket; these",
+      "entries mirror the deployed code."
     ],
     "onChain": {
       "contract": "0x7664f1e73c2CBCbaFE636a653C173378C369C40A",
@@ -35,11 +34,10 @@
       "appliedFeeBps": 300,
       "appliedSplit": {
         "burnBps": 3000,
-        "stakersBps": 0,
-        "treasuryBps": 7000
+        "rewardPoolBps": 7000
       },
-      "status": "deployed",
-      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so they cannot be changed by an owner transaction. The testnet deployment above runs 3% / 30% burn / 70% reward pool; the mainnet OMCComputeMarket is deployed at TGE with the same constants."
+      "status": "deployed-testnet",
+      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so they cannot be changed by an owner transaction. The testnet deployment above runs 3% / 30% burn / 70% reward pool. The mainnet OMCComputeMarket has not been deployed yet; it deploys at TGE with the same constants."
     }
   },
   "emission": {
@@ -76,12 +74,15 @@
   },
   "staking": {
     "model": "usd",
-    "rationale": "A stake is collateral, and collateral only deters if it is worth more than the damage an operator can do. A fixed OMC figure is a fixed dollar figure only on the day it is written; when the token falls 80% the deterrent falls with it. Tier minimums are therefore denominated in USD and restated in OMC at each re-peg, so the bond keeps its size while the token price moves.",
+    "rationale": "The contract stores an OMC minimum per tier (tierMinStake) and the owner can change it with setTierMinStake; there is no on-chain price feed. The published target bonds are denominated in USD so that the bond keeps its size when the token price moves, and the owner restates the stored OMC amounts at each re-peg. Both deployed staking contracts (mainnet chain 56 and testnet chain 97) currently hold the constructor ladder 20 / 100 / 500 / 1,000 / 5,000 OMC, so the USD targets are published policy until the owner applies them on chain.",
     "unstakeCooldownDays": 0,
-    "aprCeilingPct": 100,
-    "aprCeilingRationale": "A ceiling, not a rate. APR here is a division, not a policy: apr = annualEmission / totalStaked, so it falls as more stake arrives and rises when stake leaves. The ceiling exists only so a tiny stake base cannot be paid an absurd rate -- if 900,000 OMC were staked against a 10,000,000 OMC year-one schedule, the division alone would advertise 1,111%. 100% is the point above which the protocol treats the number as a bug rather than a yield. It is expressly not a promise: the contract clamps the rate in force at totalStake x maxAprBps / 10,000 / 365 days, and rewards are paid only out of the reward pool the Treasury has funded, so an underfunded pool pays less regardless of how high the ceiling is.",
-    "aprFormula": "apr = min(aprCeilingPct/100, annualEmissionOMC / totalStakedOMC)",
-    "aprNote": "The /airdrop value section shows the division at several stake levels rather than a headline rate, because a headline rate on a pool that has not been funded yet would be a number we cannot pay.",
+    "aprCeilingBps": {
+      "mainnet": 2000,
+      "testnet": 10000
+    },
+    "aprCeilingRationale": "A ceiling, not a rate. APR here is a division, not a policy: apr = annualEmission / totalStaked, so it falls as more stake arrives and rises when stake leaves. The ceiling exists only so a tiny stake base cannot be paid an absurd rate -- if 900,000 OMC were staked against a 10,000,000 OMC year-one schedule, the division alone would advertise 1,111%. The ceiling is the contract's maxAprBps, bounded at 10,000 bps: the mainnet staking contract (chain 56) is set to 2,000 bps (20% per year) and the testnet contract (chain 97) to the 10,000 bps bound (100%). It is expressly not a promise: the rate in force is min(emissionPerSecond, totalStake x maxAprBps / 10,000 / 365 days), and rewards are paid only out of the reward pool the Treasury has funded, so an underfunded pool pays less regardless of how high the ceiling is. On the mainnet schedule (10,000,000 OMC per year) the 20% ceiling binds below 50,000,000 OMC staked; above that the division binds.",
+    "aprFormula": "apr = min(maxAprBps / 10,000, annualEmissionOMC / totalStakedOMC)",
+    "aprNote": "The /airdrop value section shows the division at several stake levels rather than a headline rate, and uses the mainnet 20% ceiling (maxAprBps = 2000): the ceiling binds until 50,000,000 OMC is staked against the 10,000,000 OMC year-one schedule, and the division binds above it. A headline rate on a pool that has not been funded yet would be a number we cannot pay.",
     "unstakeRationale": "Exit is immediate: the deployed contract lets a node unstake in the same transaction, with no lock-up and no cooldown, and the stake stops earning and stops qualifying for new jobs the moment it leaves. The deterrent is the stake at risk while a job is assigned and until it settles, plus slashing that takes the penalty from the operator's own stake rather than another user's escrow. The contract has no unstake cooldown parameter, so an operator is never locked out of hardware resale.",
     "tiers": [
       {
@@ -128,7 +129,28 @@
         5000
       ],
       "status": "placeholder",
-      "note": "The deployed testnet contract runs placeholder amounts because tOMC has no price to anchor to. They are not the published ladder; the USD targets above are. contracts/tools/set-params.js ladder --apply replaces them."
+      "note": "The testnet contract runs placeholder amounts because tOMC has no price to anchor to. It holds the constructor ladder 20 / 100 / 500 / 1000 / 5000 tOMC; the USD targets are policy. contracts/tools/set-params.js ladder --apply replaces them via setTierMinStake.",
+      "mainnet": {
+        "chainId": 56,
+        "contract": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+        "deployedAt": "2026-12-04",
+        "tierMinStakeOMC": [
+          20,
+          100,
+          500,
+          1000,
+          5000
+        ],
+        "emissionPerSecond": "0.317097919837645865",
+        "maxAprBps": 2000,
+        "heartbeatIntervalSeconds": 1800,
+        "heartbeatGraceSeconds": 600,
+        "owner": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "verifier": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "treasury": "0x033491551A29929Ece160a8156C6D89FF5E90A3b",
+        "requesterPool": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "note": "The mainnet staking contract also holds the constructor ladder 20 / 100 / 500 / 1000 / 5000 OMC (read from tierMinStake(0..4) on 2026-12-19). The owner can restate it with setTierMinStake; until then the USD targets are policy, not on-chain state."
+      }
     }
   },
   "airdrop": {
@@ -165,7 +187,7 @@
       "model": "models/claim.mjs",
       "whyFee": [
         "The fee is a flat, one-off charge per entry. It is not indexed to the token price and it is not a percentage of anything: the same 0.01 BNB is charged whether OMC trades at $0.01 or $1. That is the point — the protocol is not selling tokens at a discount or at a premium, it is charging a processing fee on a campaign, and the entry is worth whatever the market later decides.",
-        "There is no private round and no committed institution, so the airdrop is the only source of early circulating supply and the only source of staking liquidity. Somebody has to fund audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites before compute revenue exists. The fee is that funding path, and it does not dilute anyone who chooses not to pay it.",
+        "There is no private round and no committed institution, so the airdrop is the only distribution to the public before compute revenue exists. Somebody has to fund audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites before compute revenue exists. The fee is that funding path, and it does not dilute anyone who chooses not to pay it.",
         "Free tokens are not valued and are farmed by wallets with no GPU and no intention of running one. A wallet that will not spend 0.01 BNB per entry does not intend to use the network; a wallet that will has already priced its own interest.",
         "The cost is sunk, not escrowed. A refundable deposit is recoverable capital around the pool, which a farm with a credit line can rotate: it is a timing cost, not a filter. A fee is spent, so the farm's budget is the ceiling and the ceiling is revenue.",
         "Every wallet that pays is a real counterparty: a funded BSC address that has executed a transaction, with a ledger entry tied to it. That is a materially better user table than a signed message."
@@ -178,7 +200,7 @@
         "impliedPricePerOmcUsd": 0.371,
         "atBnbUsd": 742,
         "feeShareOfBaseClaim": 0.74,
-        "note": "Recorded because it is arithmetic, not because it is a target. 0.01 BNB per 20 OMC entry is $0.371/OMC at the reference BNB price, and the fee is 74% of the $10.00 a 100 OMC base claim is worth at a $0.05 listing. The design does not depend on either number: the fee is a fixed processing charge for the claim transaction and the entry's value is set by the market after listing. Publish the figure if an exchange or a reader asks — hiding it is how a project gets accused of a disclosure gap."
+        "note": "Recorded because it is arithmetic, not because it is a target. 0.01 BNB per 20 OMC entry is $0.371/OMC at the reference BNB price, and the fee is 74% of the $50.00 a 100 OMC base claim is worth at a $0.50 listing. The design does not depend on that number: the fee is a fixed processing charge for the claim transaction and the entry's value is set by the market after listing. Publish the figure if an exchange or a reader asks — hiding it is how a project gets accused of a disclosure gap."
       },
       "sybilCost": {
         "perWalletBaseBnb": 0.05,

@@ -229,7 +229,7 @@
 
 
 
-        <p><strong>本页所有数字都是提前公布的设计目标，不是对业绩的承诺。</strong>白皮书中标记为<em>拟议</em>的参数正在测试网验证，主网前可能经治理调整。凡能直接从合约读出的数字，本页都给出链接，你可以自行核对，而不是听我们说。</p>
+        <p data-i18n="tok.intro"><strong>本页所有预测性数字都是提前公布的设计目标，不是对业绩的承诺。</strong>白皮书中标记为<em>拟议</em>的参数是尚未写入已部署合约的设计目标。属于合约常量或链上状态的数字，本页都列出地址，你可以自行读取核对，而不是听我们说。</p>
 
 
 
@@ -355,13 +355,13 @@
 
               <tr><td>国库与流动性</td><td>50%</td><td>—</td><td>其余由 DAO 国库管理</td></tr>
 
-              <tr><td>私募储备（未售出）</td><td>10%</td><td>3 个月</td><td>18 个月按月线性释放</td></tr>
+              <tr><td>私募储备（未售出）</td><td>10%</td><td>3 个月</td><td>18 个月内按秒线性释放</td></tr>
 
-              <tr><td>机构储备（未售出）</td><td>5%</td><td>6 个月</td><td>24 个月按月线性释放</td></tr>
+              <tr><td>机构储备（未售出）</td><td>5%</td><td>6 个月</td><td>24 个月内按秒线性释放</td></tr>
 
-              <tr><td>生态与资助</td><td>5%</td><td>锁定 6 个月</td><td>36 个月按月线性释放</td></tr>
+              <tr><td>生态与资助</td><td>5%</td><td>锁定 6 个月</td><td>36 个月内按秒线性释放</td></tr>
 
-              <tr><td>团队与核心贡献者</td><td>0%</td><td>12 个月</td><td>24 个月按月线性释放</td></tr>
+              <tr><td>团队与核心贡献者</td><td>0%</td><td>12 个月</td><td>24 个月内按秒线性释放</td></tr>
 
               <tr><td>算力挖矿与节点奖励</td><td>0%</td><td>—</td><td>释放曲线见第 5 节</td></tr>
 
@@ -385,7 +385,7 @@
 
         <h2 class="as-h3">6 · 质押阶梯与罚没</h2>
 
-        <p>节点必须先质押 OMC 才能接单。要求金额是公开的五档阶梯，各档<strong>以美元计价</strong>，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；<code>/stake</code>会从合约读取实时 OMC 数值。</p>
+        <p data-i18n="tok.p6">节点必须先质押 OMC 才能接单。要求金额是五档阶梯，目标<strong>以美元计价</strong>（250 / 1,000 / 5,000 / 15,000 / 50,000），每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。合约按档位存储 OMC 最低值（<code>tierMinStake</code>）；两个已部署的质押合约——主网 chain 56 与测试网 chain 97——目前都存着构造函数阶梯 20 / 100 / 500 / 1,000 / 5,000 OMC，所以美元数字在 owner 用 <code>setTierMinStake</code> 重述之前是公开政策。<code>/stake</code> 读取的是合约里实际存储的值，实时显示。</p>
 
         <div class="table-wrap">
 
@@ -393,21 +393,21 @@
 
             <thead>
 
-              <tr><th>档位</th><th>硬件类别</th><th>目标质押额（USD）</th><th>测试网当前数量（tOMC）</th></tr>
+              <tr><th>档位</th><th>硬件类别</th><th>目标质押额（USD）</th><th data-i18n="tok.th_tier">合约当前存储的 OMC 数量</th></tr>
 
             </thead>
 
             <tbody>
 
-              <tr><td>1</td><td>消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）</td><td><strong>$250</strong></td><td>20（占位）</td></tr>
+              <tr><td>1</td><td>消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）</td><td><strong>$250</strong></td><td>20</td></tr>
 
-              <tr><td>2</td><td>工作站 / 专业 GPU（RTX A6000、L40S 级）</td><td><strong>$1,000</strong></td><td>100（占位）</td></tr>
+              <tr><td>2</td><td>工作站 / 专业 GPU（RTX A6000、L40S 级）</td><td><strong>$1,000</strong></td><td>100</td></tr>
 
-              <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>$5,000</strong></td><td>500（占位）</td></tr>
+              <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>$5,000</strong></td><td>500</td></tr>
 
-              <tr><td>4</td><td>多卡数据中心节点（2–8 张加速卡）</td><td><strong>$15,000</strong></td><td>1,000（占位）</td></tr>
+              <tr><td>4</td><td>多卡数据中心节点（2–8 张加速卡）</td><td><strong>$15,000</strong></td><td>1,000</td></tr>
 
-              <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>$50,000</strong></td><td>5,000（占位）</td></tr>
+              <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>$50,000</strong></td><td>5,000</td></tr>
 
             </tbody>
 
@@ -457,7 +457,7 @@
 
         <ul>
 
-          <li><strong>它是上限，不是承诺。</strong>它限定每单位质押最多能被支付多少；从不抬高这个界限，也从不保证有支付。</li>
+          <li data-i18n="tok.li_ceiling"><strong>它是上限，不是承诺。</strong>它约束每单位质押最多能拿到多少，从不提高这一界限，也从不保证支付。上限 <code>maxAprBps</code> 由合约约束在 10,000 基点以内：主网质押合约设为 2,000 基点（每年 20%），对应第 1 年 10,000,000 OMC 的释放计划；测试网合约设为 10,000 基点（100%）。</li>
 
           <li><strong>它不需要价格预言机。</strong>奖励与质押以同一种代币计价，界限是纯算术，无法通过操纵价格绕开。</li>
 
@@ -471,7 +471,7 @@
 
         <h2 class="as-h3">8 · 合约</h2>
 
-        <p>代币已在<strong>BNB 智能链主网</strong>（chainId 56）上线，归属金库与它并列部署。上文的一切都可以对照这两个地址核验，而不是对照本页。</p>
+        <p data-i18n="tok.p8_intro">代币、归属金库与质押合约均已在<strong>BNB 智能链主网</strong>（chainId 56）上线。以上所有内容都可以拿这些地址去核对，而不只是听本页说。</p>
 
         <div class="table-wrap">
 
@@ -489,6 +489,8 @@
 
               <tr><td>归属金库（OMCVesting）</td><td><a href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a></td></tr>
 
+              <tr><td>Staking (OMCStaking)</td><td><a href="https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287" target="_blank" rel="noopener"><code>0x4349e4011425Bcc68582021E848f75368cFe4287</code></a></td></tr>
+
             </tbody>
 
           </table>
@@ -497,7 +499,7 @@
 
         <p><strong>总量在代币构造函数里固定为 1,000,000,000。</strong>没有<code>mint</code>函数，没有<code>owner</code>，也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。</p>
 
-        <p>质押与算力市场目前仍是<strong>测试网</strong>部署，列在<a href="/zh/testnet">测试网</a>；空投合约将在<strong>2026 年 12 月 31 日</strong>台账冻结后上线。tOMC 没有任何货币价值，不在任何地方出售、不上任何交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
+        <p data-i18n="tok.p8_status">算力市场部署在<strong>测试网</strong>（chain 97，见<a href="/zh/testnet">测试网页面</a>）；其主网部署排在 2027 年 1 月 1 日 TGE 之前。社区空投合约在领取台账冻结后部署，时间为 <strong>2026 年 12 月 31 日</strong>。tOMC 没有任何货币价值，不在任何地方出售或上线交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
 
 
 
@@ -647,7 +649,7 @@
 
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 
