@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-19 from contracts/params.json v9 (2026-12-01) by
+Generated 2026-12-19 from contracts/params.json v10 (2026-12-19) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -179,7 +179,7 @@ Vote on protocol parameters and treasury allocation.
 🔥
 
 #### Burn
-50% of every 8% protocol fee is burned outright — 4% of settled volume. Slashing burns a further 20%.
+30% of every 3% protocol fee is burned outright — 0.9% of settled volume. Slashing burns a further 20%.
 
 AI Compute Station
 
@@ -344,7 +344,7 @@ What the rate looks like at different stake levels Total staked network-wide | R
 100,000,000 OMC | 10%
 20% of the 65,500,000 OMC TGE float (13,100,000) | 76%
 
-⚠️ The ceiling is not a promise. Emission is gated on fee revenue: daily = min(schedule ÷ 365, k × trailing 30-day fees ÷ 30), with k starting at 3. A network that has not yet earned fees emits nothing, so the real rate can be 0% regardless of the table above. That is the design — it is what keeps a token from inflating while nothing is being sold — but it also means nobody should claim a return they can point at before a single job has been paid for.
+⚠️ The ceiling is not a promise. Annual emission ceilings are set on chain by the DAO (the staking contract owner) one year at a time, and rewards are paid only from the reward pool the Treasury has funded. An unfunded pool pays nothing, so the actual rate can be lower — including zero — regardless of the table above. Nobody should quote a return before the reward pool exists.
 
 ### Done claiming? Go deeper.
 Read the technical architecture or run a testnet node to stack rewards before mainnet.
@@ -413,10 +413,11 @@ When the pool empties | The 1,000,000th entry is claimed and the campaign ends. 
 
 ### The token behind it
 OMC settles compute jobs on BNB Chain. The protocol fee is
-8% of settled job volume, charged to the requester: 50% burned, 30% to staked nodes,
-20% to the treasury. Supply is fixed at 1,000,000,000 with no inflation parameter, and
-emission is gated by trailing 30-day fee revenue so issuance tracks real usage rather
-than a calendar. Circulating supply at TGE is 65,500,000 OMC. The airdrop is the only
+3% of settled job volume, charged to the requester on top of the provider's quoted
+price: 30% is burned at settlement and 70% goes to the reputation reward pool. Supply
+is fixed at 1,000,000,000 with no inflation parameter; node rewards follow a published
+ten-year emission schedule (10,000,000 OMC in year 1), paid from the reward pool the
+Treasury funds. Circulating supply at TGE is 65,500,000 OMC. The airdrop is the only
 allocation delivered in full at claim; the lock-ups sit on the other allocations —
 including the institutional reserve and the private reserve, neither of which has been
 sold (no private round closed, no institutional investor to date).
@@ -461,10 +462,9 @@ Every number on this page is a design target published in advance, not a promise
 OMC is a BEP-20 token on BNB Chain with a fixed maximum supply of 1,000,000,000. There is no inflation parameter and no mechanism that can raise the cap.
 Two mechanisms reduce supply. Nothing increases it:
 
-- Fee burn. Every settled job pays an 8% protocol fee, charged to the requester on top of the provider's quoted price. 50% of that fee is destroyed by the contract at settlement, which reduces total supply directly. That is 4.0% of settled job volume — 4.4× the sink of the previous 3%/30% split, which destroyed 0.9% and could not offset emission at any volume a new network reaches.
-- Fee share to stakers. 30% of the fee is distributed pro-rata to staked nodes. Unlike emissions this is revenue, not dilution, and it is the only staking yield that survives a falling token price.
+- Fee burn. Every settled job pays a 3% protocol fee, charged to the requester on top of the provider's quoted price. 30% of that fee is destroyed by the contract at settlement, which reduces total supply directly. That is 0.9% of settled job volume.
 - Slashing burn. 20% of any slashed stake is burned. See section 6.
-The remaining 50% is split 30% to staked nodes pro-rata and 20% to the Treasury. The staker slice matters: paid only in emissions, a staker has no reason to hold beyond farming, which makes the position mercenary by construction. A share of fees is revenue, and it survives a falling token price.
+The remaining 70% of the fee goes to the reputation reward pool, held by the treasury-side pool address. Paying in OMC takes 10% off the protocol fee (3% → 2.7%).
 
 ### 2 · Distribution
 The full 1,000,000,000 supply is allocated at deployment. Nothing is held back outside these seven categories.
@@ -511,17 +511,7 @@ Compute mining and node rewards | 0% | — | Emission schedule, section 5
 ### 5 · Emission schedule for node rewards
 The 500,000,000 OMC node-reward pool is 400,000,000 scheduled plus a 100,000,000 DAO reserve that cannot be minted before 2037 without a governance vote. The scheduled ceilings are 10,000,000 in year 1, 20,000,000 in year 2, 30,000,000 in year 3, 40,000,000 in year 4 and 50,000,000 a year from year 5 to year 10, released linearly by day within each year. They are ceilings, not entitlements.
 The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is 76% of the entire TGE float (65,500,000 OMC), paid to a network with no paying demand yet — dilution against a use case that does not exist, and new tokens whose only buyer is a market maker. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.
-Emission is capped by revenue, not only by the calendar. The rate paid in any period is
-min(annual ceiling / 365, k × trailing 30-day fee revenue / 30), with k decaying from
-3 in year 1 to 0.5 from year 6. A schedule can only say how fast the pool may be
-spent; the gate says how fast it is spent relative to what the network earns. No revenue means no emission, so a
-network that never finds demand never inflates.
-The consequence is the cleanest number on this page. Inside the gate both burn and emission are linear in fee
-revenue, so their ratio is independent of volume and of price: 17% in year 1, 25% in year 2,
-33%, 50%, 67%, and 100% from year 6 — at which point emission equals burn and circulating supply
-stops growing at any scale. Above the gate, when the network is genuinely earning, the ceiling binds instead, and
-because the burn keeps scaling with volume those years are deflationary. Unemitted amounts stay unminted; the pool
-is not a promise to mint.
+Emission is a ceiling, not an entitlement. The annual ceilings above are published policy; on chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time. The mainnet staking contract is currently set to the year-1 rate of 10,000,000 OMC per year. Rewards are paid only out of the reward pool the Treasury has funded, so an unfunded pool pays nothing, and the APR ceiling in the staking contract caps what any period can distribute.
 
 ### 6 · Staking ladder and slashing
 Nodes stake OMC before they may accept jobs. The required amount is a published five-rung ladder. Rungs are denominated in USD and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The amounts on the testnet are placeholders; /stake reads the live OMC figure from the contract.
@@ -685,13 +675,11 @@ OMC separates what must stay fixed from what must stay movable. Token and vestin
 Parameters marked proposed in this section are design targets: they will be validated on testnet and may change through governance before mainnet.
 
 #### 7.1 Payments and Fee Flows
-Requesters pay per job in OMC or in supported stablecoins (USDT and USDC on BNB Chain). Paying in OMC receives a 10% fee discount. A protocol fee of 8% is charged to the requester on top of the provider's quoted price — not deducted from it, so a provider is paid what it quoted and the fee buys escrow, verification and dispute resolution rather than taxing the supply side. It is split as follows:
+Requesters pay per job in OMC or in supported stablecoins (USDT and USDC on BNB Chain). Paying in OMC receives a 10% fee discount. A protocol fee of 3% is applied at each job settlement and is split as follows:
 
-- 50% of the fee is destroyed by the smart contract at settlement. No market purchase is involved: jobs are escrowed and settled in OMC, so the fee is already denominated in the token, and burning it reduces total supply directly rather than routing it through an exchange.
-- 30% is distributed pro-rata to staked nodes as a share of fees actually collected. This is the only yield in the system that is revenue rather than dilution, and it is why staking is a position rather than a farm.
-- 20% goes to the Treasury for grants, audits and operations.
-The burn equals 4.0% of settled job volume (8% × 50%). As an illustration only, not a forecast: if monthly settled volume were $10 million, the monthly fee burn would be about $400,000. Actual volume, and therefore burn, depends entirely on network usage. The protocol publishes settled volume, fees, burns and emissions on a public dashboard.
-Why 8% and not 3%. At a 3% take with a 30% burn, the protocol destroyed 0.9% of volume. Offsetting the emission ceiling then required $33 million of annual settled volume in year one and $133 million by year five — figures no new compute network reaches, which made the burn decorative and the token structurally inflationary for its entire growth phase. At 8% and 50%, the sink is 4.4 times larger and the same break-even falls to $5.0 million and $25.0 million. The comparison to Web2 cloud still holds: a protocol take of 8% is a fraction of the 50-70% cost reduction the network delivers. The full arithmetic, including the scenario tables, is in ECONOMICS.md and reproducible with models/economics.mjs.
+- 30% of the fee is destroyed by the smart contract at settlement. No market purchase is involved: jobs are escrowed and settled in OMC, so the fee is already denominated in the token, and burning it reduces total supply directly rather than routing it through an exchange.
+- 70% goes to the Reputation Reward Pool, held by the treasury-side pool address and distributed to nodes according to verified work.
+The burn equals 0.9% of settled job volume (3% × 30%). As an illustration only, not a forecast: if monthly settled volume were $10 million, the monthly fee burn would be about $90,000. Actual volume, and therefore burn, depends entirely on network usage. The protocol publishes settled volume, fees, burns and emissions on a public dashboard.
 
 #### 7.2 Token Utility
 
@@ -719,7 +707,7 @@ TGE, mainnet launch, staking and the airdrop claim window open on the same date 
 
 #### 7.4 Emission Schedule for Node Rewards
 The 500,000,000 OMC reward pool is 400,000,000 scheduled plus a 100,000,000 DAO reserve. The scheduled ceilings are 10,000,000 in year 1, 20,000,000 in year 2, 30,000,000 in year 3, 40,000,000 in year 4 and 50,000,000 a year from year 5 to year 10. Within a year, release is linear by day. The reserve cannot be minted before 2037-01-01 and requires a governance vote; it is not scheduled because scheduling it would have forced late-year ceilings up to 60,000,000 purely to make the arithmetic balance, which is the tail wagging the dog.
-Those figures are ceilings, not entitlements. The binding constraint in most years is the revenue gate in §7.4.1, and whatever the gate withholds stays unminted rather than being deferred.
+Those figures are ceilings, not entitlements. On chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time; the mainnet staking contract is currently set to the year-1 rate of 10,000,000 OMC per year. Rewards are paid only out of the reward pool funded by the Treasury, so an unfunded pool pays nothing.
 Year | Emission ceiling (OMC) | Share of pool
 
 1 | 10.00M | 2.0%
@@ -736,18 +724,6 @@ DAO reserve (unscheduled, 2037+) | 20.0%
 
 The curve is deliberately back-loaded, and the reason is arithmetic rather than aesthetic. A flat 50,000,000 OMC in year 1 is 76% of the entire TGE float (65,500,000 OMC), handed to a network with no paying demand in its first year: dilution against a use case that does not exist yet. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.
 
-##### 7.4.1 The revenue gate
-Emission is capped by revenue, not only by the calendar. The rate paid in any period is:
-emission = min(annual ceiling / 365, k × trailing 30-day fee revenue / 30)
-where k decays from 3 in year 1 to 0.5 from year 6. This single change fixes the property that made the previous design uninvestable: a schedule can only say how fast the pool may be spent, while the gate says how fast it is spent relative to what the network earns. No revenue means no emission, so a network that never finds demand never inflates — and an investor gets an answer to "when do you stop diluting me" that depends on an observable.
-The consequence is the cleanest number in this paper. Inside the gate regime both burn and emission are linear in fee revenue, so their ratio is independent of GMV and of price:
-Year | 1 | 2 | 3 | 4 | 5 | 6–10
-
-Burn ÷ emission | 17% | 25% | 33% | 50% | 67% | 100%
-
-From year 6 the ratio is 100% by construction: emission equals burn and circulating supply stops growing at any scale. Above the gate — when the network is genuinely earning — the ceiling binds instead, and because the burn keeps scaling with volume, those years are deflationary. The gate is applied by an EmissionController at mainnet that reads fee revenue from the settlement contract; on the testnet a keeper calls the owner setter monthly and every call is public. The APR ceiling in §7.5 remains as a backstop so a small stake base cannot be overpaid, but with the gate in place it is no longer meant to be the binding constraint.
-Unemitted amounts are not deferred: whatever the gate withholds stays unminted, and the pool is not a promise to mint.
-
 #### 7.5 Staking and Slashing
 Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum. Tier minimums are denominated in USD and restated into OMC at each re-peg, because a bond only deters if it is worth more than the damage an operator can do — and a fixed OMC figure stops being that the moment the token moves.
 Tier | Hardware | Target bond (USD) | OMC on the testnet today
@@ -761,7 +737,7 @@ Tier | Hardware | Target bond (USD) | OMC on the testnet today
 The steps are deliberately non-linear, because the tiers separate provider classes rather than pricing a small step up in hardware: a node at tier 4 or 5 is underwriting data-center and cluster-scale capacity, and a proportionally larger slashing exposure.
 Why USD, and what it fixes. The previous ladder was a fixed 20 / 100 / 500 / 1 000 / 5 000 OMC. Two problems, both arithmetic. First, at a one-dollar token that put a $20 deposit behind a $1,500 GPU and a job that could be worth more than both — the seller's stake was a guarantee in wording only, and the real verification pressure fell back on the protocol. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing, collect emissions and never buy OMC. USD pricing closes the second one as a side effect: a maximum airdrop is 100 OMC, and reaching a $250 tier-1 bond with it would require OMC to trade at $2.50, so no separate lock is needed on airdropped tokens.
 The OMC amounts currently on the testnet (20 / 100 / 500 / 1 000 / 5 000) are placeholders, not the ladder — tOMC has no price to anchor to, so there is nothing to restate against. The targets above are the published policy. At each re-peg the ladder is restated at the 30-day volume-weighted average price when that price leaves a ±25% band around the reference used at the previous restatement; contracts/params.json records both the targets and the amounts last applied, and contracts/tools/set-params.js is the only thing that writes them on chain. The OMC amount stored in the contract is authoritative: /stake reads it live from the contract and never caches a copy, so the page cannot drift from the chain.
-Exit takes 14 days. A stake that can be withdrawn in the same block it was posted is a free option: stake, accrue emissions for a week, unstake, sell, repeat. The marginal participant is then a yield farmer rather than an operator, and the emission that was meant to buy capacity buys sell pressure. Withdrawal is therefore a two-step request: the node signals exit, keeps earning nothing and stays fully slashable for a 14-day cooldown, and only then can it withdraw. Fourteen days is long enough that farming carries real risk and short enough that an honest operator is not locked out of reselling hardware.
+Exit is immediate. A node can call unstake() at any time and the staked OMC is returned in the same transaction: there is no lock-up and no cooldown. The bond deters through what it puts at risk while a job is in flight — a failing provider is slashed from its own stake, and the wronged requester is paid from it directly. A node that exits simply stops qualifying for new work, because assignment checks the tier minimum on chain.
 Slashing triggers and proposed penalties (percent of stake):
 Offense | Penalty
 
@@ -1003,7 +979,7 @@ If a provider misses a deadline, goes offline or returns a bad result, the penal
 🏷️
 
 ### It earns you a fee discount
-Pay for compute in OMC instead of a stablecoin and the 8% protocol fee is cut to 7.2%. The discount is a policy parameter, not a promise of profit.
+Pay for compute in OMC instead of a stablecoin and the 3% protocol fee is cut to 2.7%. The discount is a policy parameter, not a promise of profit.
 
 Read this before you stake. Staked tOMC is testnet-only and worth nothing. There is no advertised rate of return anywhere on this site, because none exists — releasing a handshake, missing a heartbeat, or delivering a result that fails verification all cost you real collateral. See the buyer side →
 
@@ -1092,7 +1068,7 @@ Jobs settled—
 Fees burned—
 Reward pool left—
 Slashed so far—
-Every settled job pays an 8% protocol fee, charged on top of the provider’s price: 50% is burned by the contract at settlement (no market buyback), 30% is shared pro-rata with staked nodes, 20% funds the treasury. The burn is 4.0% of settled volume. This is the mainnet parameter set; the testnet contract deployed today still runs the earlier 3% constant, because the fee split is compiled in and changes at the next deployment.
+Every settled job pays a 3% protocol fee, charged on top of the provider’s price: 30% is burned by the contract at settlement (no market buyback), 70% goes to the reputation reward pool. The burn is 0.9% of settled volume.
 
 tOMC (test token) 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671 Copy
 OMCStaking 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6 Copy
@@ -1128,7 +1104,7 @@ Pricing
 🧮
 
 ### Structure, not a rate card
-GPU-hours × reference rate × verification multiplier, plus an 8% protocol fee, minus 10% of that fee when you pay in OMC. You set the ceiling; the contract refuses to settle above it.
+GPU-hours × reference rate × verification multiplier, plus a 3% protocol fee, minus 10% of that fee when you pay in OMC. You set the ceiling; the contract refuses to settle above it.
 
 🔍
 
@@ -1662,21 +1638,21 @@ Three lengths, ready to paste. They say the same thing;
 pick the one that fits the space.
 
 #### One line · 24 words
-Omniverse Compute is a decentralized GPU network on BNB Chain. Requesters pay for compute in OMC; node operators stake OMC, serve jobs, and earn an 8% protocol fee.
+Omniverse Compute is a decentralized GPU network on BNB Chain. Requesters pay for compute in OMC; node operators stake OMC, serve jobs, and earn rewards for verified work.
 
 #### Short · 55 words
-Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 8% of settled job volume — half burned, 30% to staked nodes, 20% to the treasury. Supply is fixed at one billion; emission is gated by real fee revenue.
+Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 3% of settled job volume — 30% burned, 70% to the reputation reward pool. Supply is fixed at one billion; new issuance follows a published ten-year schedule set by the DAO.
 
 #### Full · 120 words
-Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 8% of settled volume: 50% burned, 30% to staked operators, 20% to the treasury. Total supply is fixed at 1,000,000,000 with no inflation parameter, and new issuance is capped by trailing 30-day fee revenue, so a network that earns nothing issues nothing. Mainnet and token generation are scheduled for 1 January 2027.
+Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. Mainnet and token generation are scheduled for 1 January 2027.
 
 ### Fast facts
 Project | Omniverse Compute — a decentralized GPU compute network
 Ticker | OMC · BEP-20 on BNB Smart Chain
 Total supply | 1,000,000,000 OMC — fixed; no inflation parameter exists
-Emission | 400,000,000 OMC over ten years from 1 January 2027, gated by trailing 30-day fee revenue. A further 100,000,000 is a DAO reserve locked until 2037.
-Protocol fee | 8% of settled job volume, charged to the requester: 50% burned, 30% to staked node operators, 20% to the treasury
-What a node does | Stakes OMC, registers hardware, executes compute jobs, proves completion, earns fees and emission
+Emission | 400,000,000 OMC over ten years from 1 January 2027: annual ceilings of 10M, 20M, 30M, 40M and 50M ×6, with the rate set on chain by the DAO one year at a time. A further 100,000,000 is a DAO reserve locked until 2037.
+Protocol fee | 3% of settled job volume, charged to the requester: 30% burned, 70% to the reputation reward pool
+What a node does | Stakes OMC, registers hardware, executes compute jobs, proves completion, earns rewards from the reward pool
 Airdrop | 20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, first served. Claiming opens 1 January 2027 with a 0.01 BNB processing charge per entry.
 Mainnet / TGE | 1 January 2027 — scheduled, not shipped
 Live today | Public testnet (chainId 97), node client, staking and compute-market contracts, airdrop registration, published security self-review
@@ -1708,8 +1684,8 @@ transaction — a processing charge, not a purchase, and not a discount on OMC.
 and any listing are scheduled for 1 January 2027; an independent audit follows in
 the first quarter after mainnet.
 - Staking APR is a division, not a promise. It is annual emission divided by
-total staked, capped at 100%, and it is zero until the network earns fees. Do not
-quote an APR as a yield.
+total staked, capped at 100%, and it is zero until the staking reward pool is
+funded. Do not quote an APR as a yield.
 
 ### Airdrop, stated correctly
 20,000,000 OMC — 2% of supply — in 1,000,000 slots of
@@ -1724,10 +1700,9 @@ until the last of the 1,000,000 slots is claimed. Machine-readable terms:
 ### Attributable statements
 Two paragraphs that can be quoted directly and attributed
 to the Omniverse Compute team. They are positions, not marketing lines.
-"We priced the emission schedule against fee revenue rather
-than against a calendar, because a schedule can only answer how fast a pool may be spent.
-It cannot answer whether the network is earning anything while it spends. If there is no
-revenue, there is no emission — a network that never finds demand simply never inflates."
+"We charge a 3% protocol fee at settlement and burn 30% of it
+on chain. There is no buyback and no market purchase — the burn reduces totalSupply()
+directly, and the other 70% goes to the reward pool for verified work."
 "The airdrop is free and we say so on the page, in the
 announcement and in the machine-readable feed. The 0.01 BNB per entry is a processing
 charge at claim time and it is published before anyone connects a wallet, because the

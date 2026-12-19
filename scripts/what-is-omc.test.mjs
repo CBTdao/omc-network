@@ -88,13 +88,16 @@ test("the ceiling is declared as a parameter, not implied by copy", () => {
 });
 
 test("the section refuses to publish a headline rate", () => {
-  // The revenue gate means year-one emission can be zero. A section that shows a
-  // rate without that caveat is the kind of claim that gets screenshotted and
-  // then used against the project when January arrives and nothing is paid.
+  // The ceiling is set on chain by the DAO and rewards are paid only from the
+  // reward pool the Treasury has funded, so the realised rate can be lower —
+  // including zero. A section that shows a rate without that caveat is the kind
+  // of claim that gets screenshotted and used against the project when January
+  // arrives and nothing is paid.
   assert.match(EN, /ceiling is not a promise/i);
-  assert.match(EN, /gated on fee revenue/i);
+  assert.match(EN, /set on chain by the DAO/i);
+  assert.match(EN, /unfunded pool pays nothing/i);
   assert.match(ZH, /上限不是承诺/);
-  assert.match(ZH, /手续费/);
+  assert.match(ZH, /奖励池/);
   for (const page of [EN, ZH]) {
     assert.doesNotMatch(page, /guaranteed (return|apy|apr)/i);
     assert.doesNotMatch(page, /稳定年化|保本年化|固定收益/);

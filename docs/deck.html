@@ -122,14 +122,14 @@
       </div>
       <div class="card">
         <div class="num">03</div>
-        <h3>Demand tied to usage</h3>
-        <p>Fees are paid per job: <b>50% burned, 30% to stakers, 20% to the treasury</b>. Emission is capped by trailing fee revenue, so supply growth is a function of demand.</p>
+        <h3>Fees at settlement</h3>
+        <p>Fees are paid per job: <b>3% charged to the requester, 30% burned and 70% to the reputation reward pool</b>. The burn is 0.9% of settled volume; node rewards are paid from the funded reward pool at the annual rate the DAO sets.</p>
       </div>
     </div>
     <table>
       <tr><th>What an investor should be able to check</th><th>Where</th></tr>
-      <tr><td>Protocol fee and its split</td><td>8% at settlement · 50 / 30 / 20 — <code>contracts/params.json → fees</code></td></tr>
-      <tr><td>Emission ceiling and the gate that binds it</td><td><code>min(ceiling, k × 30-day fee revenue)</code> — <code>params.json → emission.revenueGate</code></td></tr>
+      <tr><td>Protocol fee and its split</td><td>3% at settlement · 30 / 70 — <code>contracts/params.json → fees</code></td></tr>
+      <tr><td>Emission ceiling</td><td>10M · 20M · 30M · 40M · 50M ×6 = 400M; rate set on chain by the DAO — <code>params.json → emission.scheduleOMC</code></td></tr>
       <tr><td>Circulating supply at TGE</td><td>65,500,000 OMC · 6.55% — no team unlock at TGE</td></tr>
       <tr><td>Cost to take part in the airdrop</td><td>0.01 BNB per entry at claim, not refunded (0.05 BNB for a five-entry claim) — published, not discovered</td></tr>
     </table>
@@ -228,21 +228,20 @@
     <div class="grid c2" style="align-items:start">
       <div>
         <table>
-          <tr><th>Flow</th><th class="n">Split of the 8% fee</th></tr>
-          <tr><td>Burn at settlement</td><td class="n">50% → 4.0% of GMV destroyed</td></tr>
-          <tr><td>Stakers, pro rata to stake</td><td class="n">30% → 2.4% of GMV</td></tr>
-          <tr><td>Treasury</td><td class="n">20% → 1.6% of GMV</td></tr>
+          <tr><th>Flow</th><th class="n">Split of the 3% fee</th></tr>
+          <tr><td>Burn at settlement</td><td class="n">30% → 0.9% of GMV destroyed</td></tr>
+          <tr><td>Reputation reward pool</td><td class="n">70% → 2.1% of GMV, for verified work</td></tr>
         </table>
-        <div class="note" style="margin-top:14px">Payments in OMC carry a <b>10% fee discount</b> (8% → 7.2%). Unstaking has a <b>14-day cooldown</b>: a bond that can leave in the same block as a bad job is not a bond.</div>
+        <div class="note" style="margin-top:14px">Payments in OMC carry a <b>10% fee discount</b> (3% → 2.7%). The protocol fee is charged to the requester on top of the provider's quoted price.</div>
       </div>
       <div>
         <table>
-          <tr><th>Emission control</th><th>Rule</th></tr>
-          <tr><td>Daily emission</td><td><code>min(annualCeiling ÷ 365, k × trailing30dFeeRevenue ÷ 30)</code></td></tr>
-          <tr><td>k, year 1 → 6</td><td>3 · 2 · 1.5 · 1 · 0.75 · 0.5</td></tr>
-          <tr><td>Burn ÷ emission</td><td>17% → 25% → 33% → 50% → 67% → <b>100%</b></td></tr>
+          <tr><th>Emission</th><th>Rule</th></tr>
+          <tr><td>Year 1 rate on mainnet</td><td>10,000,000 OMC / year (0.317 OMC/s)</td></tr>
+          <tr><td>Published ceilings</td><td>10 · 20 · 30 · 40 · 50M ×6 = 400M + 100M DAO reserve</td></tr>
+          <tr><td>How the rate changes</td><td>Set on chain by the DAO (owner) one year at a time</td></tr>
         </table>
-        <div class="note" style="margin-top:14px">No revenue means no emission. The schedule is a ceiling that only binds when the network is earning, and the ratio of burn to emission is <b>independent of GMV and price</b> inside the gate.</div>
+        <div class="note" style="margin-top:14px">Rewards are paid only out of the reward pool the Treasury has funded. An unfunded pool pays nothing; the APR ceiling in the staking contract caps what any period can distribute.</div>
       </div>
     </div>
   </div>
@@ -278,15 +277,14 @@
     <table>
       <tr><th>Year</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6–10</th></tr>
       <tr><td>Annual ceiling (OMC)</td><td class="n">10M</td><td class="n">20M</td><td class="n">30M</td><td class="n">40M</td><td class="n">50M</td><td class="n">50M</td></tr>
-      <tr><td>Gate multiplier k</td><td class="n">3</td><td class="n">2</td><td class="n">1.5</td><td class="n">1</td><td class="n">0.75</td><td class="n">0.5</td></tr>
-      <tr><td>Burn ÷ emission at the gate</td><td class="n">17%</td><td class="n">25%</td><td class="n">33%</td><td class="n">50%</td><td class="n">67%</td><td class="n">100%</td></tr>
+      <tr><td>Share of 400M scheduled</td><td class="n">2.5%</td><td class="n">5%</td><td class="n">7.5%</td><td class="n">10%</td><td class="n">12.5%</td><td class="n">62.5%</td></tr>
     </table>
     <div class="grid c3" style="margin-top:20px">
       <div class="card"><div class="kpi">400M<small>scheduled over 10 years, linear by day</small></div></div>
       <div class="card"><div class="kpi">100M<small>DAO reserve, unmintable before 2037-01-01</small></div></div>
-      <div class="card"><div class="kpi">100%<small>burn ÷ emission from year 6 — supply stops growing</small></div></div>
+      <div class="card"><div class="kpi">0.9%<small>of settled GMV burned — 30% of the 3% protocol fee</small></div></div>
     </div>
-    <div class="note">Scheduling the whole 500M pool would have forced late-year ceilings up to 60M purely to make the arithmetic balance. The reserve is a governance decision in 2037, not a line in a spreadsheet.</div>
+    <div class="note">On chain the DAO (the staking contract owner) sets the emission rate one year at a time; mainnet year 1 runs 0.317 OMC/s (10,000,000 OMC/year). Rewards are paid only out of the reward pool the Treasury has funded, and the APR ceiling caps what any period can distribute.</div>
   </div>
   <div class="foot"><span>OMC — Whitepaper Deck v3.1</span><span>10 / 13</span></div>
 </section>
@@ -316,7 +314,7 @@
           <tr><td>Incorrect output</td><td class="n">30%</td></tr>
           <tr><td>Proven fraud</td><td class="n">100%</td></tr>
         </table>
-        <div class="note" style="margin-top:14px">Slashing is split <b>50% to the wronged requester, 30% to the treasury, 20% burned</b>. Unstaking has a 14-day cooldown.</div>
+        <div class="note" style="margin-top:14px">Slashing is split <b>50% to the wronged requester, 30% to the treasury, 20% burned</b>. Unstaking is immediate — no lock-up, no cooldown.</div>
       </div>
     </div>
   </div>

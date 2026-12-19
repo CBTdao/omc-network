@@ -69,7 +69,7 @@ Claimed tokens are liquid from the first block. If the point is to bootstrap rea
 
 Stated plainly, because a launch post that omits this is not worth reading: there is **no mainnet deployment, no token contract, no audit, and no exchange listing**. Those arrive on 1 January 2027 or later.
 
-Today there is a public testnet, a working node client, and a registration flow. The protocol fee is set at 8% of settled compute volume — 50% burned, 30% to staked nodes, 20% to the treasury — and emission is gated by trailing 30-day fee revenue so issuance follows real usage instead of a calendar. All of that is design, not revenue. Treat it as scheduled rather than shipped.
+Today there is a public testnet, a working node client, and a registration flow. The protocol fee is set at 3% of settled compute volume — 30% burned, 70% to the reputation reward pool — and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1), paid from a reward pool the Treasury funds. All of that is design, not revenue. Treat it as scheduled rather than shipped.
 
 ## Scam warning
 

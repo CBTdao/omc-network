@@ -915,7 +915,7 @@
 
 
 
-        <p class="note" style="margin-top: 16px;" data-i18n="val.warn">⚠️ <b>上限不是承诺。</b>释放受手续费收入闸门约束：<code>每日 = min(年计划 ÷ 365, k × 近 30 天手续费 ÷ 30)</code>，k 从 3 起。还没有挣到手续费的网络不释放，所以真实年化可能是 0%，与上表无关。这是设计的一部分——它让代币在没有任何卖出的时候不会通胀——但同样意味着，在一个还没付过一单的网络里，谁都不该报出一个回报率。</p>
+        <p class="note" style="margin-top: 16px;" data-i18n="val.warn">⚠️ <b>上限不是承诺。</b>年度释放上限由 DAO（质押合约 owner）逐年设置到链上，奖励只从国库已注入的奖励池中支付。奖励池没有资金就一分不发，所以无论上表如何，实际年化可能更低——包括为零。在奖励池尚未注资之前，谁都不该报出一个回报率。</p>
 
       </div>
 
@@ -1103,7 +1103,7 @@
 
         </div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

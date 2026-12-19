@@ -66,8 +66,9 @@ bash contracts/tools/verify-mainnet.sh
   against the leaf format before deployment. A wrong root makes claims fail or
   admits ineligible wallets.
 - **Economic logic is untested by tools.** No automated analyser can tell
-  whether the 0.01 BNB fee / 60-40 split / emission gate are *economically*
-  sound. That is a design judgement, not a code property.
+  whether the 0.01 BNB fee / 60-40 split / 3% protocol fee split / emission
+  schedule are *economically* sound. That is a design judgement, not a code
+  property.
 - **Multisig and timelock are deployment concerns, not code.** If the deployer
   hands privileged roles to an EOA instead of the Safe, the on-chain
   access control is only as strong as that one key. See

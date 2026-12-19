@@ -57,43 +57,39 @@ test("the fee split covers the entire fee, not more", () => {
   assert.equal(params.fees.omcPaymentDiscountBps, 1_000);
 });
 
-test("the burn is large enough to matter against the schedule", () => {
-  /* Burn, as a fraction of GMV: feeBps x burnBps / 1e8. */
+test("fee, burn and reward shares match OMCComputeMarket's constants", () => {
+  const sol = fs.readFileSync(path.join(here, "..", "contracts", "OMCComputeMarket.sol"), "utf8");
+  const constOf = (name) => {
+    const m = sol.match(new RegExp(name + "\\s*=\\s*([0-9_]+)\\s*;"));
+    assert.ok(m, `${name} not found in OMCComputeMarket.sol`);
+    return Number(m[1].replace(/_/g, ""));
+  };
+  assert.equal(params.fees.protocolFeeBps, constOf("PROTOCOL_FEE_BPS"));
+  assert.equal(params.fees.split.burnBps, constOf("FEE_BURN_BPS"));
+  /* The remainder of the 3% fee goes to the reputation reward pool (requesterPool). */
+  assert.equal(constOf("FEE_BURN_BPS") + constOf("FEE_REWARD_BPS"), 10_000);
+  assert.equal(params.fees.split.treasuryBps, constOf("FEE_REWARD_BPS"));
+  assert.equal(params.fees.split.stakersBps, 0);
+  /* Burn as a fraction of GMV: 3% x 30% = 0.9%. */
   const burnOfGmv = (params.fees.protocolFeeBps * params.fees.split.burnBps) / 1e8;
+  assert.ok(Math.abs(burnOfGmv - 0.009) < 1e-12, `burn is ${(burnOfGmv * 100).toFixed(2)}% of GMV, expected 0.9%`);
+});
+
+test("mainnet staking runs the year-1 schedule rate and is clamped by maxAprBps", () => {
+  const e = params.emission.onChain;
+  const stakingSol = fs.readFileSync(path.join(here, "..", "contracts", "OMCStaking.sol"), "utf8");
+  assert.match(stakingSol, /min\(emissionPerSecond, totalStake \* maxAprBps \/ BPS \/ SECONDS_PER_YEAR\)/);
+  const perSecond = Number(e.emissionPerSecond);
+  const year = perSecond * 365 * 24 * 3600;
   assert.ok(
-    burnOfGmv >= 0.03,
-    `burn is only ${(burnOfGmv * 100).toFixed(2)}% of GMV; below ~3% the sink cannot catch a 50M/year emission at any GMV a new network reaches`
+    Math.abs(year - params.emission.scheduleOMC[0]) < 1,
+    `on-chain rate annualises to ${year.toFixed(0)} OMC, not the year-1 ceiling ${params.emission.scheduleOMC[0]}`
   );
+  assert.equal(e.annualizedOMC, params.emission.scheduleOMC[0]);
 });
 
-test("stakers earn a share of fees, not only emissions", () => {
-  /* This is the difference between a yield farm and an income claim. */
-  assert.ok(params.fees.split.stakersBps > 0, "with a zero staker slice, the only reason to stake is dilution");
-});
-
-test("the revenue gate tightens every year and reaches equilibrium", () => {
-  const k = params.emission.revenueGate.k;
-  assert.equal(k.length, 10);
-  for (let i = 1; i < k.length; i++) {
-    assert.ok(k[i] <= k[i - 1], `k rose in year ${i + 1} — dilution must not increase over time`);
-  }
-  /* At k = burnShare the gate regime is exactly net-zero: emission = burn. */
-  const equilibrium = params.fees.split.burnBps / 10_000;
-  assert.equal(k[k.length - 1], equilibrium, `the gate must converge to burnShare (${equilibrium}), otherwise the token never stops inflating`);
-});
-
-test("emission gate converges inside the published decade", () => {
-  const k = params.emission.revenueGate.k;
-  const equilibrium = params.fees.split.burnBps / 10_000;
-  const year = k.findIndex((v) => v <= equilibrium) + 1;
-  assert.ok(year > 0 && year <= 6, `equilibrium is only reached in year ${year}; an investor will ask when dilution stops, and "year 9" is a no`);
-});
-
-test("a node cannot stake and exit in the same block", () => {
-  assert.ok(
-    params.staking.unstakeCooldownDays >= 7,
-    "with no cooldown, staking is a free option: farm emissions for a week, unstake, sell"
-  );
+test("the deployed staking contract takes no unstake cooldown", () => {
+  assert.equal(params.staking.unstakeCooldownDays, 0, "the deployed OMCStaking has no cooldown parameter — exit is immediate");
 });
 
 test("the airdrop delivers the whole entry at claim", () => {

@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"AI Compute Station","url":"https://omc.network/compute","description":"Configure a GPU job on the OMC network: pick a hardware tier, choose a verification policy, see the fee breakdown and escrow the job on BNB Smart Chain Testnet. Buyers pay only for work that passes verification, and a failed job is compensated out of the provider's stake.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-18"
+  "dateModified": "2026-12-19"
 }
 </script>
   <script type="application/ld+json">
@@ -82,7 +82,7 @@
       "name": "How is the job price built?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Price equals GPU-hours × your reference rate × the verification multiplier, plus an 8% protocol fee, minus a 10% fee discount when you pay in OMC. You set the ceiling; the contract refuses to settle above it. No published rate card exists yet — the benchmark against hyperscalers and other networks is published after mainnet."
+        "text": "Price equals GPU-hours × your reference rate × the verification multiplier, plus a 3% protocol fee, minus a 10% fee discount when you pay in OMC. You set the ceiling; the contract refuses to settle above it. No published rate card exists yet — the benchmark against hyperscalers and other networks is published after mainnet."
       }
     },
     {
@@ -317,7 +317,7 @@
             <div class="kv"><span class="k" data-i18n="cst.m_burned">Fees burned</span><span class="v" id="cmpFeesBurned">—</span></div>
             <div class="kv"><span class="k" data-i18n="cst.m_liquidity">Reward pool left</span><span class="v" id="cmpNetLiquidity">—</span></div>
             <div class="kv"><span class="k" data-i18n="cst.m_slashed">Slashed so far</span><span class="v" id="cmpNetSlashed">—</span></div>
-            <div class="note" data-i18n="cst.m_note">Every settled job pays an 8% protocol fee, charged on top of the provider’s price: 50% is burned by the contract at settlement (no market buyback), 30% is shared pro-rata with staked nodes, 20% funds the treasury. The burn is 4.0% of settled volume. This is the mainnet parameter set; the testnet contract deployed today still runs the earlier 3% constant, because the fee split is compiled in and changes at the next deployment.</div>
+            <div class="note" data-i18n="cst.m_note">Every settled job pays a 3% protocol fee, charged on top of the provider’s price: 30% is burned by the contract at settlement (no market buyback), 70% goes to the reputation reward pool. The burn is 0.9% of settled volume.</div>
           </div>
         </div>
       </div>
@@ -378,7 +378,7 @@
         <div class="card reveal">
           <div class="icon">🧮</div>
           <h2 class="as-h3" data-i18n="cst.pr1_t">Structure, not a rate card</h2>
-          <p data-i18n="cst.pr1_d">GPU-hours × reference rate × verification multiplier, plus an 8% protocol fee, minus 10% of that fee when you pay in OMC. You set the ceiling; the contract refuses to settle above it.</p>
+          <p data-i18n="cst.pr1_d">GPU-hours × reference rate × verification multiplier, plus a 3% protocol fee, minus 10% of that fee when you pay in OMC. You set the ceiling; the contract refuses to settle above it.</p>
         </div>
         <div class="card reveal">
           <div class="icon">🔍</div>
@@ -532,7 +532,7 @@
           <span data-i18n="footer.disclaimer">Disclaimer: Omniverse Compute (OMC) is a utility token of a decentralized infrastructure protocol. Nothing on this site constitutes financial advice. Digital assets carry high risk — do your own research and comply with the laws of your jurisdiction.</span>
           <span data-i18n="footer.disc_testnet"> Testnet tokens (tOMC) have no monetary value.</span>
         </div>
-        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
       </div>
     </div>
   </footer>

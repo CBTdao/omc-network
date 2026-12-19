@@ -84,12 +84,13 @@ EN_FACTS = table([
     ("Project", "Omniverse Compute — a decentralized GPU compute network"),
     ("Ticker", "OMC &middot; BEP-20 on BNB Smart Chain"),
     ("Total supply", "1,000,000,000 OMC — fixed; no inflation parameter exists"),
-    ("Emission", "400,000,000 OMC over ten years from 1 January 2027, gated by trailing "
-                 "30-day fee revenue. A further 100,000,000 is a DAO reserve locked until 2037."),
-    ("Protocol fee", "8% of settled job volume, charged to the requester: 50% burned, "
-                     "30% to staked node operators, 20% to the treasury"),
+    ("Emission", "400,000,000 OMC over ten years from 1 January 2027: annual ceilings of "
+                 "10M, 20M, 30M, 40M and 50M ×6, with the rate set on chain by the DAO one "
+                 "year at a time. A further 100,000,000 is a DAO reserve locked until 2037."),
+    ("Protocol fee", "3% of settled job volume, charged to the requester: 30% burned, "
+                     "70% to the reputation reward pool"),
     ("What a node does", "Stakes OMC, registers hardware, executes compute jobs, proves "
-                         "completion, earns fees and emission"),
+                         "completion, earns rewards from the reward pool"),
     ("Airdrop", "20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, "
                 "first served. Claiming opens 1 January 2027 with a 0.01 BNB processing "
                 "charge per entry."),
@@ -148,13 +149,13 @@ EN_BODY = f"""
       pick the one that fits the space.</p>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">One line &middot; 24 words</h3>
-      <blockquote style="{BOILER}">Omniverse Compute is a decentralized GPU network on BNB Chain. Requesters pay for compute in OMC; node operators stake OMC, serve jobs, and earn an 8% protocol fee.</blockquote>
+      <blockquote style="{BOILER}">Omniverse Compute is a decentralized GPU network on BNB Chain. Requesters pay for compute in OMC; node operators stake OMC, serve jobs, and earn rewards for verified work.</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">Short &middot; 55 words</h3>
-      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 8% of settled job volume — half burned, 30% to staked nodes, 20% to the treasury. Supply is fixed at one billion; emission is gated by real fee revenue.</blockquote>
+      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 3% of settled job volume — 30% burned, 70% to the reputation reward pool. Supply is fixed at one billion; new issuance follows a published ten-year schedule set by the DAO.</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">Full &middot; 120 words</h3>
-      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 8% of settled volume: 50% burned, 30% to staked operators, 20% to the treasury. Total supply is fixed at 1,000,000,000 with no inflation parameter, and new issuance is capped by trailing 30-day fee revenue, so a network that earns nothing issues nothing. Mainnet and token generation are scheduled for 1 January 2027.</blockquote>
+      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. Mainnet and token generation are scheduled for 1 January 2027.</blockquote>
 
       <h2>Fast facts</h2>
       {EN_FACTS}
@@ -186,8 +187,8 @@ EN_BODY = f"""
             and any listing are scheduled for 1 January 2027; an independent audit follows in
             the first quarter after mainnet.</li>
         <li><b>Staking APR is a division, not a promise.</b> It is annual emission divided by
-            total staked, capped at 100%, and it is zero until the network earns fees. Do not
-            quote an APR as a yield.</li>
+            total staked, capped at 100%, and it is zero until the staking reward pool is
+            funded. Do not quote an APR as a yield.</li>
       </ul>
 
       <h2>Airdrop, stated correctly</h2>
@@ -203,10 +204,9 @@ EN_BODY = f"""
       <h2>Attributable statements</h2>
       <p style="line-height: 1.75;">Two paragraphs that can be quoted directly and attributed
       to the Omniverse Compute team. They are positions, not marketing lines.</p>
-      <blockquote style="{BOILER}">"We priced the emission schedule against fee revenue rather
-      than against a calendar, because a schedule can only answer how fast a pool may be spent.
-      It cannot answer whether the network is earning anything while it spends. If there is no
-      revenue, there is no emission — a network that never finds demand simply never inflates."</blockquote>
+      <blockquote style="{BOILER}">"We charge a 3% protocol fee at settlement and burn 30% of it
+      on chain. There is no buyback and no market purchase — the burn reduces totalSupply()
+      directly, and the other 70% goes to the reward pool for verified work."</blockquote>
       <blockquote style="{BOILER}">"The airdrop is free and we say so on the page, in the
       announcement and in the machine-readable feed. The 0.01 BNB per entry is a processing
       charge at claim time and it is published before anyone connects a wallet, because the
@@ -241,10 +241,10 @@ ZH_FACTS = table([
     ("项目", "Omniverse Compute（泛宇宙算力）——去中心化 GPU 算力网络"),
     ("代币", "OMC &middot; BNB Smart Chain 上的 BEP-20 代币"),
     ("总量", "1,000,000,000 OMC —— 固定，合约中不存在通胀参数"),
-    ("释放", "自 2027 年 1 月 1 日起十年释放 400,000,000 OMC，由近 30 天协议费收入闸门控制；"
-             "另有 100,000,000 OMC 为 DAO 储备，2037 年前不可动用"),
-    ("协议费", "按结算金额的 8% 向需求方收取：50% 销毁、30% 分给质押节点、20% 进入国库"),
-    ("节点做什么", "质押 OMC、登记硬件、执行算力任务、提交完成证明，赚取协议费与释放"),
+    ("释放", "自 2027 年 1 月 1 日起十年安排 400,000,000 OMC：年度上限为 1000 万、2000 万、3000 万、"
+             "4000 万与 5000 万 ×6，链上速率由 DAO 逐年设置；另有 100,000,000 OMC 为 DAO 储备，2037 年前不可动用"),
+    ("协议费", "按结算金额的 3% 向需求方收取：30% 销毁、70% 进入声誉奖励池"),
+    ("节点做什么", "质押 OMC、登记硬件、执行算力任务、提交完成证明，从奖励池获得奖励"),
     ("空投", "20,000,000 OMC —— 1,000,000 份、每份 20 OMC。免费参与，先到先得。"
              "2027 年 1 月 1 日起可领取，每份收取 0.01 BNB 领取手续费。"),
     ("主网 / TGE", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> —— 计划中，尚未上线'),
@@ -298,13 +298,13 @@ ZH_BODY = f"""
       <p style="line-height: 1.8;">三种长度，可直接粘贴。说的是同一件事，按版面选一个。</p>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">一句话 &middot; 约 50 字</h3>
-      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Chain 上的去中心化 GPU 算力网络：需求方用 OMC 支付算力，节点质押 OMC 后接入硬件、执行任务，并分得 8% 的协议费。</blockquote>
+      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Chain 上的去中心化 GPU 算力网络：需求方用 OMC 支付算力，节点质押 OMC 后接入硬件、执行任务，并按已验证的工作获得奖励。</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">短版 &middot; 约 110 字</h3>
-      <blockquote style="{BOILER}">泛宇宙算力（OMC）是 BNB Smart Chain 上的去中心化算力网络。GPU 运营方质押 OMC 并登记硬件，需求方用 OMC 支付 AI 算力任务。协议按结算金额收取 8%：一半销毁、30% 分给质押节点、20% 进入国库。总量固定为 10 亿枚，新增释放由真实协议费收入闸门控制。</blockquote>
+      <blockquote style="{BOILER}">泛宇宙算力（OMC）是 BNB Smart Chain 上的去中心化算力网络。GPU 运营方质押 OMC 并登记硬件，需求方用 OMC 支付 AI 算力任务。协议按结算金额收取 3%：30% 销毁、70% 进入声誉奖励池。总量固定为 10 亿枚，新增释放按 DAO 逐年设置的公开十年计划执行。</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">完整版 &middot; 约 240 字</h3>
-      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Smart Chain 上的去中心化算力网络，把 GPU 运营方与需要算力的人对接起来。运营方质押 OMC 作为保证金——金额以美元计价而非以代币枚数固定，价格下跌时保证金的分量不变——登记硬件后执行任务。需求方用 OMC 支付，用 OMC 结算比用稳定币便宜 10%。协议抽取结算金额的 8%：50% 销毁、30% 分给质押节点、20% 进入国库。总量固定为 1,000,000,000 枚，合约中没有通胀参数；新增释放受近 30 天协议费收入约束，没有收入就没有释放。主网与 TGE 计划于 2027 年 1 月 1 日进行。</blockquote>
+      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Smart Chain 上的去中心化算力网络，把 GPU 运营方与需要算力的人对接起来。运营方质押 OMC 作为保证金——金额以美元计价而非以代币枚数固定，价格下跌时保证金的分量不变——登记硬件后执行任务。需求方用 OMC 支付，用 OMC 结算比用稳定币便宜 10%。协议抽取结算金额的 3%：30% 销毁、70% 进入声誉奖励池。总量固定为 1,000,000,000 枚，合约中没有通胀参数；节点奖励按公开的十年释放计划（第 1 年 1,000 万 OMC）从国库注资的奖励池中支付。主网与 TGE 计划于 2027 年 1 月 1 日进行。</blockquote>
 
       <h2>关键数据</h2>
       {ZH_FACTS}
@@ -326,7 +326,7 @@ ZH_BODY = f"""
         <li><b>空投是免费参与的。</b>一次钱包签名就够——两项 X 任务（关注、转推）为选做，不做也不影响登记和领取。每份 0.01 BNB 在领取时、在领取交易内收取，
             是处理手续费，不是购买，也不是对 OMC 的折价。</li>
         <li><b>描述「今天在跑的」请说测试网。</b>主网、代币合约与交易所上线都在 2027 年 1 月 1 日；独立审计在主网后首个季度。</li>
-        <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，上限 100%，网络没有费收时为零。
+        <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，上限 100%，在奖励池注资之前为零。
             请不要把年化当作收益率引用。</li>
       </ul>
 
@@ -340,8 +340,8 @@ ZH_BODY = f"""
 
       <h2>可直接引用的表态</h2>
       <p style="line-height: 1.8;">以下两段可直接引用，署名「泛宇宙算力团队」。它们是立场，不是营销句。</p>
-      <blockquote style="{BOILER}">「我们把释放节奏挂在实际协议费收入上，而不是挂在一张日历上。日历只能回答奖池可以多快花出去，
-      回答不了「花钱的同时网络有没有在挣钱」。没有收入就没有释放——一个始终找不到需求的网络，其代币就始终不通胀。」</blockquote>
+      <blockquote style="{BOILER}">「我们在结算时收取 3% 协议费，并把其中 30% 在链上直接销毁。没有回购，也不涉及市场购买——
+      销毁直接减少 totalSupply()，其余 70% 进入奖励池，用于奖励已验证的工作。」</blockquote>
       <blockquote style="{BOILER}">「空投是免费的，这句话我们写在活动页、写在公告里，也写在给机器读的 feed 里。
       每份 0.01 BNB 是领取时的处理手续费，在任何人连接钱包之前就已公开——因为另一种做法，
       让用户在钱包弹窗上第一次看到这个数字，正是空投项目口碑崩掉、且再也修不回来的方式。」</blockquote>

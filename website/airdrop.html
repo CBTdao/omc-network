@@ -467,7 +467,7 @@
           </table>
         </div>
 
-        <p class="note" style="margin-top: 16px;" data-i18n="val.warn">⚠️ <b>The ceiling is not a promise.</b> Emission is gated on fee revenue: <code>daily = min(schedule ÷ 365, k × trailing 30-day fees ÷ 30)</code>, with k starting at 3. A network that has not yet earned fees emits nothing, so the real rate can be 0% regardless of the table above. That is the design — it is what keeps a token from inflating while nothing is being sold — but it also means nobody should claim a return they can point at before a single job has been paid for.</p>
+        <p class="note" style="margin-top: 16px;" data-i18n="val.warn">⚠️ <b>The ceiling is not a promise.</b> Annual emission ceilings are set on chain by the DAO (the staking contract owner) one year at a time, and rewards are paid only from the reward pool the Treasury has funded. An unfunded pool pays nothing, so the actual rate can be lower — including zero — regardless of the table above. Nobody should quote a return before the reward pool exists.</p>
       </div>
     </div>
   </section>
@@ -582,7 +582,7 @@
           <span data-i18n="footer.disclaimer">Disclaimer: Omniverse Compute (OMC) is a utility token of a decentralized infrastructure protocol. Nothing on this site constitutes financial advice. Digital assets carry high risk — do your own research and comply with the laws of your jurisdiction.</span>
           <span data-i18n="footer.disc_airdrop"> Airdrop participation may be restricted in certain jurisdictions.</span>
         </div>
-        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
       </div>
     </div>
   </footer>

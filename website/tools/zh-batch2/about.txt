@@ -1,13 +1,15 @@
-# about.html — 30 blocks. Order matters: the Nth non-comment line is the Nth
+# about.html — 31 blocks. Order matters: line N maps to block N in English.
 # translatable block in the English page. Comment lines are ignored.
-我们是谁、今天已经上线了什么，以及如何联系我们。
+面向智能体经济的算力——我们是谁、测试网已经上线了什么，以及如何联系我们。
 我们在建什么
 泛宇宙算力（Omniverse Compute，OMC）是一个去中心化 GPU 算力网络。我们把闲置与低负载的 GPU 算力——来自独立节点运营者、小型数据中心与社区硬件——聚合起来，路由给真正需要它的负载：AI 训练与推理、渲染与科学计算仿真。
 这个网络围绕一个开放市场设计：承诺型算力提供有保障的可用性，开放型算力出售无人预留的机时。这套结构以及它产生的定价，都写进了白皮书，并在测试网上公开验证。
+买家不是唯一的需求来源。OMC 自研的 AI 项目也作为第一方负载在同一张网络上运行，按同样的可验证、按结果结算规则付费——费用按公开规则分配（销毁、质押者、金库）。
 今天已经上线的东西
 <strong>币安智能链上的公共测试网</strong>——已验证的测试合约、已公布的 RPC 端点，以及测试网页面上的节点接入指南。
 <strong>白皮书 v3.0</strong>——架构、验证与罚没规则、撮合引擎与完整的代币经济，见白皮书页面。
 <strong>开源仓库</strong>——网站与文档源码以 MIT 许可发布在 <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">github.com/CBTdao/omc-network</a>。
+<strong>开发者文档</strong>——公开空投 API、规范钱包签名消息与节点接入路径，全部依据实际运行的代码编写，见<a href="/zh/developers">开发者页面</a>。
 <strong>社区空投</strong>——报名已开放；领取随主网于 2027 年 1 月 1 日开放（占总量 2%；登记免费，每份在领取时收取 0.01 BNB 不可退还的处理手续费——五份的基础领取为 0.05 BNB，十份上限时为 0.1 BNB——这笔钱用于开发与运营；每份在你领取时全额到账，没有锁仓期，也没有线性释放尾巴）。详情见空投页面。
 <strong>配套站点</strong>——<a href="https://top.omc.network" target="_blank" rel="noopener">AITop</a> 做 AI 工具对比，<a href="https://forum.omc.network" target="_blank" rel="noopener">DCF 论坛</a> 发表长篇算力研究。
 主网与算力挖矿计划在测试网阶段之后推进；当前路线图发布在动态页面与白皮书中。

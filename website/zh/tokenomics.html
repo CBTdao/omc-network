@@ -241,15 +241,13 @@
 
         <ul>
 
-          <li><strong>手续费销毁。</strong>每笔完成的任务支付<strong>8%</strong>协议费，向需求方收取，在提供者报价之外。<strong>该费用的 50% 被销毁</strong>在结算时由合约直接销毁，直接减少总供应量，相当于<strong>相当于已结算任务量的 4.0%</strong>是此前 3%/30% 方案沉淀的 4.4 倍；旧方案只销毁 0.9%，在任何新网络所能达到的交易量下都无法对冲增发。</li>
-
-          <li><strong>质押者费用分成。</strong>费用的 30% 按比例分给质押节点。与增发不同，这是收入而不是稀释，也是币价下跌时仍然成立的唯一质押收益。</li>
+          <li><strong>手续费销毁。</strong>每笔完成的任务支付<strong>3%</strong>协议费，向需求方收取，在提供者报价之外。<strong>该费用的 30%</strong>在结算时由合约直接销毁，直接减少总供应量，相当于<strong>已结算任务量的 0.9%</strong>.</li>
 
           <li><strong>罚没销毁。</strong>罚没质押的 20% 被销毁，见第 6 节。</li>
 
         </ul>
 
-        <p>其余 50% 分配为<strong>30% 按比例给质押节点</strong>、<strong>20% 进国库</strong>。给质押者的这一份很关键：若只靠增发支付，质押者没有任何持仓理由，挖提卖是结构性的；费用分成是收入，币价下跌时依然成立。</p>
+        <p>其余 70% 进入<strong>声誉奖励池</strong>（由国库一侧的池地址持有）。用 OMC 支付可减免 10% 协议费（3% → 2.7%）。</p>
 
 
 
@@ -377,19 +375,17 @@
 
         <h2 class="as-h3">5 · 节点奖励释放曲线</h2>
 
-        <p>500,000,000 OMC 的节点奖励池由<strong>400,000,000 计划额度与 100,000,000 DAO 储备两部分组成</strong>组成，不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。</p>
+        <p>500,000,000 OMC 的节点奖励池由<strong>400,000,000 计划额度与 100,000,000 DAO 储备两部分</strong>组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。</p>
 
-        <p>曲线刻意后置。第 1 年就平发 50,000,000 OMC，相当于<strong>整个 TGE 流通盘的 76%</strong>（总流通 65,500,000 OMC）的 76%，发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。</p>
+        <p>曲线刻意后置。第 1 年就平发 50,000,000 OMC，相当于<strong>整个 TGE 流通盘的 76%</strong>（总流通 65,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。</p>
 
-        <p><strong>增发受收入约束，而不只受日历约束。</strong>任一期间实际支付的费率为<code>min(annual ceiling / 365, k × trailing 30-day fee revenue / 30)</code>，其中<code>k</code>衰减系数从第 1 年的<strong>3</strong>逐步降到<strong>0.5</strong>第 6 年起为 1.0。释放曲线只说明池子最多可以多快花掉；闸门说明相对于网络收入它实际多快被花掉。没有收入就没有增发，永远找不到需求的网络永远不会通胀。</p>
-
-        <p>由此得到本页最干净的数字。闸门之内，销毁与增发都对手续费收入呈线性，因此两者的比例<strong>与交易量和价格无关</strong>为：第 1 年 17%、第 2 年 25%、33%、50%、67%，以及<strong>第 6 年起 100%</strong>——此时增发等于销毁，无论规模多大，流通量都不再增长。闸门之上，当网络真正有收入时，起约束作用的是年度上限；由于销毁随交易量继续放大，那些年份是通缩的。未释放的部分保持未铸造；池子不是铸造承诺。</p>
+        <p><strong>增发是上限，不是应得额度。</strong>上述年度上限是公开政策；链上释放速率由 DAO（质押合约 owner）逐年设置。主网质押合约当前设为第 1 年速率<strong>10,000,000 OMC / 年</strong>。奖励只从国库已注入的奖励池中支付，奖励池没有资金就一分不发；质押合约的 APR 上限也约束任一期间可分配的数额。</p>
 
 
 
         <h2 class="as-h3">6 · 质押阶梯与罚没</h2>
 
-        <p>节点必须先质押 OMC 才能接单。要求金额是公开的五档阶梯，各档<strong>以美元计价</strong>计价，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；<code>/stake</code>会从合约读取实时 OMC 数值。</p>
+        <p>节点必须先质押 OMC 才能接单。要求金额是公开的五档阶梯，各档<strong>以美元计价</strong>，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；<code>/stake</code>会从合约读取实时 OMC 数值。</p>
 
         <div class="table-wrap">
 
@@ -475,7 +471,7 @@
 
         <h2 class="as-h3">8 · 合约</h2>
 
-        <p>代币已在 <strong>BNB 智能链主网</strong>（chainId 56）上线，归属金库与它并列部署。上文的一切都可以对照这两个地址核验，而不是对照本页。</p>
+        <p>代币已在<strong>BNB 智能链主网</strong>（chainId 56）上线，归属金库与它并列部署。上文的一切都可以对照这两个地址核验，而不是对照本页。</p>
 
         <div class="table-wrap">
 
@@ -493,17 +489,15 @@
 
               <tr><td>归属金库（OMCVesting）</td><td><a href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a></td></tr>
 
-
-
             </tbody>
 
           </table>
 
         </div>
 
-        <p><strong>总量在代币构造函数里固定为 10 亿。</strong>没有 <code>mint</code>、没有 <code>owner</code>、也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。</p>
+        <p><strong>总量在代币构造函数里固定为 1,000,000,000。</strong>没有<code>mint</code>函数，没有<code>owner</code>，也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。</p>
 
-        <p>质押与算力市场目前仍是<strong>测试网</strong>部署，列在 <a href="/zh/testnet">测试网页面</a>；空投合约将在<strong>2026-12-31</strong> 台账冻结后上线。tOMC 没有任何货币价值，不在任何地方出售、不上任何交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
+        <p>质押与算力市场目前仍是<strong>测试网</strong>部署，列在<a href="/zh/testnet">测试网</a>；空投合约将在<strong>2026 年 12 月 31 日</strong>台账冻结后上线。tOMC 没有任何货币价值，不在任何地方出售、不上任何交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
 
 
 
@@ -588,41 +582,72 @@
       </div>
 
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
+
       <div class="footer-chain">
+
         <div class="fc-head">
+
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
+
           <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
+
         </div>
+
         <div class="fc-rows">
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
+
             <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
+
             <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
+
             <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+
           </div>
+
           <div class="fc-row">
+
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
+
           </div>
+
         </div>
+
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
+
       </div>
+
+
 
       <div class="footer-bottom">
 
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

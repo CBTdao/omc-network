@@ -20,8 +20,8 @@
 - **Stake / bond.** A node stakes OMC, registers hardware at a tier, and keeps a
   heartbeat alive. `OMCStaking` holds the bond; the tier ladder sets minimum stake.
 - **Job settlement.** A requester escrows OMC; `OMCComputeMarket.settle()` pays the
-  provider and splits the 8% protocol fee **50% burn / 30% to staked nodes / 20% to
-  treasury**. `fail()` slashes the provider through `OMCStaking.slashFor()` with the
+  provider and splits the 3% protocol fee **30% burned / 70% to the reputation reward
+  pool**. `fail()` slashes the provider through `OMCStaking.slashFor()` with the
   same 50/30/20 split, making the requester whole. The double-application of that
   split (F-1) was found and fixed before the deployed build was reviewed.
 - **Rewards.** `fundRewards()` tops up `rewardLiquidity` one-way; there is no owner

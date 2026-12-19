@@ -29,7 +29,7 @@
 
 {"@context":"https://schema.org","@type":"WebPage","name":"AI Compute Station","url":"https://omc.network/compute","description":"Configure a GPU job on the OMC network: pick a hardware tier, choose a verification policy, see the fee breakdown and escrow the job on BNB Smart Chain Testnet. Buyers pay only for work that passes verification, and a failed job is compensated out of the provider's stake.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
 
-  "dateModified": "2026-12-18"
+  "dateModified": "2026-12-19"
 
 }
 
@@ -165,7 +165,7 @@
 
         "@type": "Answer",
 
-        "text": "Price equals GPU-hours × your reference rate × the verification multiplier, plus an 8% protocol fee, minus a 10% fee discount when you pay in OMC. You set the ceiling; the contract refuses to settle above it. No published rate card exists yet — the benchmark against hyperscalers and other networks is published after mainnet."
+        "text": "Price equals GPU-hours × your reference rate × the verification multiplier, plus a 3% protocol fee, minus a 10% fee discount when you pay in OMC. You set the ceiling; the contract refuses to settle above it. No published rate card exists yet — the benchmark against hyperscalers and other networks is published after mainnet."
 
       }
 
@@ -635,7 +635,7 @@
 
             <div class="kv"><span class="k" data-i18n="cst.m_slashed">累计罚没</span><span class="v" id="cmpNetSlashed">—</span></div>
 
-            <div class="note" data-i18n="cst.m_note">每笔结算的作业支付 8% 协议费（在供给方报价之上另计）：其中 50% 由合约在结算时直接销毁（不存在市场回购），30% 按质押比例分给节点，20% 进入金库。销毁量等于结算金额的 4.0%。这是主网参数：当前部署的测试网合约仍运行早前的 3% 常量，因为费率写在合约编译期，随下次部署更新。</div>
+            <div class="note" data-i18n="cst.m_note">每笔结算的作业支付 3% 协议费（在供给方报价之上另计）：其中 30% 由合约在结算时直接销毁（不存在市场回购），70% 进入声誉奖励池。销毁量等于结算金额的 0.9%。</div>
 
           </div>
 
@@ -757,7 +757,7 @@
 
           <h2 class="as-h3" data-i18n="cst.pr1_t">只讲结构，不给价目表</h2>
 
-          <p data-i18n="cst.pr1_d">GPU 小时数 × 参考费率 × 校验系数，加上 8% 协议费，用 OMC 支付时该费用的 10% 减免。上限由你设定；合约拒绝以高于上限的金额结算。</p>
+          <p data-i18n="cst.pr1_d">GPU 小时数 × 参考费率 × 校验系数，加上 3% 协议费，用 OMC 支付时该费用的 10% 减免。上限由你设定；合约拒绝以高于上限的金额结算。</p>
 
         </div>
 
@@ -972,7 +972,7 @@
 
         </div>
 
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v9 · 2026-12-01 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v10 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
 
       </div>
 

@@ -249,28 +249,20 @@ TOKENOMICS_MANUAL = {
         "。没有通胀参数，也没有任何机制能提高上限。",
     "Two mechanisms reduce supply. Nothing increases it:":
         "有两种机制减少供应，没有任何机制增加供应：",
-    "Every settled job pays an": "每笔完成的任务支付",
+    "Every settled job pays a": "每笔完成的任务支付",
     "protocol fee, charged to the requester on top of the provider's quoted price.":
         "协议费，向需求方收取，在提供者报价之外。",
+    "30% of that fee is destroyed": "该费用的 30%",
     "by the contract at settlement, which reduces total supply directly. That is":
         "在结算时由合约直接销毁，直接减少总供应量，相当于",
-    "— 4.4× the sink of the previous 3%/30% split, which destroyed 0.9% and could not offset emission at any volume a new network reaches.":
-        "是此前 3%/30% 方案沉淀的 4.4 倍；旧方案只销毁 0.9%，在任何新网络所能达到的交易量下都无法对冲增发。",
+    "0.9% of settled job volume": "已结算任务量的 0.9%",
     "Fee burn.": "手续费销毁。",
-    "50% of that fee is destroyed": "该费用的 50% 被销毁",
-    "4.0% of settled job volume": "相当于已结算任务量的 4.0%",
-    "30% of the fee is distributed pro-rata to staked nodes. Unlike emissions this is revenue, not dilution, and it is the only staking yield that survives a falling token price.":
-        "费用的 30% 按比例分给质押节点。与增发不同，这是收入而不是稀释，也是币价下跌时仍然成立的唯一质押收益。",
-    "Fee share to stakers.": "质押者费用分成。",
     "20% of any slashed stake is burned. See section 6.": "罚没质押的 20% 被销毁，见第 6 节。",
     "Slashing burn.": "罚没销毁。",
-    "The remaining 50% is split": "其余 50% 分配为",
-    ". The staker slice matters: paid only in emissions, a staker has no reason to hold beyond farming, which makes the position mercenary by construction. A share of fees is revenue, and it survives a falling token price.":
-        "。给质押者的这一份很关键：若只靠增发支付，质押者没有任何持仓理由，挖提卖是结构性的；费用分成是收入，币价下跌时依然成立。",
-    "30% to staked nodes pro-rata": "30% 按比例给质押节点",
-    # A bare connective left between two <strong> spans by the entry above.
-    "and": "、",
-    "20% to the Treasury": "20% 进国库",
+    "The remaining 70% of the fee goes to the": "其余 70% 进入",
+    "reputation reward pool": "声誉奖励池",
+    ", held by the treasury-side pool address. Paying in OMC takes 10% off the protocol fee (3% → 2.7%).":
+        "（由国库一侧的池地址持有）。用 OMC 支付可减免 10% 协议费（3% → 2.7%）。",
     "2 · Distribution": "2 · 分配",
     "The full 1,000,000,000 supply is allocated at deployment. Nothing is held back outside these seven categories.":
         "全部 1,000,000,000 供应在部署时即完成分配，七类之外没有任何保留。",
@@ -298,35 +290,19 @@ TOKENOMICS_MANUAL = {
     "5 · Emission schedule for node rewards": "5 · 节点奖励释放曲线",
     "The 500,000,000 OMC node-reward pool is": "500,000,000 OMC 的节点奖励池由",
     "that cannot be minted before 2037 without a governance vote. The scheduled ceilings are 10,000,000 in year 1, 20,000,000 in year 2, 30,000,000 in year 3, 40,000,000 in year 4 and 50,000,000 a year from year 5 to year 10, released linearly by day within each year. They are ceilings, not entitlements.":
-        "组成，不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。",
+        "组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。",
     "400,000,000 scheduled plus a 100,000,000 DAO reserve":
-        "400,000,000 计划额度与 100,000,000 DAO 储备两部分组成",
+        "400,000,000 计划额度与 100,000,000 DAO 储备两部分",
     "The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is":
         "曲线刻意后置。第 1 年就平发 50,000,000 OMC，相当于",
     "(65,500,000 OMC), paid to a network with no paying demand yet — dilution against a use case that does not exist, and new tokens whose only buyer is a market maker. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.":
-        "（总流通 65,500,000 OMC）的 76%，发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。",
+        "（总流通 65,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。",
     "76% of the entire TGE float": "整个 TGE 流通盘的 76%",
-    "The rate paid in any period is": "任一期间实际支付的费率为",
-    ", with": "，其中",
-    "decaying from": "衰减系数从第 1 年的",
-    "in year 1 to": "逐步降到",
-    "from year 6. A schedule can only say how fast the pool may be spent; the gate says how fast it is spent relative to what the network earns. No revenue means no emission, so a network that never finds demand never inflates.":
-        "第 6 年起为 1.0。释放曲线只说明池子最多可以多快花掉；闸门说明相对于网络收入它实际多快被花掉。没有收入就没有增发，永远找不到需求的网络永远不会通胀。",
-    "Emission is capped by revenue, not only by the calendar.":
-        "增发受收入约束，而不只受日历约束。",
-    "The consequence is the cleanest number on this page. Inside the gate both burn and emission are linear in fee revenue, so their ratio is":
-        "由此得到本页最干净的数字。闸门之内，销毁与增发都对手续费收入呈线性，因此两者的比例",
-    ": 17% in year 1, 25% in year 2, 33%, 50%, 67%, and":
-        "为：第 1 年 17%、第 2 年 25%、33%、50%、67%，以及",
-    "— at which point emission equals burn and circulating supply stops growing at any scale. Above the gate, when the network is genuinely earning, the ceiling binds instead, and because the burn keeps scaling with volume those years are deflationary. Unemitted amounts stay unminted; the pool is not a promise to mint.":
-        "——此时增发等于销毁，无论规模多大，流通量都不再增长。闸门之上，当网络真正有收入时，起约束作用的是年度上限；由于销毁随交易量继续放大，那些年份是通缩的。未释放的部分保持未铸造；池子不是铸造承诺。",
-    "independent of volume and of price": "与交易量和价格无关",
-    "100% from year 6": "第 6 年起 100%",
     "6 · Staking ladder and slashing": "6 · 质押阶梯与罚没",
     "Nodes stake OMC before they may accept jobs. The required amount is a published five-rung ladder. Rungs are":
         "节点必须先质押 OMC 才能接单。要求金额是公开的五档阶梯，各档",
     "and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The amounts on the testnet are placeholders;":
-        "计价，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；",
+        "，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；",
     "reads the live OMC figure from the contract.": "会从合约读取实时 OMC 数值。",
     "The steps are non-linear by design: the rungs separate provider classes rather than pricing a small step up in hardware. Two problems in the old fixed-OMC ladder are worth stating, because both were arithmetic. First, 20 OMC per tier-1 machine was a":
         "阶梯刻意非线性：档位区分的是提供者类别，而不是给硬件的小幅升级定价。旧固定 OMC 阶梯有两个问题值得说明，因为它们都是算术问题。第一，每台一档机器 20 OMC，等于",
@@ -377,6 +353,37 @@ TOKENOMICS_MANUAL = {
     "— see": "——见",
     "Nothing on this page is an offer to sell, or a solicitation of an offer to buy, any token or security. OMC is a utility token for a decentralized computing network. Digital assets are volatile and carry the risk of total loss. Do your own research and comply with the laws of your jurisdiction.":
         "本页任何内容均不构成出售任何代币或证券的要约，也不构成任何购买要约的邀请。OMC 是去中心化计算网络的实用型代币。数字资产价格波动剧烈，存在血本无归的风险。请自行研究并遵守所在司法辖区的法律。",
+    # --- 3% fee / 70% reward pool / emission set by DAO (matches deployed contracts)
+    "The remaining 70% of the fee goes to the": "其余 70% 进入",
+    "reputation reward pool": "声誉奖励池",
+    ", held by the treasury-side pool address. Paying in OMC takes 10% off the protocol fee (3% → 2.7%).":
+        "（由国库一侧的池地址持有）。用 OMC 支付可减免 10% 协议费（3% → 2.7%）。",
+    "Emission is a ceiling, not an entitlement.": "增发是上限，不是应得额度。",
+    "The annual ceilings above are published policy; on chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time. The mainnet staking contract is currently set to the year-1 rate of":
+        "上述年度上限是公开政策；链上释放速率由 DAO（质押合约 owner）逐年设置。主网质押合约当前设为第 1 年速率",
+    "10,000,000 OMC per year": "10,000,000 OMC / 年",
+    ". Rewards are paid only out of the reward pool the Treasury has funded, so an unfunded pool pays nothing, and the APR ceiling in the staking contract caps what any period can distribute.":
+        "。奖励只从国库已注入的奖励池中支付，奖励池没有资金就一分不发；质押合约的 APR 上限也约束任一期间可分配的数额。",
+    "The token is live on": "代币已在",
+    "BNB Smart Chain mainnet": "BNB 智能链主网",
+    "(chainId 56), with the vesting vault beside it. Everything above can be checked against these two addresses rather than against this page.":
+        "（chainId 56）上线，归属金库与它并列部署。上文的一切都可以对照这两个地址核验，而不是对照本页。",
+    "OMC token (OMCToken)": "OMC 代币（OMCToken）",
+    "Vesting vault (OMCVesting)": "归属金库（OMCVesting）",
+    "There is no": "没有",
+    "function, no": "函数，没有",
+    "and no admin role, so no key anywhere can issue more OMC or move an allocation. The vault holds 530,000,000 and releases it on the cliffs in section 5; the release function is permissionless, so anyone can trigger a due unlock and the tokens go straight to the beneficiary.":
+        "，也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。",
+    "The supply is fixed at 1,000,000,000 in the token constructor.": "总量在代币构造函数里固定为 1,000,000,000。",
+    "Staking and the compute market are still the": "质押与算力市场目前仍是",
+    "testnet": "测试网",
+    "deployments listed on the": "部署，列在",
+    ", and the community airdrop contract goes live on": "；空投合约将在",
+    "31 December 2026": "2026 年 12 月 31 日",
+    "once the claim ledger is frozen. tOMC has no monetary value, is not sold or listed anywhere, and will not carry over to mainnet — never send real funds to a testnet address.":
+        "台账冻结后上线。tOMC 没有任何货币价值，不在任何地方出售、不上任何交易所，也不会映射到主网——切勿向测试网地址发送真实资金。",
+    ". The contracts have been through automated security testing, with the published security self-review open for inspection and an independent audit scheduled for the first quarter after mainnet — see":
+        "。合约已通过自动化安全测试，安全自审报告已公开可查，独立审计安排在主网后首个季度——见",
 }
 
 # Batch 2: whitepaper, about, calculator, privacy, aup. Their visible text is

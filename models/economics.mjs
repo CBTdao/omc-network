@@ -2,7 +2,7 @@
 /**
  * Token supply model — the arithmetic behind contracts/params.json.
  *
- *   node models/economics.mjs                       # both designs, three scenarios
+ *   node models/economics.mjs                       # deployed design, three scenarios
  *   node models/economics.mjs --scenario aggressive
  *   node models/economics.mjs --price 0.05
  *   node models/economics.mjs --breakeven           # GMV needed for net-zero, by price
@@ -11,6 +11,13 @@
  * Why a script instead of a spreadsheet: every figure in the whitepaper is a
  * claim, and a claim nobody can re-derive is a claim nobody should believe.
  * models/economics.test.mjs asserts the identities this file relies on.
+ *
+ * The model describes the DEPLOYED protocol, not a proposal: a 3% protocol fee
+ * (PROTOCOL_FEE_BPS = 300) of which 30% is burned at settlement (FEE_BURN_BPS
+ * = 3000, i.e. 0.9% of GMV) and 70% is sent to the reputation reward pool
+ * (FEE_REWARD_BPS = 7000). Emission is the published schedule; on chain the DAO
+ * sets the rate one year at a time and rewards are paid only from the reward
+ * pool the Treasury has funded.
  *
  * THE ONE ASSUMPTION TO KEEP IN MIND
  * Price is held constant. That is wrong in the direction that matters: burn is
@@ -26,43 +33,28 @@ const BPS = 10_000;
 /* 65.5M = 6.55% of 1B: treasury 25M + the whole 20M airdrop + private reserve 8M +
    ecosystem 7.5M + institutional reserve 5M (both reserves unsold). The airdrop counts at 100% because it is
    paid out in full at claim — that is the term, and a page that says 20 OMC
-   must deliver 20. Counting it at 25% (which this constant did for a while)
-   understated the float by 15M and flattered every inflation figure below by
-   about three points; the honest direction is the larger number. */
+   must deliver 20. */
 export const FLOAT_TGE = 65_500_000;
 export const MAX_SUPPLY = 1_000_000_000;
 
-/* ---------- the two designs ---------- */
+/* ---------- the deployed design ---------- */
 
-export const CURRENT = {
-  name: "current",
-  label: "Current — fee 3%, 30% of fee burned, emission ignores revenue",
+export const PROTOCOL = {
+  name: "protocol",
+  label: "Deployed — 3% protocol fee, 30% of fee burned (0.9% of GMV), 70% reputation reward pool",
   feeBps: 300,
-  burnShareBps: 3_000,
-  stakerShareBps: 0, //    stakers earn emissions only; no share of fees
-  treasuryShareBps: 7_000,
-  scheduleOMC: [15e6, 30e6, 45e6, 50e6, 60e6, 60e6, 60e6, 60e6, 60e6, 60e6],
-  revenueGateK: null, //    no gate
+  burnShareBps: 3_000, //    of the fee → 0.9% of GMV
+  stakerShareBps: 0, //      stakers earn emissions only; no share of fees
+  rewardPoolShareBps: 7_000, // FEE_REWARD_BPS → requesterPool (reputation rewards)
+  /* Published ceilings, not entitlements. On chain the DAO sets the rate one
+     year at a time and rewards are paid only from the funded reward pool. */
+  scheduleOMC: [10e6, 20e6, 30e6, 40e6, 50e6, 50e6, 50e6, 50e6, 50e6, 50e6],
   unstakeCooldownDays: 0,
   airdropVesting: "100% at claim",
 };
 
-export const PROPOSED = {
-  name: "proposed",
-  label: "Proposed — fee 8%, 50% of fee burned, emission gated by revenue",
-  feeBps: 800,
-  burnShareBps: 5_000, //   of the fee → 4.0% of GMV
-  stakerShareBps: 3_000, // real yield, pro-rata stake
-  treasuryShareBps: 2_000,
-  /* Ceilings, not entitlements. In most years the gate below binds first, and
-     whatever the gate withholds stays unminted — it is not deferred. */
-  scheduleOMC: [10e6, 20e6, 30e6, 40e6, 50e6, 50e6, 50e6, 50e6, 50e6, 50e6],
-  /* Emission ≤ k × fee revenue of the trailing 30 days. k decays to 0.5, where
-     emission equals burn and circulating supply stops growing. */
-  revenueGateK: [3, 2, 1.5, 1, 0.75, 0.5, 0.5, 0.5, 0.5, 0.5],
-  unstakeCooldownDays: 14,
-  airdropVesting: "100% at claim",
-};
+/* Older callers refer to the deployed design as CURRENT; keep the alias. */
+export const CURRENT = PROTOCOL;
 
 export const SCENARIOS = {
   conservative: [0.15e6, 0.8e6, 2.5e6, 6e6, 12e6, 18e6, 22e6, 25e6, 28e6, 30e6],
@@ -77,6 +69,7 @@ export function project(params, { gmv, price }) {
   let circulating = FLOAT_TGE;
   let emitted = 0;
   let burned = 0;
+  let rewardPool = 0;
 
   for (let y = 0; y < 10; y++) {
     const gmvUsd = gmv[y];
@@ -87,19 +80,17 @@ export function project(params, { gmv, price }) {
     const burn = Math.min(burnWanted, circulating); // cannot burn what is not there
     const capped = burnWanted > burn;
 
-    const stakerOMC = (feeOMC * params.stakerShareBps) / BPS;
-    const treasuryOMC = (feeOMC * params.treasuryShareBps) / BPS;
+    const rewardPoolOMC = (feeOMC * params.rewardPoolShareBps) / BPS;
 
     const ceiling = params.scheduleOMC[y];
-    const k = params.revenueGateK ? params.revenueGateK[y] : null;
-    const gate = k === null ? Infinity : k * feeOMC;
-    const emission = Math.min(ceiling, gate);
+    const emission = ceiling;
 
     const net = emission - burn;
     const start = circulating;
     circulating = Math.max(0, circulating + net);
     emitted += emission;
     burned += burn;
+    rewardPool += rewardPoolOMC;
 
     rows.push({
       year: y + 1,
@@ -109,12 +100,9 @@ export function project(params, { gmv, price }) {
       burn,
       burnWanted,
       capped,
-      stakerOMC,
-      treasuryOMC,
+      rewardPoolOMC,
       ceiling,
-      gate: Number.isFinite(gate) ? gate : null,
       emission,
-      boundBy: gate < ceiling ? "gate" : "ceiling",
       net,
       start,
       end: circulating,
@@ -127,6 +115,7 @@ export function project(params, { gmv, price }) {
     rows,
     emitted,
     burned,
+    rewardPool,
     unemitted: params.scheduleOMC.reduce((a, b) => a + b, 0) - emitted,
     circulatingEnd: circulating,
     thresholds: thresholds(params, price),
@@ -134,37 +123,29 @@ export function project(params, { gmv, price }) {
 }
 
 /**
- * Two numbers investors actually ask for, per year.
+ * The number investors actually ask for, per year.
  *
- *   gateBindsBelowGmv — under this GMV the gate is the constraint, so emission
- *     tracks usage; above it the ceiling takes over.
  *   netZeroGmv — GMV at which burn equals the ceiling. Above it the token is
- *     deflationary outright.
+ *     deflationary outright; below it the year adds net supply.
  */
 export function thresholds(params, price) {
   const feeRate = params.feeBps / BPS;
   const burnRate = (feeRate * params.burnShareBps) / BPS; // of GMV, in OMC/price
-  return params.scheduleOMC.map((ceiling, y) => {
-    const k = params.revenueGateK ? params.revenueGateK[y] : null;
-    return {
-      year: y + 1,
-      ceiling,
-      k,
-      gateBindsBelowGmv: k === null ? null : (ceiling * price) / (k * feeRate),
-      netZeroGmv: (ceiling * price) / burnRate,
-    };
-  });
+  return params.scheduleOMC.map((ceiling, y) => ({
+    year: y + 1,
+    ceiling,
+    netZeroGmv: (ceiling * price) / burnRate,
+  }));
 }
 
-/**
- * Sink/source in the gate regime does not depend on GMV or on price:
- *   burn = burnShare × fee,  emission = k × fee  →  ratio = burnShare / k.
- * This is the one number that is true at any scale, which is why it leads.
- */
-export function gateRegimeRatio(params, year) {
-  const k = params.revenueGateK ? params.revenueGateK[year - 1] : null;
-  if (k === null) return null;
-  return params.burnShareBps / BPS / k;
+/** Fee split as fractions of GMV, for copy checks: burn 0.9%, reward pool 2.1%. */
+export function gmvShares(params) {
+  const feeRate = params.feeBps / BPS;
+  return {
+    fee: feeRate,
+    burn: (feeRate * params.burnShareBps) / BPS,
+    rewardPool: (feeRate * params.rewardPoolShareBps) / BPS,
+  };
 }
 
 /* ---------- reporting ---------- */
@@ -176,17 +157,17 @@ const fmtUsd = (n) =>
       ? "$" + Math.round(n / 1e3) + "k"
       : "$" + Math.round(n);
 const fmtOMC = (n) => (Number.isFinite(n) ? (n / 1e6).toFixed(2) + "M" : "—");
-const pct = (n) => (n * 100).toFixed(0) + "%";
+const pct = (n) => (Number.isFinite(n) ? (n * 100).toFixed(0) + "%" : "—");
 
 function table(res) {
   const head =
-    "| Yr | GMV | Fee (OMC) | Burn | Emission | Bound by | Net | Circulating | Inflation | Burn÷Emit |\n" +
-    "|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|";
+    "| Yr | GMV | Fee (OMC) | Burn | Reward pool | Emission | Net | Circulating | Inflation | Burn÷Emit |\n" +
+    "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|";
   const body = res.rows
     .map(
       (r) =>
         `| ${r.year} | ${fmtUsd(r.gmvUsd)} | ${fmtOMC(r.feeOMC)} | ${fmtOMC(r.burn)}${r.capped ? "†" : ""} | ` +
-        `${fmtOMC(r.emission)} | ${r.boundBy} | ${fmtOMC(r.net)} | ${fmtOMC(r.end)} | ` +
+        `${fmtOMC(r.rewardPoolOMC)} | ${fmtOMC(r.emission)} | ${fmtOMC(r.net)} | ${fmtOMC(r.end)} | ` +
         `${r.inflationPct.toFixed(1)}% | ${pct(r.sinkToSource)} |`
     )
     .join("\n");
@@ -198,6 +179,7 @@ function summary(res) {
   return {
     emitted: res.emitted,
     burned: res.burned,
+    rewardPool: res.rewardPool,
     unemitted: res.unemitted,
     sinkSource: res.burned / res.emitted,
     year1Inflation: res.rows[0].inflationPct,
@@ -205,7 +187,6 @@ function summary(res) {
     year10SinkSource: last.sinkToSource,
     netZeroYear1: res.thresholds[0].netZeroGmv,
     netZeroYear5: res.thresholds[4].netZeroGmv,
-    gateYear1: res.thresholds[0].gateBindsBelowGmv,
     firstNonPositive: res.rows.find((r) => r.net <= 0)?.year ?? null,
   };
 }
@@ -222,7 +203,7 @@ const breakeven = args.includes("--breakeven");
 
 if (asJson) {
   const out = { price, designs: {} };
-  for (const d of [CURRENT, PROPOSED]) {
+  for (const d of [PROTOCOL]) {
     out.designs[d.name] = {};
     for (const [name, gmv] of Object.entries(SCENARIOS)) {
       if (only && only !== name) continue;
@@ -234,7 +215,7 @@ if (asJson) {
   const prices = [0.01, 0.02, 0.05, 0.1];
   console.log("# GMV required for net-zero supply, by reference price\n");
   console.log("Below these GMV figures the year is inflationary; above them the burn exceeds the ceiling.\n");
-  for (const d of [CURRENT, PROPOSED]) {
+  for (const d of [PROTOCOL]) {
     console.log("## " + d.label + "\n");
     console.log("| Yr | Emission ceiling | " + prices.map((p) => "$" + p).join(" | ") + " |");
     console.log("|---:|---:|" + prices.map(() => "---:").join("|") + "|");
@@ -249,22 +230,14 @@ if (asJson) {
   console.log(
     "Reference price: $" + price + " / OMC · burn held constant in OMC terms, so high-GMV rows overstate deflation († = clamped)\n"
   );
-  for (const d of [CURRENT, PROPOSED]) {
+  for (const d of [PROTOCOL]) {
     console.log("## " + d.label + "\n");
+    const shares = gmvShares(d);
     console.log(
-      "Fee " + d.feeBps / 100 + "% → burn " + (d.feeBps * d.burnShareBps) / 1e6 +
-        "% of GMV · stakers " + (d.feeBps * d.stakerShareBps) / 1e6 + "% · treasury " +
-        (d.feeBps * d.treasuryShareBps) / 1e6 + "%"
+      "Fee " + (shares.fee * 100).toFixed(2) + "% of GMV → burn " +
+        (shares.burn * 100).toFixed(2) + "% of GMV · reward pool " +
+        (shares.rewardPool * 100).toFixed(2) + "% of GMV"
     );
-    const ratios = [1, 2, 3, 4, 5, 6, 7, 8]
-      .map((y) => {
-        const r = gateRegimeRatio(d, y);
-        return r === null ? null : `y${y} ` + pct(r);
-      })
-      .filter(Boolean);
-    if (ratios.length) {
-      console.log("Burn ÷ emission in the gate regime (independent of GMV and price): " + ratios.join(" · "));
-    }
     console.log("");
     for (const [name, gmv] of Object.entries(SCENARIOS)) {
       if (only && only !== name) continue;
@@ -275,15 +248,15 @@ if (asJson) {
       console.log("");
       console.log(
         "10y: emitted **" + fmtOMC(s.emitted) + "**, burned **" + fmtOMC(s.burned) +
-          "**, never minted **" + fmtOMC(s.unemitted) + "**, sink/source **" + s.sinkSource.toFixed(2) + "**"
+          "**, reward pool **" + fmtOMC(s.rewardPool) + "**, never minted **" + fmtOMC(s.unemitted) +
+          "**, sink/source **" + s.sinkSource.toFixed(2) + "**"
       );
       console.log(
         "Year-1 inflation **" + s.year1Inflation.toFixed(1) + "%** · year-5 burn÷emit **" +
           pct(s.year5SinkSource) + "** · first year burn ≥ emission: **" + (s.firstNonPositive ?? "—") + "**"
       );
       console.log(
-        "Net-zero GMV: year 1 **" + fmtUsd(s.netZeroYear1) + "**, year 5 **" + fmtUsd(s.netZeroYear5) +
-          "**" + (s.gateYear1 === null ? " · no revenue gate" : " · gate binds below " + fmtUsd(s.gateYear1)) + "\n"
+        "Net-zero GMV: year 1 **" + fmtUsd(s.netZeroYear1) + "**, year 5 **" + fmtUsd(s.netZeroYear5) + "**\n"
       );
     }
   }

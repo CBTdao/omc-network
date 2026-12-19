@@ -7,41 +7,39 @@
     "if you change it on chain and nowhere else, this file is wrong. Both are",
     "checked by scripts/params.test.mjs and models/economics.test.mjs."
   ],
-  "version": 9,
-  "updatedAt": "2026-12-01",
+  "version": 10,
+  "updatedAt": "2026-12-19",
   "fees": {
-    "protocolFeeBps": 800,
+    "protocolFeeBps": 300,
     "omcPaymentDiscountBps": 1000,
     "split": {
-      "burnBps": 5000,
-      "stakersBps": 3000,
-      "treasuryBps": 2000
+      "burnBps": 3000,
+      "stakersBps": 0,
+      "treasuryBps": 7000
     },
     "rationale": [
-      "A 3% fee with 30% of it burned destroys 0.9% of GMV. Against any emission",
-      "schedule that is noise: the current design needs USD 33M of annual GMV in",
-      "year one just to stop diluting, and USD 133M by year five. No new compute",
-      "network does that, so the token was structurally inflationary for its whole",
-      "growth phase. The correct description of the old model is not 'a fee-burning",
-      "token', it is 'an inflationary token with a rounding-error burn'.",
-      "An 8% fee with half of it burned destroys 4.0% of GMV — 4.4x the sink — and",
-      "the pitch ('50-70% cheaper than Web2 cloud') still holds with a protocol",
-      "take of 8%.",
-      "The 30% staker slice is new and is the part that matters most. Previously",
-      "stakers were paid exclusively in emissions, so the only reason to stake was",
-      "dilution: mercenary capital with no reason to stay. A pro-rata share of fees",
-      "is revenue, not inflation, and it is the yield an investor can model."
+      "These are the parameters the deployed contract runs, not a proposal.",
+      "OMCComputeMarket charges 3% of every settled job to the requester",
+      "(PROTOCOL_FEE_BPS = 300), and paying in OMC takes 10% off that fee",
+      "(3% -> 2.7%). 30% of the fee is destroyed at settlement (FEE_BURN_BPS = 3000),",
+      "which is 0.9% of settled GMV burned outright with no market purchase. The",
+      "remaining 70% (FEE_REWARD_BPS = 7000) is sent to the reputation reward pool",
+      "(requesterPool in the contract), held on the treasury side and paid out as",
+      "reputation rewards. Slashing is separate: 50% to the wronged requester, 30% to",
+      "the DAO treasury and 20% burned. All three fee constants are compile-time values",
+      "in OMCComputeMarket; these entries mirror the deployed code."
     ],
     "onChain": {
       "contract": "0x7664f1e73c2CBCbaFE636a653C173378C369C40A",
+      "chainId": 97,
       "appliedFeeBps": 300,
       "appliedSplit": {
         "burnBps": 3000,
         "stakersBps": 0,
         "treasuryBps": 7000
       },
-      "status": "requires redeploy",
-      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so unlike the staking ladder these cannot be changed by an owner transaction. They change at the next deployment."
+      "status": "deployed",
+      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so they cannot be changed by an owner transaction. The testnet deployment above runs 3% / 30% burn / 70% reward pool; the mainnet OMCComputeMarket is deployed at TGE with the same constants."
     }
   },
   "emission": {
@@ -62,37 +60,14 @@
       50000000,
       50000000
     ],
-    "revenueGate": {
-      "k": [
-        3,
-        2,
-        1.5,
-        1,
-        0.75,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5
-      ],
-      "formula": "dailyEmission = min(annualCeiling / 365, k x trailing30dFeeRevenue / 30)",
-      "source": "trailing 30-day protocol fee revenue, denominated in OMC, read from OMCComputeMarket",
-      "rationale": [
-        "A schedule answers 'how fast may we spend the pool'. It cannot answer the",
-        "question that decides whether the token survives: 'how fast are we spending",
-        "it relative to what the network earns'. Tying emission to fee revenue does,",
-        "and it does so without a committee: no revenue means no emission, so a",
-        "network that never finds demand simply never inflates.",
-        "The consequence is worth stating plainly, because it is the whole design.",
-        "Inside the gate regime the ratio of burn to emission is exactly",
-        "burnShare / k, independent of GMV and of price: 17% in year 1, 25% in",
-        "year 2, 33%, 50%, 67%, and 100% from year 6 — at which point emission",
-        "equals burn and circulating supply stops growing, whatever the scale.",
-        "The schedule then becomes a ceiling that only binds when the network is",
-        "genuinely earning, which is the correct place for a ceiling."
-      ]
+    "scheduleNote": "The schedule is a ceiling, not an entitlement. On chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time. Rewards are paid only out of the reward pool the Treasury has funded, and the contract clamps the rate in force at totalStake x maxAprBps / 10,000 / 365 days.",
+    "onChain": {
+      "chainId": 56,
+      "staking": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+      "emissionPerSecond": "0.317097919837645865",
+      "annualizedOMC": 10000000,
+      "note": "OMCStaking on BNB Smart Chain mainnet runs the year-1 rate: 0.317097919837645865 OMC/s (10,000,000 OMC/year). The rate is set by the owner (DAO) and may be updated within the published schedule; the contract clamps what it actually pays at totalStake x maxAprBps / 10,000 / 365 days."
     },
-    "implementation": "OMCStaking holds a single per-second rate and has no view of the market contract, so the gate needs one of two things: (a) a keeper that calls setEmissionPerSecond monthly with the gated rate, or (b) at mainnet, an EmissionController contract that reads fee revenue from OMCComputeMarket and exposes currentRate(). (b) is the honest one; (a) is acceptable on the testnet only, and only if the keeper's calls are public and auditable.",
     "testnet": {
       "chainId": 97,
       "perSecond": "10000000000000000",
@@ -102,12 +77,12 @@
   "staking": {
     "model": "usd",
     "rationale": "A stake is collateral, and collateral only deters if it is worth more than the damage an operator can do. A fixed OMC figure is a fixed dollar figure only on the day it is written; when the token falls 80% the deterrent falls with it. Tier minimums are therefore denominated in USD and restated in OMC at each re-peg, so the bond keeps its size while the token price moves.",
-    "unstakeCooldownDays": 14,
+    "unstakeCooldownDays": 0,
     "aprCeilingPct": 100,
-    "aprCeilingRationale": "A ceiling, not a rate. APR here is a division, not a policy: apr = annualEmission / totalStaked, so it falls as more stake arrives and rises when stake leaves. The ceiling exists only so a tiny stake base cannot be paid an absurd rate -- if 900,000 OMC were staked against a 10,000,000 OMC year-one schedule, the division alone would advertise 1,111%. 100% is the point above which the protocol treats the number as a bug rather than a yield. It is expressly not a promise: with the revenue gate in place, emission is min(schedule/365, k x trailing-30d fee revenue/30), so a network that has not yet earned fees pays nothing regardless of how high the ceiling is.",
+    "aprCeilingRationale": "A ceiling, not a rate. APR here is a division, not a policy: apr = annualEmission / totalStaked, so it falls as more stake arrives and rises when stake leaves. The ceiling exists only so a tiny stake base cannot be paid an absurd rate -- if 900,000 OMC were staked against a 10,000,000 OMC year-one schedule, the division alone would advertise 1,111%. 100% is the point above which the protocol treats the number as a bug rather than a yield. It is expressly not a promise: the contract clamps the rate in force at totalStake x maxAprBps / 10,000 / 365 days, and rewards are paid only out of the reward pool the Treasury has funded, so an underfunded pool pays less regardless of how high the ceiling is.",
     "aprFormula": "apr = min(aprCeilingPct/100, annualEmissionOMC / totalStakedOMC)",
-    "aprNote": "The /airdrop value section shows the division at several stake levels rather than a headline rate, because a headline rate on a network with no fee revenue yet would be a number we cannot pay.",
-    "unstakeRationale": "The deployed contract lets a node unstake in the same block it registers, which makes staking a free option: stake, accrue emissions for a week, unstake, sell. With a 20% APR and instant exit there is no cost to trying, so the marginal staker is a yield farmer rather than an operator, and the emissions meant to buy capacity buy nothing but sell pressure. A 14-day cooldown makes the position a commitment: long enough that farming is a real risk, short enough that an honest operator is not locked out of hardware resale.",
+    "aprNote": "The /airdrop value section shows the division at several stake levels rather than a headline rate, because a headline rate on a pool that has not been funded yet would be a number we cannot pay.",
+    "unstakeRationale": "Exit is immediate: the deployed contract lets a node unstake in the same transaction, with no lock-up and no cooldown, and the stake stops earning and stops qualifying for new jobs the moment it leaves. The deterrent is the stake at risk while a job is assigned and until it settles, plus slashing that takes the penalty from the operator's own stake rather than another user's escrow. The contract has no unstake cooldown parameter, so an operator is never locked out of hardware resale.",
     "tiers": [
       {
         "tier": 1,
