@@ -301,7 +301,7 @@ window.I18N.zh = {
   "task.prog": "进度",
   "task.optional": "可选",
   "task.optional2": "可选",
-  "task2.b": "转推置顶帖并评论",
+  "task2.b": "转推置顶帖",
   "task2.s": "告诉我们你会在 OMC 算力网络上构建什么",
   "task2.btn": "打开置顶帖 ↗",
   "task.prog2": "进度",

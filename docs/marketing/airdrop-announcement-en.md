@@ -6,7 +6,7 @@
 
 Most airdrop announcements are written to be screenshotted, not read. They lead with a number, bury the conditions, and let people discover the catch at the wallet prompt. This one is written the other way round: the conditions are in the third paragraph, and the fee is in the fourth.
 
-Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are giving away **20,000,000 OMC** — two percent of a fixed supply of 1,000,000,000 — to anyone who completes three social tasks. It is free to join. There is no presale, no private round, no allowlist to beg into, and nothing to buy.
+Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are giving away **20,000,000 OMC** — two percent of a fixed supply of 1,000,000,000 — to anyone who registers a wallet. It is free to join. There is no presale, no private round, no allowlist to beg into, and nothing to buy.
 
 ## The numbers, in one table
 
@@ -25,12 +25,11 @@ Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are gi
 
 ## How to take part
 
-1. Follow **@Omniverse_Depin** on X.
-2. Retweet and comment on the pinned post. Both actions are verified on our own page, not on X.
-3. Join the Telegram group.
-4. Connect a BNB Smart Chain wallet at omc.network/airdrop and register up to 5 base entries.
+1. Connect a BNB Smart Chain wallet at omc.network/airdrop and register up to 5 base entries.
 
-Step 4 is a signature, not a transaction. It costs no gas and sends no payment. Each wallet you invite that registers its first entry earns you one more entry, up to five. The daily cap is one entry per calendar day, which applies to everyone including people who arrive with ten wallets.
+Registering is a signature, not a transaction. It costs no gas and sends no payment. Each wallet you invite that registers its first entry earns you one more entry, up to five. The daily cap is one entry per calendar day, which applies to everyone including people who arrive with ten wallets.
+
+Two optional X tasks sit alongside registration: follow **@Omniverse_Depin** on X and retweet the pinned post. Neither is required, and skipping them does not affect registration or claiming.
 
 The pool is first come, first served. Per-wallet caps do not reserve anything: if you claim after the pool is empty, you get nothing. There is no lottery and no snapshot.
 
@@ -52,7 +51,7 @@ That trade-off is worth being honest about: below roughly **$0.374 per OMC**, a 
 
 ## Why 100% at claim, when everything else is locked
 
-The investor allocations carry the lock-ups: private 10% at TGE then 18 months, institutional 5% at TGE then 24 months, ecosystem 5% at TGE then 36 months, team a 12-month cliff then zero.
+The other allocations carry the lock-ups: private reserve 10% at TGE then 18 months, institutional reserve 5% at TGE then 24 months, ecosystem 5% at TGE then 36 months, team a 12-month cliff then zero. Neither the institutional reserve nor the private reserve has been sold — no private round has closed and no institutional investor has committed.
 
 The airdrop carries none. Withholding three quarters of something someone has already paid a fee for is a second lock on the same thing, and it makes the headline number false — a page that says 20 OMC and delivers 5 is a page nobody trusts twice. The airdrop is the one allocation delivered in full, because it is the one allocation paid for at the claim window rather than bought at a discount.
 
@@ -62,7 +61,7 @@ Claimed tokens are liquid from the first block. If the point is to bootstrap rea
 
 | | |
 |---|---|
-| **27 October 2026** | Registration opens. Three social tasks, one wallet, no payment. |
+| **27 October 2026** | Registration opens. One wallet signature, no payment. |
 | **1 January 2027** | Mainnet and TGE. The claim window opens. |
 | **When the pool empties** | The 1,000,000th entry is claimed and the campaign ends. |
 

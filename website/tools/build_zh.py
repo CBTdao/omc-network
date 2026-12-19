@@ -168,9 +168,9 @@ GLOBAL_MANUAL = {
     "Community airdrop": "社区空投",
     "Compute mining and node rewards": "算力挖矿与节点奖励",
     "Ecosystem and grants": "生态与资助",
-    "Institutional investors": "机构投资者",
+    "Institutional reserve (unsold)": "机构储备（未售出）",
     "Team and core contributors": "团队与核心贡献者",
-    "Private investors": "私募投资者",
+    "Private reserve (unsold)": "私募储备（未售出）",
     "Treasury and liquidity": "国库与流动性",
     "3 months": "3 个月",
     "6 months": "6 个月",
@@ -274,8 +274,8 @@ TOKENOMICS_MANUAL = {
     "2 · Distribution": "2 · 分配",
     "The full 1,000,000,000 supply is allocated at deployment. Nothing is held back outside these seven categories.":
         "全部 1,000,000,000 供应在部署时即完成分配，七类之外没有任何保留。",
-    "The community airdrop is listed separately from the investor allocations on purpose: it is the one allocation with no round behind it — no price was set for it, and nobody bought into it. Entries are earned by doing the tasks, and claiming carries a":
-        "社区空投单列出来，是有意的：它是唯一没有轮次背景的份额——没有为它定过价，也没有人按价买入。份数靠完成任务挣得，领取时收取",
+    "The community airdrop is listed separately from the other allocations on purpose: no round sits behind it — no price was set for it, and nobody bought into it. Nor has either reserve been sold: the institutional reserve and the private reserve are unsold, no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary, and the amounts unlocked at TGE go to that multisig. Entries are registered with a wallet signature, and claiming carries a":
+        "社区空投与其他份额分开列示，是有意的：它背后没有轮次——没有为它定过价，也没有人按价买入。两个储备也都未出售：机构储备与私募储备均为未售资产，迄今没有完成任何私募轮，也没有任何机构投资者出资。两者都在链上归属合约中，受益人为国库多签，TGE 解锁的部分也归该多签。份数通过钱包签名登记，领取时收取",
     "— 0.05 BNB for a base claim of five entries. It is a flat processing fee, charged per entry and independent of the token price; it funds development and operations, and the":
         "——基础 5 份即 0.05 BNB。这是按份平收的固定手续费，与代币价格无关；用于开发与运营，",
     "publishes the amount and the split.": "公布金额与分配比例。",
@@ -286,9 +286,9 @@ TOKENOMICS_MANUAL = {
     "Treasury and liquidity — 50% of the allocation, for initial liquidity":
         "国库与流动性——份额的 50%，用于初始流动性",
     "Community airdrop — delivered in full at claim": "社区空投——领取时全额到账",
-    "Private investors — 10% of the allocation": "私募投资者——份额的 10%",
+    "Private reserve — 10% of the allocation": "私募储备——份额的 10%",
     "Ecosystem and grants — 5% of the allocation": "生态与资助——份额的 5%",
-    "Institutional investors — 5% of the allocation": "机构投资者——份额的 5%",
+    "Institutional reserve — 5% of the allocation": "机构储备——份额的 5%",
     "That allocation is subject to a 12-month cliff and then vests monthly over 24 months, so it cannot reach the market before 2028. Node rewards likewise start at zero and are released only against verified work (section 5).":
         "团队份额有 12 个月锁定期，之后 24 个月按月释放，2028 年前不可能进入市场。节点奖励同样从零开始，只随已验证的工作释放（第 5 节）。",
     "No team or core-contributor tokens unlock at TGE.": "TGE 时没有任何团队或核心贡献者代币解锁。",

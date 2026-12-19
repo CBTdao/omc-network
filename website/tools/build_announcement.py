@@ -30,7 +30,7 @@ def chrome(template_path, assets_prefix):
 NAV_EN, FOOTER_EN = chrome(WEB / "airdrop.html", "/")
 NAV_ZH, FOOTER_ZH = chrome(WEB / "zh" / "airdrop.html", "/")
 
-CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20261208e" />
+CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20261208f" />
   <link rel="stylesheet" href="/assets/css/headings.css?v=20261027a" />
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -38,11 +38,11 @@ CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20261208e" />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />"""
 
-SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261208e"></script>
-  <script src="/assets/js/lang/zh.js?v=20261208e"></script>
+SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261208f"></script>
+  <script src="/assets/js/lang/zh.js?v=20261208f"></script>
   <script src="/assets/js/i18n.js?v=20261027a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
-  <script src="/assets/js/main.js?v=20261208e"></script>
+  <script src="/assets/js/main.js?v=20261208f"></script>
 </body>
 </html>"""
 
@@ -136,7 +136,9 @@ EN_BODY = f"""
       20% to the treasury. Supply is fixed at 1,000,000,000 with no inflation parameter, and
       emission is gated by trailing 30-day fee revenue so issuance tracks real usage rather
       than a calendar. Circulating supply at TGE is 65,500,000 OMC. The airdrop is the only
-      allocation delivered in full at claim; the lock-ups sit on the investor allocations.
+      allocation delivered in full at claim; the lock-ups sit on the other allocations —
+      including the institutional reserve and the private reserve, neither of which has been
+      sold (no private round closed, no institutional investor to date).
       Full detail: <a href="/tokenomics">Tokenomics</a> and
       <a href="/whitepaper">Whitepaper</a>.</p>
 
@@ -238,7 +240,7 @@ ZH_BODY = f"""
       向需求方收取：50% 销毁、30% 分给质押节点、20% 进入国库。总量固定为 1,000,000,000，
       没有通胀参数；释放量由近 30 天的实际协议费收入闸门控制，跟随真实使用而非日历。
       TGE 时流通量为 65,500,000 OMC。空投是唯一一笔领取即全额到账的份额，
-      锁仓安排在投资人份额上。详见 <a href="/zh/tokenomics">代币经济学</a> 与
+      锁仓安排在其他份额上——包括机构储备与私募储备，两者均未出售（没有完成任何私募轮，也没有任何机构投资者）。详见 <a href="/zh/tokenomics">代币经济学</a> 与
       <a href="/whitepaper">白皮书</a>。</p>
 
       <h2>目前还没有上线的部分</h2>
@@ -407,8 +409,14 @@ out_zh = WEB / "zh" / "news" / f"{SLUG}.html"
 out_en.parent.mkdir(parents=True, exist_ok=True)
 out_zh.parent.mkdir(parents=True, exist_ok=True)
 
-out_en.write_text(EN_HEAD + EN_BODY + "\n  <!-- ===== FOOTER ===== -->\n  " + FOOTER_EN + "\n\n" + SCRIPTS, encoding="utf-8")
-out_zh.write_text(ZH_HEAD + ZH_BODY + "\n  <!-- ===== FOOTER ===== -->\n  " + FOOTER_ZH + "\n\n" + SCRIPTS, encoding="utf-8")
+def root_absolute(page: str) -> str:
+    # news pages live in /news/<slug>, so the relative asset paths valid on
+    # /airdrop would resolve under /news/assets. The link guard enforces this.
+    return page.replace('="assets/', '="/assets/')
+
+
+out_en.write_text(root_absolute(EN_HEAD + EN_BODY + "\n  <!-- ===== FOOTER ===== -->\n  " + FOOTER_EN + "\n\n" + SCRIPTS), encoding="utf-8")
+out_zh.write_text(root_absolute(ZH_HEAD + ZH_BODY + "\n  <!-- ===== FOOTER ===== -->\n  " + FOOTER_ZH + "\n\n" + SCRIPTS), encoding="utf-8")
 
 print("wrote", out_en)
 print("wrote", out_zh)

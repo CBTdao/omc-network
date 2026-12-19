@@ -303,7 +303,7 @@ window.I18N.en = {
   "task1.btn": "Follow @Omniverse_Depin ↗",
   "task.prog": "Progress",
   "task.optional": "Optional",
-  "task2.b": "Retweet & comment on the pinned post",
+  "task2.b": "Retweet the pinned post",
   "task2.s": "Tell us what you would build on the OMC compute grid",
   "task2.btn": "Open Pinned Post ↗",
   "task.prog2": "Progress",

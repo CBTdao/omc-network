@@ -54,7 +54,7 @@
     "allocationModel": "first-come-first-served",
     "allocationNote": "The pool is 1,000,000 slots of 20 OMC. Per-wallet caps do not reserve anything: a wallet that claims after the pool is empty receives nothing. There is no lottery and no snapshot.",
     "vesting": "100% at claim",
-    "vestingNote": "Every one of the 20 OMC in an entry is delivered in the claim transaction. No cliff, no linear release, no lock-up. The investor allocations carry the lock-ups instead.",
+    "vestingNote": "Every one of the 20 OMC in an entry is delivered in the claim transaction. No cliff, no linear release, no lock-up. The other allocations carry the lock-ups instead — including the institutional reserve and the private reserve, neither of which has been sold (no private round closed, no institutional investor to date).",
     "entryCaps": {
       "baseEntriesPerWallet": 5,
       "referralEntriesPerWallet": 5,
@@ -94,7 +94,7 @@
         "step": 2,
         "type": "social",
         "network": "x",
-        "action": "retweet and comment on the pinned post",
+        "action": "retweet the pinned post",
         "target": "@Omniverse_Depin",
         "url": "https://x.com/Omniverse_Depin",
         "cost": "free",

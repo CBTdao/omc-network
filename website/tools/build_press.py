@@ -192,11 +192,11 @@ EN_BODY = f"""
 
       <h2>Airdrop, stated correctly</h2>
       <p style="line-height: 1.75;">20,000,000 OMC — 2% of supply — in 1,000,000 slots of
-      20 OMC each, first come first served. Registration is open now and free: follow, retweet
-      and comment, join Telegram, then connect a BNB Smart Chain wallet and register up to five
-      base entries (plus one per invited wallet that registers, up to five more). Claiming opens
-      with mainnet on 1 January 2027 and has no closing date: it runs until the last of the
-      1,000,000 slots is claimed. Machine-readable terms:
+      20 OMC each, first come first served. Registration is open now and free: connect a BNB
+      Smart Chain wallet and register up to five base entries (plus one per invited wallet that
+      registers, up to five more). Two optional X tasks (follow, retweet the pinned post) gate
+      nothing. Claiming opens with mainnet on 1 January 2027 and has no closing date: it runs
+      until the last of the 1,000,000 slots is claimed. Machine-readable terms:
       <a href="/airdrop.json">/airdrop.json</a>. Full announcement:
       <a href="/news/omc-airdrop-is-open">/news/omc-airdrop-is-open</a>.</p>
 
@@ -332,8 +332,8 @@ ZH_BODY = f"""
 
       <h2>关于空投，正确的说法</h2>
       <p style="line-height: 1.8;">20,000,000 OMC——总量的 2%——分为 1,000,000 份、每份 20 OMC，先到先得。
-      报名现已开放且免费：关注、转发并留言、加入 Telegram，然后连接 BNB Smart Chain 钱包登记最多 5 份基础名额
-      （每有一个受邀钱包完成首次登记再加 1 份，最多 5 份）。领取随主网于 2027 年 1 月 1 日开启，
+      报名现已开放且免费：连接 BNB Smart Chain 钱包登记最多 5 份基础名额
+      （每有一个受邀钱包完成首次登记再加 1 份，最多 5 份）。两项 X 任务（关注、转推置顶帖）均为选做，不做也不影响登记与领取。领取随主网于 2027 年 1 月 1 日开启，
       不设截止日期，直到 1,000,000 份奖池领完。机器可读条款：
       <a href="/airdrop.json">/airdrop.json</a>。完整公告：
       <a href="/zh/news/omc-airdrop-is-open">/zh/news/omc-airdrop-is-open</a>。</p>

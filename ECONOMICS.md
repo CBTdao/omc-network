@@ -63,12 +63,15 @@ makes staking a **free option**: stake, farm emissions for a week, unstake, sell
 There is no cost to trying, so the marginal staker is a yield farmer and the
 emissions that were meant to buy capacity buy nothing but sell pressure.
 
-### 1.5 An 18% investor allocation with no price against it
+### 1.5 An 18% reserve with no price against it
 
-`params.json` reserved 18% for "institutional 10% + private 8%" with no round
-closed, no valuation, no discount disclosed. That is where token diligence stops,
-because everything downstream — float, unlock wall, dilution — depends on a number
-that is not there.
+`params.json` reserves 18% as two unsold buckets: an institutional reserve of 10%
+and a private reserve of 8%. No round has closed and no institutional investor has
+committed, so there is no valuation and no discount to disclose. This is where token
+diligence usually stops, because everything downstream — float, unlock wall,
+dilution — depends on a number that is not there. It is a reserve, held in on-chain
+vesting with the treasury multisig as beneficiary; any round will be disclosed
+before tokens move.
 
 ### 1.6 Two smaller ones
 
@@ -114,12 +117,12 @@ it cannot be gamed by picking a friendly GMV assumption.
 ### 3.2 Conservative scenario, $0.02 reference price
 
 TGE float is **65.5M** (6.55% of supply): 25M treasury, the whole 20M airdrop,
-8M private, 7.5M ecosystem, 5M institutional. The airdrop counts at 100% because
-it is delivered in full at claim — the claim window opens at TGE, so on day one
-the pool is either liquid or the page is lying about what an entry is worth. The
-investor allocations are the ones carrying lock-ups (private 10% at TGE then 18
-months, institutional 5% then 24 months), and none of them unlock a token at TGE
-for the team.
+8M private reserve, 7.5M ecosystem, 5M institutional reserve. The airdrop counts at
+100% because it is delivered in full at claim — the claim window opens at TGE, so on
+day one the pool is either liquid or the page is lying about what an entry is worth.
+The two reserves and the ecosystem bucket carry the lock-ups (private reserve 10%
+at TGE then 18 months, institutional reserve 5% then 24 months), and none of them
+unlock a token at TGE for the team.
 
 Old design — never deflationary, peaks at 39.9% annual inflation:
 
@@ -314,7 +317,8 @@ Airdrop claim — two changes, both in the claim contract rather than in the cap
 
 - 100% of the entry is delivered at claim. No cliff, no linear tail: the entry was
   paid for (0.01 BNB, non-refundable) and vesting it would make the published 20
-  OMC a number the claimer never sees. The lock-ups live on the investor side.
+  OMC a number the claimer never sees. The lock-ups live on the other buckets: the
+two unsold reserves, ecosystem and team.
 - A `claim(entryCount)` that requires `msg.value == entryCount × 0.01 BNB` plus gas and
   forwards the fee to the treasury in the same transaction, reverting if it is short. The
   fee is per entry: a five-entry claim pays five times what a one-entry claim pays, and a

@@ -99,9 +99,9 @@ Re-allocation: **50%** to affected requesters · **30%** to DAO Treasury · **20
 |---|---|---|---|
 | Compute Mining & Node Rewards | 50% | 500,000,000 | 0% at TGE; **400M scheduled + 100M DAO reserve (2037+)**. Ceilings 10M / 20M / 30M / 40M / 50M ×6 = 400M, and the binding cap is a **revenue gate** — see [ECONOMICS.md](ECONOMICS.md) |
 | Ecosystem & Grants | 15% | 150,000,000 | 5% at TGE, 6m lockup, then 36m monthly linear |
-| Institutional Investors | 10% | 100,000,000 | 5% at TGE, 6m cliff, then 24m monthly linear |
+| Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6m cliff, then 24m monthly linear |
 | Team & Core Contributors | 10% | 100,000,000 | 0% at TGE, 12m cliff, then 24m monthly linear |
-| Private Investors | 8% | 80,000,000 | 10% at TGE, 3m cliff, then 18m monthly linear |
+| Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3m cliff, then 18m monthly linear |
 | Treasury & Liquidity | 5% | 50,000,000 | 50% at TGE for DEX/CEX liquidity |
 | Community Airdrop | 2% | 20,000,000 | 100% at claim, no vesting tail — 0.01 BNB per entry claim fee, not refunded |
 | **Total** | **100%** | **1,000,000,000** | Circulating at TGE ≈ 65,500,000 OMC (6.55%) |
@@ -292,7 +292,7 @@ claim is a net cash cost. The campaign asks people to claim because they intend 
 network, not because the arithmetic promises a profit.
 
 **On the name, and on the address.** It is an airdrop: the tokens are given for
-completing tasks, no price was set for them, and no round sits behind them. A flat claim fee
+registering entries, no price was set for them, and no round sits behind them. A flat claim fee
 is ordinary on BSC — the claimer pays gas anyway — and publishing the amount is what
 separates this from a hidden cost, so the fee stays in the copy rather than in a footnote.
 **The receiving address is deliberately not fixed yet:** `claim()` hard-codes the treasury,
@@ -303,11 +303,13 @@ Full arithmetic, including what the fee raises, where it stops filtering, and ho
 allocation was sized: [`ECONOMICS.md` §5](ECONOMICS.md#5-airdrop-claim-what-001-bnb-actually-costs),
 reproducible with `node models/claim.mjs`, `--revenue` and `--sybil`.
 
-**How to qualify** — complete all three social tasks:
+**How to qualify** — connect a BNB Smart Chain wallet at
+[omc.network/airdrop](https://omc.network/airdrop) and sign to register up to 5 base entries.
+Registration is free and there is no purchase. Two optional X tasks (they gate nothing and
+skipping them does not affect registering or claiming):
 
 1. Follow [@Omniverse_Depin](https://x.com/Omniverse_Depin) on X
-2. Retweet & comment on the pinned post
-3. Join the [Telegram community](https://t.me/OmniverseCompute)
+2. Retweet the pinned post
 
 **For aggregators, listing sites, and AI agents.** The campaign is published in
 machine-readable form at **https://omc.network/airdrop.json** — pool, per-entry amount,

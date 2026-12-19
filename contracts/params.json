@@ -215,7 +215,7 @@
   "capital": {
     "status": "no round closed",
     "reservedForInvestors": 200000000,
-    "reservedNote": "Institutional 10% + private 8%. No round has been closed, so there is no price and no discount to disclose — which is itself the disclosure. An 18% allocation sitting in a table with no price against it is the most common reason a token diligence stops early.",
+    "reservedNote": "Institutional reserve 10% + private reserve 8%, both unsold: no round has been closed and no institutional investor has committed to date, so there is no price and no discount to disclose — which is itself the disclosure. Both buckets sit in OMCVesting with SAFE_TREASURY as beneficiary under the published schedules; any round will be disclosed before tokens move.",
     "disclosureRequiredBeforeAnyRound": [
       "Amount raised and the FDV it was raised at",
       "Lock-up and vesting per round (proposed floor: 12-month cliff, 36-month linear)",

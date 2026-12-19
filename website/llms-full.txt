@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-18 from contracts/params.json v9 (2026-12-01) by
+Generated 2026-12-19 from contracts/params.json v9 (2026-12-01) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -276,7 +276,7 @@ Follow our official X (Twitter) Stay tuned for testnet updates & mainnet announc
 Optional
 
 🔁
-Retweet & comment on the pinned post Tell us what you would build on the OMC compute grid
+Retweet the pinned post Tell us what you would build on the OMC compute grid
 Optional
 
 Task progress (optional) 0 / 2
@@ -417,17 +417,16 @@ OMC settles compute jobs on BNB Chain. The protocol fee is
 20% to the treasury. Supply is fixed at 1,000,000,000 with no inflation parameter, and
 emission is gated by trailing 30-day fee revenue so issuance tracks real usage rather
 than a calendar. Circulating supply at TGE is 65,500,000 OMC. The airdrop is the only
-allocation delivered in full at claim; the lock-ups sit on the investor allocations.
+allocation delivered in full at claim; the lock-ups sit on the other allocations —
+including the institutional reserve and the private reserve, neither of which has been
+sold (no private round closed, no institutional investor to date).
 Full detail: Tokenomics and
 Whitepaper.
 
 ### What is not live yet
 Stated plainly, because a launch post that omits this is
-not worth reading: there is no mainnet airdrop claim contract yet — it deploys on
-31 December 2026 when the ledger is frozen. The OMCToken token contract and OMCVesting contracts are
-deployed and verified on BscScan; their official addresses are in the repository README
-and in the contract panel below. There is still no published independent audit and no
-exchange listing; trading opens at TGE on 1 January 2027. Today there is a public
+not worth reading: there is no mainnet deployment, no token contract, no audit, and no
+exchange listing. Those arrive on 1 January 2027 or later. Today there is a public
 testnet, a working node client, and a registration flow. Treat everything else as
 scheduled, not shipped.
 
@@ -473,14 +472,14 @@ Category | Share | Amount (OMC)
 
 Compute mining and node rewards | 50% | 500,000,000
 Ecosystem and grants | 15% | 150,000,000
-Institutional investors | 10% | 100,000,000
+Institutional reserve (unsold) | 10% | 100,000,000
 Team and core contributors | 10% | 100,000,000
-Private investors | 8% | 80,000,000
+Private reserve (unsold) | 8% | 80,000,000
 Treasury and liquidity | 5% | 50,000,000
 Community airdrop | 2% | 20,000,000
 Total | 100% | 1,000,000,000
 
-The community airdrop is listed separately from the investor allocations on purpose: it is the one allocation with no round behind it — no price was set for it, and nobody bought into it. Entries are earned by doing the tasks, and claiming carries a 0.01 BNB claim fee per entry that is not refunded — 0.05 BNB for a base claim of five entries. It is a flat processing fee, charged per entry and independent of the token price; it funds development and operations, and the Airdrop page publishes the amount and the split.
+The community airdrop is listed separately from the other allocations on purpose: no round sits behind it — no price was set for it, and nobody bought into it. Nor has either reserve been sold: the institutional reserve and the private reserve are unsold, no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary, and the amounts unlocked at TGE go to that multisig. Entries are registered with a wallet signature, and claiming carries a 0.01 BNB claim fee per entry that is not refunded — 0.05 BNB for a base claim of five entries. It is a flat processing fee, charged per entry and independent of the token price; it funds development and operations, and the Airdrop page publishes the amount and the split.
 
 ### 3 · Circulating supply at TGE
 About 65,500,000 OMC — 6.55% of maximum supply — enters circulation on day one (1 January 2027):
@@ -488,9 +487,9 @@ At TGE | Unlocked (OMC)
 
 Treasury and liquidity — 50% of the allocation, for initial liquidity | 25,000,000
 Community airdrop — delivered in full at claim | 20,000,000
-Private investors — 10% of the allocation | 8,000,000
+Private reserve — 10% of the allocation | 8,000,000
 Ecosystem and grants — 5% of the allocation | 7,500,000
-Institutional investors — 5% of the allocation | 5,000,000
+Institutional reserve — 5% of the allocation | 5,000,000
 Team and core contributors | 0
 Compute mining and node rewards | 0
 Circulating at TGE | 65,500,000
@@ -503,8 +502,8 @@ Category | At TGE | Cliff | Then
 
 Community airdrop | 100% | — | Paid in full at claim; 0.01 BNB per entry, not refundable
 Treasury and liquidity | 50% | — | Remainder managed by the DAO Treasury
-Private investors | 10% | 3 months | Monthly linear over 18 months
-Institutional investors | 5% | 6 months | Monthly linear over 24 months
+Private reserve (unsold) | 10% | 3 months | Monthly linear over 18 months
+Institutional reserve (unsold) | 5% | 6 months | Monthly linear over 24 months
 Ecosystem and grants | 5% | 6 months lock | Monthly linear over 36 months
 Team and core contributors | 0% | 12 months | Monthly linear over 24 months
 Compute mining and node rewards | 0% | — | Emission schedule, section 5
@@ -706,15 +705,15 @@ OMC has a fixed maximum supply of 1,000,000,000 tokens on BNB Chain (BEP-20). Th
 Category | Share | Amount (OMC) | Vesting
 
 Compute mining and node rewards | 50% | 500,000,000 | 0% at TGE. Released over 10 years according to the emission schedule in 7.4
-Institutional investors | 10% | 100,000,000 | 5% at TGE, 6-month cliff, then 24 months monthly linear
-Private investors | 8% | 80,000,000 | 10% at TGE, 3-month cliff, then 18 months monthly linear
+Institutional reserve (unsold) | 10% | 100,000,000 | 5% at TGE, 6-month cliff, then 24 months monthly linear
+Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3-month cliff, then 18 months monthly linear
 Community airdrop | 2% | 20,000,000 | 100% at claim — no cliff, no vesting tail
 Ecosystem and grants | 15% | 150,000,000 | 5% at TGE, 6-month lock, then 36 months monthly linear
 Team and core contributors | 10% | 100,000,000 | 0% at TGE, 12-month cliff, then 24 months monthly linear
 Treasury and liquidity | 5% | 50,000,000 | 50% at TGE for initial liquidity; the remainder managed by the DAO Treasury
 
-The airdrop is listed separately from investor allocations. Circulating supply at TGE is about 65.5 million OMC (6.55% of maximum supply): 20M of the airdrop (the pool is delivered in full at claim), 5M institutional, 8M private, 7.5M ecosystem and 25M treasury liquidity. A public vesting dashboard shows locked and unlocked balances for every category.
-Why the claim pays in full. An entry is not a discount and not a reservation somebody else funded: it costs 0.01 BNB, it is not refundable, and the 20 OMC is what the participant receives for paying that and doing the tasks. Withholding 75% of it would mean advertising a number the claimer never sees on the day — the gap that turns a claim window into a complaint queue. What limits farming is the price and the caps, not a cliff: every wallet pays per entry, the per-wallet cap is ten entries, and the pool is first come, first served. The whole of the day-one pressure the airdrop can create is 20,000,000 OMC — 2% of supply — and every wallet that sells into it paid 0.01 BNB per entry for the position. The lock-ups sit where the discount is: private 10% at TGE then 18 months, institutional 5% then 24 months, ecosystem 5% then 36 months, and the team receives nothing for a year.
+The airdrop is listed separately from the other allocations. Circulating supply at TGE is about 65.5 million OMC (6.55% of maximum supply): 20M of the airdrop (the pool is delivered in full at claim), 5M of the institutional reserve, 8M of the private reserve, 7.5M ecosystem and 25M treasury liquidity. Neither reserve has been sold: no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary, and the amounts unlocked at TGE go to that multisig, not to any investor. A public vesting dashboard shows locked and unlocked balances for every category.
+Why the claim pays in full. An entry is not a discount and not a reservation somebody else funded: it costs 0.01 BNB, it is not refundable, and the 20 OMC is what the participant receives for paying that and doing the tasks. Withholding 75% of it would mean advertising a number the claimer never sees on the day — the gap that turns a claim window into a complaint queue. What limits farming is the price and the caps, not a cliff: every wallet pays per entry, the per-wallet cap is ten entries, and the pool is first come, first served. The whole of the day-one pressure the airdrop can create is 20,000,000 OMC — 2% of supply — and every wallet that sells into it paid 0.01 BNB per entry for the position. The lock-ups sit on the other buckets: private reserve 10% at TGE then 18 months, institutional reserve 5% then 24 months, ecosystem 5% then 36 months, and the team receives nothing for a year.
 Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: entries can be registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — no OMC exists before mainnet. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Two X tasks (follow, retweet) are offered as optional extras; they gate nothing, and skipping them does not affect registration or claiming. Registration is paced at 1 entry per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over ten days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address completes its own first entry, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $5.50 at a BNB price near $550, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
 TGE, mainnet launch, staking and the airdrop claim window open on the same date (1 January 2027, UTC+8). Registration, by contrast, is open earlier, so the community is assembled before the token exists. Holding the claim to the TGE date is deliberate: the OMC a participant needs in order to stake is the OMC they accumulate during the campaign, and that OMC only comes into existence with mainnet. Entries become claimable the moment mainnet and staking open, so what a participant earns is stakeable from day one. A wallet that completes the campaign itself holds 100 OMC; a participant who also invites others can accumulate up to 200 OMC. Neither is enough to buy a staking bond at any price this token is likely to trade at, which is deliberate: the airdrop distributes a claim on the network, it does not fund a node. The claim window has no closing date: it opens with mainnet and stays open until the 1,000,000-slot pool is empty.
 
@@ -1714,11 +1713,11 @@ quote an APR as a yield.
 
 ### Airdrop, stated correctly
 20,000,000 OMC — 2% of supply — in 1,000,000 slots of
-20 OMC each, first come first served. Registration is open now and free: follow, retweet
-and comment, join Telegram, then connect a BNB Smart Chain wallet and register up to five
-base entries (plus one per invited wallet that registers, up to five more). Claiming opens
-with mainnet on 1 January 2027 and has no closing date: it runs until the last of the
-1,000,000 slots is claimed. Machine-readable terms:
+20 OMC each, first come first served. Registration is open now and free: connect a BNB
+Smart Chain wallet and register up to five base entries (plus one per invited wallet that
+registers, up to five more). Two optional X tasks (follow, retweet the pinned post) gate
+nothing. Claiming opens with mainnet on 1 January 2027 and has no closing date: it runs
+until the last of the 1,000,000 slots is claimed. Machine-readable terms:
 /airdrop.json. Full announcement:
 /news/omc-airdrop-is-open.
 

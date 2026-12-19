@@ -66,10 +66,8 @@ Register free: omc.network/airdrop
 1,000,000 slots × 20 OMC. First come, first served.
 No lottery. No snapshot. No allowlist.
 
-→ Follow @Omniverse_Depin
-→ RT + comment this post
-→ Join t.me/OmniverseCompute
 → Register free: omc.network/airdrop
+→ Optional: follow @Omniverse_Depin, RT the pinned post
 
 20 OMC is delivered in full at claim — no cliff, no vesting tail.
 
@@ -78,7 +76,7 @@ wallet signature, not a transaction. The claim transaction carries a
 flat 0.01 BNB processing fee per entry (0.05 BNB for the 5-entry base
 claim), which funds audits and development.
 
-Claim window: 1 Jan 2027 – 31 Mar 2027.
+Claim window: opens 1 Jan 2027 — no closing date, runs until the pool is empty.
 ```
 
 ### 3.2 X 线程（5 条，给愿意细看的人）
@@ -89,9 +87,9 @@ Claim window: 1 Jan 2027 – 31 Mar 2027.
 1,000,000 slots, 20 OMC each. No purchase. Registration is a signature.
 
 2/ The full flow:
-· 3 social tasks (follow / RT / Telegram)
 · connect wallet, sign once — free
 · 5 base entries, +1 per friend you bring, up to +5 → 10 entries = 200 OMC
+· optional X tasks (follow / RT) — they gate nothing
 
 3/ Why a fee at claim? Because the alternative is a network nobody funds.
 0.01 BNB per entry pays for audits, testnet incentives, RPC, the node
@@ -116,10 +114,9 @@ omc.network/airdrop
 
 20,000,000 OMC（总量 10 亿的 2%），100 万份 × 每份 20 OMC，先到先得。
 
-登记三步（免费，只是钱包签名）：
-1. 关注 https://x.com/Omniverse_Depin
-2. 转发并评论置顶推文
-3. 加入本群 + 在 omc.network/airdrop 连钱包登记
+登记（免费，只是钱包签名）：
+1. 在 omc.network/airdrop 连钱包登记
+两项选做的 X 任务：关注 https://x.com/Omniverse_Depin、转发置顶推文——不做也不影响登记与领取
 
 · 基础 5 份 = 100 OMC；每邀请 1 位好友 +1 份，最多 +5 份 → 满额 10 份 = 200 OMC
 · 领取时每份 0.01 BNB 处理手续费（不退款，与币价无关），满额 10 份 = 0.1 BNB
@@ -140,7 +137,7 @@ Claim opens 1 Jan 2027 · 0.01 BNB processing fee per entry at claim.
 ```
 自己做的项目，主网 1 月 1 日上。空投 2000 万枚，先到先得。
 
-登记不要钱，连钱包签个名就行，做三个关注任务，基础 5 份。
+登记不要钱，连钱包签个名就行，基础 5 份（关注、转推是选做）。
 1 月 1 日领取时每份收 0.01 BNB 手续费（不退），5 份是 0.05 BNB。
 
 omc.network/airdrop
@@ -154,7 +151,7 @@ omc.network/airdrop
 泛宇宙算力：BNB Chain 上的去中心化 GPU 算力网络。
 空投总量 20,000,000 OMC（2%），每份 20 OMC。
 
-登记免费——做三个社交任务 + 钱包签名，不花一分钱。基础 5 份，邀请好友最多再加 5 份。
+登记免费——钱包签名即可，不花一分钱（关注、转推两项 X 任务选做）。基础 5 份，邀请好友最多再加 5 份。
 领取从 2027 年 1 月 1 日开始，全额到账无锁仓；领取时每份 0.01 BNB 处理手续费。
 
 omc.network/airdrop
@@ -173,7 +170,7 @@ Fair challenge. Structure: registration is free — a wallet signature, no
 transaction. The 0.01 BNB is charged only when you claim, per entry, and it
 is flat: the same amount whether OMC is $0.01 or $1. It is not a percentage,
 not index-linked, and it does not buy you tokens — the tokens are given for
-the tasks. It funds audits, RPC and the node client, split 60/40
+registering entries. It funds audits, RPC and the node client, split 60/40
 development/team. If that is not worth 0.01 BNB to you, the correct response
 is not to claim, and that is fine.
 ```
@@ -217,8 +214,8 @@ Cost to claim:       0.01 BNB per entry, flat, non-refundable, charged at claim
 Max per wallet:      10 entries (5 base + 5 referral) = 200 OMC, 0.1 BNB max fee
 Vesting:             100% at claim — no cliff, no lock-up
 Registration:        open now
-Claim window:        1 Jan 2027 – 31 Mar 2027 (UTC+8)
-Tasks:               follow @Omniverse_Depin, retweet + comment the pinned post, join t.me/OmniverseCompute
+Claim window:        opens 1 Jan 2027 — no closing date, runs until the pool is empty
+Tasks (optional):    follow @Omniverse_Depin, retweet the pinned post — neither gates registration or claiming
 Website:             https://omc.network
 Airdrop page:        https://omc.network/airdrop
 Announcement:        https://omc.network/news/omc-airdrop-is-open
