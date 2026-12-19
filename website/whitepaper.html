@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Whitepaper","url":"https://omc.network/whitepaper","description":"The OMC v3.0 whitepaper: architecture, tokenomics, roadmap and compute-market design.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }
 </script>
   <script type="application/ld+json">
@@ -291,24 +291,22 @@
           <tr><td colspan="2"><strong>DAO reserve (unscheduled, 2037+)</strong></td><td>20.0%</td></tr></tbody></table></div>
           <p>The curve is deliberately back-loaded, and the reason is arithmetic rather than aesthetic. A flat 50,000,000 OMC in year 1 is <strong>76% of the entire TGE float</strong> (65,500,000 OMC), handed to a network with no paying demand in its first year: dilution against a use case that does not exist yet. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.</p>
           <h3>7.5 Staking and Slashing</h3>
-          <p>Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum. Tier minimums are <strong>denominated in USD</strong> and restated into OMC at each re-peg, because a bond only deters if it is worth more than the damage an operator can do — and a fixed OMC figure stops being that the moment the token moves.</p>
+          <p>Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum, set in OMC.</p>
           <div class="table-wrap">
           <table>
           <thead><tr>
           <th>Tier</th>
           <th>Hardware</th>
-          <th>Target bond (USD)</th>
-          <th>OMC stored in the contract today</th>
+          <th>Minimum stake (OMC)</th>
           </tr></thead><tbody>
-          <tr><td>1</td><td>Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class)</td><td><strong>$250</strong></td><td>20 (constructor ladder)</td></tr>
-          <tr><td>2</td><td>Workstation / professional GPU (RTX A6000, L40S class)</td><td><strong>$1,000</strong></td><td>100 (constructor ladder)</td></tr>
-          <tr><td>3</td><td>Data-center GPU, 80 GB class (A100 / H100 single card)</td><td><strong>$5,000</strong></td><td>500 (constructor ladder)</td></tr>
-          <tr><td>4</td><td>Multi-GPU data-center node (2–8 accelerators)</td><td><strong>$15,000</strong></td><td>1,000 (constructor ladder)</td></tr>
-          <tr><td>5</td><td>Cluster-scale deployment (multi-node)</td><td><strong>$50,000</strong></td><td>5,000 (constructor ladder)</td></tr>
+          <tr><td>1</td><td>Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class)</td><td><strong>20</strong></td></tr>
+          <tr><td>2</td><td>Workstation / professional GPU (RTX A6000, L40S class)</td><td><strong>100</strong></td></tr>
+          <tr><td>3</td><td>Data-center GPU, 80 GB class (A100 / H100 single card)</td><td><strong>500</strong></td></tr>
+          <tr><td>4</td><td>Multi-GPU data-center node (2–8 accelerators)</td><td><strong>1,000</strong></td></tr>
+          <tr><td>5</td><td>Cluster-scale deployment (multi-node)</td><td><strong>5,000</strong></td></tr>
           </tbody></table></div>
           <p>The steps are deliberately non-linear, because the tiers separate provider classes rather than pricing a small step up in hardware: a node at tier 4 or 5 is underwriting data-center and cluster-scale capacity, and a proportionally larger slashing exposure.</p>
-          <p><strong>Why USD, and what it fixes.</strong> The previous ladder was a fixed 20 / 100 / 500 / 1 000 / 5 000 OMC. Two problems, both arithmetic. First, at a one-dollar token that put a <strong>$20 deposit</strong> behind a $1,500 GPU and a job that could be worth more than both — the seller's stake was a guarantee in wording only, and the real verification pressure fell back on the protocol. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing, collect emissions and never buy OMC. USD pricing closes the second one as a side effect: a maximum airdrop is 100 OMC, and reaching a $250 tier-1 bond with it would require OMC to trade at $2.50, so no separate lock is needed on airdropped tokens.</p>
-          <p>The OMC amounts stored in the contracts today (20 / 100 / 500 / 1 000 / 5 000 — the constructor ladder, identical on testnet and mainnet) are <strong>not yet the USD ladder</strong>: tOMC has no price to anchor to, and on mainnet the owner restates each tier with <code>setTierMinStake</code> once the token trades. The targets above are the published policy. At each re-peg the ladder is restated at the 30-day volume-weighted average price when that price leaves a ±25% band around the reference used at the previous restatement; <code>contracts/params.json</code> records both the targets and the amounts last applied, and <code>contracts/tools/set-params.js</code> is the only thing that writes them on chain. The OMC amount stored in the contract is authoritative: <code>/stake</code> reads it live from the contract and never caches a copy, so the page cannot drift from the chain.</p>
+          <p>The same ladder is stored in the staking contracts on mainnet (chain 56) and testnet (chain 97), and <code>/stake</code> reads it live from the contract. <code>contracts/params.json</code> records the same values.</p>
           <p><strong>Exit is immediate.</strong> A node can call <code>unstake()</code> at any time and the staked OMC is returned in the same transaction: there is no lock-up and no cooldown. The bond deters through what it puts at risk while a job is in flight — a failing provider is slashed from its own stake, and the wronged requester is paid from it directly. A node that exits simply stops qualifying for new work, because assignment checks the tier minimum on chain.</p>
           <p>Slashing triggers and <strong>proposed</strong> penalties (percent of stake):</p>
           <div class="table-wrap">
@@ -484,7 +482,7 @@
 
       <div class="footer-bottom">
         <div class="disc" data-i18n="footer.disclaimer">Disclaimer: Omniverse Compute (OMC) is a utility token of a decentralized infrastructure protocol. Nothing on this site constitutes financial advice. Digital assets carry high risk — do your own research and comply with the laws of your jurisdiction.</div>
-        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v12 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
       </div>
     </div>
   </footer>

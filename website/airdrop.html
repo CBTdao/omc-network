@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Airdrop","url":"https://omc.network/airdrop","description":"The OMC airdrop: eligibility, claiming steps and anti-scam guidance.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }
 </script>
   <script type="application/ld+json">
@@ -434,7 +434,7 @@
   <!-- ===== WHAT AN ENTRY IS WORTH =====
        Reads as a share of a network, not as cash. Every figure here is derived
        from contracts/params.json and asserted in scripts/what-is-omc.test.mjs:
-       20 / 1e9, 250 / 0.371, emission.scheduleOMC[0] / stake. -->
+       20 / 1e9, airdrop vs the OMC tier ladder (20 / 100 / 500), emission.scheduleOMC[0] / stake. -->
   <section class="section" style="padding-top: 0;" id="value">
     <div class="container">
       <div class="card reveal">
@@ -443,7 +443,7 @@
 
         <div class="rules-list" style="margin-top: 8px;">
           <p data-i18n="val.k1">· <b>A share, not an amount.</b> One entry is 20 OMC — <b>0.000002%</b> of the fixed 1,000,000,000 supply. A full claim of 10 entries is 200 OMC — <b>0.00002%</b>.</p>
-          <p data-i18n="val.k2">· <b>A down payment on a node.</b> Receiving jobs requires a bond, and tier 1 is <b>$250</b> for a consumer GPU (RTX 3090 / 4090 class). At the $0.371 reference price a full claim covers about <b>30%</b> of that bond — 674 OMC — and the rest is bought on the market. That is the honest value of the airdrop: it is not pocket money, it is the difference between being interested in running a node and being 30% of the way to affording one.</p>
+          <p data-i18n="val.k2">· <b>A stake toward a node.</b> Receiving jobs requires staking OMC. Tier 1 is <b>20 OMC</b> for a consumer GPU (RTX 3090 / 4090 class), tier 2 is <b>100 OMC</b> and tier 3 is <b>500 OMC</b>. A full claim of 200 OMC covers a tier-2 stake outright and is 40% of the way to tier 3.</p>
           <p data-i18n="val.k3">· <b>A claim on emissions.</b> Staked OMC earns from what the network emits, and the rate is a division, not a promise: <code>APR = min(20%, annual emission ÷ total staked)</code>. The 20% is the mainnet contract's own ceiling (<code>maxAprBps = 2000</code>; the testnet contract is set to its 10,000 bps bound, 100%). More stake means a lower rate for everyone, which is why no headline number is published.</p>
           <p data-i18n="val.k4">· <b>A vote, not a veto.</b> In the transition stage holders vote on fees, audit rates, slashing sizes and treasury spending. The proposal threshold is 100,000 OMC, so a full claim casts a vote rather than setting the agenda.</p>
         </div>
@@ -581,7 +581,7 @@
           <span data-i18n="footer.disclaimer">Disclaimer: Omniverse Compute (OMC) is a utility token of a decentralized infrastructure protocol. Nothing on this site constitutes financial advice. Digital assets carry high risk — do your own research and comply with the laws of your jurisdiction.</span>
           <span data-i18n="footer.disc_airdrop"> Airdrop participation may be restricted in certain jurisdictions.</span>
         </div>
-        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br /><span class="facts-v">Facts v12 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">source</a></span></div>
       </div>
     </div>
   </footer>

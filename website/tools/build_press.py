@@ -160,7 +160,7 @@ EN_BODY = f"""
       <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 3% of settled job volume — 30% burned, 70% to the reputation reward pool. Supply is fixed at one billion; new issuance follows a published ten-year schedule set by the DAO.</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">Full &middot; 120 words</h3>
-      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. Mainnet and token generation are scheduled for 1 January 2027.</blockquote>
+      <blockquote style="{BOILER}">Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — tier minimums are 20 / 100 / 500 / 1,000 / 5,000 OMC — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. The token, vesting vault and staking contract are live on mainnet; TGE is 1 January 2027.</blockquote>
 
       <h2>Fast facts</h2>
       {EN_FACTS}
@@ -315,7 +315,7 @@ ZH_BODY = f"""
       <blockquote style="{BOILER}">泛宇宙算力（OMC）是 BNB Smart Chain 上的去中心化算力网络。GPU 运营方质押 OMC 并登记硬件，需求方用 OMC 支付 AI 算力任务。协议按结算金额收取 3%：30% 销毁、70% 进入声誉奖励池。总量固定为 10 亿枚，新增释放按 DAO 逐年设置的公开十年计划执行。</blockquote>
 
       <h3 style="font-size: 16px; margin-bottom: 4px;">完整版 &middot; 约 240 字</h3>
-      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Smart Chain 上的去中心化算力网络，把 GPU 运营方与需要算力的人对接起来。运营方质押 OMC 作为保证金——金额以美元计价而非以代币枚数固定，价格下跌时保证金的分量不变——登记硬件后执行任务。需求方用 OMC 支付，用 OMC 结算比用稳定币便宜 10%。协议抽取结算金额的 3%：30% 销毁、70% 进入声誉奖励池。总量固定为 1,000,000,000 枚，合约中没有通胀参数；节点奖励按公开的十年释放计划（第 1 年 1,000 万 OMC）从国库注资的奖励池中支付。主网与 TGE 计划于 2027 年 1 月 1 日进行。</blockquote>
+      <blockquote style="{BOILER}">泛宇宙算力（Omniverse Compute，OMC）是 BNB Smart Chain 上的去中心化算力网络，把 GPU 运营方与需要算力的人对接起来。运营方质押 OMC 作为保证金——各档最低质押为 20 / 100 / 500 / 1,000 / 5,000 OMC——登记硬件后执行任务。需求方用 OMC 支付，用 OMC 结算比用稳定币便宜 10%。协议抽取结算金额的 3%：30% 销毁、70% 进入声誉奖励池。总量固定为 1,000,000,000 枚，合约中没有通胀参数；节点奖励按公开的十年释放计划（第 1 年 1,000 万 OMC）从国库注资的奖励池中支付。代币、归属金库与质押合约已在主网运行；TGE 定于 2027 年 1 月 1 日。</blockquote>
 
       <h2>关键数据</h2>
       {ZH_FACTS}

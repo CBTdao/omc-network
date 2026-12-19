@@ -74,7 +74,7 @@ Score = 0.35 × TFLOPS + 0.25 × VRAM + 0.15 × Bandwidth + 0.25 × Reputation
 ### Staking & Slashing
 
 ```
-Staking_Min  = USD_Tier_Target ÷ OMC_Price          (restated at each re-peg)
+Staking_Min  = Tier minimum in OMC (20 / 100 / 500 / 1,000 / 5,000 OMC)
 Slash_Burn   = Slashed_Tokens × 20%
 Fee_Burn     = Job_Volume × 3% × 30%                (= 0.9% of GMV)
 Emission     = Annual_Ceiling set on chain by the DAO, one year at a time (year 1: 10,000,000 OMC)
@@ -84,7 +84,7 @@ Exit is immediate: the deployed contract lets a node `unstake()` in the same
 transaction, with no lock-up and no cooldown. The bond's deterrent is the stake
 at risk while a job is assigned and until it settles.
 
-Tier targets are **USD 250 / 1,000 / 5,000 / 15,000 / 50,000**, not fixed OMC figures: a bond has to be worth more than the damage an operator can do, and a fixed OMC number stops being that the moment the token moves. The OMC amount actually stored on chain is authoritative and `/stake` reads it live; published targets and the amounts last applied both live in [`contracts/params.json`](contracts/params.json), and [`contracts/tools/set-params.js`](contracts/tools/set-params.js) is the only thing that writes them. The values currently deployed on the testnet (20 / 100 / 500 / 1,000 / 5,000 tOMC) are placeholders — tOMC has no price to anchor to.
+Tier minimums are set in OMC: **20 / 100 / 500 / 1,000 / 5,000 OMC** for tiers 1–5. The same ladder is stored in the staking contracts on mainnet and testnet, and `/stake` reads it live; [`contracts/params.json`](contracts/params.json) records the same values.
 
 Slashing triggers: fraudulent outputs, task timeouts, unexpected offline dropouts, fake heartbeats.
 Re-allocation: **50%** to affected requesters · **30%** to DAO Treasury · **20%** permanently burned.
@@ -140,7 +140,7 @@ the only official mainnet addresses; anything else claiming to be OMC is not our
 |---|---|---|
 | **OMCToken** | [`0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`](https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) | the token: fixed supply, transferable |
 | **OMCVesting** | [`0x4CC009E8211D9670263dC9dc0c7671D6265EC788`](https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788) | holds 530,000,000 OMC and releases it on the published cliffs |
-| **OMCStaking** | [`0x4349e4011425Bcc68582021E848f75368cFe4287`](https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287) | deployed 2026-12-04: tier staking and heartbeat liveness. Emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, stored tier minimums 20 / 100 / 500 / 1 000 / 5 000 OMC (constructor ladder; the USD targets are applied by the owner via `setTierMinStake`). Owner, verifier and requesterPool: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b`; `market` unset until the compute market deploys |
+| **OMCStaking** | [`0x4349e4011425Bcc68582021E848f75368cFe4287`](https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287) | deployed 2026-12-04: tier staking and heartbeat liveness. Emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, tier minimums 20 / 100 / 500 / 1 000 / 5 000 OMC. Owner, verifier and requesterPool: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b`; `market` unset until the compute market deploys |
 
 All three are **verified on BscScan** — Exact Match against Solidity 0.8.26
 (optimizer 200, via-ir, EVM Paris) — so the bytecode on chain can be rebuilt from
@@ -203,7 +203,7 @@ ladder is monotone, and that the file still matches what is deployed.
 node --test scripts/params.test.mjs        # invariants
 node contracts/tools/set-params.js check   # same checks, operator-facing
 node contracts/tools/set-params.js show    # targets vs what the chain holds
-node contracts/tools/set-params.js plan --price 0.02
+node contracts/tools/set-params.js plan
 ```
 
 `set-params.js` sends nothing without `--apply`, and `--apply` needs the owner

@@ -119,41 +119,36 @@ test("year one emission stays under a third of the TGE float", () => {
   assert.ok(ratio < 0.35, `year 1 emission is ${(ratio * 100).toFixed(0)}% of the TGE float; the reason for changing the curve was to get this below a third`);
 });
 
-test("staking ladder is strictly increasing in USD", () => {
+test("staking ladder is strictly increasing in OMC", () => {
   const tiers = params.staking.tiers;
   assert.equal(tiers.length, 5);
+  assert.equal(params.staking.model, "omc", "the ladder is set in OMC, not pegged to a fiat price");
+  assert.equal(params.staking.repeg, undefined, "no USD re-peg policy exists");
+  for (const t of tiers) {
+    assert.equal(typeof t.minStakeOMC, "number");
+    assert.equal(t.usdTarget, undefined, "no USD target on any tier");
+  }
   for (let i = 1; i < tiers.length; i++) {
-    assert.ok(tiers[i].usdTarget > tiers[i - 1].usdTarget, `tier ${i + 1} must cost more than tier ${i}`);
+    assert.ok(tiers[i].minStakeOMC > tiers[i - 1].minStakeOMC, `tier ${i + 1} must require more stake than tier ${i}`);
   }
 });
 
-test("a tier-1 bond is worth more than the hardware it vouches for", () => {
-  // A 4090 is roughly USD 1,600 new. A bond of USD 250 is not full cover, but
-  // it is the difference between "a deposit" and "a gesture": the old 20 OMC
-  // rung was USD 20 at a one-dollar token, which guaranteed nothing at all.
-  const t1 = params.staking.tiers[0].usdTarget;
-  assert.ok(t1 >= 200, `tier 1 is USD ${t1}; below a few hundred dollars the bond stops being a deterrent`);
+test("the published OMC ladder is the one both deployed contracts store", () => {
+  const ladder = params.staking.tiers.map((t) => t.minStakeOMC);
+  assert.deepEqual(ladder, [20, 100, 500, 1000, 5000]);
+  assert.deepEqual(params.staking.onChain.mainnet.tierMinStakeOMC, ladder,
+    "mainnet tierMinStake(0..4) read on 2026-12-19 must match the published ladder");
+  assert.deepEqual(params.staking.onChain.amountsOMC, ladder,
+    "testnet ladder must match the published ladder");
 });
 
-test("the airdrop cannot reach a tier-1 bond at any plausible price", () => {
+test("the airdrop figures are internally consistent and stated in OMC", () => {
   const a = params.airdrop;
   const maxAirdrop = a.perEntry * (a.baseEntries + a.referralEntries);
-  const t1 = params.staking.tiers[0].usdTarget;
-  /* The free-stake loop needs the airdrop to buy a bond, which needs one OMC to be
-     worth t1 ÷ 200 = $1.25. Asserted as a number rather than a literal so the check
-     survives a change to the payload. The fee's implied price per token ($0.371 at
-     the reference BNB) is computed alongside it, because the two together say how
-     much room the loop has: the airdrop only becomes a discount on a bond above
-     $1.25, which is 3.4x the price the fee implies. */
-  const impliedPrice = t1 / maxAirdrop;
-  const feePerOmc = (a.claimCost.feeBnb * a.claimCost.bnbReferenceUsd) / a.perEntry;
-  assert.ok(
-    impliedPrice > 1,
-    `a max airdrop buys a tier-1 bond at $${impliedPrice.toFixed(2)}/OMC — below $1 the free-stake loop is open`
-  );
-  assert.ok(feePerOmc < impliedPrice, "paying the fee must not be a worse price than the bond implies");
+  const [, t2, t3] = params.staking.tiers.map((t) => t.minStakeOMC);
   assert.equal(a.perEntry * a.baseEntries, 100, "a base claim is 100 OMC");
   assert.equal(maxAirdrop, 200, "with referrals the ceiling is 200 OMC");
+  assert.ok(maxAirdrop >= t2 && maxAirdrop < t3, "a full claim covers tier 2 but not tier 3 of the OMC ladder");
   assert.equal(a.claimCost.chargePer, "entry", "five entries cost five fees, not one");
   assert.equal(a.poolSlots * a.perEntry, a.pool, "the pool is exactly the slots it is divided into");
 });
@@ -169,5 +164,5 @@ test("published on-chain state matches the deployment manifest", () => {
     manifest.tierLadder.map(String),
     "params.json records the amounts actually deployed; if they diverge, /stake shows one thing and the docs another"
   );
-  assert.equal(onChain.status, "placeholder", "the testnet ladder is a placeholder until set-params.js applies the USD targets — the docs say so, so this must stay true");
+  assert.equal(onChain.status, "applied", "the deployed ladder is the published OMC ladder — there is nothing left to restate");
 });

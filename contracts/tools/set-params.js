@@ -3,16 +3,15 @@
  * Put contracts/params.json on chain.
  *
  *   node contracts/tools/set-params.js check
- *   node contracts/tools/set-params.js plan  --price 0.02
- *   node contracts/tools/set-params.js ladder --price 0.02 --apply
+ *   node contracts/tools/set-params.js plan
+ *   node contracts/tools/set-params.js ladder --apply
  *   node contracts/tools/set-params.js emit   --year 1 --apply
  *   node contracts/tools/set-params.js show
  *
  * Why this exists
  *   The staking ladder and the emission rate are owner-settable on the
  *   deployed OMCStaking (`setTierMinStake`, `setEmissionPerSecond`), so
- *   changing either does not need a redeploy. What it needs is a record of
- *   what was changed, to what, at which price, and by whom.
+ *   changing either does not need a redeploy. The ladder is stated in OMC.
  *
  * Safety
  *   Nothing is sent unless --apply is passed. Without it the script prints the
@@ -54,13 +53,9 @@ function fmt(n) {
   return n.toLocaleString("en-US");
 }
 
-/** ceil(usd / price), in whole OMC wei. Ceiling, never floor: a bond that
- *  rounds down is a bond that is slightly too small. */
-function omcForUsd(usd, price) {
-  if (!(price > 0)) throw new Error("--price must be a positive number");
-  const numerator = BigInt(Math.round(usd * 1e6)) * WEI;
-  const denominator = BigInt(Math.round(price * 1e6));
-  return (numerator + denominator - 1n) / denominator;
+/** whole OMC -> wei */
+function omcWei(whole) {
+  return BigInt(whole) * WEI;
 }
 
 function perSecondForYear(annualOMC) {
@@ -84,10 +79,10 @@ function validate(params) {
 
   const tiers = params.staking.tiers;
   if (tiers.length !== 5) problems.push(`ladder has ${tiers.length} tiers, the contract has 5`);
-  for (let i = 1; i < tiers.length; i++) {
-    if (tiers[i].usdTarget <= tiers[i - 1].usdTarget) problems.push(`tier ${i + 1} is not more expensive than tier ${i}`);
+  for (let i = 0; i < tiers.length; i++) {
+    if (!(tiers[i].minStakeOMC > 0)) problems.push(`tier ${i + 1} has no OMC minimum`);
+    if (i > 0 && tiers[i].minStakeOMC <= tiers[i - 1].minStakeOMC) problems.push(`tier ${i + 1} must require more OMC than tier ${i}`);
   }
-  if (tiers[0].usdTarget < 200) problems.push("tier 1 below USD 200 stops being collateral");
 
   const manifest = readJson(MANIFEST_PATH);
   if (params.staking.onChain.contract.toLowerCase() !== manifest.staking.toLowerCase()) {
@@ -125,15 +120,14 @@ function cmdCheck() {
 function cmdShow() {
   const params = readJson(PARAMS_PATH);
   const on = params.staking.onChain;
-  console.log("\nLadder — published USD targets vs what the contract holds today\n");
-  console.log("  tier  USD target   on-chain OMC   status");
+  console.log("\nStaking ladder (OMC) — published vs stored on chain\n");
+  console.log("  tier  min stake (OMC)   on-chain OMC");
   params.staking.tiers.forEach((t, i) => {
     const live = on.amountsOMC[i];
     console.log(
       "  " + String(t.tier).padEnd(5) +
-      ("$" + fmt(t.usdTarget)).padEnd(13) +
-      String(fmt(live)).padEnd(16) +
-      (on.status === "placeholder" ? "placeholder" : "applied")
+      fmt(t.minStakeOMC).padEnd(17) +
+      fmt(live)
     );
   });
   console.log("\n  " + on.note + "\n");
@@ -146,35 +140,19 @@ function cmdShow() {
 
 function cmdPlan(opts) {
   const params = readJson(PARAMS_PATH);
-  const price = Number(opts.price);
-  if (!price) {
-    console.error("plan needs --price <USD per OMC>, the reference price this restatement is made at.");
-    process.exit(2);
-  }
-
-  console.log("\nRestating the ladder at 1 OMC = $" + price + "\n");
-  console.log("  tier  USD target   OMC to apply      new bond size");
+  console.log("\nStaking ladder in OMC\n");
+  console.log("  tier  min stake (OMC)   change from deployed");
   const amounts = [];
   for (const t of params.staking.tiers) {
-    const wei = omcForUsd(t.usdTarget, price);
+    const wei = omcWei(t.minStakeOMC);
     amounts.push(wei);
-    const whole = Number(wei / WEI);
+    const was = params.staking.onChain.amountsOMC[t.tier - 1];
     console.log(
       "  " + String(t.tier).padEnd(5) +
-      ("$" + fmt(t.usdTarget)).padEnd(13) +
-      fmt(whole).padEnd(18) +
-      "~$" + fmt(Math.round(whole * price))
+      fmt(t.minStakeOMC).padEnd(17) +
+      (was === t.minStakeOMC ? "unchanged" : `${fmt(was)} -> ${fmt(t.minStakeOMC)}`)
     );
   }
-
-  const previous = params.staking.onChain.amountsOMC;
-  console.log("\n  change from the deployed ladder: " + amounts.map((a, i) => {
-    const was = previous[i];
-    const now = Number(a / WEI);
-    const x = was ? (now / was).toFixed(1) : "—";
-    return `tier ${i + 1}: ${fmt(was)} -> ${fmt(now)} (x${x})`;
-  }).join("\n                                "));
-
   if (opts.year) {
     const y = Number(opts.year);
     const annual = params.emission.scheduleOMC[y - 1];
@@ -184,12 +162,11 @@ function cmdPlan(opts) {
     }
     console.log(`\nEmission for year ${y}: ${fmt(annual)} OMC = ${perSecondForYear(annual)} wei/s`);
   }
-
   console.log("\nNothing was sent. Re-run with --apply to send.\n");
   return amounts;
 }
 
-async function applyLadder(price) {
+async function applyLadder() {
   const params = readJson(PARAMS_PATH);
   const manifest = readJson(MANIFEST_PATH);
   const { signer, address } = await connect(manifest);
@@ -203,7 +180,7 @@ async function applyLadder(price) {
   }
 
   for (const t of params.staking.tiers) {
-    const wei = omcForUsd(t.usdTarget, price);
+    const wei = omcWei(t.minStakeOMC);
     const current = await call(signer, manifest.staking, "minStakeForTier(uint8)", [t.tier]);
     if (BigInt(current) === wei) {
       console.log(`  tier ${t.tier}: already ${fmt(Number(wei / WEI))} OMC, skipping`);
@@ -212,7 +189,7 @@ async function applyLadder(price) {
     const tx = await send(signer, manifest.staking, "setTierMinStake(uint8,uint256)", [t.tier, wei.toString()]);
     console.log(`  tier ${t.tier}: ${fmt(Number(BigInt(current) / WEI))} -> ${fmt(Number(wei / WEI))} OMC  ${tx.hash}`);
   }
-  return { applied: "ladder", price, at: new Date().toISOString() };
+  return { applied: "ladder", amountsOMC: params.staking.tiers.map((t) => t.minStakeOMC), at: new Date().toISOString() };
 }
 
 async function applyEmission(year) {
@@ -295,7 +272,7 @@ async function send(signer, to, sig, args) {
 /* --------------------------------- main --------------------------------- */
 
 (async () => {
-  const opts = { price: flag("price"), year: flag("year"), apply: flag("apply") === true };
+  const opts = { year: flag("year"), apply: flag("apply") === true };
 
   switch (command) {
     case "check":
@@ -310,7 +287,7 @@ async function send(signer, to, sig, args) {
       const amounts = cmdPlan(opts);
       if (!opts.apply) return;
       if (!amounts) throw new Error("plan did not produce amounts");
-      return recordHistory(await applyLadder(Number(opts.price)));
+      return recordHistory(await applyLadder());
     }
     case "emit": {
       if (!opts.year) throw new Error("emit needs --year <1..10>");

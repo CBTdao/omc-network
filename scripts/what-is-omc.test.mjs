@@ -28,8 +28,7 @@ const supply = MAX_SUPPLY;
 const per = params.airdrop.perEntry;
 const maxEntries = feed.entryCaps.maxEntriesPerWallet;
 const maxPerWallet = feed.entryCaps.maxPerWallet;
-const price = feed.disclosures.impliedPricePerOmcUsd;
-const bondUsd = params.staking.tiers[0].usdTarget;
+const [tier1, tier2, tier3] = params.staking.tiers.map((t) => t.minStakeOMC);
 const ceiling = params.staking.aprCeilingBps.mainnet / 100;
 const yearOne = params.emission.scheduleOMC[0];
 
@@ -41,8 +40,7 @@ const pct = (part) => {
   return `${Number(v.toFixed(digits))}%`;
 };
 
-const bondOmc = Math.round(bondUsd / price);
-const coverage = Math.round(((maxPerWallet * price) / bondUsd) * 100);
+const tier3Share = Math.round((maxPerWallet / tier3) * 100);
 
 test("supply-share figures match the supply the contract has", () => {
   assert.ok(EN.includes(pct(per)), `page must state ${pct(per)} for a single entry`);
@@ -50,11 +48,13 @@ test("supply-share figures match the supply the contract has", () => {
   assert.ok(ZH.includes(pct(per)), "the Chinese mirror drifted from the English figures");
 });
 
-test("the node-bond comparison matches the published tier ladder", () => {
-  assert.ok(EN.includes(`$${bondUsd}`), `page must quote the tier-1 bond of $${bondUsd}`);
-  assert.ok(EN.includes(String(bondOmc)), `page must state the bond in OMC: ${bondOmc}`);
-  assert.ok(EN.includes(`${coverage}%`), `page must state the coverage figure: ${coverage}%`);
-  assert.ok(ZH.includes(`${coverage}%`), "zh mirror disagrees on the coverage figure");
+test("the node-stake comparison matches the published OMC ladder", () => {
+  assert.ok(EN.includes(`${tier1} OMC`), `page must quote the tier-1 minimum of ${tier1} OMC`);
+  assert.ok(EN.includes(`${tier2} OMC`), `page must quote the tier-2 minimum of ${tier2} OMC`);
+  assert.ok(EN.includes(`${tier3Share}%`), `page must state that a full claim is ${tier3Share}% of the tier-3 minimum`);
+  assert.ok(ZH.includes(`${tier1} OMC`) && ZH.includes(`${tier2} OMC`), "zh mirror drifted from the OMC ladder");
+  assert.ok(ZH.includes(`${tier3Share}%`), "zh mirror disagrees on the tier-3 share");
+  assert.doesNotMatch(EN, /\$250|USD 250|0\.371/, "the value section is stated in OMC, not in dollars");
 });
 
 test("the rate table is the schedule divided by stake, capped", () => {

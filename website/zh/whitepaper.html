@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Whitepaper","url":"https://omc.network/whitepaper","description":"The OMC v3.0 whitepaper: architecture, tokenomics, roadmap and compute-market design.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }
 </script>
   <script type="application/ld+json">
@@ -291,24 +291,22 @@
           <tr><td colspan="2"><strong>DAO 储备（不列入计划，2037 年起）</strong></td><td>20.0%</td></tr></tbody></table></div>
           <p>这条曲线有意后置，原因是算术而非审美。第 1 年就释放 50,000,000 OMC，相当于把整个 TGE 流通量（65,500,000 OMC）的 <strong>76%</strong> 交给一个第一年还没有付费需求的网络：相对于一个尚不存在的用例稀释。减半曲线则错在另一边，在四年内花掉池子的四分之三。从 10,000,000 起步，把第一年稀释降到流通量的 15%。</p>
           <h3>7.5 质押与罚没</h3>
-          <p>节点在接单之前必须质押 OMC。所需质押是一个公开的五档硬件阶梯，每档各有最低要求。档位最低值<strong>以美元计价</strong>，并在每次重新锚定时折算为 OMC，因为一笔保证金只有当它高于运营者可能造成的损失时才有威慑力——而一个固定的 OMC 数字在代币价格波动的那一刻就不再满足这一条件。</p>
+          <p>节点在接单之前必须质押 OMC。所需质押是一个公开的五档硬件阶梯，每档各有最低要求，均以 OMC 计。</p>
           <div class="table-wrap">
           <table>
           <thead><tr>
           <th>档位</th>
           <th>硬件</th>
-          <th>目标保证金（美元）</th>
-          <th>合约当前存储的 OMC</th>
+          <th>最低质押（OMC）</th>
           </tr></thead><tbody>
-          <tr><td>1</td><td>消费级 GPU，显存最高 24 GB（RTX 3090 / 4090 级）</td><td><strong>250 美元</strong></td><td>20（构造函数阶梯）</td></tr>
-          <tr><td>2</td><td>工作站 / 专业级 GPU（RTX A6000、L40S 级）</td><td><strong>1,000 美元</strong></td><td>100（构造函数阶梯）</td></tr>
-          <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>5,000 美元</strong></td><td>500（构造函数阶梯）</td></tr>
-          <tr><td>4</td><td>多 GPU 数据中心节点（2–8 张加速卡）</td><td><strong>15,000 美元</strong></td><td>1,000（构造函数阶梯）</td></tr>
-          <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>50,000 美元</strong></td><td>5,000（构造函数阶梯）</td></tr>
+          <tr><td>1</td><td>消费级 GPU，显存最高 24 GB（RTX 3090 / 4090 级）</td><td><strong>20</strong></td></tr>
+          <tr><td>2</td><td>工作站 / 专业级 GPU（RTX A6000、L40S 级）</td><td><strong>100</strong></td></tr>
+          <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>500</strong></td></tr>
+          <tr><td>4</td><td>多 GPU 数据中心节点（2–8 张加速卡）</td><td><strong>1,000</strong></td></tr>
+          <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>5,000</strong></td></tr>
           </tbody></table></div>
           <p>阶梯有意非线性，因为档位区分的是提供方类别，而不是为小幅硬件升级定价：第 4 或第 5 档的节点在为数据中心级与集群级容量承保，其罚没敞口也相应更大。</p>
-          <p><strong>为什么用美元，以及它修好了什么。</strong>此前的阶梯是固定的 20 / 100 / 500 / 1 000 / 5 000 OMC。两个问题，都是算术问题。第一，在一美元代币的情况下，这相当于用 <strong>20 美元保证金</strong>担保一台 1,500 美元的 GPU 和一个可能比两者都值钱的任务——卖方的质押只在字面上是担保，真正的验证压力又回到了协议身上。第二，第 1 档恰好等于一份空投，第 2 档恰好等于一整份空投（十份），于是钱包可以凭空造出质押、收取释放、永远不买 OMC。美元计价顺带解决了第二个问题：空投上限是 100 OMC，用它凑到 250 美元的第 1 档保证金需要 OMC 成交在 2.50 美元，因此无需对空投代币另设锁定。</p>
-          <p>目前写入合约的 OMC 数量（20 / 100 / 500 / 1 000 / 5 000——构造函数阶梯，测试网与主网相同）<strong>尚未重述为美元阶梯</strong>：tOMC 没有可用于锚定的价格；主网上则在代币开始交易后由 owner 通过 <code>setTierMinStake</code> 逐档重述。上述目标值才是公开政策。每次重新锚定时，当 30 天成交量加权均价偏离上一次锚定所用参考价 ±25% 区间时，阶梯按该均价重新折算；<code>contracts/params.json</code> 同时记录目标值与最近一次实际应用的数值，而 <code>contracts/tools/set-params.js</code> 是唯一把它们写入链上的工具。合约中存储的 OMC 数量具有权威性：<code>/stake</code> 实时从合约读取，从不缓存副本，因此页面不会与链上数据脱节。</p>
+          <p>同一套阶梯写在主网（chain 56）与测试网（chain 97）的质押合约里，<code>/stake</code> 实时从合约读取。<code>contracts/params.json</code> 记录的也是这组数值。</p>
           <p><strong>退出是即时的。</strong>节点可随时调用 <code>unstake()</code>，质押的 OMC 在同一笔交易中退回：没有锁仓期，也没有冷却期。质押的约束力来自任务在途期间所承担的风险——提供方违约时罚没从其自身质押中扣除，并直接赔付给受损的需求方。节点一旦退出即不再具备承接新任务的资格，因为任务分派会在链上校验档位最低质押。</p>
           <p>罚没触发条件与<strong>拟议</strong>惩罚（占质押比例）：</p>
           <div class="table-wrap">
@@ -484,7 +482,7 @@
 
       <div class="footer-bottom">
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v12 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
       </div>
     </div>
   </footer>

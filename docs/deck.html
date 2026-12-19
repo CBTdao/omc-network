@@ -148,7 +148,7 @@
       <div class="card"><h3>The gap</h3><p>There is no widely trusted way for strangers to rent GPU time with enforceable guarantees about correctness, privacy and payment.</p></div>
       <div class="card"><h3>The answer</h3><p>OMC matches a job to a staked node, holds the payment in escrow, verifies the result by policy, and pays only on settlement. The stake is what the buyer gets back if the result is wrong.</p></div>
     </div>
-    <div class="note"><b>Why it is not just a marketplace.</b> A marketplace without staking is a forum with a wallet: the default is a dispute nobody can price. Every node posts a bond in USD terms, and slashing pays the wronged party, so a bad result has a cost that is known before the job is submitted.</div>
+    <div class="note"><b>Why it is not just a marketplace.</b> A marketplace without staking is a forum with a wallet: the default is a dispute nobody can price. Every node posts a bond in OMC (20 / 100 / 500 / 1,000 / 5,000 by tier), and slashing pays the wronged party, so a bad result has a cost that is known before the job is submitted.</div>
   </div>
   <div class="foot"><span>OMC — Whitepaper Deck v3.1</span><span>3 / 13</span></div>
 </section>
@@ -292,19 +292,19 @@
 <!-- 11 -->
 <section class="slide">
   <div class="eyebrow">Staking and slashing</div>
-  <h1>Five hardware tiers, priced in USD</h1>
+  <h1>Five hardware tiers, priced in OMC</h1>
   <div class="body">
     <div class="grid c2" style="align-items:start">
       <div>
         <table>
-          <tr><th>Tier</th><th>Hardware</th><th class="n">Min. stake</th></tr>
-          <tr><td>1</td><td>Consumer GPU, up to 24 GB (3090 / 4090)</td><td class="n">$250</td></tr>
-          <tr><td>2</td><td>Workstation GPU (A6000, L40S)</td><td class="n">$1,000</td></tr>
-          <tr><td>3</td><td>Data-center GPU, 80 GB (A100 / H100)</td><td class="n">$5,000</td></tr>
-          <tr><td>4</td><td>Multi-GPU node (2–8 accelerators)</td><td class="n">$15,000</td></tr>
-          <tr><td>5</td><td>Cluster-scale deployment</td><td class="n">$50,000</td></tr>
+          <tr><th>Tier</th><th>Hardware</th><th class="n">Min. stake (OMC)</th></tr>
+          <tr><td>1</td><td>Consumer GPU, up to 24 GB (3090 / 4090)</td><td class="n">20</td></tr>
+          <tr><td>2</td><td>Workstation GPU (A6000, L40S)</td><td class="n">100</td></tr>
+          <tr><td>3</td><td>Data-center GPU, 80 GB (A100 / H100)</td><td class="n">500</td></tr>
+          <tr><td>4</td><td>Multi-GPU node (2–8 accelerators)</td><td class="n">1,000</td></tr>
+          <tr><td>5</td><td>Cluster-scale deployment</td><td class="n">5,000</td></tr>
         </table>
-        <div class="note" style="margin-top:14px">The bond is quoted in USD and converted at stake time, so a falling token price does not quietly reduce the collateral behind a job.</div>
+        <div class="note" style="margin-top:14px">Minimums are set in OMC — the same five tiers on testnet and mainnet.</div>
       </div>
       <div>
         <table>

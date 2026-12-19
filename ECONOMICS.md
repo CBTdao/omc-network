@@ -72,13 +72,10 @@ the treasury multisig as beneficiary.
 
 ## 4. Staking and slashing
 
-Node operators stake OMC as collateral. Tier minimums are denominated in USD
-(250 / 1,000 / 5,000 / 15,000 / 50,000) and restated into OMC at each re-peg. The
-contract stores an OMC minimum per tier (`tierMinStake`): both the mainnet (chain 56)
-and testnet (chain 97) staking contracts currently hold the constructor ladder
-**20 / 100 / 500 / 1,000 / 5,000 OMC**, so the USD figures are published policy until
-the owner applies them with `setTierMinStake`. `/stake` reads whatever the contract
-stores, live. Heartbeat liveness: mainnet **30 min + 10 min grace**, testnet
+Node operators stake OMC as collateral. Tier minimums are set in OMC: **20 / 100 /
+500 / 1,000 / 5,000 OMC** for tiers 1–5. The staking contracts on mainnet (chain 56)
+and testnet (chain 97) store exactly these values, and `/stake` reads them live from
+the contract. Heartbeat liveness: mainnet **30 min + 10 min grace**, testnet
 **24 h + 6 h grace**. Exit is immediate — `unstake()` has no lock-up and no cooldown.
 
 Slashing is split **50% to the requester pool / 30% to the DAO treasury / 20% burned**.

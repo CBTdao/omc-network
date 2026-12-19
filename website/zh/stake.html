@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Stake","url":"https://omc.network/stake","description":"Stake tOMC on the OMC testnet: pick a hardware tier, register a GPU node, keep it live and earn testnet rewards. Real contracts on BNB Smart Chain Testnet.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }
 </script>
   <script type="application/ld+json">
@@ -139,12 +139,12 @@
         <div>
           <div class="stk-panel">
             <h2 class="as-h3" data-i18n="stk.h_stake">1 · 质押 tOMC</h2>
-            <p class="p-sub" data-i18n="stk.h_stake_sub">档位即硬件等级。每一档有各自的最低门槛，以阶梯形式公布，质押不足就无法进入更高档位。档位目标以美元计价，每次重新锚定时折算为 OMC——下表显示的 OMC 数字实时读自合约，合约里存的是什么就显示什么：目前测试网与主网存着的都是构造函数阶梯。</p>
+            <p class="p-sub" data-i18n="stk.h_stake_sub">档位即硬件等级。每一档有各自的最低门槛，以 OMC 计，质押不足就无法进入更高档位。本页是测试网部署，下表金额实时读自合约。</p>
 
             <div class="field">
               <label data-i18n="stk.l_tier">硬件档位</label>
               <div class="tiers" id="stkTiers"></div>
-              <div class="note" data-i18n="stk.tier_note">第 1–5 档的目标押金为 250 / 1,000 / 5,000 / 15,000 / 50,000 美元，按 30 日均价折算为 OMC，使押金在币价波动时仍保持同等规模。本页是测试网部署：tOMC 没有价格可锚定，合约存的是构造函数阶梯 20 / 100 / 500 / 1000 / 5000 tOMC。主网质押合约目前存的也是同一套构造函数阶梯；owner 通过 setTierMinStake 将其重述为美元目标，而本表始终读取合约里实际存储的数值。</div>
+              <div class="note" data-i18n="stk.tier_note">第 1–5 档的最低质押为 20 / 100 / 500 / 1,000 / 5,000 OMC。主网质押合约存的也是同一套阶梯；本表始终读取合约里实际存储的数值。</div>
             </div>
 
             <div class="field">
@@ -229,7 +229,7 @@
           <div class="stk-panel" style="margin-top:20px;">
             <h2 class="as-h3" data-i18n="stk.h_tiers">档位阶梯</h2>
             <p class="p-sub" data-i18n="stk.h_tiers_sub">每档最低质押额都实时读自合约，因此这张表不可能与代码脱节。</p>
-            <div class="note" data-i18n="stk.tier_scope" style="margin-bottom:12px;">这是全协议统一的质押阶梯——测试网与主网使用同样的五档、同样的美元目标，差别只在折算出的 OMC：测试网用的是占位值。表格实时读取合约，因此不会与已部署的规则脱节。</div>
+            <div class="note" data-i18n="stk.tier_scope" style="margin-bottom:12px;">全协议统一的一套阶梯：五档，测试网与主网的最低质押相同，均以 OMC 计。表格实时读取合约，因此不会与已部署的规则脱节。</div>
             <table class="tier-table">
               <thead><tr><th data-i18n="stk.th_tier">档位</th><th data-i18n="stk.th_hw">硬件</th><th data-i18n="stk.th_min">最低质押</th></tr></thead>
               <tbody id="stkTierTable"></tbody>
@@ -462,7 +462,7 @@
           <span data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</span>
           <span data-i18n="footer.disc_testnet"> 测试网代币（tOMC）不具有任何货币价值。</span>
         </div>
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v12 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
       </div>
     </div>
   </footer>

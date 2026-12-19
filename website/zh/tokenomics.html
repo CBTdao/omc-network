@@ -14,7 +14,7 @@
 </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Tokenomics","url":"https://omc.network/tokenomics","description":"OMC tokenomics: a fixed 1,000,000,000 BEP-20 supply, the seven-way distribution, the circulating supply at TGE, vesting cliffs and the ten-year node-reward emission schedule.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }
 </script>
   <script type="application/ld+json">
@@ -192,22 +192,22 @@
         <p><strong>增发是上限，不是应得额度。</strong>上述年度上限是公开政策；链上释放速率由 DAO（质押合约 owner）逐年设置。主网质押合约当前设为第 1 年速率<strong>10,000,000 OMC / 年</strong>。奖励只从国库已注入的奖励池中支付，奖励池没有资金就一分不发；质押合约的 APR 上限也约束任一期间可分配的数额。</p>
 
         <h2 class="as-h3">6 · 质押阶梯与罚没</h2>
-        <p data-i18n="tok.p6">节点必须先质押 OMC 才能接单。要求金额是五档阶梯，目标<strong>以美元计价</strong>（250 / 1,000 / 5,000 / 15,000 / 50,000），每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。合约按档位存储 OMC 最低值（<code>tierMinStake</code>）；两个已部署的质押合约——主网 chain 56 与测试网 chain 97——目前都存着构造函数阶梯 20 / 100 / 500 / 1,000 / 5,000 OMC，所以美元数字在 owner 用 <code>setTierMinStake</code> 重述之前是公开政策。<code>/stake</code> 读取的是合约里实际存储的值，实时显示。</p>
+        <p data-i18n="tok.p6">节点必须先质押 OMC 才能接单。最低质押是五档阶梯，以 OMC 计：第 1 至第 5 档分别为 <strong>20 / 100 / 500 / 1,000 / 5,000 OMC</strong>。主网（chain 56）与测试网（chain 97）的质押合约里存的就是这组数值，<code>/stake</code> 实时从合约读取。</p>
         <div class="table-wrap">
             <table>
             <thead>
-              <tr><th>档位</th><th>硬件类别</th><th>目标质押额（USD）</th><th data-i18n="tok.th_tier">合约当前存储的 OMC 数量</th></tr>
+              <tr><th>档位</th><th>硬件类别</th><th data-i18n="tok.th_tier">最低质押（OMC）</th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）</td><td><strong>$250</strong></td><td>20</td></tr>
-              <tr><td>2</td><td>工作站 / 专业 GPU（RTX A6000、L40S 级）</td><td><strong>$1,000</strong></td><td>100</td></tr>
-              <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>$5,000</strong></td><td>500</td></tr>
-              <tr><td>4</td><td>多卡数据中心节点（2–8 张加速卡）</td><td><strong>$15,000</strong></td><td>1,000</td></tr>
-              <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>$50,000</strong></td><td>5,000</td></tr>
+              <tr><td>1</td><td>消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）</td><td>20</td></tr>
+              <tr><td>2</td><td>工作站 / 专业 GPU（RTX A6000、L40S 级）</td><td>100</td></tr>
+              <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td>500</td></tr>
+              <tr><td>4</td><td>多卡数据中心节点（2–8 张加速卡）</td><td>1,000</td></tr>
+              <tr><td>5</td><td>集群级部署（多节点）</td><td>5,000</td></tr>
             </tbody>
           </table>
         </div>
-        <p>阶梯刻意非线性：档位区分的是提供者类别，而不是给硬件的小幅升级定价。旧固定 OMC 阶梯有两个问题值得说明，因为它们都是算术问题。第一，每台一档机器 20 OMC，等于<strong>20 美元保证金</strong>的保证金去押一台 1,500 美元的 GPU——按 1 美元币价，这只是字面上的担保。第二，一档恰好等于一次空投份额、二档恰好等于一份满额空投，钱包可以凭空铸出质押金并领取增发，全程不用买 OMC。美元定价直接解决第一个问题，顺带解决第二个：空投上限是 100 OMC，要凑成 250 美元的一档保证金，OMC 需要到 2.50 美元。目标值与最近一次生效的金额记录在<code>contracts/params.json</code>.</p>
+        <p data-i18n="tok.tier_note">阶梯刻意非线性：档位区分的是提供方类别，而不是为小幅硬件升级定价。阶梯以 OMC 固定，节点需要质押的数量不随币价变动。生效数值记录在 <code>contracts/params.json</code> 中，也可直接从合约读取。</p>
         <p>罚没比例（占质押金的百分比）：</p>
         <div class="table-wrap">
             <table>
@@ -324,7 +324,7 @@
 
       <div class="footer-bottom">
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
-        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
+        <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v12 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
       </div>
     </div>
   </footer>

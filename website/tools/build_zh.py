@@ -188,13 +188,7 @@ GLOBAL_MANUAL = {
     "Airdrop page": "空投页",
     "Tier": "档位",
     "Hardware class": "硬件类别",
-    "Target bond (USD)": "目标质押额（USD）",
-    "OMC on the testnet today": "测试网当前数量（tOMC）",
-    "20 (placeholder)": "20（占位）",
-    "100 (placeholder)": "100（占位）",
-    "500 (placeholder)": "500（占位）",
-    "1,000 (placeholder)": "1,000（占位）",
-    "5,000 (placeholder)": "5,000（占位）",
+    "Minimum stake (OMC)": "最低质押（OMC）",
     "Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class)":
         "消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）",
     "Workstation / professional GPU (RTX A6000, L40S class)":
@@ -212,8 +206,6 @@ GLOBAL_MANUAL = {
     "Proven fraud or fake heartbeat": "查实作弊或伪造心跳",
     "50% to compensate affected requesters, 30% to the DAO Treasury and 20% burned":
         "50% 赔偿受影响的需求方，30% 进 DAO 国库，20% 销毁",
-    "denominated in USD": "以美元计价",
-    "$20 deposit": "20 美元保证金",
     "It is a maximum, not a promise.": "它是上限，不是承诺。",
     "It needs no price oracle.": "它不需要价格预言机。",
     "It releases itself.": "它会自我解除。",
@@ -299,15 +291,6 @@ TOKENOMICS_MANUAL = {
         "（总流通 65,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。",
     "76% of the entire TGE float": "整个 TGE 流通盘的 76%",
     "6 · Staking ladder and slashing": "6 · 质押阶梯与罚没",
-    "Nodes stake OMC before they may accept jobs. The required amount is a published five-rung ladder. Rungs are":
-        "节点必须先质押 OMC 才能接单。要求金额是公开的五档阶梯，各档",
-    "and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The amounts on the testnet are placeholders;":
-        "，并在每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。测试网金额为占位值；",
-    "reads the live OMC figure from the contract.": "会从合约读取实时 OMC 数值。",
-    "The steps are non-linear by design: the rungs separate provider classes rather than pricing a small step up in hardware. Two problems in the old fixed-OMC ladder are worth stating, because both were arithmetic. First, 20 OMC per tier-1 machine was a":
-        "阶梯刻意非线性：档位区分的是提供者类别，而不是给硬件的小幅升级定价。旧固定 OMC 阶梯有两个问题值得说明，因为它们都是算术问题。第一，每台一档机器 20 OMC，等于",
-    "behind a $1,500 GPU at a one-dollar token — a guarantee in wording only. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing and draw emissions without ever buying OMC. USD pricing fixes the first outright and the second as a side effect: a maximum airdrop is 100 OMC, and turning that into a $250 tier-1 bond would need OMC at $2.50. Targets and the amounts last applied are recorded in":
-        "的保证金去押一台 1,500 美元的 GPU——按 1 美元币价，这只是字面上的担保。第二，一档恰好等于一次空投份额、二档恰好等于一份满额空投，钱包可以凭空铸出质押金并领取增发，全程不用买 OMC。美元定价直接解决第一个问题，顺带解决第二个：空投上限是 100 OMC，要凑成 250 美元的一档保证金，OMC 需要到 2.50 美元。目标值与最近一次生效的金额记录在",
     "Slashing penalties, as a percentage of the stake:": "罚没比例（占质押金的百分比）：",
     "Slashed tokens are split": "罚没的代币分配为",
     ". The whole split is applied by the staking contract itself; the compute-market contract does not pay any of it a second time.":

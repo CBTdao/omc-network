@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-19 from contracts/params.json v11 (2026-12-19) by
+Generated 2026-12-20 from contracts/params.json v12 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -332,7 +332,7 @@ Connect your wallet to get your personal invite link.
 ### What 20 OMC is actually for
 The airdrop does not pay out cash — it hands out a share of a compute network. Here is what one entry, and a full claim, actually buys.
 · A share, not an amount. One entry is 20 OMC — 0.000002% of the fixed 1,000,000,000 supply. A full claim of 10 entries is 200 OMC — 0.00002%.
-· A down payment on a node. Receiving jobs requires a bond, and tier 1 is $250 for a consumer GPU (RTX 3090 / 4090 class). At the $0.371 reference price a full claim covers about 30% of that bond — 674 OMC — and the rest is bought on the market. That is the honest value of the airdrop: it is not pocket money, it is the difference between being interested in running a node and being 30% of the way to affording one.
+· A stake toward a node. Receiving jobs requires staking OMC. Tier 1 is 20 OMC for a consumer GPU (RTX 3090 / 4090 class), tier 2 is 100 OMC and tier 3 is 500 OMC. A full claim of 200 OMC covers a tier-2 stake outright and is 40% of the way to tier 3.
 · A claim on emissions. Staked OMC earns from what the network emits, and the rate is a division, not a promise: APR = min(20%, annual emission ÷ total staked). The 20% is the mainnet contract's own ceiling (maxAprBps = 2000; the testnet contract is set to its 10,000 bps bound, 100%). More stake means a lower rate for everyone, which is why no headline number is published.
 · A vote, not a veto. In the transition stage holders vote on fees, audit rates, slashing sizes and treasury spending. The proposal threshold is 100,000 OMC, so a full claim casts a vote rather than setting the agenda.
 
@@ -520,16 +520,16 @@ The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is 76% of
 Emission is a ceiling, not an entitlement. The annual ceilings above are published policy; on chain the emission rate is a parameter the DAO (the staking contract owner) sets one year at a time. The mainnet staking contract is currently set to the year-1 rate of 10,000,000 OMC per year. Rewards are paid only out of the reward pool the Treasury has funded, so an unfunded pool pays nothing, and the APR ceiling in the staking contract caps what any period can distribute.
 
 ### 6 · Staking ladder and slashing
-Nodes stake OMC before they may accept jobs. The required amount is a five-rung ladder whose targets are denominated in USD (250 / 1,000 / 5,000 / 15,000 / 50,000) and restated into OMC at each re-peg, so the bond keeps its size while the token price moves. The contract stores an OMC minimum per tier (tierMinStake); both deployed staking contracts — mainnet chain 56 and testnet chain 97 — currently hold the constructor ladder 20 / 100 / 500 / 1,000 / 5,000 OMC, so the USD figures are published policy until the owner applies them with setTierMinStake. /stake reads whatever the contract stores, live.
-Tier | Hardware class | Target bond (USD) | OMC stored in the contract today
+Nodes stake OMC before they may accept jobs. The minimum stake is a five-tier ladder, set in OMC: 20 / 100 / 500 / 1,000 / 5,000 OMC for tiers 1 to 5. The staking contracts on mainnet (chain 56) and testnet (chain 97) store exactly these values, and /stake reads them live from the contract.
+Tier | Hardware class | Minimum stake (OMC)
 
-1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20
-2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100
-3 | Data-centre GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500
-4 | Multi-GPU data-centre node (2–8 accelerators) | $15,000 | 1,000
-5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000
+1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | 20
+2 | Workstation / professional GPU (RTX A6000, L40S class) | 100
+3 | Data-centre GPU, 80 GB class (A100 / H100 single card) | 500
+4 | Multi-GPU data-centre node (2–8 accelerators) | 1,000
+5 | Cluster-scale deployment (multi-node) | 5,000
 
-The steps are non-linear by design: the rungs separate provider classes rather than pricing a small step up in hardware. Two problems in the old fixed-OMC ladder are worth stating, because both were arithmetic. First, 20 OMC per tier-1 machine was a $20 deposit behind a $1,500 GPU at a one-dollar token — a guarantee in wording only. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing and draw emissions without ever buying OMC. USD pricing fixes the first outright and the second as a side effect: a maximum airdrop is 100 OMC, and turning that into a $250 tier-1 bond would need OMC at $2.50. Targets and the amounts last applied are recorded in contracts/params.json.
+The steps are non-linear by design: the rungs separate provider classes rather than pricing a small step up in hardware. The ladder is fixed in OMC, so the stake a node must post does not move with the token price. The values in force are recorded in contracts/params.json and can be read from the contract.
 Slashing penalties, as a percentage of the stake:
 Offence | Penalty
 
@@ -732,18 +732,17 @@ DAO reserve (unscheduled, 2037+) | 20.0%
 The curve is deliberately back-loaded, and the reason is arithmetic rather than aesthetic. A flat 50,000,000 OMC in year 1 is 76% of the entire TGE float (65,500,000 OMC), handed to a network with no paying demand in its first year: dilution against a use case that does not exist yet. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.
 
 #### 7.5 Staking and Slashing
-Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum. Tier minimums are denominated in USD and restated into OMC at each re-peg, because a bond only deters if it is worth more than the damage an operator can do — and a fixed OMC figure stops being that the moment the token moves.
-Tier | Hardware | Target bond (USD) | OMC stored in the contract today
+Nodes must stake OMC before receiving jobs. The required stake is a published ladder of five hardware tiers, each with its own minimum, set in OMC.
+Tier | Hardware | Minimum stake (OMC)
 
-1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | $250 | 20 (constructor ladder)
-2 | Workstation / professional GPU (RTX A6000, L40S class) | $1,000 | 100 (constructor ladder)
-3 | Data-center GPU, 80 GB class (A100 / H100 single card) | $5,000 | 500 (constructor ladder)
-4 | Multi-GPU data-center node (2–8 accelerators) | $15,000 | 1,000 (constructor ladder)
-5 | Cluster-scale deployment (multi-node) | $50,000 | 5,000 (constructor ladder)
+1 | Consumer GPU, up to 24 GB VRAM (RTX 3090 / 4090 class) | 20
+2 | Workstation / professional GPU (RTX A6000, L40S class) | 100
+3 | Data-center GPU, 80 GB class (A100 / H100 single card) | 500
+4 | Multi-GPU data-center node (2–8 accelerators) | 1,000
+5 | Cluster-scale deployment (multi-node) | 5,000
 
 The steps are deliberately non-linear, because the tiers separate provider classes rather than pricing a small step up in hardware: a node at tier 4 or 5 is underwriting data-center and cluster-scale capacity, and a proportionally larger slashing exposure.
-Why USD, and what it fixes. The previous ladder was a fixed 20 / 100 / 500 / 1 000 / 5 000 OMC. Two problems, both arithmetic. First, at a one-dollar token that put a $20 deposit behind a $1,500 GPU and a job that could be worth more than both — the seller's stake was a guarantee in wording only, and the real verification pressure fell back on the protocol. Second, tier 1 was exactly one airdrop entry and tier 2 exactly one full airdrop, so a wallet could mint a stake out of nothing, collect emissions and never buy OMC. USD pricing closes the second one as a side effect: a maximum airdrop is 100 OMC, and reaching a $250 tier-1 bond with it would require OMC to trade at $2.50, so no separate lock is needed on airdropped tokens.
-The OMC amounts stored in the contracts today (20 / 100 / 500 / 1 000 / 5 000 — the constructor ladder, identical on testnet and mainnet) are not yet the USD ladder: tOMC has no price to anchor to, and on mainnet the owner restates each tier with setTierMinStake once the token trades. The targets above are the published policy. At each re-peg the ladder is restated at the 30-day volume-weighted average price when that price leaves a ±25% band around the reference used at the previous restatement; contracts/params.json records both the targets and the amounts last applied, and contracts/tools/set-params.js is the only thing that writes them on chain. The OMC amount stored in the contract is authoritative: /stake reads it live from the contract and never caches a copy, so the page cannot drift from the chain.
+The same ladder is stored in the staking contracts on mainnet (chain 56) and testnet (chain 97), and /stake reads it live from the contract. contracts/params.json records the same values.
 Exit is immediate. A node can call unstake() at any time and the staked OMC is returned in the same transaction: there is no lock-up and no cooldown. The bond deters through what it puts at risk while a job is in flight — a failing provider is slashed from its own stake, and the wronged requester is paid from it directly. A node that exits simply stops qualifying for new work, because assignment checks the tier minimum on chain.
 Slashing triggers and proposed penalties (percent of stake):
 Offense | Penalty
@@ -869,9 +868,9 @@ Claimable now
 —
 
 ### 1 · Stake tOMC
-A tier is a hardware class. Each tier has its own minimum, published as a ladder, and you cannot reach a higher tier with less stake. Tier targets are denominated in USD and restated into OMC at each re-peg — the OMC figure below is read live from the contract, so on the testnet it is still the placeholder value.
+A tier is a hardware class. Each tier has its own minimum, set in OMC, and you cannot reach a higher tier with less stake. This page is the testnet deployment; the amounts below are read live from the contract.
 Hardware tier
-Targets are USD 250 / 1,000 / 5,000 / 15,000 / 50,000 for tiers 1-5, restated into OMC at the 30-day average price. The OMC amounts shown here are the testnet placeholders (20 / 100 / 500 / 1000 / 5000 tOMC): tOMC has no price to anchor to.
+Minimums are 20 / 100 / 500 / 1,000 / 5,000 OMC for tiers 1–5. The mainnet staking contract stores the same ladder; the table always reads whatever the contract stores.
 
 Amount to stake (tOMC) MAX
 
@@ -905,7 +904,7 @@ Liveness windowGo dark and your stake is cut
 
 ### Tier ladder
 Every tier minimum is read live from the contract, so this table can never drift from the code.
-This is the staking ladder for the whole protocol — five tiers at the same USD targets on testnet and on mainnet. Only the OMC restatement differs: the testnet amounts are placeholders. The table is read live from the contract, so it cannot drift from what is deployed.
+One ladder for the whole protocol: five tiers, the same OMC minimums on testnet and mainnet. The table is read live from the contract, so it cannot drift from what is deployed.
 Tier | Hardware | Minimum stake
 
 ### Network
@@ -1651,7 +1650,7 @@ Omniverse Compute is a decentralized GPU network on BNB Chain. Requesters pay fo
 Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain. GPU operators stake OMC and register hardware; requesters pay for AI compute jobs in OMC. The protocol charges 3% of settled job volume — 30% burned, 70% to the reputation reward pool. Supply is fixed at one billion; new issuance follows a published ten-year schedule set by the DAO.
 
 #### Full · 120 words
-Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — a bond sized in dollars, not in tokens, so it keeps its weight when the price moves — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. Mainnet and token generation are scheduled for 1 January 2027.
+Omniverse Compute (OMC) is a decentralized compute network on BNB Smart Chain that matches GPU operators with the people who need compute. Operators stake OMC as collateral — tier minimums are 20 / 100 / 500 / 1,000 / 5,000 OMC — register their hardware, and execute jobs. Requesters pay in OMC, with a 10% discount for paying in OMC rather than in stablecoins. The protocol takes 3% of settled volume: 30% burned, 70% to the reputation reward pool. Total supply is fixed at 1,000,000,000 with no inflation parameter, and node rewards follow a published ten-year emission schedule (10,000,000 OMC in year 1) paid from the reward pool the Treasury funds. The token, vesting vault and staking contract are live on mainnet; TGE is 1 January 2027.
 
 ### Fast facts
 Project | Omniverse Compute — a decentralized GPU compute network

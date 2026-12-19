@@ -91,9 +91,8 @@ All three sources are published on BscScan as **Exact Match** (Solidity 0.8.26,
 optimizer 200, via-ir, EVM Paris), so the deployed bytecode can be rebuilt from
 `contracts/` and compared hash for hash. The constructor arguments shown on
 BscScan are the ones lifted straight out of each creation transaction, not
-retyped. The mainnet staking contract's stored tier ladder is still the
-constructor ladder (20 / 100 / 500 / 1,000 / 5,000 OMC); the USD-denominated
-targets are published policy that the owner applies with `setTierMinStake`.
+retyped. Both staking contracts store the same five-tier ladder,
+20 / 100 / 500 / 1,000 / 5,000 OMC.
 
 `OMCAirdrop` goes live on 2026-12-31, once the claim ledger is frozen and its
 Merkle root can be computed. Until then the 20M airdrop slice sits in a custodian
