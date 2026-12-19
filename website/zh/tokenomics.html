@@ -1,678 +1,340 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
   <title data-i18n="meta.title_tokenomics">OMC 代币经济：供应、分配与排放 — Omniverse Compute (OMC)</title>
-
   <link rel="canonical" href="https://omc.network/zh/tokenomics">
-
   <link rel="alternate" hreflang="en" href="https://omc.network/tokenomics">
-
   <link rel="alternate" hreflang="x-default" href="https://omc.network/tokenomics">
-
   <link rel="alternate" hreflang="zh" href="https://omc.network/zh/tokenomics">
-
   <script type="application/ld+json">
-
 {"@id":"https://omc.network/#organization","alternateName":["Omniverse Compute","OMC"],"disambiguatingDescription":"泛宇宙算力（OMC）是 BNB Chain 上一个独立的 DePIN 项目，做的是出租闲置 GPU 的去中心化算力网络；该名称与 NVIDIA 的 Omniverse 3D 平台、美联储公开市场委员会（FOMC）及任何中央银行的机构无关。","@context":"https://schema.org","@type":"Organization","name":"Omniverse Compute","url":"https://omc.network","logo":"https://omc.network/assets/img/logo.png","sameAs":["https://github.com/CBTdao","https://x.com/Omniverse_Depin","https://t.me/OmniverseCompute","https://dev.to/omniverse_depin"]}
-
 </script>
-
   <script type="application/ld+json">
-
 {"@context":"https://schema.org","@type":"WebPage","name":"Tokenomics","url":"https://omc.network/tokenomics","description":"OMC tokenomics: a fixed 1,000,000,000 BEP-20 supply, the seven-way distribution, the circulating supply at TGE, vesting cliffs and the ten-year node-reward emission schedule.","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},
-
   "dateModified": "2026-12-19"
-
 }
-
 </script>
-
   <script type="application/ld+json">
-
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://omc.network/"},{"@type":"ListItem","position":2,"name":"Tokenomics","item":"https://omc.network/tokenomics"}]}
-
 </script>
-
   <meta property="og:site_name" content="Omniverse Compute">
-
   <meta property="og:type" content="website">
-
   <meta property="og:title" data-i18n-content="meta.title_tokenomics" content="OMC 代币经济：供应、分配与排放 — Omniverse Compute (OMC)">
-
   <meta property="og:description" data-i18n-content="meta.desc_tokenomics" content="OMC 代币经济：固定 10 亿枚供应、七类分配、TGE 流通 6.55%、团队 TGE 零解锁，以及十年期节点奖励排放表。">
-
   <meta property="og:url" content="https://omc.network/zh/tokenomics">
-
   <meta property="og:image" content="https://omc.network/og-image.png">
-
   <meta property="og:image:width" content="1200">
-
   <meta property="og:image:height" content="630">
-
   <meta property="og:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
-
   <meta property="og:locale" data-i18n-content="meta.og_locale" content="zh_CN">
-
   <meta name="twitter:card" content="summary_large_image">
-
   <meta name="twitter:site" content="@Omniverse_Depin">
-
   <meta name="twitter:title" data-i18n-content="meta.title_tokenomics" content="OMC 代币经济：供应、分配与排放 — Omniverse Compute (OMC)">
-
   <meta name="twitter:description" data-i18n-content="meta.desc_tokenomics" content="OMC 代币经济：固定 10 亿枚供应、七类分配、TGE 流通 6.55%、团队 TGE 零解锁，以及十年期节点奖励排放表。">
-
   <meta name="twitter:image" content="https://omc.network/og-image.png">
-
   <meta name="twitter:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
-
   <meta name="description" data-i18n-content="meta.desc_tokenomics" content="OMC 代币经济：固定 10 亿枚供应、七类分配、TGE 流通 6.55%、团队 TGE 零解锁，以及十年期节点奖励排放表。">
-
   <link rel="stylesheet" href="/assets/css/app.css?v=20261208f">
-
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a">
-
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
-
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
-
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2694516805115904" crossorigin="anonymous"></script>
-
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-
   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
-
 </head>
-
 <body>
 
-
-
   <!-- ===== NAV ===== -->
-
   <nav class="nav">
-
     <div class="nav-inner">
-
       <a class="brand" href="/zh">
-
         <img class="logo" src="/assets/img/logo.png" alt="OMC" width="36" height="36" loading="eager" decoding="async">
-
         <span>Omniverse Compute<small>OMC · BNB Chain</small></span>
-
       </a>
-
       <div class="nav-links" id="navLinks">
-
         <a href="/zh" data-i18n="nav.home">首页</a>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.product">产品</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="/zh/compute" data-i18n="nav.compute">算力</a>
-
             <a href="/zh/ai-tools" data-i18n="nav.aitools">AI 工具</a>
-
             <a href="/zh/calculator" data-i18n="nav.calc">计算器</a>
-
           </div>
-
         </div>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.eco">生态</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="https://game.omc.network" target="_blank" rel="noopener" data-i18n="nav.game">真图还是 AI</a>
-
             <a href="https://forum.omc.network" target="_blank" rel="noopener" data-i18n="nav.forum">算力论坛</a>
-
             <a href="https://top.omc.network" target="_blank" rel="noopener" data-i18n="nav.top">AI 工具站</a>
-
           </div>
-
         </div>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.network">网络</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="/zh/testnet" data-i18n="nav.testnet">测试网</a>
-
             <a href="/zh/stake" data-i18n="nav.stake">质押</a>
-
           </div>
-
         </div>
-
         <a href="/zh/news" data-i18n="nav.news">动态</a>
-
         <a href="/zh/whitepaper" data-i18n="nav.wp">白皮书</a>
-
         <a href="/zh/airdrop" class="nav-cta" data-i18n="nav.claim">🎁 参与空投</a>
-
         <div class="nav-wallet" id="walletNav"></div>
-
         <select class="lang-select" id="langSelect" aria-label="Language">
-
           <option value="en">EN</option>
-
           <option value="zh">中文</option>
-
         </select>
-
         </div>
-
       <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
-
     </div>
-
   </nav>
 
-
-
   <!-- ===== HEADER ===== -->
-
   <header class="hero" style="padding-bottom: 30px;">
-
     <div class="container">
-
       <div class="hero-badge"><span class="dot"></span><span>代币经济</span></div>
-
       <h1 data-i18n="pg.h_tokenomics">代币经济</h1>
-
       <p class="sub">1,000,000,000 OMC，部署时固定。每个代币在哪里、谁能动它、什么时候能动，都在这一页。</p>
-
       <div class="hero-chain">
-
         <span class="chip">🪙 代币<b>OMC · BEP-20</b></span>
-
         <span class="chip">🔥 最大供应量<b>1,000,000,000</b></span>
-
         <span class="chip">📈 TGE 时<b>流通 6.55%</b></span>
-
         <span class="chip">⛓ 公链<b>BNB Chain</b></span>
-
       </div>
-
     </div>
-
   </header>
 
-
-
   <!-- ===== BODY ===== -->
-
   <section class="section" style="padding-top: 20px;">
-
     <div class="container">
-
       <div class="wp-body reveal" style="max-width: 860px; margin: 0 auto;">
-
-
 
         <p data-i18n="tok.intro"><strong>本页所有预测性数字都是提前公布的设计目标，不是对业绩的承诺。</strong>白皮书中标记为<em>拟议</em>的参数是尚未写入已部署合约的设计目标。属于合约常量或链上状态的数字，本页都列出地址，你可以自行读取核对，而不是听我们说。</p>
 
-
-
         <h2 class="as-h3">1 · 供应</h2>
-
         <p>OMC 是 BNB Chain 上的 BEP-20 代币，最大供应量固定为<strong>1,000,000,000</strong>。没有通胀参数，也没有任何机制能提高上限。</p>
-
         <p>有两种机制减少供应，没有任何机制增加供应：</p>
-
         <ul>
-
           <li><strong>手续费销毁。</strong>每笔完成的任务支付<strong>3%</strong>协议费，向需求方收取，在提供者报价之外。<strong>该费用的 30%</strong>在结算时由合约直接销毁，直接减少总供应量，相当于<strong>已结算任务量的 0.9%</strong>.</li>
-
           <li><strong>罚没销毁。</strong>罚没质押的 20% 被销毁，见第 6 节。</li>
-
         </ul>
-
         <p>其余 70% 进入<strong>声誉奖励池</strong>（由国库一侧的池地址持有）。用 OMC 支付可减免 10% 协议费（3% → 2.7%）。</p>
 
-
-
         <h2 class="as-h3">2 · 分配</h2>
-
         <p>全部 1,000,000,000 供应在部署时即完成分配，七类之外没有任何保留。</p>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>类别</th><th>份额</th><th>数量（OMC）</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>算力挖矿与节点奖励</td><td>50%</td><td>500,000,000</td></tr>
-
               <tr><td>生态与资助</td><td>15%</td><td>150,000,000</td></tr>
-
               <tr><td>机构储备（未售出）</td><td>10%</td><td>100,000,000</td></tr>
-
               <tr><td>团队与核心贡献者</td><td>10%</td><td>100,000,000</td></tr>
-
               <tr><td>私募储备（未售出）</td><td>8%</td><td>80,000,000</td></tr>
-
               <tr><td>国库与流动性</td><td>5%</td><td>50,000,000</td></tr>
-
               <tr><td>社区空投</td><td>2%</td><td>20,000,000</td></tr>
-
               <tr><td><strong>合计</strong></td><td><strong>100%</strong></td><td><strong>1,000,000,000</strong></td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
         <p>社区空投与其他份额分开列示，是有意的：它背后没有轮次——没有为它定过价，也没有人按价买入。两个储备也都未出售：机构储备与私募储备均为未售资产，迄今没有完成任何私募轮，也没有任何机构投资者出资。两者都在链上归属合约中，受益人为国库多签，TGE 解锁的部分也归该多签。份数通过钱包签名登记，领取时收取<strong>每份 0.01 BNB 的领取手续费，不退还</strong>——基础 5 份即 0.05 BNB。这是按份平收的固定手续费，与代币价格无关；用于开发与运营，<a href="/zh/airdrop">空投页</a>公布金额与分配比例。</p>
 
-
-
         <h2 class="as-h3">3 · TGE 流通量</h2>
-
         <p>约<strong>65,500,000 OMC——最大供应量的 6.55%——</strong>在首日（2027 年 1 月 1 日）进入流通：</p>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>TGE 时</th><th>解锁（OMC）</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>国库与流动性——份额的 50%，用于初始流动性</td><td>25,000,000</td></tr>
-
               <tr><td>社区空投——领取时全额到账</td><td>20,000,000</td></tr>
-
               <tr><td>私募储备——份额的 10%</td><td>8,000,000</td></tr>
-
               <tr><td>生态与资助——份额的 5%</td><td>7,500,000</td></tr>
-
               <tr><td>机构储备——份额的 5%</td><td>5,000,000</td></tr>
-
               <tr><td><strong>团队与核心贡献者</strong></td><td><strong>0</strong></td></tr>
-
               <tr><td>算力挖矿与节点奖励</td><td>0</td></tr>
-
               <tr><td><strong>TGE 流通量</strong></td><td><strong>65,500,000</strong></td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
         <p><strong>TGE 时没有任何团队或核心贡献者代币解锁。</strong>团队份额有 12 个月锁定期，之后 24 个月按月释放，2028 年前不可能进入市场。节点奖励同样从零开始，只随已验证的工作释放（第 5 节）。</p>
-
         <p>计划上线公开的释放面板，对照合约余额展示每一类的锁定与解锁数量。</p>
 
-
-
         <h2 class="as-h3">4 · 释放与锁定期</h2>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>类别</th><th>TGE 时</th><th>锁定期</th><th>之后</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>社区空投</td><td>100%</td><td>—</td><td>领取时全额到账；每份 0.01 BNB，不退还</td></tr>
-
               <tr><td>国库与流动性</td><td>50%</td><td>—</td><td>其余由 DAO 国库管理</td></tr>
-
               <tr><td>私募储备（未售出）</td><td>10%</td><td>3 个月</td><td>18 个月内按秒线性释放</td></tr>
-
               <tr><td>机构储备（未售出）</td><td>5%</td><td>6 个月</td><td>24 个月内按秒线性释放</td></tr>
-
               <tr><td>生态与资助</td><td>5%</td><td>锁定 6 个月</td><td>36 个月内按秒线性释放</td></tr>
-
               <tr><td>团队与核心贡献者</td><td>0%</td><td>12 个月</td><td>24 个月内按秒线性释放</td></tr>
-
               <tr><td>算力挖矿与节点奖励</td><td>0%</td><td>—</td><td>释放曲线见第 5 节</td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
-
 
         <h2 class="as-h3">5 · 节点奖励释放曲线</h2>
-
-        <p>500,000,000 OMC 的节点奖励池由<strong>400,000,000 计划额度与 100,000,000 DAO 储备两部分</strong>组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。</p>
-
+        <p>500,000,000 OMC 的节点奖励池由<strong>400,000,000 计划额度与 100,000,000 DAO 储备两部分</strong>组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按秒线性释放。这些是上限，不是应得额度。</p>
         <p>曲线刻意后置。第 1 年就平发 50,000,000 OMC，相当于<strong>整个 TGE 流通盘的 76%</strong>（总流通 65,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。</p>
-
         <p><strong>增发是上限，不是应得额度。</strong>上述年度上限是公开政策；链上释放速率由 DAO（质押合约 owner）逐年设置。主网质押合约当前设为第 1 年速率<strong>10,000,000 OMC / 年</strong>。奖励只从国库已注入的奖励池中支付，奖励池没有资金就一分不发；质押合约的 APR 上限也约束任一期间可分配的数额。</p>
 
-
-
         <h2 class="as-h3">6 · 质押阶梯与罚没</h2>
-
         <p data-i18n="tok.p6">节点必须先质押 OMC 才能接单。要求金额是五档阶梯，目标<strong>以美元计价</strong>（250 / 1,000 / 5,000 / 15,000 / 50,000），每次重新锚定时折算成 OMC，因此保证金规模不随币价漂移。合约按档位存储 OMC 最低值（<code>tierMinStake</code>）；两个已部署的质押合约——主网 chain 56 与测试网 chain 97——目前都存着构造函数阶梯 20 / 100 / 500 / 1,000 / 5,000 OMC，所以美元数字在 owner 用 <code>setTierMinStake</code> 重述之前是公开政策。<code>/stake</code> 读取的是合约里实际存储的值，实时显示。</p>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>档位</th><th>硬件类别</th><th>目标质押额（USD）</th><th data-i18n="tok.th_tier">合约当前存储的 OMC 数量</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>1</td><td>消费级 GPU，显存 ≤ 24 GB（RTX 3090 / 4090 级）</td><td><strong>$250</strong></td><td>20</td></tr>
-
               <tr><td>2</td><td>工作站 / 专业 GPU（RTX A6000、L40S 级）</td><td><strong>$1,000</strong></td><td>100</td></tr>
-
               <tr><td>3</td><td>数据中心 GPU，80 GB 级（A100 / H100 单卡）</td><td><strong>$5,000</strong></td><td>500</td></tr>
-
               <tr><td>4</td><td>多卡数据中心节点（2–8 张加速卡）</td><td><strong>$15,000</strong></td><td>1,000</td></tr>
-
               <tr><td>5</td><td>集群级部署（多节点）</td><td><strong>$50,000</strong></td><td>5,000</td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
         <p>阶梯刻意非线性：档位区分的是提供者类别，而不是给硬件的小幅升级定价。旧固定 OMC 阶梯有两个问题值得说明，因为它们都是算术问题。第一，每台一档机器 20 OMC，等于<strong>20 美元保证金</strong>的保证金去押一台 1,500 美元的 GPU——按 1 美元币价，这只是字面上的担保。第二，一档恰好等于一次空投份额、二档恰好等于一份满额空投，钱包可以凭空铸出质押金并领取增发，全程不用买 OMC。美元定价直接解决第一个问题，顺带解决第二个：空投上限是 100 OMC，要凑成 250 美元的一档保证金，OMC 需要到 2.50 美元。目标值与最近一次生效的金额记录在<code>contracts/params.json</code>.</p>
-
         <p>罚没比例（占质押金的百分比）：</p>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>违规行为</th><th>罚没比例</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>任务超时</td><td>2%</td></tr>
-
               <tr><td>任务执行中意外离线</td><td>5%</td></tr>
-
               <tr><td>输出错误（未通过验证）</td><td>30%</td></tr>
-
               <tr><td>查实作弊或伪造心跳</td><td>100%</td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
         <p>罚没的代币分配为<strong>50% 赔偿受影响的需求方，30% 进 DAO 国库，20% 销毁</strong>。整个分配由质押合约执行；算力市场合约不会重复支付。</p>
 
-
-
         <h2 class="as-h3">7 · 质押奖励上限</h2>
-
         <p>节点奖励按每秒费率释放，固定费率下无论质押多少，支付的都是同样的绝对数量——在几乎空置的池子上，这会推出一个毫无意义的年化数字。这个问题的边界由算术而非政策决定：<strong>质押合约把实际支付的费率钳制在一个由总质押量推导出的上限之内</strong>，上限与当前费率随时可以从合约读出。</p>
-
         <p>三个性质很关键，而且全部在链上强制执行：</p>
-
         <ul>
-
           <li data-i18n="tok.li_ceiling"><strong>它是上限，不是承诺。</strong>它约束每单位质押最多能拿到多少，从不提高这一界限，也从不保证支付。上限 <code>maxAprBps</code> 由合约约束在 10,000 基点以内：主网质押合约设为 2,000 基点（每年 20%），对应第 1 年 10,000,000 OMC 的释放计划；测试网合约设为 10,000 基点（100%）。</li>
-
           <li><strong>它不需要价格预言机。</strong>奖励与质押以同一种代币计价，界限是纯算术，无法通过操纵价格绕开。</li>
-
           <li><strong>它会自我解除。</strong>总质押量小时由上限约束，释放曲线无关紧要；质押量增长后，上限自然失效，第 5 节的曲线接管。</li>
-
         </ul>
-
         <p>本站不公布任何预期收益率，因为不存在这回事。质押 OMC 是一笔可能被部分或全部罚没的保证金，不是收益产品。当前生效的费率显示在<a href="/zh/stake">质押页</a>，从合约读取。</p>
 
-
-
         <h2 class="as-h3">8 · 合约</h2>
-
         <p data-i18n="tok.p8_intro">代币、归属金库与质押合约均已在<strong>BNB 智能链主网</strong>（chainId 56）上线。以上所有内容都可以拿这些地址去核对，而不只是听本页说。</p>
-
         <div class="table-wrap">
-
             <table>
-
             <thead>
-
               <tr><th>合约</th><th>地址</th></tr>
-
             </thead>
-
             <tbody>
-
               <tr><td>OMC 代币（OMCToken）</td><td><a href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a></td></tr>
-
               <tr><td>归属金库（OMCVesting）</td><td><a href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a></td></tr>
-
               <tr><td>Staking (OMCStaking)</td><td><a href="https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287" target="_blank" rel="noopener"><code>0x4349e4011425Bcc68582021E848f75368cFe4287</code></a></td></tr>
-
             </tbody>
-
           </table>
-
         </div>
-
         <p><strong>总量在代币构造函数里固定为 1,000,000,000。</strong>没有<code>mint</code>函数，没有<code>owner</code>，也没有任何管理角色，因此没有任何密钥能增发 OMC 或挪动某一份分配。金库持有 530,000,000，按第 5 节的悬崖释放；释放函数无调用者限制，任何人都能触发到期解锁，代币直接进入受益人地址。</p>
-
         <p data-i18n="tok.p8_status">算力市场部署在<strong>测试网</strong>（chain 97，见<a href="/zh/testnet">测试网页面</a>）；其主网部署排在 2027 年 1 月 1 日 TGE 之前。社区空投合约在领取台账冻结后部署，时间为 <strong>2026 年 12 月 31 日</strong>。tOMC 没有任何货币价值，不在任何地方出售或上线交易所，也不会映射到主网——切勿向测试网地址发送真实资金。</p>
 
-
-
         <h2 class="as-h3">9 · 在哪里核验这些内容</h2>
-
         <ul>
-
           <li><strong>白皮书第 7 节</strong>——支付、分配、释放曲线与罚没的权威文本，在<a href="/whitepaper#sec7">白皮书</a>.</li>
-
           <li><strong>测试网</strong>——RPC 端点、部署记录与节点接入指南，在<a href="/zh/testnet">/testnet</a>.</li>
-
           <li><strong>质押页</strong>——阶梯、当前生效的释放费率与退出流程，在<a href="/zh/stake">/stake</a>.</li>
-
           <li><strong>代码仓库</strong>——合约源码、部署清单与自动化安全测试证据，在<a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">github.com/CBTdao/omc-network</a>。合约已通过自动化安全测试，安全自审报告已公开可查，独立审计安排在主网后首个季度——见<a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</li>
-
         </ul>
 
-
-
         <h2 class="as-h3">非财务建议</h2>
-
         <p>本页任何内容均不构成出售任何代币或证券的要约，也不构成任何购买要约的邀请。OMC 是去中心化计算网络的实用型代币。数字资产价格波动剧烈，存在血本无归的风险。请自行研究并遵守所在司法辖区的法律。</p>
 
-
-
       </div>
-
     </div>
-
   </section>
 
-
-
   <!-- ===== FOOTER ===== -->
-
   <footer>
-
     <div class="footer-inner">
-
       <div class="footer-grid">
-
         <div>
-
           <a class="brand" href="/zh">
-
             <img class="logo" src="/assets/img/logo.png" alt="OMC" width="36" height="36" loading="lazy" decoding="async">
-
             <span>Omniverse Compute<small>OMC · BNB Chain</small></span>
-
           </a>
-
           <p data-i18n="footer.tag">去中心化高性能 GPU 基础设施网络，构建 DeAI 的未来。</p>
-
           <div class="socials">
-
             <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener" title="X / Twitter">𝕏</a>
-
             <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener" title="Telegram">✈️</a>
-
             <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener" title="GitHub">🐙</a>
-
           </div>
-
         </div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_protocol">协议</h3></div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_community">社区</h3></div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_ecosystem">生态</h3></div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_resources">资源</h3></div>
-
       </div>
-
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
-
       <div class="footer-chain">
-
         <div class="fc-head">
-
           <span class="fc-title" data-i18n="footer.chain_t">链上合约</span>
-
           <span class="fc-badge" data-i18n="footer.chain_verified">BscScan 已验证</span>
-
         </div>
-
         <div class="fc-rows">
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-
             <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
-
           </div>
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
-
             <a class="fc-v" href="https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B" target="_blank" rel="noopener"><code>0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B</code></a>
-
           </div>
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_vesting">归属金库（OMCVesting）</span>
-
             <a class="fc-v" href="https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788" target="_blank" rel="noopener"><code>0x4CC009E8211D9670263dC9dc0c7671D6265EC788</code></a>
-
           </div>
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
-
             <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
-
           </div>
-
           <div class="fc-row">
-
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-
             <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
-
           </div>
-
         </div>
-
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
-
       </div>
-
-
 
       <div class="footer-bottom">
-
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
-
         <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v11 · 2026-12-19 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
-
       </div>
-
     </div>
-
   </footer>
 
-
-
   <script src="/assets/js/lang/en.js?v=20261208f"></script>
-
   <script src="/assets/js/lang/zh.js?v=20261208f"></script>
-
   <script src="/assets/js/i18n.js?v=20261027a"></script>
-
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
-
   <script src="/assets/js/main.js?v=20261208f"></script>
-
   <script src="/assets/js/binance-w3w.js?v=20261027a"></script>
-
   <script src="/assets/js/wallet.js?v=20261027a"></script>
-
 </body>
-
 </html>

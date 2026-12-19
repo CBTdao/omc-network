@@ -31,7 +31,7 @@ the unused escrow.
 The 500,000,000 OMC node-reward pool is **400,000,000 scheduled plus a 100,000,000
 DAO reserve** that cannot be minted before 2037-01-01 and requires a governance vote.
 The published annual ceilings are 10M, 20M, 30M, 40M and 50M OMC a year from year 5
-to year 10, released linearly by day within each year.
+to year 10, released linearly by the second within each year.
 
 Those figures are **ceilings, not entitlements**. On chain the emission rate is a
 parameter the DAO (the owner of `OMCStaking`) sets one year at a time. The mainnet

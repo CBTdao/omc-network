@@ -289,8 +289,8 @@ TOKENOMICS_MANUAL = {
     "4 · Vesting and cliffs": "4 · 释放与锁定期",
     "5 · Emission schedule for node rewards": "5 · 节点奖励释放曲线",
     "The 500,000,000 OMC node-reward pool is": "500,000,000 OMC 的节点奖励池由",
-    "that cannot be minted before 2037 without a governance vote. The scheduled ceilings are 10,000,000 in year 1, 20,000,000 in year 2, 30,000,000 in year 3, 40,000,000 in year 4 and 50,000,000 a year from year 5 to year 10, released linearly by day within each year. They are ceilings, not entitlements.":
-        "组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按天线性释放。这些是上限，不是应得额度。",
+    "that cannot be minted before 2037 without a governance vote. The scheduled ceilings are 10,000,000 in year 1, 20,000,000 in year 2, 30,000,000 in year 3, 40,000,000 in year 4 and 50,000,000 a year from year 5 to year 10, released linearly by the second within each year. They are ceilings, not entitlements.":
+        "组成；其中 DAO 储备不经治理投票，2037 年前无法铸造。计划上限为：第 1 年 10,000,000、第 2 年 20,000,000、第 3 年 30,000,000、第 4 年 40,000,000，第 5 至 10 年每年 50,000,000，年内按秒线性释放。这些是上限，不是应得额度。",
     "400,000,000 scheduled plus a 100,000,000 DAO reserve":
         "400,000,000 计划额度与 100,000,000 DAO 储备两部分",
     "The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is":
