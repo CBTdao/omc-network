@@ -43,10 +43,11 @@
       "https://bsc-dataseed1.defibit.io"
     ],
     explorer: "https://bscscan.com",
-    /* Stage two. Null until OMCAirdrop is deployed with the first frozen root;
-       airdrop.json publishes the same value under airdrop.claimContract and the
-       test suite keeps the two in sync. */
-    airdrop: null,
+    /* Stage two. The claim contract, deployed on BNB Smart Chain with the
+       first allocation tree as its constructor argument; airdrop.json
+       publishes the same value under airdrop.claimContract and the test
+       suite keeps the two in sync. */
+    airdrop: "0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6",
     token: "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B"
   };
 

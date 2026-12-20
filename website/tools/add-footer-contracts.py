@@ -32,6 +32,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from contract_rows import airdrop_row  # noqa: E402
+
 NEW_LINK = '  <link rel="stylesheet" href="assets/css/footer-chain.css" />\n'
 LINK_ANCHOR = '  <link rel="stylesheet" href="assets/css/style.css" />\n'
 
@@ -62,7 +65,7 @@ BLOCK = """      <!-- omc:contracts-block — network + deployed contracts, publ
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">Airdrop contract</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">goes live 31 Dec 2026</span>
+            __AIRDROP_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">Security</span>
@@ -102,7 +105,7 @@ BLOCK_ZH = """      <!-- omc:contracts-block — network + deployed contracts, p
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">2026-12-31 上线</span>
+            __AIRDROP_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
@@ -186,7 +189,9 @@ def main():
                     help="fail when assets/css/footer-chain.css is missing")
     args = ap.parse_args()
     global CHOSEN
-    CHOSEN = BLOCK_ZH if args.lang == "zh" else BLOCK
+    CHOSEN = (BLOCK_ZH if args.lang == "zh" else BLOCK).replace(
+        "__AIRDROP_ROW__", airdrop_row(args.lang)
+    )
     root = os.path.abspath(args.dir)
 
     css = os.path.join(root, "assets", "css", "footer-chain.css")

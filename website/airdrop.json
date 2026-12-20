@@ -26,8 +26,8 @@
     "tokenStandard": "BEP-20",
     "tokenAddress": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
     "tokenAddressNote": "Deployed on BNB Smart Chain and verified on BscScan (Exact Match, solc 0.8.26, optimizer 200, via-ir, paris). Supply is fixed at 1,000,000,000 and the contract has no owner and no mint function. Trading opens at TGE on 2027-01-01; the address is public before then so nobody has to trust a screenshot.",
-    "claimContract": null,
-    "claimContractNote": "Published on deployment day (stage two), together with the transaction that created it: the address cannot be fixed before the frozen allocation tree is, because the Merkle root is a constructor argument. Once it is live the page sends claim(entries, frozenEntries, proof) to this address on BNB Smart Chain; until then the claim page answers NOT_DEPLOYED instead of sending a transaction to nowhere.",
+    "claimContract": "0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6",
+    "claimContractNote": "Published on deployment day, together with the transaction that created it: the address could not be fixed before the frozen allocation tree was, because the Merkle root is a constructor argument. The claim page sends claim(entries, frozenEntries, proof) to this address on BNB Smart Chain.",
     "status": "registration-open",
     "tags": [
       "free-airdrop",

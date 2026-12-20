@@ -3,11 +3,16 @@
  * Compile OMCAirdrop with the same settings as the other mainnet contracts:
  * solc 0.8.26, optimizer 200, via-ir, evm-version paris (no PUSH0).
  *
+ * OMCToken comes along because the deployment driver needs its ABI to read
+ * the custodian's balance before it sends anything — the driver aborts if the
+ * pool is not there, and it can only ask the token.
+ *
  * Usage:
  *   NODE_PATH=db/node_modules node contracts/tools/compile-airdrop.cjs
  *
  * Outputs (git-ignored):
  *   contracts/.mainnet-build/OMCAirdrop.abi|bin
+ *   contracts/.mainnet-build/OMCToken.abi|bin
  *   contracts/artifacts/OMCAirdrop.json
  */
 const fs = require("node:fs");
@@ -20,6 +25,7 @@ const solc = require("solc");
 
 const SOURCES = {
   "OMCAirdrop.sol": fs.readFileSync(path.join(ROOT, "OMCAirdrop.sol"), "utf8"),
+  "OMCToken.sol": fs.readFileSync(path.join(ROOT, "OMCToken.sol"), "utf8"),
 };
 
 const input = {

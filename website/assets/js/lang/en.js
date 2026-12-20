@@ -76,7 +76,6 @@ window.I18N.en = {
   "footer.chain_token": "OMC token (OMCToken)",
   "footer.chain_vesting": "Vesting vault (OMCVesting)",
   "footer.chain_airdrop": "Airdrop contract",
-  "footer.chain_airdropv": "goes live 31 Dec 2026",
   "footer.chain_sec": "Security",
   "footer.chain_seclink": "Security practices →",
   "footer.chain_note": "Fixed supply 1,000,000,000 — no mint, no owner, no admin key. Read the contracts yourself; nothing here asks you to trust this page.",
