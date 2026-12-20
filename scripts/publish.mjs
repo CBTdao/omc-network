@@ -44,6 +44,10 @@ const steps = [
     // hand-encode the same calldata, since the browser carries no ABI library.
     "scripts/airdrop-ledger.test.mjs",
     "scripts/airdrop-claim.test.mjs",
+    // The tool that publishes the claim contract's address on deployment day.
+    // Its patterns have to keep matching the site, and the client and the
+    // machine-readable feed have to keep naming the same contract.
+    "scripts/wire-airdrop.test.mjs",
   ]],
 ];
 

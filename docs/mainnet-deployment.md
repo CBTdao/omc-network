@@ -531,15 +531,41 @@ Release checklist for stage 2 (do these in this order):
 
 1. Freeze the ledger, `node scripts/airdrop-ledger.mjs --input <snapshot> --module website/api/_lib/ledger.generated.js --out contracts/.mainnet-build/airdrop-root.json`.
 2. Deploy `OMCAirdrop` with that root and `OMC_AIRDROP_OWNER` (6 constructor args).
-3. Set `CFG.airdrop` in `website/assets/js/airdrop-claim.js` **and**
-   `airdrop.claimContract` in `website/airdrop.json` to the deployed address —
-   `scripts/airdrop-claim.test.mjs` fails if the two disagree.
-4. Transfer the 20,000,000 OMC pool to the contract; `poolRemaining()` must read
-   `1000000`. `GET /api/airdrop/summary` reads the same number from the chain
-   and starts reporting `pool.claimed` from that moment (before deployment it
-   reports `claimed: null`); the address comes from `airdrop.json` →
-   `airdrop.claimContract`, or from `AIRDROP_CLAIM_CONTRACT` if set.
+3. Transfer the 20,000,000 OMC pool to the contract; `poolRemaining()` must read
+   `1000000`.
+4. Publish the address:
+
+   ```bash
+   node contracts/tools/wire-airdrop-mainnet.cjs --airdrop 0x<deployed> --dry-run
+   node contracts/tools/wire-airdrop-mainnet.cjs --airdrop 0x<deployed>
+   node contracts/tools/wire-airdrop-mainnet.cjs --check
+   ```
+
+   The tool writes the address into `website/airdrop.json`
+   (`airdrop.claimContract`), `website/assets/js/airdrop-claim.js`
+   (`CFG.airdrop`), the "on-chain contracts" footer of all 63 pages that carry
+   it, both i18n dictionaries, the README address table and `llms.txt`. It
+   refuses to write anything it cannot verify: the address must have bytecode
+   on chain 56, and it must answer `token()` (the OMC token), `claimOpen()`
+   (the TGE second), `poolRemaining()` and `merkleRoot()` — so a staking
+   contract or a random address cannot be published by mistake.
+
+   `--check` exits non-zero if the feed and the page name different contracts
+   or if any placeholder survived, which makes it usable as a post-deploy
+   gate as well as a report.
+
+   The footer row deliberately loses its `data-i18n` attribute, because the
+   i18n layer overwrites `[data-i18n]` elements with the dictionary value on
+   load: a row that kept the attribute would keep showing the old sentence
+   ("goes live 31 Dec 2026") no matter what the HTML said. The
+   `footer.chain_airdropv` key retires with it, from both dictionaries.
+
 5. `node scripts/publish.mjs` and re-run `bash contracts/tools/verify-mainnet.sh`.
+
+   `GET /api/airdrop/summary` reads the pool from the chain and starts
+   reporting `pool.claimed` from that moment (before deployment it reports
+   `claimed: null`); the address comes from `airdrop.json` →
+   `airdrop.claimContract`, or from `AIRDROP_CLAIM_CONTRACT` if set.
 
 One thing that will bite later: rotating the root invalidates every proof in
 circulation. The endpoint sets `s-maxage=30`, and the page fetches a proof and
