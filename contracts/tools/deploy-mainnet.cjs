@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * MAINNET deployment driver — stage 1 of 2: OMCToken + OMCVesting.
+ * MAINNET deployment driver — stage 1 of 3: OMCToken + OMCVesting.
  *
  * Why two stages
  * --------------

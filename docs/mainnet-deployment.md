@@ -1,8 +1,8 @@
 # Mainnet deployment runbook — OMC contracts
 
-**Status:** stage 1 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04; `OMCAirdrop` deployed 2026-12-20 (addresses in §8). `OMCComputeMarket` mainnet deployment is scheduled ahead of TGE.
+**Status:** stages 1 and 2 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04; `OMCAirdrop` deployed 2026-12-20 (addresses in §8). Stage 3, `OMCComputeMarket`, deploys ahead of TGE.
 **Network:** BNB Smart Chain mainnet, chainId `56`.
-**Deployment:** two stages — token + vesting first, airdrop once the ledger has an allocation tree.
+**Deployment:** three stages — token + vesting first, the airdrop once the ledger has an allocation tree, then the compute market.
 **TGE:** 2027-01-01.
 
 This is the operational checklist for turning the three reviewed mainnet
@@ -19,17 +19,18 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | **stage 1 on chain — `OMCToken` + `OMCVesting`** | **LIVE 2026-12-01.** Token `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`, vault `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` (§8) |
 | **`OMCStaking`** | **LIVE 2026-12-04** — `0x4349e4011425Bcc68582021E848f75368cFe4287` (§8.6) |
 | **stage 2 — `OMCAirdrop`** | **LIVE 2026-12-20** — `0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6`, verified on BscScan (§8.7) |
-| `OMCComputeMarket` | **NOT DEPLOYED on mainnet** — live on testnet (chain 97); mainnet deployment scheduled ahead of TGE |
+| **stage 3 — `OMCComputeMarket`** | **NOT DEPLOYED on mainnet** — live on testnet (chain 97). Driver built and rehearsed (15/15 EVM assertions); deploys ahead of TGE, then the Safe registers it on the staking contract |
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
+| `OMCComputeMarket.sol` — escrow, assignment, settlement, 3% fee (30% burn / 70% reward pool) | written, compiled with the mainnet settings, 15 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
 | `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, EVM-tested (27 assertions green), **deployed** |
-| End-to-end deployment simulation (`simulate-deploy.mjs`) | 29/29 green — two stages, same order and args as the real drivers |
+| End-to-end deployment simulation (`simulate-deploy.mjs`) | 29/29 green — the token/vesting stages, same order and args as the real drivers |
 | Slither CI gate (0 High/Critical) | extended to all 6 contracts in `.github/workflows/security.yml` |
 | **wallet addresses (§7)** | **SET 2026-12-01** — two Safe 1.3.0 + two EOAs, validated on chain. `SAFE_TREASURY` stays at threshold 1 by owner decision (§7). |
 | **mainnet deployer** | **address A** `0xDfe9…eCf1`, clean EOA, nonce 0; key supplied at deploy time |
 | **airdrop allocation tree on chain** | **PUBLISHED 2026-12-20** — root `0xc298a17a…6d25a`, 2,189 wallets / 8,184 entries / 163,680 OMC, built from the live ledger (see §2 for the freeze) |
 
-### Why two stages
+### Why the airdrop waits
 
 `OMCAirdrop` takes a Merkle root in its constructor, and the owner keeps the
 ability to replace that root afterwards (`setMerkleRoot`), which is how
@@ -127,7 +128,7 @@ reports and 0 High/Critical findings.
 
 ## 3. Deployment order
 
-Two stages, because the airdrop root is a constructor argument: the contract can only be built once the ledger has a tree to commit to (§0).
+Three stages. The airdrop root is a constructor argument, so that contract can only be built once the ledger has a tree to commit to (§0). The compute market needs the token and the staking contract to already exist, because it reads the tier ladder out of the staking contract at assignment time — one ladder, one source of truth.
 
 ### Stage 1 — `OMCToken` + `OMCVesting` (can run now)
 
@@ -211,6 +212,52 @@ node scripts/airdrop-ledger.mjs --input snapshot.json --module website/api/_lib/
 # 2. rotate the root on chain to the new one, and publish it with the same commit
 ```
 
+### Stage 3 — `OMCComputeMarket` (after the staking contract exists)
+
+The requester side of the network: a job is escrowed here, assigned to an
+eligible staked node, verified, and settled, with the 3% protocol fee taken on
+the way out (30% burned, 70% to the reputation reward pool). The tier ladder
+is not duplicated — it is read back from `OMCStaking.minStakeForTier()` at
+assignment time, so there is exactly one source of truth.
+
+`contracts/tools/deploy-market-mainnet.cjs`:
+
+1. Refuses a malformed address, refuses a treasury that equals the reward
+   pool (the two shares are different money), and refuses a token address
+   with no code on chain.
+2. **Deploys `OMCComputeMarket`** with the real token and staking addresses,
+   `treasury` = SAFE_TREASURY (the 30% DAO share of a slash), `requesterPool`
+   = SAFE_PROTOCOL (holds the 70% reputation reward pool) and the fee burn
+   sink at the dead address — which is what makes the burn a real `burn()`
+   rather than a transfer to an address that does not exist.
+3. **Sets the scheduler** while the deployer is still owner, then
+   **transfers ownership** to SAFE_PROTOCOL. The order matters: after the
+   handover only the owner can change the scheduler, and the deployer is the
+   only key that can.
+4. Reads every constant back and refuses to finish unless `PROTOCOL_FEE_BPS`
+   is 300, `FEE_BURN_BPS` is 3000, `FEE_REWARD_BPS` is 7000 and the handover
+   took.
+
+The fee constants are compile-time values in the contract, so they cannot be
+changed by an owner transaction afterwards. They are asserted on chain instead.
+
+**`setMarket` on the staking contract is a Safe transaction.** It is
+`onlyOwner` on `OMCStaking` and the driver does not hold that key. Until it
+lands, the market's slash path reverts — a failed job cannot be refunded out
+of the provider's bond. The driver prints the exact calldata:
+
+```
+to   0x4349e4011425Bcc68582021E848f75368cFe4287
+data setMarket(<market address>)
+```
+
+```bash
+NODE_PATH=<node_modules> node contracts/tools/compile-market.cjs
+NODE_PATH=<node_modules> node contracts/tools/deploy-market-mainnet.cjs --dry-run
+OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-deployer-key) \
+  NODE_PATH=<node_modules> node contracts/tools/deploy-market-mainnet.cjs --deploy
+```
+
 ---
 
 ## 4. Post-deploy verification (all must pass)
@@ -291,6 +338,7 @@ node scripts/seo-audit.mjs
 | Mainnet deployer key + gas | stage 1 | token + vesting deployment |
 | ~~Treasury key (custodian) + gas~~ | done 2026-12-20 | airdrop deployed and funded |
 | Airdrop ledger freeze + root rotation | before 2027-01-01 | the final tree replaces the published one |
+| `OMCComputeMarket` mainnet deployment + `setMarket` on the staking contract | before TGE | the requester side of the network; without `setMarket` a failed job cannot be refunded |
 | Airdrop sign-up campaign opens | already open | the frozen ledger is empty otherwise |
 
 Until these are supplied, the contracts stay reviewed-but-undeployed. That is

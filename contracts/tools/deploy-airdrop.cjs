@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * MAINNET deployment driver — stage 2 of 2: OMCAirdrop.
+ * MAINNET deployment driver — stage 2 of 3: OMCAirdrop.
  *
  * Run this AFTER `freeze_airdrop_allocations()` has been called and the Merkle
  * root has been built from the frozen rows. The root is immutable in the

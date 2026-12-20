@@ -70,6 +70,15 @@ const JOBS = [
     sourceKey: "OMCAirdrop.sol",
     bin: "OMCAirdrop.bin",
   },
+  {
+    /* The compute market, same story: the deployment bytecode was produced
+       with the bare file name as the source key. */
+    name: "OMCComputeMarket",
+    address: process.env.OMC_MARKET_ADDRESS || "",
+    source: "contracts/OMCComputeMarket.sol",
+    sourceKey: "OMCComputeMarket.sol",
+    bin: "OMCComputeMarket.bin",
+  },
 ];
 
 const args = process.argv.slice(2);
@@ -258,7 +267,7 @@ async function poll(apiKeyValue, guid) {
     if (ONLY && job.name !== ONLY) continue;
     if (!job.address) {
       console.log(`\n=== ${job.name} skipped ===`);
-      console.log(`  no address: set OMC_STAKING_ADDRESS=0x… after deployment`);
+      console.log(`  no address: set the address for this contract after deployment`);
       continue;
     }
     console.log(`\n=== ${job.name} ${job.address} ===`);
