@@ -43,6 +43,24 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Chinese search engines: allowed explicitly. They already match the wildcard
+# above; naming them makes the intent visible to the crawler operators that
+# review robots.txt during site verification (百度/搜狗/360/神马/头条).
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: Yisouspider
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 Sitemap: https://omc.network/sitemap.xml
 
 # Machine-readable endpoints

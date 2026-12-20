@@ -54,6 +54,23 @@ test("the Chinese mirror carries it too", () => {
     "zh/index.html lost the verification meta — rerun website/tools/build_zh.py");
 });
 
+const BAIDU_TOKEN = "codeva-kss2G6Hc7q";
+
+test("the homepage carries the Baidu Search Resource Platform meta", () => {
+  const html = readFileSync(site("index.html"), "utf8");
+  const metas = [...html.matchAll(/<meta\s+name="baidu-site-verification"\s+content="([^"]*)"/g)];
+  assert.equal(metas.length, 1, `expected one baidu-site-verification meta, found ${metas.length}`);
+  assert.equal(metas[0][1], BAIDU_TOKEN);
+});
+
+test("the Chinese mirror carries the Baidu meta too", () => {
+  // /zh is the page Baidu should rank for Chinese queries; losing the tag there
+  // still verifies the property but shows the mirror is a second-class citizen.
+  const zh = readFileSync(site("zh/index.html"), "utf8");
+  assert.match(zh, new RegExp(`<meta name="baidu-site-verification" content="${BAIDU_TOKEN}"`),
+    "zh/index.html lost the Baidu verification meta");
+});
+
 test("the game subdomain can be verified with the same token", () => {
   // game.omc.network is a separate deployment served from website/game/, so the
   // root file does not cover it. Copying the same token there means the subdomain
