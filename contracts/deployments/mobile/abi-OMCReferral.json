@@ -1,0 +1,1 @@
+[{"inputs":[{"internalType":"address","name":"newAirdrop","type":"address"}],"name":"setAirdrop","outputs":[],"stateMutability":"nonpayable","type":"function"}]

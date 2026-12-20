@@ -320,3 +320,50 @@ test("the runbook records the funding decision and the batch order", () => {
   assert.match(doc, /approve[\s\S]{0,400}fundRewards/, "the runbook must state the ordering");
   assert.match(doc, /safe-batch-funding\.json/, "the runbook must point at the batch file");
 });
+
+/* The owners sign on their own phones, inside TokenPocket's or Trust's
+   built-in browser. That is a different surface from the desktop app, so
+   the numbers get written out a second time in docs/safe-mobile-signing.md.
+   Two copies of the same batch will drift unless something checks them. */
+test("the mobile signing guide quotes the same four calls as the batch file", () => {
+  const doc = read("docs/safe-mobile-signing.md");
+  const file = JSON.parse(read("contracts/deployments/safe-batch-funding.json"));
+
+  assert.equal(file.transactions.length, 4, "the batch is four calls");
+
+  for (const t of file.transactions) {
+    assert.ok(
+      doc.includes(t.to),
+      "the guide must name the contract " + t.to + " (" + t.contractMethod.name + ")"
+    );
+    assert.ok(
+      doc.includes(t.data),
+      "the guide must carry the calldata for " + t.contractMethod.name + " exactly"
+    );
+  }
+
+  /* the order is the whole point: approve has to land before fundRewards */
+  const approveAt = doc.indexOf("approve");
+  const fundAt = doc.indexOf("fundRewards");
+  assert.ok(approveAt !== -1 && fundAt !== -1, "the guide must name both calls");
+  assert.ok(approveAt < fundAt, "approve must come before fundRewards in the guide");
+});
+
+test("the mobile ABI files parse and hold exactly the four calls", () => {
+  const expected = {
+    OMCReferral: ["setAirdrop"],
+    OMCStaking: ["fundRewards", "setMarket"],
+    OMCToken: ["approve"],
+  };
+
+  for (const [name, fns] of Object.entries(expected)) {
+    const abi = JSON.parse(read(`contracts/deployments/mobile/abi-${name}.json`));
+    assert.ok(Array.isArray(abi), name + " ABI must be an array");
+    const got = abi.map((e) => e.name).sort();
+    assert.deepEqual(got, [...fns].sort(), name + " ABI must hold exactly " + fns.join(", "));
+    for (const e of abi) {
+      assert.equal(e.type, "function", "only functions belong in these ABIs");
+      assert.ok(e.inputs.length > 0, e.name + " must declare its parameters");
+    }
+  }
+});
