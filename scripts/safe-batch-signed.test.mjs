@@ -98,3 +98,22 @@ test("the packed encoding is the one Safe 1.3.0 reads", () => {
   /* The batch must decode back to itself before it is offered. */
   assert.match(TOOL, /does not decode back to itself/);
 });
+
+test("the execute tool signs and executes without touching the key in the clear", () => {
+  const tool = read("contracts/tools/execute-safe-batch.cjs");
+  /* The key comes from a file. A key on a command line or in a request body
+     ends up in shell history and in logs. */
+  assert.match(tool, /--key-file/);
+  assert.match(tool, /OMC_SAFE_OWNER_KEY_FILE/);
+  /* Only the signature leaves the process. */
+  assert.match(tool, /signature: compact/);
+  /* The batch it executes is the batch that was reviewed: the Safe's own
+     hash, reproduced offline, and the Safe's current nonce. */
+  assert.match(tool, /await safe\.getTransactionHash\(/);
+  assert.match(tool, /onChain\.toLowerCase\(\) !== local\.toLowerCase\(\)/);
+  /* Safe rejects signatures that are not in ascending owner order (GS026),
+     so the order is by address, not by who signed first. */
+  assert.match(tool, /ascending owner order/);
+  /* And it never runs against a key that is not one of the Safe's owners. */
+  assert.match(tool, /this key is not an owner of the Safe/);
+});
