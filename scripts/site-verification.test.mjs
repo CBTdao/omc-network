@@ -71,6 +71,23 @@ test("the Chinese mirror carries the Baidu meta too", () => {
     "zh/index.html lost the Baidu verification meta");
 });
 
+const SOGOU_TOKEN = "1LTDHVwf8m";
+
+test("the homepage carries the Sogou Webmaster Platform meta", () => {
+  const html = readFileSync(site("index.html"), "utf8");
+  const metas = [...html.matchAll(/<meta\s+name="sogou_site_verification"\s+content="([^"]*)"/g)];
+  assert.equal(metas.length, 1, `expected one sogou_site_verification meta, found ${metas.length}`);
+  assert.equal(metas[0][1], SOGOU_TOKEN);
+});
+
+test("the Chinese mirror carries the Sogou meta too", () => {
+  // Sogou's index also backs WeChat Search (搜一搜) web results, so the Chinese
+  // mirror is the page that matters most here.
+  const zh = readFileSync(site("zh/index.html"), "utf8");
+  assert.match(zh, new RegExp(`<meta name="sogou_site_verification" content="${SOGOU_TOKEN}"`),
+    "zh/index.html lost the Sogou verification meta");
+});
+
 test("the game subdomain can be verified with the same token", () => {
   // game.omc.network is a separate deployment served from website/game/, so the
   // root file does not cover it. Copying the same token there means the subdomain
