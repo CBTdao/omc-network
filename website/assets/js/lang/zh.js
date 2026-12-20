@@ -73,6 +73,7 @@ window.I18N.zh = {
   "footer.chain_token": "OMC 代币（OMCToken）",
   "footer.chain_vesting": "归属金库（OMCVesting）",
   "footer.chain_airdrop": "空投合约",
+  "footer.chain_market": "算力市场（OMCComputeMarket）",
   "footer.chain_sec": "安全",
   "footer.chain_seclink": "安全实践 →",
   "footer.chain_note": "总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。",

@@ -33,7 +33,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from contract_rows import airdrop_row  # noqa: E402
+from contract_rows import airdrop_row, market_row  # noqa: E402
 
 NEW_LINK = '  <link rel="stylesheet" href="assets/css/footer-chain.css" />\n'
 LINK_ANCHOR = '  <link rel="stylesheet" href="assets/css/style.css" />\n'
@@ -66,6 +66,10 @@ BLOCK = """      <!-- omc:contracts-block — network + deployed contracts, publ
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">Airdrop contract</span>
             __AIRDROP_ROW__
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_market">Compute market (OMCComputeMarket)</span>
+            __MARKET_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">Security</span>
@@ -106,6 +110,10 @@ BLOCK_ZH = """      <!-- omc:contracts-block — network + deployed contracts, p
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
             __AIRDROP_ROW__
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_market">算力市场（OMCComputeMarket）</span>
+            __MARKET_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
@@ -191,6 +199,8 @@ def main():
     global CHOSEN
     CHOSEN = (BLOCK_ZH if args.lang == "zh" else BLOCK).replace(
         "__AIRDROP_ROW__", airdrop_row(args.lang)
+    ).replace(
+        "__MARKET_ROW__", market_row(args.lang)
     )
     root = os.path.abspath(args.dir)
 

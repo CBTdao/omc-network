@@ -134,16 +134,18 @@ OMC runs on **BNB Smart Chain Testnet**.
 
 ### Mainnet — live on BNB Smart Chain
 
-The OMC token, its vesting vault and the staking contract are deployed. These are
+The OMC token, its vesting vault, the staking contract, the airdrop claim contract and the compute market are deployed. These are
 the only official mainnet addresses; anything else claiming to be OMC is not ours.
 
 | Contract | Address | What it does |
 |---|---|---|
 | **OMCToken** | [`0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`](https://bscscan.com/token/0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B) | the token: fixed supply, transferable |
 | **OMCVesting** | [`0x4CC009E8211D9670263dC9dc0c7671D6265EC788`](https://bscscan.com/address/0x4CC009E8211D9670263dC9dc0c7671D6265EC788) | holds 530,000,000 OMC and releases it on the published cliffs |
-| **OMCStaking** | [`0x4349e4011425Bcc68582021E848f75368cFe4287`](https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287) | deployed 2026-12-04: tier staking and heartbeat liveness. Emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, tier minimums 20 / 100 / 500 / 1 000 / 5 000 OMC. Owner, verifier and requesterPool: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b`; `market` unset until the compute market deploys |
+| **OMCStaking** | [`0x4349e4011425Bcc68582021E848f75368cFe4287`](https://bscscan.com/address/0x4349e4011425Bcc68582021E848f75368cFe4287) | deployed 2026-12-04: tier staking and heartbeat liveness. Emission 0.317097919837645865 OMC/s (10,000,000 OMC/year), `maxAprBps` 2,000 (20%), heartbeat 30 min + 10 min grace, tier minimums 20 / 100 / 500 / 1 000 / 5 000 OMC. Owner, verifier and requesterPool: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b`; `market` is registered once the Safe sends `setMarket` on the staking contract |
+| **OMCAirdrop** | [`0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6`](https://bscscan.com/address/0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6) | deployed 2026-12-20: the community airdrop claim contract — 1,000,000 slots of 20 OMC, first come first served, each entry paying a flat 0.01 BNB processing fee inside the claim transaction. The owner may rotate the allocation ledger and nothing else |
+| **OMCComputeMarket** | [`0x996289D03FDFC945CaEfD914378183BdFAFa14FB`](https://bscscan.com/address/0x996289D03FDFC945CaEfD914378183BdFAFa14FB) | deployed 2026-12-20: the requester side of the network — job escrow, assignment, settlement and the 48-hour dispute window. 3% protocol fee (2.7% when paid in OMC), split 30% burned / 70% to the reputation reward pool; the burn sink is the dead address, so the burn is a real `burn()` and the total supply falls. Owner and scheduler: protocol multisig `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`; treasury `0x033491551A29929Ece160a8156C6D89FF5E90A3b` |
 
-All three are **verified on BscScan** — Exact Match against Solidity 0.8.26
+All five are **verified on BscScan** — Exact Match against Solidity 0.8.26
 (optimizer 200, via-ir, EVM Paris) — so the bytecode on chain can be rebuilt from
 the committed source in `contracts/`. Verifiable by anyone, right now, without
 trusting this page:

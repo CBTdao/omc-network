@@ -34,7 +34,7 @@ from email.utils import format_datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contract_rows import airdrop_row  # noqa: E402
+from contract_rows import airdrop_row, market_row  # noqa: E402
 
 WEB = Path(__file__).resolve().parent.parent
 NEWS_DATA = WEB / "assets" / "data" / "news.js"
@@ -482,6 +482,7 @@ def render_detail(p, lang, d, template):
     # The airdrop row is read from the feed at build time, so a rebuilt page
     # names the contract the feed names — never a stale or a placeholder one.
     page = page.replace("__AIRDROP_ROW__", airdrop_row(lang))
+    page = page.replace("__MARKET_ROW__", market_row(lang))
     return page
 
 

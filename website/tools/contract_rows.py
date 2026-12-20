@@ -25,10 +25,45 @@ placeholder retires with it.
 import json
 import os
 
-WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+WEB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+REPO = os.path.dirname(WEB)
 FEED = os.path.join(WEB, "airdrop.json")
+PARAMS = os.path.join(REPO, "contracts", "params.json")
 
 _ADDR_LEN = 42  # "0x" + 40 hex characters
+
+
+def market_address():
+    """The mainnet compute-market contract's address, or None before it exists.
+
+    Read from the parameter file rather than from a copy of its own: the
+    parameter file is the source of truth the contracts are deployed from, and
+    a second copy of an address is a second thing that can go stale.
+    """
+    try:
+        with open(PARAMS, "r", encoding="utf-8") as fh:
+            params = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    addr = (((params.get("fees") or {}).get("onChain") or {}).get("mainnet") or {}).get("contract")
+    if isinstance(addr, str) and addr.startswith("0x") and len(addr) == _ADDR_LEN:
+        return addr
+    return None
+
+
+def market_row(lang):
+    """The footer row for the compute market, in the page's language.
+
+    Same shape as the airdrop row: a plain link, no data-i18n, so nothing
+    overwrites the address at runtime.
+    """
+    addr = market_address()
+    if not addr:
+        return ""
+    return (
+        '<a class="fc-v" href="https://bscscan.com/address/%s" '
+        'target="_blank" rel="noopener"><code>%s</code></a>' % (addr, addr)
+    )
 
 
 def airdrop_address():

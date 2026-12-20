@@ -7,7 +7,7 @@
     "if you change it on chain and nowhere else, this file is wrong. Both are",
     "checked by scripts/params.test.mjs and models/economics.test.mjs."
   ],
-  "version": 12,
+  "version": 13,
   "updatedAt": "2026-12-20",
   "fees": {
     "protocolFeeBps": 300,
@@ -36,8 +36,25 @@
         "burnBps": 3000,
         "rewardPoolBps": 7000
       },
-      "status": "deployed-testnet",
-      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so they cannot be changed by an owner transaction. The testnet deployment above runs 3% / 30% burn / 70% reward pool. The mainnet OMCComputeMarket has not been deployed yet; it deploys at TGE with the same constants."
+      "status": "deployed-testnet-and-mainnet",
+      "note": "PROTOCOL_FEE_BPS, FEE_BURN_BPS and FEE_REWARD_BPS are compile-time constants in OMCComputeMarket, so they cannot be changed by an owner transaction. The testnet deployment above runs 3% / 30% burn / 70% reward pool, and the mainnet deployment carries the same constants.",
+      "mainnet": {
+        "chainId": 56,
+        "contract": "0x996289D03FDFC945CaEfD914378183BdFAFa14FB",
+        "deployedAt": "2026-12-20",
+        "appliedFeeBps": 300,
+        "appliedSplit": {
+          "burnBps": 3000,
+          "rewardPoolBps": 7000
+        },
+        "owner": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "scheduler": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "treasury": "0x033491551A29929Ece160a8156C6D89FF5E90A3b",
+        "requesterPool": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "feeBurn": "0x000000000000000000000000000000000000dEaD",
+        "status": "deployed-mainnet",
+        "note": "The mainnet OMCComputeMarket runs the same compile-time constants as the testnet one: PROTOCOL_FEE_BPS 300, FEE_BURN_BPS 3000, FEE_REWARD_BPS 7000. The fee burn sink is the dead address, so the burn is a real token.burn() and totalSupply() falls. Owner and scheduler were handed to the multisig in the deployment transaction's follow-up, so the deployer holds no power over the market."
+      }
     }
   },
   "emission": {

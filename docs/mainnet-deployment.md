@@ -1,8 +1,8 @@
 # Mainnet deployment runbook — OMC contracts
 
-**Status:** stages 1 and 2 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04; `OMCAirdrop` deployed 2026-12-20 (addresses in §8). Stage 3, `OMCComputeMarket`, deploys ahead of TGE.
+**Status:** all three stages **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04; `OMCAirdrop` deployed 2026-12-20; `OMCComputeMarket` deployed 2026-12-20 (addresses in §8).
 **Network:** BNB Smart Chain mainnet, chainId `56`.
-**Deployment:** three stages — token + vesting first, the airdrop once the ledger has an allocation tree, then the compute market.
+**Deployment:** three stages, all done — token + vesting, the airdrop once the ledger had an allocation tree, then the compute market.
 **TGE:** 2027-01-01.
 
 This is the operational checklist for turning the three reviewed mainnet
@@ -19,7 +19,7 @@ verified by `contracts/tools/verify-mainnet.sh`.
 | **stage 1 on chain — `OMCToken` + `OMCVesting`** | **LIVE 2026-12-01.** Token `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`, vault `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` (§8) |
 | **`OMCStaking`** | **LIVE 2026-12-04** — `0x4349e4011425Bcc68582021E848f75368cFe4287` (§8.6) |
 | **stage 2 — `OMCAirdrop`** | **LIVE 2026-12-20** — `0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6`, verified on BscScan (§8.7) |
-| **stage 3 — `OMCComputeMarket`** | **NOT DEPLOYED on mainnet** — live on testnet (chain 97). Driver built and rehearsed (15/15 EVM assertions); deploys ahead of TGE, then the Safe registers it on the staking contract |
+| **stage 3 — `OMCComputeMarket`** | **deployed 2026-12-20** — `0x996289D03FDFC945CaEfD914378183BdFAFa14FB`, BscScan Exact Match. Owner and scheduler are the multisig; `OMCStaking.market()` is still unset and needs the Safe's `setMarket` |
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCComputeMarket.sol` — escrow, assignment, settlement, 3% fee (30% burn / 70% reward pool) | written, compiled with the mainnet settings, 15 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
@@ -338,7 +338,7 @@ node scripts/seo-audit.mjs
 | Mainnet deployer key + gas | stage 1 | token + vesting deployment |
 | ~~Treasury key (custodian) + gas~~ | done 2026-12-20 | airdrop deployed and funded |
 | Airdrop ledger freeze + root rotation | before 2027-01-01 | the final tree replaces the published one |
-| `OMCComputeMarket` mainnet deployment + `setMarket` on the staking contract | before TGE | the requester side of the network; without `setMarket` a failed job cannot be refunded |
+| `setMarket` on the staking contract | before TGE | the requester side of the network is deployed, but without `setMarket` a failed job cannot be refunded |
 | Airdrop sign-up campaign opens | already open | the frozen ledger is empty otherwise |
 
 Until these are supplied, the contracts stay reviewed-but-undeployed. That is
@@ -959,6 +959,37 @@ session, so the escrow account no longer holds the slice. What is left on that
 address is gas.
 
 The tree published with this deployment is the live one, not a frozen one.
+
+### 8.8 Compute market deployed 2026-12-20
+
+| | |
+|---|---|
+| **Contract** | `OMCComputeMarket` — `0x996289D03FDFC945CaEfD914378183BdFAFa14FB` |
+| **Creation tx** | `0xf3996278dc4358a09e391ced60e9ddd3730c660bc779ff5416f67ebf3da47e88`, block 140451094 |
+| **Constructor args** | 160 bytes, lifted from the creation transaction on chain |
+| **Token / staking** | `0x1957Fbbe…63B` / `0x4349e401…4287` — the tier ladder is read from the staking contract, never duplicated |
+| **Fee constants** | `PROTOCOL_FEE_BPS` 300 · `FEE_BURN_BPS` 3000 · `FEE_REWARD_BPS` 7000 |
+| **Fee burn sink** | `0x000000000000000000000000000000000000dEaD` — a dead address, so the burn is a real `token.burn()` and `totalSupply()` falls |
+| **Treasury** | `0x0334…0A3b` — the DAO's share of a slash |
+| **Requester pool** | `0xaFdb…92D4` — the 70% reputation reward pool |
+| **Owner / scheduler** | `0xaFdb…92D4` — both handed over to the multisig in the same session |
+| **Handover txs** | `setScheduler` `0x35dcd91c…4abac` · `transferOwnership` `0xf4756a86…5072c4` |
+| **Deployer** | `0xB3C3…8408` — the custodian EOA, reused because it holds no power afterwards |
+| **Source verification** | **Exact Match** on BscScan, solc 0.8.26 / optimizer 200 / via-ir / paris |
+
+The deployment order is the point. The constructor makes `msg.sender` the owner
+and the scheduler, so the handover has to happen while the deployer is still
+the owner: first the scheduler is pointed at the multisig, then ownership goes
+to it. After the second transaction the deployer key cannot change the
+scheduler, cannot change the treasury or the pool, and cannot renounce or
+reassign ownership — the market's powers sit with the multisig and nowhere else.
+
+`OMCStaking.market()` is still the zero address. Filling it is a transaction on
+the staking contract, whose owner is the multisig, so it is a Safe transaction
+and not part of the deployment. Until it lands, a failed job cannot be refunded
+out of the provider's bond: the market's slash path reverts. The calldata is
+printed by `node contracts/tools/safe-tx-calldata.cjs`.
+
 Freezing the ledger is the campaign's decision about its final size, and it
 produces a second root that replaces this one through `setMerkleRoot` — one
 transaction, one commit, published together so the chain and the site never

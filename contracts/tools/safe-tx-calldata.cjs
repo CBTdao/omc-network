@@ -23,7 +23,8 @@
  *
  * Usage:
  *   node contracts/tools/safe-tx-calldata.cjs
- *   node contracts/tools/safe-tx-calldata.cjs --market 0x<market> --funding 5000000
+ *   node contracts/tools/safe-tx-calldata.cjs --funding 5000000
+ *                                [--market 0x<market>]
  */
 "use strict";
 
@@ -47,7 +48,9 @@ function arg(name, fallback) {
   return String(process.argv[i + 1] || "");
 }
 
-const market = arg("market", "");
+/* The market is deployed (2026-12-20), so the default is its real address.
+   Passing --market still overrides it, which is the habit to keep. */
+const market = arg("market", "0x996289D03FDFC945CaEfD914378183BdFAFa14FB");
 const funding = arg("funding", "5000000");
 
 const tokenIface = new ethers.Interface([
@@ -97,8 +100,8 @@ function main() {
     console.log("    to    " + ADDRESSES.staking);
     console.log("    value 0");
     console.log("    data  setMarket(<market address>)");
-    console.log("    note  the market is not deployed yet — run this again with");
-    console.log("          --market 0x... once it is");
+    console.log("    note  no market address given — pass --market 0x... to print");
+    console.log("          the exact calldata");
     console.log("");
   }
 

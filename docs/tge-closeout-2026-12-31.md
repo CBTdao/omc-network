@@ -19,7 +19,7 @@
 | `OMCStaking` | ✅ 主网 `0x4349e4011425Bcc68582021E848f75368cFe4287`，market 槽仍为 0 |
 | `OMCAirdrop` | ✅ 主网 `0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6`，池内 20M OMC，已 BscScan 验证 |
 | `OMCReferral` (OMB) | ✅ 主网 `0x849195E35B62558436644262B568C3D1F9249Dc0`，**airdrop 槽仍为 0** |
-| `OMCComputeMarket` | ❌ 主网未部署（驱动器已备好，15/15 EVM 演练通过） |
+| `OMCComputeMarket` | ✅ 已部署 2026-12-20 — `0x996289D03FDFC945CaEfD914378183BdFAFa14FB`，BscScan Exact Match，owner/scheduler 已交多签 |
 | 空投链上 root | `0xc298a17a23039a8959afd88cee5a2447b119c82edd387ade058faca4e9d6d25a`（accruing 树，2,189 钱包 / 8,184 份） |
 | 站点发布的树 | 同上（`website/api/_lib/ledger.generated.js`） |
 
@@ -183,13 +183,13 @@ console.log('data '+i.encodeFunctionData('transferOwnership',['0xaFdb8C40f66fF7d
 打印 calldata：
 
 ```bash
-node contracts/tools/safe-tx-calldata.cjs --market 0x<市场地址> --funding 5000000
+node contracts/tools/safe-tx-calldata.cjs --funding 5000000   # 市场地址已内置
 ```
 
 | # | 交易 | 目的 | 不做的后果 |
 |---|---|---|---|
 | 1 | `OMCReferral.setAirdrop(0x0A25dfe1…)` | 让 OMB 推荐奖励能问 `claimed(wallet) > 0` | 槽是 0 地址，推荐奖励路径全部 revert |
-| 2 | `OMCStaking.setMarket(<市场地址>)` | 注册算力市场 | 任务失败的罚没路径 revert，买家拿不到退款 |
+| 2 | `OMCStaking.setMarket(0x996289D0…)` | 注册算力市场 | 任务失败的罚没路径 revert，买家拿不到退款 |
 | 3 | `OMCToken.approve(staking, N)` + `OMCStaking.fundRewards(N)` | 质押奖励池注资 | 没有这笔钱，质押奖励一分发不出 |
 
 **第 3 项的金额由用户定。** 已发布的曲线是年 1,000 万 OMC，池子里的钱是
@@ -199,42 +199,23 @@ node contracts/tools/safe-tx-calldata.cjs --market 0x<市场地址> --funding 50
 
 ## 3. 12-31 之前可以先做完的（不依赖冻结）
 
-### 3.1 部署 `OMCComputeMarket`（stage 3）
+### 3.1 部署 `OMCComputeMarket`（stage 3）—— ✅ 2026-12-20 已完成
 
-驱动器已备好，演练通过，31 号当天跑一条命令即可：
+市场合约已在主网部署完毕，地址 `0x996289D03FDFC945CaEfD914378183BdFAFa14FB`。
 
-```bash
-# 编译
-NODE_PATH=db/node_modules node contracts/tools/compile-market.cjs
+- 创建交易 `0xf3996278…a47e88`，block 140451094，构造参数 160 字节
+- 费率常量读回 300 / 3000 / 7000，争议窗 172800 秒（48 小时）
+- feeBurn 落到 dead address，所以销毁是真的 `token.burn()`，总量会降
+- 交接两笔：`setScheduler` `0x35dcd91c…4abac` → `transferOwnership`
+  `0xf4756a86…5072c4`，owner 与 scheduler 现在都是多签
+- BscScan 已 Exact Match 验证
 
-# 演练
-NODE_PATH=db/node_modules \
-OMC_SAFE_PROTOCOL=0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4 \
-OMC_SAFE_TREASURY=0x033491551A29929Ece160a8156C6D89FF5E90A3b \
-  node contracts/tools/deploy-market-mainnet.cjs --dry-run
+**剩下的**：多签发第 2 项 `setMarket`（`OMCStaking.market()` 现在还是零地址，
+不做的话任务失败的罚没退款路径 revert）。calldata 已经由
+`node contracts/tools/safe-tx-calldata.cjs` 打好并内置了市场地址。
 
-# 部署（需要主网部署者私钥）
-OMC_MAINNET_DEPLOYER_KEY="$(cat ~/.omc-deployer-key)" \
-NODE_PATH=db/node_modules \
-OMC_SAFE_PROTOCOL=0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4 \
-OMC_SAFE_TREASURY=0x033491551A29929Ece160a8156C6D89FF5E90A3b \
-  node contracts/tools/deploy-market-mainnet.cjs --deploy
-```
-
-部署完还需要多签发第 2 项 `setMarket`。
-
-> 注意：主网部署者私钥（`0x95Fd16d3…006b9`）**不在本机**。如果找不到，
-> 可以复用 EOA B 部署（它的 owner 交接逻辑一样），但那样 EOA B 会短暂
-> 持有市场合约的 owner，交接完就没有了。
-
-### 3.2 BscScan 验证市场合约源码
-
-source key 必须是裸文件名 `OMCComputeMarket.sol`（不是路径）——metadata
-hash 绑定的。
-
-```bash
-node contracts/tools/verify-bscscan.cjs --only OMCComputeMarket
-```
+> 部署用的是 EOA B（`~/.omc-keys/treasury-b.key`）——用户 12-20 拍板复用，
+> 因为交接逻辑一样，交接完 B 对市场合约没有任何权力。
 
 ### 3.3 计算页切主网口径
 
@@ -243,10 +224,14 @@ testnet」「Testnet only」「BNB Smart Chain Testnet · Chain 97」「Jobs set
 in tOMC」，以及 `website/assets/js/compute-core.js` 顶部的配置块
 （chainId 97 / rpc / explorer / token / staking / market 六个地址）。
 
-主网市场部署完之后这些都要切：链 ID 改 56、RPC 改主网、explorer 改
+市场合约已部署，这些都要切：链 ID 改 56、RPC 改主网、explorer 改
 bscscan.com、token 改 `0x1957Fbbe…`、staking 改 `0x4349e401…`、market 改
-新地址，并同步中英两版文案与 i18n 字典（`website/assets/js/lang/en.js`、
+`0x996289D0…`，并同步中英两版文案与 i18n 字典（`website/assets/js/lang/en.js`、
 `zh.js`）。
+
+**另外**：测试网的「Claim test tOMC」水龙头按钮在主网没有对应合约（那个
+faucet 是 tOMC 代币上的功能，主网 OMC 没有），按钮与相关说明要一起处理，
+不能留一个点了会失败的入口。
 
 **注意**：这一项不是把「Testnet」换成「Mainnet」就完事。测试网那句
 「tOMC 和 tBNB 没有货币价值，���不要往这些地址发真钱」的免责，在主网页面
@@ -271,7 +256,7 @@ bscscan.com、token 改 `0x1957Fbbe…`、staking 改 `0x4349e401…`、market �
 |---|---|---|
 | 空投托管方私钥（EOA B） | `~/.omc-keys/treasury-b.key` | 只在本机，绝不进对话、绝不进仓库 |
 | 生产数据库连接串 | `~/.omc-keys/database-url.txt` | 同上 |
-| 主网部署者私钥 | `~/.omc-deployer-key`（**当前缺失**） | 需要时用户自己放 |
+| 主网部署者私钥 | 不再需要 —— 市场合约 12-20 已用 EOA B 部署完并交权 | （无） |
 | Safe 三把私钥（A/B/C） | 用户自己保管 | 从不上机器 |
 
 `~/.omc-keys/` 和 `~/.omc-pat` 都在 `.gitignore` 里。
