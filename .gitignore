@@ -60,3 +60,6 @@ __pycache__/
 tmp/
 temp/
 *.tmp
+
+# ---- Agent workspace data (not part of the site) ----
+.workbuddy/
