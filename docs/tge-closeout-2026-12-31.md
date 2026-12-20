@@ -216,6 +216,7 @@ reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后�
 | 端到端演练 | `prove-safe-batch-local.cjs` | 本地真链（真实 Safe 1.3.0 + 官方 MultiSendCallOnly + 真实三合约）`status 1`，gas 179491，四个槽全部到位 |
 | 哈希对拍 | `cross-check-safe-hash.cjs` | 离线 EIP-712 复算 == 链上 Safe 返回值 `0xc8a72fd4…814` |
 | 文件可识别 | `check-safe-batch.cjs` | `IMPORT CHECK PASS` |
+| 队列可见 | `propose-safe-batch-signed.cjs` | 已入 Safe Queue Service，`proposedVia=OWNER`，确认数 `1/2`；Safe App Dashboard 显示 `Batch · 4 actions · 1/2` |
 
 safeTxHash（nonce 0）：
 `0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814`
@@ -223,15 +224,26 @@ safeTxHash（nonce 0）：
 手机上具体怎么点，见 **[docs/safe-mobile-signing.md](safe-mobile-signing.md)** 的
 「路径 0」。
 
-> **推待签提案需要一枚 Safe Transaction Service key**
-> （<https://app.safe.global/settings/api-keys> 免费申请），命令：
+> **第一把签名已经用 owner B 的钥匙签好了**（`~/.omc-keys/treasury-b.key`，
+> 地址 `0xB3C388B7ddCa2b6c53F244Ff09529E62cfe68408`）。
+> owner 要做的只剩：**打开 Safe → 点 Confirm → 显示 2/2 → 点 Execute**。
+>
+> 提交命令（可重跑，服务返回 409 表示已存在、无副作用）：
 >
 > ```bash
-> SAFE_TX_SERVICE_KEY=... node contracts/tools/propose-safe-batch.cjs \
->   --propose --sender 0xB3C388B7ddCa2b6c53F244Ff09529E62cfe68408
+> node contracts/tools/propose-safe-batch-signed.cjs \
+>   --key-file ~/.omc-keys/treasury-b.key
 > ```
 >
-> 该工具**不签名、不发交易、不碰私钥**——只在队列里放一条待签记录。
+> 该工具**只提案，不执行、不碰链上资产**：它签名后把提案交给 Safe Queue
+> Service，剩下的由 owners 在 App 里确认。密钥只从本地文件读，不打印、
+> 不写进请求体、只送出签名本身。
+>
+> **为什么必须是"带签名的提案"而不是免签提案**：Safe App 读的队列来自 Safe
+> Queue Service。Transaction Service 里的提案要变成 `trusted` 才会被复制过去，
+> 而 `trusted` 的判定就是「有没有签名」。所以免签提案是一条谁也看不见的
+> 提案 —— 之前那条就卡在这里。Queue Service 的接口说明写得很直白：
+> *the first signature determines the proposer and can come from a Safe owner*。
 
 ### 2.1 网页版操作步骤（Safe{Wallet}）—— 手动导入批次时的做法
 

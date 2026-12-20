@@ -35,8 +35,16 @@ revert（`OMC: insufficient allowance`）。
 - **哈希对拍**：Safe 1.3.0 用 EIP-712 算 safeTxHash。我按它源码里的算法
   离线复算，与链上 Safe 返回的值**逐字符相同**：
   `0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814`
-- **推进待签队列**：用 Safe Transaction Service 创建提案（免签提案，
-  只落队列，不动链上资产）。
+- **推进待签队列**：用 Safe Queue Service 提交**带一把 owner 签名**的提案，
+  safeTxHash `0xc8a72fd4…814`，确认数 `1/2`。Safe App 的 Dashboard 上已经
+  能看到它：`Pending transactions → Batch · 4 actions · 1/2`，Audit Log 里
+  是 `Created by 0xB3C3…8408` 和 `Signed (1/2) by 0xB3C3…8408`。
+
+> **为什么签名这一步不能省**：Safe App 读的待签队列来自 Safe Queue Service，
+> 而 Transaction Service 里的提案只有变成 `trusted` 才会被复制过去 ——
+> `trusted` 的判定是「有没有签名」。所以免签提案是一条谁也看不见的提案。
+> Queue Service 的接口说明写得很直白：*the first signature determines the
+> proposer and can come from a Safe owner*。
 
 复算命令（可随时重跑自证）：
 
@@ -48,14 +56,14 @@ node contracts/tools/cross-check-safe-hash.cjs
 
 1. 打开 Safe（TP 钱包内置浏览器或 <https://app.safe.global>，
    切到 **BNB Chain** 网络）。
-2. 找到队列里那笔 **OMC staking reward pool** 提案 —— 四笔调用会显示成
-   四行，金额是 5,000,000 OMC。
-3. 点 **Sign**，钱包里确认。第一个 owner 签完显示 `1/2`。
-4. 第二个 owner 用自己的钱包打开同一笔，**Sign**。显示 `2/2`。
-5. 任意一个 owner 点 **Execute** 上链。
+2. 首页右侧 **Pending transactions** 里那笔 **Batch**（4 actions，1/2）
+   —— 或者左侧 **Transactions** 标签进去，点它。
+3. 点右上角 **Confirm**，钱包里确认。第一个 owner 签完显示 `2/2`。
+4. 任意一个 owner 点 **Execute** 上链。
 
 > **gas 谁付**：Safe 自己没有 BNB，**gas 由点 Execute 的那个钱包付**。
-> 执行前确认那把钱包里有一点 BNB（几毛钱够）。
+> 执行前确认那把钱包里有一点 BNB（几毛钱够）。owner B 钱包里现在有
+> 0.0298 BNB，够这一笔。
 
 ### 验收
 

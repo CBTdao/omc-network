@@ -63,6 +63,12 @@ const steps = [
     // the packing shows up here instead of as a rejected signature (GS026)
     // on somebody's phone.
     "scripts/safe-hash.test.mjs",
+    // The proposal the second owner sees in the Safe app. It has to go to
+    // the Safe Queue Service, because that is the queue the app reads, and
+    // it has to carry a signature, because an unsigned proposal is never
+    // handed over: the Transaction Service only copies it once it is
+    // trusted, which happens at the first confirmation.
+    "scripts/safe-batch-signed.test.mjs",
   ]],
 ];
 
