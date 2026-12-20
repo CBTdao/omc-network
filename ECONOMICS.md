@@ -64,11 +64,12 @@ The full 1,000,000,000 supply is allocated at deployment:
 | Treasury and liquidity | 5% | 50,000,000 |
 | Community airdrop | 2% | 20,000,000 |
 
-Circulating supply at TGE is **65,500,000 OMC (6.55%)**: 25M treasury liquidity, the
-whole 20M airdrop (delivered in full at claim), 8M private reserve, 7.5M ecosystem and
-5M institutional reserve. Neither reserve has been sold: no private round has closed
-and no institutional investor has committed to date. Both sit in on-chain vesting with
-the treasury multisig as beneficiary.
+Circulating supply at TGE is **52,500,000 OMC (5.25%)**: 25M treasury liquidity, the
+whole 20M airdrop (delivered in full at claim) and 7.5M ecosystem. Neither reserve has
+been sold: no private round has closed and no institutional investor has committed to
+date. Both sit in on-chain vesting with the treasury multisig as beneficiary; what they
+unlock at TGE (8M private, 5M institutional) goes to that multisig and is held there as
+treasury holdings, so it is not counted as circulating on day one.
 
 ## 4. Staking and slashing
 

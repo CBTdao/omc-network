@@ -30,11 +30,13 @@
 
 const BPS = 10_000;
 
-/* 65.5M = 6.55% of 1B: treasury 25M + the whole 20M airdrop + private reserve 8M +
-   ecosystem 7.5M + institutional reserve 5M (both reserves unsold). The airdrop counts at 100% because it is
-   paid out in full at claim — that is the term, and a page that says 20 OMC
-   must deliver 20. */
-export const FLOAT_TGE = 65_500_000;
+/* 52.5M = 5.25% of 1B: treasury 25M + the whole 20M airdrop + ecosystem 7.5M.
+   The airdrop counts at 100% because it is paid out in full at claim — that is
+   the term, and a page that says 20 OMC must deliver 20. The private reserve
+   (8M) and the institutional reserve (5M) are unsold; they unlock at TGE into
+   the treasury multisig and are held there, so they are treasury holdings
+   rather than circulating float on day one. */
+export const FLOAT_TGE = 52_500_000;
 export const MAX_SUPPLY = 1_000_000_000;
 
 /* ---------- the deployed design ---------- */

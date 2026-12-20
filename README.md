@@ -104,7 +104,7 @@ Re-allocation: **50%** to affected requesters · **30%** to DAO Treasury · **20
 | Private reserve (unsold) | 8% | 80,000,000 | 10% at TGE, 3m cliff, then linear by the second over 18 months |
 | Treasury & Liquidity | 5% | 50,000,000 | 50% at TGE for DEX/CEX liquidity |
 | Community Airdrop | 2% | 20,000,000 | 100% at claim, no vesting tail — 0.01 BNB per entry claim fee, not refunded |
-| **Total** | **100%** | **1,000,000,000** | Circulating at TGE ≈ 65,500,000 OMC (6.55%) |
+| **Total** | **100%** | **1,000,000,000** | Circulating at TGE ≈ 52,500,000 OMC (5.25%) |
 
 ### Deflationary Mechanics
 

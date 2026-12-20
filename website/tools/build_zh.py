@@ -156,7 +156,7 @@ GLOBAL_MANUAL = {
     "📈 At TGE": "📈 TGE 时",
     "At TGE": "TGE 时",
     "⛓ Chain": "⛓ 公链",
-    "6.55% circulating": "流通 6.55%",
+    "5.25% circulating": "流通 5.25%",
     "Category": "类别",
     "Share": "份额",
     "Amount (OMC)": "数量（OMC）",
@@ -258,21 +258,21 @@ TOKENOMICS_MANUAL = {
     "2 · Distribution": "2 · 分配",
     "The full 1,000,000,000 supply is allocated at deployment. Nothing is held back outside these seven categories.":
         "全部 1,000,000,000 供应在部署时即完成分配，七类之外没有任何保留。",
-    "The community airdrop is listed separately from the other allocations on purpose: no round sits behind it — no price was set for it, and nobody bought into it. Nor has either reserve been sold: the institutional reserve and the private reserve are unsold, no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary, and the amounts unlocked at TGE go to that multisig. Entries are registered with a wallet signature, and claiming carries a":
-        "社区空投与其他份额分开列示，是有意的：它背后没有轮次——没有为它定过价，也没有人按价买入。两个储备也都未出售：机构储备与私募储备均为未售资产，迄今没有完成任何私募轮，也没有任何机构投资者出资。两者都在链上归属合约中，受益人为国库多签，TGE 解锁的部分也归该多签。份数通过钱包签名登记，领取时收取",
+    "The community airdrop is listed separately from the other allocations on purpose: no round sits behind it — no price was set for it, and nobody bought into it. Nor has either reserve been sold: the institutional reserve and the private reserve are unsold, no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary; the amounts unlocked at TGE (8M private, 5M institutional) go to that multisig and are held there as treasury holdings, so they are not counted in the circulating float on day one. Entries are registered with a wallet signature, and claiming carries a":
+        "社区空投与其他份额分开列示，是有意的：它背后没有轮次——没有为它定过价，也没有人按价买入。两个储备也都未出售：机构储备与私募储备均为未售资产，迄今没有完成任何私募轮，也没有任何机构投资者出资。两者都在链上归属合约中，受益人为国库多签；TGE 解锁的部分（私募 800 万、机构 500 万）归该多签并作为国库持锁仓持有，因此不计入首日流通量。份数通过钱包签名登记，领取时收取",
     "— 0.05 BNB for a base claim of five entries. It is a flat processing fee, charged per entry and independent of the token price; it funds development and operations, and the":
         "——基础 5 份即 0.05 BNB。这是按份平收的固定手续费，与代币价格无关；用于开发与运营，",
     "publishes the amount and the split.": "公布金额与分配比例。",
     "3 · Circulating supply at TGE": "3 · TGE 流通量",
     "About": "约",
     "enters circulation on day one (1 January 2027):": "在首日（2027 年 1 月 1 日）进入流通：",
-    "65,500,000 OMC — 6.55% of maximum supply —": "65,500,000 OMC——最大供应量的 6.55%——",
+    "52,500,000 OMC — 5.25% of maximum supply —": "52,500,000 OMC——最大供应量的 5.25%——",
     "Treasury and liquidity — 50% of the allocation, for initial liquidity":
         "国库与流动性——份额的 50%，用于初始流动性",
     "Community airdrop — delivered in full at claim": "社区空投——领取时全额到账",
-    "Private reserve — 10% of the allocation": "私募储备——份额的 10%",
+    "Private reserve (unsold) — unlocked at TGE to the treasury multisig, held there": "私募储备（未售出）——TGE 解锁至国库多签并由其持有",
     "Ecosystem and grants — 5% of the allocation": "生态与资助——份额的 5%",
-    "Institutional reserve — 5% of the allocation": "机构储备——份额的 5%",
+    "Institutional reserve (unsold) — unlocked at TGE to the treasury multisig, held there": "机构储备（未售出）——TGE 解锁至国库多签并由其持有",
     "That allocation is subject to a 12-month cliff and then vests monthly over 24 months, so it cannot reach the market before 2028. Node rewards likewise start at zero and are released only against verified work (section 5).":
         "团队份额有 12 个月锁定期，之后 24 个月按月释放，2028 年前不可能进入市场。节点奖励同样从零开始，只随已验证的工作释放（第 5 节）。",
     "No team or core-contributor tokens unlock at TGE.": "TGE 时没有任何团队或核心贡献者代币解锁。",
@@ -287,9 +287,9 @@ TOKENOMICS_MANUAL = {
         "400,000,000 计划额度与 100,000,000 DAO 储备两部分",
     "The curve is deliberately back-loaded. A flat 50,000,000 OMC in year 1 is":
         "曲线刻意后置。第 1 年就平发 50,000,000 OMC，相当于",
-    "(65,500,000 OMC), paid to a network with no paying demand yet — dilution against a use case that does not exist, and new tokens whose only buyer is a market maker. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 15% of float.":
-        "（总流通 65,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 15%。",
-    "76% of the entire TGE float": "整个 TGE 流通盘的 76%",
+    "(52,500,000 OMC), paid to a network with no paying demand yet — dilution against a use case that does not exist, and new tokens whose only buyer is a market maker. A halving curve errs the other way, spending three quarters of the pool inside four years. Starting at 10,000,000 cuts first-year dilution to 19% of float.":
+        "（总流通 52,500,000 OMC），发给一个尚无付费需求的网络——对着不存在的用例稀释，新代币唯一的买家是做市商。减半曲线则是另一个极端，四年内花掉池子的四分之三。从 10,000,000 起步，把首年稀释压到流通量的 19%。",
+    "95% of the entire TGE float": "整个 TGE 流通盘的 95%",
     "6 · Staking ladder and slashing": "6 · 质押阶梯与罚没",
     "Slashing penalties, as a percentage of the stake:": "罚没比例（占质押金的百分比）：",
     "Slashed tokens are split": "罚没的代币分配为",
@@ -319,7 +319,7 @@ TOKENOMICS_MANUAL = {
         "（chainId 97）。在此公布，是为了让上文的一切都能对照链上数据核验，而不是对照本页。",
     "It is not sold anywhere, it is not listed on any exchange, and it will not carry over to mainnet. Never send real funds to these addresses.":
         "它不在任何地方出售、不上任何交易所，也不会映射到主网。切勿向这些地址发送真实资金。",
-    "20% of the 65,500,000 OMC TGE float (13,100,000)": "TGE 流通量 65,500,000 OMC 的 20%（13,100,000）",
+    "20% of the 52,500,000 OMC TGE float (10,500,000)": "TGE 流通量 52,500,000 OMC 的 20%（10,500,000）",
     "These are testnet contracts and tOMC has no monetary value.":
         "以上为测试网合约，tOMC 没有任何货币价值。",
     "9 · Where to verify all of this": "9 · 在哪里核验这些内容",

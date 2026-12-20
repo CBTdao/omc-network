@@ -136,7 +136,7 @@ EN_BODY = f"""
       price: 30% is burned at settlement and 70% goes to the reputation reward pool. Supply
       is fixed at 1,000,000,000 with no inflation parameter; node rewards follow a published
       ten-year emission schedule (10,000,000 OMC in year 1), paid from the reward pool the
-      Treasury funds. Circulating supply at TGE is 65,500,000 OMC. The airdrop is the only
+      Treasury funds. Circulating supply at TGE is 52,500,000 OMC. The airdrop is the only
       allocation delivered in full at claim; the lock-ups sit on the other allocations —
       including the institutional reserve and the private reserve, neither of which has been
       sold (no private round closed, no institutional investor to date).
@@ -246,7 +246,7 @@ ZH_BODY = f"""
       <p style="line-height: 1.8;">OMC 用于在 BNB Chain 上结算算力任务。协议费为结算金额的 3%，
       在提供方报价之上向需求方收取：30% 在结算时销毁、70% 进入声誉奖励池。总量固定为 1,000,000,000，
       没有通胀参数；节点奖励按公开的十年释放计划（第 1 年 1,000 万 OMC）从国库注资的奖励池中支付。
-      TGE 时流通量为 65,500,000 OMC。空投是唯一一笔领取即全额到账的份额，
+      TGE 时流通量为 52,500,000 OMC。空投是唯一一笔领取即全额到账的份额，
       锁仓安排在其他份额上——包括机构储备与私募储备，两者均未出售（没有完成任何私募轮，也没有任何机构投资者）。详见 <a href="/zh/tokenomics">代币经济学</a> 与
       <a href="/whitepaper">白皮书</a>。</p>
 
