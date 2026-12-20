@@ -181,6 +181,53 @@ test("the page turns the service's JSON into one sentence", () => {
   assert.match(PAGE, /Could not record the signature/);
 });
 
+test("the page marks an owner as signed by comparing the owner field", () => {
+  /* The service returns a list of confirmation objects, each with an
+     "owner" field. Comparing the whole object to an address never matches,
+     so a signed owner still showed as "not signed yet" — the page then
+     undercounted the signatures and asked for one that was already in. */
+  assert.match(PAGE, /function signedOwners\(sigs\)/);
+  assert.match(PAGE, /s && s\.owner/);
+  /* And the comparison has to be against the owner address, not the
+     object. */
+  assert.doesNotMatch(
+    PAGE,
+    /String\(s\)\.toLowerCase\(\) === o/,
+    "the page compares a confirmation object to an address"
+  );
+  /* The owner list on the page is keyed by address, in lower case, and the
+     signed set has to be built the same way. */
+  assert.match(PAGE, /out\[o\.toLowerCase\(\)\] = true/);
+});
+
+test("the page lists every account in the wallet and marks the owner", () => {
+  /* An owner holding several accounts has no way to tell which one the
+     multisig wants. The page lists them all and says which can sign. */
+  assert.match(PAGE, /function listAccounts\(\)/);
+  assert.match(PAGE, /Accounts in this wallet/);
+  assert.match(PAGE, /can sign this batch/);
+  /* And it refreshes when the wallet switches accounts, so a switch made
+     after the page loaded is picked up. */
+  assert.match(PAGE, /accountsChanged/);
+});
+
+test("a key can be checked against the Safe before it is used", () => {
+  /* The owner is on a phone. Exporting the wrong account, or one with no
+     BNB to pay the gas, is cheap to find out about offline and expensive
+     to find out about on chain. The tool only reads. */
+  const tool = read("contracts/tools/check-owner-key.cjs");
+  assert.match(tool, /--key-file/);
+  assert.match(tool, /is NOT an owner of this Safe/);
+  assert.match(tool, /This key IS an owner of this Safe/);
+  /* It reads the key from a file and never prints it. The private key
+     itself must not reach the output. */
+  assert.match(tool, /readKeyFile/);
+  assert.doesNotMatch(tool, /console\.(log|error)\([^)]*\bkey\b\s*\)/);
+  assert.doesNotMatch(tool, /console\.(log|error)\([^)]*\bwallet\.[a-zA-Z]*privateKey\b/);
+  /* And it says plainly that nothing was sent. */
+  assert.match(tool, /Nothing was signed and nothing was sent/);
+});
+
 test("the builder refuses to write a page that would not sign", () => {
   /* The guard that compares the wallet's digest with the Safe's own hash.
      Without it the builder would happily write a page that signs the wrong

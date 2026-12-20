@@ -264,6 +264,7 @@ function render(ctx) {
     <div class="kv"><span>Transaction id</span><span><code>${esc(safeTxHash)}</code></span></div>
     <div class="kv"><span>Your wallet is using</span><span id="who" class="who">checking…</span></div>
     <div class="note" id="whonote"></div>
+    <div id="accountsbox"></div>
   </div>
 
   <div class="card">
@@ -335,7 +336,11 @@ function render(ctx) {
      This is shown before the signature is requested, because the service
      rejects a signature from an account that is not an owner, and the
      error it returns for that is a wall of JSON. Better to say it here,
-     in one line, before the owner is asked to approve anything. */
+     in one line, before the owner is asked to approve anything.
+
+     A wallet can hold several accounts. The owner may be one of them while
+     the account the wallet happens to be on is not, so every account the
+     wallet exposes is listed, and the one that can sign is marked. */
   function showAccount(a) {
     if (!a) {
       who.textContent = "not connected";
@@ -349,13 +354,55 @@ function render(ctx) {
       who.className = "who";
       whonote.className = "note";
       whonote.textContent = "This account is one of the three owners. It can sign this batch.";
-    } else {
-      who.className = "who bad";
-      whonote.className = "note bad";
-      whonote.textContent =
-        "This account is not one of the three owners, so the multisig will reject its signature. " +
-        "Switch to one of the addresses in the owners list below, then tap the button again.";
+      listAccounts();
+      return;
     }
+    who.className = "who bad";
+    whonote.className = "note bad";
+    whonote.textContent =
+      "This account is not one of the three owners, so the multisig will reject its signature. " +
+      "Switch to one of the addresses in the owners list below, then tap the button again.";
+    listAccounts();
+  }
+
+  /* List every account the wallet exposes and mark the ones that can sign.
+     Without this, an owner holding several accounts has no way to tell which
+     one the multisig wants. */
+  function listAccounts() {
+    if (!window.ethereum) return;
+    Promise.resolve(window.ethereum.request({ method: "eth_accounts" }))
+      .then(function (accounts) {
+        var box = document.getElementById("accountsbox");
+        if (!box) return;
+        box.innerHTML = "";
+        if (!accounts || !accounts.length) return;
+        var head = document.createElement("div");
+        head.className = "kv";
+        head.innerHTML = "<span>Accounts in this wallet</span><span>" + accounts.length + "</span>";
+        box.appendChild(head);
+        accounts.forEach(function (a) {
+          var row = document.createElement("div");
+          row.className = "kv";
+          var l = document.createElement("span");
+          l.innerHTML = "<code>" + a + "</code>";
+          var r = document.createElement("span");
+          var ok = isOwner(a);
+          r.textContent = ok ? "can sign this batch" : "not an owner";
+          r.style.color = ok ? "var(--ok)" : "var(--dim)";
+          row.appendChild(l);
+          row.appendChild(r);
+          box.appendChild(row);
+        });
+        var ownersHere = accounts.filter(isOwner);
+        if (ownersHere.length) {
+          var tip = document.createElement("div");
+          tip.className = "note";
+          tip.textContent =
+            "One of these accounts is an owner. Switch the wallet to it, then tap the button again.";
+          box.appendChild(tip);
+        }
+      })
+      .catch(function () {});
   }
 
   function currentAccount() {
@@ -421,6 +468,19 @@ function render(ctx) {
     return recoverOnChain(HASH, v, r, s).catch(function () { return null; });
   }
 
+  /* Which owners have signed. The service returns a list of confirmation
+     objects, each with an "owner" field; the owner list on the page is
+     addresses. This was comparing a whole object to an address, so a signed
+     owner still showed as "not signed yet". */
+  function signedOwners(sigs) {
+    var out = {};
+    (sigs || []).forEach(function (s) {
+      var o = (s && s.owner) || "";
+      if (o) out[o.toLowerCase()] = true;
+    });
+    return out;
+  }
+
   /* After a signature lands, the multisig is complete and the batch can be
      executed. The page says so plainly and stops asking. */
   function refresh() {
@@ -435,10 +495,11 @@ function render(ctx) {
       }
       /* The owners are printed in the page body with their full addresses.
          This only fills in whether each one has signed. */
+      var done = signedOwners(sigs);
       var nodes = document.querySelectorAll("[data-state]");
       for (var i = 0; i < nodes.length; i++) {
         var o = nodes[i].getAttribute("data-state");
-        var has = sigs.some(function (s) { return String(s).toLowerCase() === o; });
+        var has = !!done[String(o).toLowerCase()];
         nodes[i].textContent = has ? "signed" : "not signed yet";
         nodes[i].className = "ostate" + (has ? " signed" : "");
       }

@@ -332,12 +332,69 @@ node contracts/tools/cross-check-safe-hash.cjs
 
 > 私钥只走本地文件路径或环境变量，不进对话、不进仓库。
 
+---
+
+## 用第二把 owner 私钥跑完全程（不用再碰手机）
+
+owner A `0x8964849D…2ca7` 或 owner C `0xDfe97289…eCf1` 的私钥只要有一把
+落到本机文件里，这批就能一次跑完——签名、凑齐 2/2、上链执行，全程不经
+Safe 网页、不经 TP、不用点任何按钮。
+
+三条命令：
+
+```bash
+# 1. 体检：这把钥匙是不是 owner？余额够不够付 gas？签过没有？
+#    只读，不签不发，私钥不打印
+node contracts/tools/check-owner-key.cjs --key-file ~/.omc-keys/owner-a.key
+
+# 2. 先看一遍将要发生什么，不发交易
+node contracts/tools/execute-safe-batch.cjs --key-file ~/.omc-keys/owner-a.key --dry-run
+
+# 3. 真的执行
+node contracts/tools/execute-safe-batch.cjs --key-file ~/.omc-keys/owner-a.key
+```
+
+第 1 步必须先跑。它会在这些情况直接停住，而不是浪费一次链上尝试：
+
+- 钥匙控制的地址不在三个 owner 里（导错账户了）
+- 这个 owner 已经签过这一批（同一把签名不计入门槛）
+- 账户余额是 0（签得了，但付不了 gas——换个账户发交易即可）
+
+第 3 步执行前会用合约自己的 `checkNSignatures` 做一次 eth_call 预检，
+签名字节序或 owner 排序不对会当场拒绝，不会发出一笔失败交易。
+
+执行完核对链上终态：
+
+```bash
+node contracts/tools/verify-safe-batch.cjs
+```
+
+---
+
+## 手机签名页读到的信息（不要跳过）
+
+`https://omc.network/tools/safe-sign` 在你点签名前会显示三件事：
+
+1. **Your wallet is using** —— 钱包当前连的账户
+2. **Accounts in this wallet** —— 钱包里所有账户，并标出哪个能签
+3. **Owners who can sign** —— 三个 owner 的完整地址 + 各自签没签
+
+如果显示的账户不是 owner，页面会在签之前拦住（"not an owner"），不会白签。
+TP 钱包里如果有多账户，切到上面标着 "can sign this batch" 的那个。
+
+> 页面已实测两种签名形式都能识别签名人：typed data 裸签（v=27/28）与
+> eth_sign 前缀签（v=31/32），并在本地反解出签名人后才提交给服务端。
+
+---
+
 ## 相关工具
 
 | 文件 | 干什么 |
 |---|---|
 | `contracts/tools/build-safe-sign-page.cjs` | 生成手机签名页 + 核对摘要与链上一致 |
 | `contracts/tools/propose-safe-batch-signed.cjs` | 组装批次 + 回环自检 + 取哈希 + 推带签名的待签提案 |
+| `contracts/tools/check-owner-key.cjs` | 私钥体检：是不是 owner、有没有 BNB、签过没有（只读，不签不发） |
+| `contracts/tools/execute-safe-batch.cjs` | 用第二把 owner 私钥签 + 凑齐 2/2 + 上链执行 |
 | `contracts/tools/prove-safe-batch-local.cjs` | 本地真链端到端演练（部署真实 Safe/合约并执行） |
 | `contracts/tools/cross-check-safe-hash.cjs` | safeTxHash 离线复算 vs 链上取值对拍 |
 | `contracts/tools/check-safe-batch.cjs` | 检查批次文件能被 Safe 正确识别 |
