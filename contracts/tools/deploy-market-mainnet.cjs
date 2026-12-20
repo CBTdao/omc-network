@@ -180,6 +180,13 @@ async function main() {
   const provider = new ethers.JsonRpcProvider(
     process.env.OMC_MAINNET_RPC || "https://bsc-dataseed.binance.org", 56, { staticNetwork: true }
   );
+  /* ethers' CCIP-read fallback inspects the revert data of a failed eth_call.
+     BSC's nodes answer a failed call with an empty `data` field, and ethers
+     then slices four bytes out of that empty buffer and throws
+     BUFFER_OVERRUN — a crash in the library's error path that hides the
+     real failure and makes the deployment look broken. Turning the fallback
+     off costs nothing here: none of these contracts is an offchain lookup. */
+  provider.disableCcipRead = true;
   const art = artifact("OMCComputeMarket");
 
   if (VERIFY_AT) {
