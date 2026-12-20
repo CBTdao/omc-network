@@ -58,6 +58,18 @@ const JOBS = [
     source: "contracts/OMCStaking.sol",
     bin: "OMCStaking.bin",
   },
+  {
+    /* The airdrop claim contract. Its source key is the bare file name
+       because that is how the compiler was invoked when the deployment
+       bytecode was produced — the key is committed to in the metadata hash
+       the bytecode ends with, so submitting the same source under a
+       different path would not reproduce the bytecode that is on chain. */
+    name: "OMCAirdrop",
+    address: process.env.OMC_AIRDROP_ADDRESS || "0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6",
+    source: "contracts/OMCAirdrop.sol",
+    sourceKey: "OMCAirdrop.sol",
+    bin: "OMCAirdrop.bin",
+  },
 ];
 
 const args = process.argv.slice(2);
@@ -141,9 +153,13 @@ async function constructorArgs(job, creationBytecode) {
 
 function standardJson(job) {
   const content = fs.readFileSync(path.join(ROOT, job.source), "utf8");
+  /* The key the source is filed under is part of what the metadata hash
+     commits to, so it has to be the key the deployed bytecode was built
+     with — not necessarily the path on disk. */
+  const key = job.sourceKey || job.source;
   return {
     language: "Solidity",
-    sources: { [job.source]: { content } },
+    sources: { [key]: { content } },
     settings: {
       optimizer: { enabled: true, runs: 200 },
       viaIR: true,
@@ -155,13 +171,25 @@ function standardJson(job) {
   };
 }
 
+/**
+ * Compile with the solc binary when it is there, and with the npm package
+ * when it is not. Both are solc 0.8.26 and produce the same bytecode for the
+ * same input; the binary is only the one that ships with the local Python
+ * toolchain, and it is not everywhere.
+ */
 function compile(input) {
-  const out = execFileSync(SOLC, ["--standard-json"], {
-    input: JSON.stringify(input),
-    maxBuffer: 64 * 1024 * 1024,
-    encoding: "utf8",
-  });
-  const parsed = JSON.parse(out);
+  let parsed;
+  if (fs.existsSync(SOLC)) {
+    const out = execFileSync(SOLC, ["--standard-json"], {
+      input: JSON.stringify(input),
+      maxBuffer: 64 * 1024 * 1024,
+      encoding: "utf8",
+    });
+    parsed = JSON.parse(out);
+  } else {
+    const solc = require(path.join(ROOT, "db", "node_modules", "solc"));
+    parsed = JSON.parse(solc.compile(JSON.stringify(input)));
+  }
   const errs = (parsed.errors || []).filter((e) => e.severity === "error");
   if (errs.length) throw new Error(errs.map((e) => e.formattedMessage).join("\n"));
   return parsed;
@@ -190,7 +218,7 @@ async function submit(apiKeyValue, job, input, ctorArgs) {
     // extra pair makes the API answer "unable to process the standard-input-json").
     sourceCode: JSON.stringify(input),
     codeformat: "solidity-standard-json-input",
-    contractname: `${job.source}:${job.name}`,
+    contractname: `${job.sourceKey || job.source}:${job.name}`,
     compilerversion: SOLC_VERSION,
     optimizationUsed: "1",
     runs: "200",
@@ -237,7 +265,7 @@ async function poll(apiKeyValue, guid) {
 
     const input = standardJson(job);
     const compiled = compile(input);
-    const c = compiled.contracts[job.source][job.name];
+    const c = compiled.contracts[job.sourceKey || job.source][job.name];
     const creation = "0x" + c.evm.bytecode.object;
     const runtime = "0x" + c.evm.deployedBytecode.object;
 

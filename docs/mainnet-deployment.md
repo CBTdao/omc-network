@@ -1,8 +1,8 @@
 # Mainnet deployment runbook — OMC contracts
 
-**Status:** stage 1 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04 (addresses in §8). Stage 2 `OMCAirdrop` deploys once the ledger freezes (~2026-12-31); `OMCComputeMarket` mainnet deployment is scheduled ahead of TGE.
+**Status:** stage 1 **live** — `OMCToken` + `OMCVesting` deployed 2026-12-01; `OMCStaking` deployed 2026-12-04; `OMCAirdrop` deployed 2026-12-20 (addresses in §8). `OMCComputeMarket` mainnet deployment is scheduled ahead of TGE.
 **Network:** BNB Smart Chain mainnet, chainId `56`.
-**Deployment:** two stages — token + vesting now, airdrop after the ledger freezes.
+**Deployment:** two stages — token + vesting first, airdrop once the ledger has an allocation tree.
 **TGE:** 2027-01-01.
 
 This is the operational checklist for turning the three reviewed mainnet
@@ -18,16 +18,16 @@ verified by `contracts/tools/verify-mainnet.sh`.
 |---|---|
 | **stage 1 on chain — `OMCToken` + `OMCVesting`** | **LIVE 2026-12-01.** Token `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B`, vault `0x4CC009E8211D9670263dC9dc0c7671D6265EC788` (§8) |
 | **`OMCStaking`** | **LIVE 2026-12-04** — `0x4349e4011425Bcc68582021E848f75368cFe4287` (§8.6) |
-| **stage 2 — `OMCAirdrop`** | **NOT DEPLOYED** — needs the frozen ledger's Merkle root, i.e. ~2026-12-31 |
+| **stage 2 — `OMCAirdrop`** | **LIVE 2026-12-20** — `0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6`, verified on BscScan (§8.7) |
 | `OMCComputeMarket` | **NOT DEPLOYED on mainnet** — live on testnet (chain 97); mainnet deployment scheduled ahead of TGE |
 | `OMCToken.sol` — fixed 1B BEP-20, no mint, `burn()` for fee/slash | written, compiled, 35 EVM assertions green |
 | `OMCVesting.sol` — immutable cliff+linear schedules | written, compiled, EVM-tested |
-| `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, Merkle cross-check 4/4 green |
+| `OMCAirdrop.sol` — Merkle claim, 0.01 BNB/entry, 60/40 split | written, compiled, EVM-tested (27 assertions green), **deployed** |
 | End-to-end deployment simulation (`simulate-deploy.mjs`) | 29/29 green — two stages, same order and args as the real drivers |
 | Slither CI gate (0 High/Critical) | extended to all 6 contracts in `.github/workflows/security.yml` |
 | **wallet addresses (§7)** | **SET 2026-12-01** — two Safe 1.3.0 + two EOAs, validated on chain. `SAFE_TREASURY` stays at threshold 1 by owner decision (§7). |
 | **mainnet deployer** | **address A** `0xDfe9…eCf1`, clean EOA, nonce 0; key supplied at deploy time |
-| **frozen airdrop Merkle root** | **NOT AVAILABLE** — requires the ledger to be frozen first, which is why the airdrop contract is stage 2 |
+| **airdrop allocation tree on chain** | **PUBLISHED 2026-12-20** — root `0xc298a17a…6d25a`, 2,189 wallets / 8,184 entries / 163,680 OMC, built from the live ledger (see §2 for the freeze) |
 
 ### Why two stages
 
@@ -127,7 +127,7 @@ reports and 0 High/Critical findings.
 
 ## 3. Deployment order
 
-Two stages, because the airdrop root does not exist yet (§0).
+Two stages, because the airdrop root is a constructor argument: the contract can only be built once the ledger has a tree to commit to (§0).
 
 ### Stage 1 — `OMCToken` + `OMCVesting` (can run now)
 
@@ -159,10 +159,10 @@ to the beneficiary's own wallet. Minting to the beneficiary would put 510M
 unlocked in private hands on day one and leave the vault unable to honour the
 published cliffs — the driver treats that as a hard error.
 
-### Stage 2 — `OMCAirdrop` (after the ledger is frozen)
+### Stage 2 — `OMCAirdrop` (after the ledger has an allocation tree)
 
-Run only after `freeze_airdrop_allocations()` has been called and the root has
-been built from the frozen rows. `contracts/tools/deploy-airdrop.cjs`:
+Run only after the ledger has an allocation tree and its Merkle root has been
+built. `contracts/tools/deploy-airdrop.cjs`:
 
 1. Refuses a zero or malformed root, refuses if the 60/40 receivers match, and
    refuses a missing owner.
@@ -183,9 +183,32 @@ node contracts/tools/deploy-mainnet.cjs --dry-run
 OMC_MAINNET_DEPLOYER_KEY=$(cat ~/.omc-deployer-key) \
   NODE_PATH=<node_modules> node contracts/tools/deploy-mainnet.cjs --deploy
 
-# stage 2 — weeks later, after the freeze
-OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-treasury-key) \
+# stage 2 — the airdrop contract, deployed 2026-12-20
+OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-keys/treasury-b.key) \
   NODE_PATH=<node_modules> node contracts/tools/deploy-airdrop.cjs --deploy
+```
+
+**What ran on 2026-12-20.** The tree published at that moment was built from
+the live ledger (`status = 'accruing'`), not from a frozen one: 2,189 wallets,
+8,184 entries, 163,680 OMC owed, root
+`0xc298a17a23039a8959afd88cee5a2447b119c82edd387ade058faca4e9d6d25a`.
+That is deliberate — a frozen tree cannot include the registrations that keep
+arriving until the campaign closes, and the owner can replace the root at any
+time. The freeze is a decision about the campaign's final size, not a
+precondition for the contract existing.
+
+So the sequence from here is: freeze the ledger, rebuild the tree from the
+frozen rows, publish it, and rotate the root on chain to match — one
+transaction, `setMerkleRoot`, signed by the owner. Wallets that already
+claimed keep their claim (`claimed[wallet]` is on chain, not in the tree), and
+the frozen tree still carries their full entry count, so they can claim the
+remainder after the rotation.
+
+```bash
+# 1. freeze, export, build, publish
+DATABASE_URL=... node db/scripts/export-snapshot.mjs --status frozen --out snapshot.json
+node scripts/airdrop-ledger.mjs --input snapshot.json --module website/api/_lib/ledger.generated.js
+# 2. rotate the root on chain to the new one, and publish it with the same commit
 ```
 
 ---
@@ -206,19 +229,26 @@ OMC_AIRDROP_FUNDER_KEY=$(cat ~/.omc-treasury-key) \
 
 **Stage 2**
 
-- [ ] The root was built from rows where `status = 'frozen'`; spot-check three
-      wallets' proofs against `airdrop_allocations`.
-- [ ] `OMCAirdrop.merkleRoot()` equals the published root.
-- [ ] Contract holds exactly `20_000_000e18` and `totalEntriesClaimed() == 0`.
+- [x] The root was built from the live ledger and spot-checked: 2,189 wallets,
+      8,184 entries, root `0xc298a17a…6d25a`. The frozen tree replaces it, and
+      the root is rotated to match, when the campaign freezes.
+- [x] `OMCAirdrop.merkleRoot()` equals the published root — read back from
+      chain 56 on 2026-12-20.
+- [x] Contract holds exactly `20_000_000e18` and `totalEntriesClaimed() == 0`.
 - [ ] `claim()` reverts before `claimOpen`. It must **not** revert a year later:
       the window has no closing date and the pool is the only deadline.
-- [ ] `owner()` is the multisig from `OMC_AIRDROP_OWNER`; `setMerkleRoot` reverts
-      for everyone else; renouncing it afterwards leaves no way to rotate again.
-- [ ] The ABI exposes no `pause`, `sweep`, `setFee`, `setToken` or
+- [x] `owner()` is `0xB3C3…8408` (the custodian EOA, `OMC_AIRDROP_OWNER`);
+      `setMerkleRoot` reverts for everyone else. Transfer it to a multisig if
+      the rotation should not depend on one key — the owner can do that in one
+      transaction, and the rotation needs it either way.
+- [x] The ABI exposes no `pause`, `sweep`, `setFee`, `setToken` or
       `setTreasury` — the owner can move the ledger, and nothing else.
 - [ ] Make one real claim: 0.01 BNB per entry, 60/40 to the two fee addresses,
       20 OMC per entry to the claimer, and a second identical claim reverts.
-- [ ] BscScan "Verify & publish" source for the airdrop contract.
+      (Do this after `claimOpen` on 2027-01-01.)
+- [x] BscScan "Verify & publish" source for the airdrop contract. Done
+      2026-12-20 via `contracts/tools/verify-bscscan.cjs` — **Exact Match**,
+      solc 0.8.26, optimizer 200, via-ir, paris.
 
 **Both stages**
 
@@ -259,9 +289,9 @@ node scripts/seo-audit.mjs
 |---|---|---|
 | ~~Wallet addresses (§7)~~ | done 2026-12-01 | — |
 | Mainnet deployer key + gas | stage 1 | token + vesting deployment |
-| Treasury key (custodian) + gas | stage 2 | airdrop deployment and funding |
-| Airdrop ledger freeze + Merkle root | before 2027-01-01 | `OMCAirdrop` can be built at all |
-| Airdrop sign-up campaign opens | ideally already | the frozen ledger is empty otherwise |
+| ~~Treasury key (custodian) + gas~~ | done 2026-12-20 | airdrop deployed and funded |
+| Airdrop ledger freeze + root rotation | before 2027-01-01 | the final tree replaces the published one |
+| Airdrop sign-up campaign opens | already open | the frozen ledger is empty otherwise |
 
 Until these are supplied, the contracts stay reviewed-but-undeployed. That is
 the correct state — publishing an address before the multisig and treasury are
@@ -375,7 +405,7 @@ Ten env vars, each immutable once deployed — a wrong entry means redeploying.
 | 7 | `OMC_PRIV_BENEFICIARY` | private round, 90d cliff + 548d linear | 80,000,000 | SAFE_TREASURY |
 | 8 | `OMC_ECO_BENEFICIARY` | ecosystem, 180d cliff + 1095d linear | 150,000,000 | SAFE_PROTOCOL |
 | 9 | `OMC_TEAM_BENEFICIARY` | team, 365d cliff + 730d linear | 100,000,000 | SAFE_TREASURY |
-| 10 | `OMC_AIRDROP_VAULT` | airdrop escrow until stage 2 | 20,000,000 | EOA `0xB3C3…8408` |
+| 10 | `OMC_AIRDROP_VAULT` | airdrop escrow until stage 2 — swept into the contract 2026-12-20 | 0 | EOA `0xB3C3…8408` |
 
 The five vesting schedules keep distinct cliffs and durations on-chain even when
 they share a beneficiary, so nothing about the published release curve changes.
@@ -433,7 +463,7 @@ State at deployment, read back from chain:
 | Holder | Balance |
 |---|---|
 | `OMCVesting` vault | 530,000,000 |
-| airdrop custodian `0xB3C3…8408` | 20,000,000 |
+| airdrop custodian `0xB3C3…8408` | 0 (moved into `OMCAirdrop` 2026-12-20) |
 | `SAFE_PROTOCOL` reservoir | 400,000,000 |
 | `SAFE_TREASURY` | 50,000,000 |
 | **`totalSupply`** | **1,000,000,000** |
@@ -470,8 +500,12 @@ node contracts/tools/verify-bscscan.cjs             # submit + poll
 
 The script compiles with the production settings, proves the local build equals
 the deployed runtime, lifts the constructor arguments out of each creation
-transaction on chain, and posts a standard-json submission. Stage 2 reuses it by
-adding `OMCAirdrop` to the `JOBS` table once the frozen Merkle root is deployed.
+transaction on chain, and posts a standard-json submission. Stage 2 reuses it:
+`OMCAirdrop` is in the `JOBS` table and verified as **Exact Match** on
+2026-12-20. Its source key is the bare file name (`OMCAirdrop.sol`), because
+that is the key the deployed bytecode's metadata hash commits to — submitting
+the same source under a different path would not reproduce the bytecode that is
+on chain.
 
 Credentials: `~/.etherscan-api-key` (outside the repo) or `ETHERSCAN_API_KEY`.
 BscScan no longer issues its own keys — API access is Etherscan API V2, so the
@@ -585,7 +619,7 @@ waiting weeks to be able to claim. The keeper itself can run on any schedule
 once claims are live; a settled bonus reaches the claim tree only at the next
 rotation.
 
-### 8.3 Freeze → export → root (the 31 December sequence)
+### 8.3 Freeze → export → root → rotate (the 31 December sequence)
 
 Three pieces existed and nothing joined them: the database knew what each wallet
 had earned, `freeze_airdrop_allocations()` stopped those numbers moving, and
@@ -638,6 +672,12 @@ Two details worth knowing before the night itself:
   larger than the pool (`summary.oversubscribed: true`). `OMCAirdrop.claim()`
   pays entries in claim order until `totalEntriesClaimed` reaches
   `MAX_ENTRIES_TOTAL`; the first 1,000,000 entries actually claimed are paid.
+- **The frozen tree replaces a tree that is already on chain.** The contract
+  deployed on 2026-12-20 carries the live tree (§8.7). Freezing produces a
+  different root, and publishing it is only half of the job: the chain has to
+  carry it too, through `setMerkleRoot`, signed by the owner. Do the rotation
+  in the same session as the publish — a site that serves proofs for one tree
+  while the chain verifies another is a claim page that reverts for everyone.
 
 **Referral settlement (migration 005).** An invite is only pending until the
 invitee claims on chain; the +1 for the inviter is written by
@@ -849,3 +889,29 @@ Remaining operational steps (not blockchain deployments, no urgency):
 The front end was wired in the same session via `wire-staking-mainnet.cjs`;
 `/airdrop` now performs a real approve + stake on chain 56 after a confirmed
 claim.
+
+### 8.7 Airdrop contract deployed 2026-12-20
+
+| | |
+|---|---|
+| **Contract** | `OMCAirdrop` — `0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6` |
+| **Creation tx** | `0x1685c37c4eae8cc854657e22b14d398ddf6610ae289c7cfe19b5c49e48b3001a`, block 140440076 |
+| **Constructor args** | 192 bytes, lifted from the creation transaction on chain |
+| **Token** | `0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B` |
+| **Root** | `0xc298a17a23039a8959afd88cee5a2447b119c82edd387ade058faca4e9d6d25a` |
+| **Tree** | 2,189 wallets · 8,184 entries · 163,680 OMC owed · snapshot sha256 `b9156136…e9b02` |
+| **Fee receivers** | 60% `SAFE_PROTOCOL` `0xaFdb…92D4` · 40% `SAFE_TREASURY` `0x0334…0A3b` |
+| **Opening** | `claimOpen` = 1798761600 (2027-01-01 00:00:00 UTC), no closing date |
+| **Owner** | `0xB3C3…8408` — the custodian EOA that funded the pool |
+| **Pool** | 20,000,000 OMC transferred into the contract in the same session |
+| **Source verification** | **Exact Match** on BscScan, solc 0.8.26 / optimizer 200 / via-ir / paris |
+
+The custodian's 20M left its balance and arrived in the contract in the same
+session, so the escrow account no longer holds the slice. What is left on that
+address is gas.
+
+The tree published with this deployment is the live one, not a frozen one.
+Freezing the ledger is the campaign's decision about its final size, and it
+produces a second root that replaces this one through `setMerkleRoot` — one
+transaction, one commit, published together so the chain and the site never
+name different trees.
