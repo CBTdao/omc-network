@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "chainId": 56,
+  "createdAt": "2026-12-20T13:16:52.514Z",
+  "safe": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+  "note": "Import into the Safe web app as a batch. Order matters: the approve must land before fundRewards, otherwise call 4 reverts. Nothing here is signed by this tool.",
+  "transactions": [
+    {
+      "to": "0x849195E35B62558436644262B568C3D1F9249Dc0",
+      "value": "0",
+      "data": "0x72820dbc0000000000000000000000000a25dfe1df62c457c94f8656b552341c0b5b62b6",
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": null,
+      "operation": 0
+    },
+    {
+      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+      "value": "0",
+      "data": "0x6dcea85f000000000000000000000000996289d03fdfc945caefd914378183bdfafa14fb",
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": null,
+      "operation": 0
+    },
+    {
+      "to": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
+      "value": "0",
+      "data": "0x095ea7b30000000000000000000000004349e4011425bcc68582021e848f75368cfe42870000000000000000000000000000000000000000000422ca8b0a00a425000000",
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": null,
+      "operation": 0
+    },
+    {
+      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+      "value": "0",
+      "data": "0x93707a190000000000000000000000000000000000000000000422ca8b0a00a425000000",
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": null,
+      "operation": 0
+    }
+  ],
+  "humanReadable": [
+    {
+      "step": 1,
+      "comment": "1 — point the referral reward contract at the claim contract",
+      "to": "0x849195E35B62558436644262B568C3D1F9249Dc0",
+      "data": "0x72820dbc0000000000000000000000000a25dfe1df62c457c94f8656b552341c0b5b62b6"
+    },
+    {
+      "step": 2,
+      "comment": "2 — register the compute market so a failed job can be refunded",
+      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+      "data": "0x6dcea85f000000000000000000000000996289d03fdfc945caefd914378183bdfafa14fb"
+    },
+    {
+      "step": 3,
+      "comment": "3 — approve the staking contract for 5000000 OMC",
+      "to": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
+      "data": "0x095ea7b30000000000000000000000004349e4011425bcc68582021e848f75368cfe42870000000000000000000000000000000000000000000422ca8b0a00a425000000"
+    },
+    {
+      "step": 4,
+      "comment": "4 — fund the staking reward pool with 5000000 OMC",
+      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+      "data": "0x93707a190000000000000000000000000000000000000000000422ca8b0a00a425000000"
+    }
+  ]
+}

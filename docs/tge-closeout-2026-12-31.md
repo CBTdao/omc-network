@@ -180,20 +180,89 @@ console.log('data '+i.encodeFunctionData('transferOwnership',['0xaFdb8C40f66fF7d
 
 ## 2. 多签要发的交易（Safe 手动执行，我不能代签）
 
-打印 calldata：
-
-```bash
-node contracts/tools/safe-tx-calldata.cjs --funding 5000000   # 市场地址已内置
-```
+**这四笔由 `SAFE_PROTOCOL`（`0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`，2-of-3）
+一个 Safe、一次批次签完。** 三笔 owner 权限的调用（setAirdrop / setMarket /
+approve）都归它，而 approve + fundRewards 也必须由同一个 Safe 发起——
+`fundRewards` 走 `token.transferFrom(msg.sender)`，msg.sender 就是 Safe 自己，
+所以「谁 approve 就必须谁 fundRewards」。SAFE_PROTOCOL 持有 400M compute
+reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后还剩
+395M，不碰任何锁仓桶。
 
 | # | 交易 | 目的 | 不做的后果 |
 |---|---|---|---|
 | 1 | `OMCReferral.setAirdrop(0x0A25dfe1…)` | 让 OMB 推荐奖励能问 `claimed(wallet) > 0` | 槽是 0 地址，推荐奖励路径全部 revert |
 | 2 | `OMCStaking.setMarket(0x996289D0…)` | 注册算力市场 | 任务失败的罚没路径 revert，买家拿不到退款 |
-| 3 | `OMCToken.approve(staking, N)` + `OMCStaking.fundRewards(N)` | 质押奖励池注资 | 没有这笔钱，质押奖励一分发不出 |
+| 3 | `OMCToken.approve(staking, 5000000)` | 给质押合约授权额度 | 第 4 笔必然 revert |
+| 4 | `OMCStaking.fundRewards(5000000)` | 质押奖励池注资 5,000,000 OMC | 没有这笔钱，质押奖励一分发不出 |
 
-**第 3 项的金额由用户定。** 已发布的曲线是年 1,000 万 OMC，池子里的钱是
-唯一能付奖励的钱——池子欠着只会压低赔付上限，不会动到质押本金。
+**第 3 笔的金额：2026-12-20 用户拍板 5,000,000 OMC。**
+
+> 为什么必须是同一个 Safe、且顺序不能反：`fundRewards` 用
+> `transferFrom(msg.sender, staking, amount)` 拉钱，msg.sender 是发起方。
+> Safe 的 allowance 挂在 `allowance[safe][staking]` 上，所以 approve 和
+> fundRewards 必须来自同一个 Safe 账户，且 approve 在前。Safe 余额 0 BNB 不影响
+> —— Safe 交易的 gas 由提交者付。
+
+### 2.1 拿到可导入的批次文件（已经生成好了）
+
+```bash
+# 重新生成（内容固定：500 万 OMC、四笔、顺序固定）
+node contracts/tools/make-safe-batch.cjs --funding 5000000
+# -> contracts/deployments/safe-batch-funding.json
+```
+
+Safe 网页版（app.safe.global）→ 选 `SAFE_PROTOCOL` → Batch → 导入这个 JSON
+文件 → 三把钥匙签 → 执行。四笔按数组顺序执行，**不要重排**。
+
+### 2.2 签之前先演练（不签名、不发交易）
+
+```bash
+node contracts/tools/rehearse-safe-batch.cjs
+```
+
+它以 Safe 地址在链上 `estimateGas` 这四笔，输出每笔的 gas 估计与 preflight
+结论（余额够不够、owner 是不是这个 Safe）。`fundRewards` 此刻会 revert
+`OMC: insufficient allowance`——**这是对的**，因为 approve 还没落地，顺序反了
+就是这个报错。
+
+### 2.3 签完之后验收（只读）
+
+```bash
+node contracts/tools/verify-safe-batch.cjs
+```
+
+四个断言：`referral.airdrop()` 已指向 `0x0A25dfe1…`、`staking.market()` 已指向
+`0x996289D0…`、`rewardLiquidity == 5,000,000 OMC`、余额与 allowance 对得上。
+
+### 2.4 自己打印 calldata（不想用 JSON 文件时）
+
+```bash
+node contracts/tools/safe-tx-calldata.cjs --funding 5000000   # 市场地址已内置
+```
+
+四笔的 to / value / data 都打出来，逐笔在 Safe 界面里手填。
+
+---
+
+### 2.5 池子结构说明（500 万能撑多久）
+
+链上现值（2026-12-20 读）：`emissionPerSecond = 0.317097919837645865` OMC/s
+（≈ 年 1,000 万，与已发布曲线一致）、`maxAprBps = 2000`（20%）、`rewardLiquidity
+= 0`。
+
+实际放款速度取二者较小值：
+
+```
+min( emissionPerSecond , totalStake × 20% / 年 )
+```
+
+- `totalStake ≤ 2,500 万 OMC` 时，20% 的 APR 上限先绑定，年放款 ≤ 500 万，
+  **这 500 万池子够用**；
+- `totalStake` 超过 2,500 万后，年放款会超过池子余额，需要再注资一次。
+
+所以 500 万不是随手取的数，它是「池子覆盖 20% APR 时的年化支出」。池子欠着
+只会压低赔付上限（`claimRewards` 里 `paid = min(pending, rewardLiquidity)`），
+不会动到质押本金。
 
 ---
 
