@@ -203,18 +203,67 @@ reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后�
 > fundRewards 必须来自同一个 Safe 账户，且 approve 在前。Safe 余额 0 BNB 不影响
 > —— Safe 交易的 gas 由提交者付。
 
-### 2.1 拿到可导入的批次文件（已经生成好了）
+### 2.1 网页版操作步骤（Safe{Wallet}）
 
-```bash
-# 重新生成（内容固定：500 万 OMC、四笔、顺序固定）
-node contracts/tools/make-safe-batch.cjs --funding 5000000
-# -> contracts/deployments/safe-batch-funding.json
+批次文件已经生成好了，位置：
+
+```
+contracts/deployments/safe-batch-funding.json
 ```
 
-Safe 网页版（app.safe.global）→ 选 `SAFE_PROTOCOL` → Batch → 导入这个 JSON
-文件 → 三把钥匙签 → 执行。四笔按数组顺序执行，**不要重排**。
+**A. 把 Safe 加进你的账号（一次就够）**
 
-### 2.2 签之前先演练（不签名、不发交易）
+1. 打开 <https://app.safe.global>
+2. 右上角 **Connect Wallet** → 用 owner 钱包连接（A/B/C 任意一把）
+3. 顶部标签切到 **My accounts** → 选 **Watch any account**
+4. **Name** 填 `OMC Protocol Safe`，**网络**选 **BNB Chain**，**Safe account** 粘 `0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`
+5. 点 **Add Safe account**
+
+> 也可以直接访问 `https://app.safe.global/home?safe=bnb:0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4`。
+> 页面顶部显示 **2/3** 就是对的（三个 owner，阈值 2）。
+
+**B. 导入批次**
+
+1. Safe 页面左栏点 **New transaction**
+2. 选 **Transaction Builder**
+3. 把 `safe-batch-funding.json` **拖进页面**（或点上传区选文件）
+4. Safe 会解码成四条可读的调用（不是十六进制）：
+   - `setAirdrop(address newAirdrop)` → `0x0A25dfe1…`
+   - `setMarket(address m)` → `0x996289D0…`
+   - `approve(address spender, uint256 value)` → `0x4349e401…` / `5000000`
+   - `fundRewards(uint256 amount)` → `5000000`
+5. 点 **Create batch** → **Send batch**
+
+> **顺序不能动。** approve 必须在 fundRewards 之前落地，否则第 4 条必然
+> revert（`OMC: insufficient allowance`）。
+
+**C. 签名与执行**
+
+- 三个 owner 里凑齐 **2 个签名**：A/B/C 任意两把，钱包里点确认即可
+- 凑齐 2 个签名后，任何一个 owner 点 **Execute** 就上链
+- Safe 本身没有 BNB，**gas 由执行者钱包付**——所以执行前确认那把钱包里
+  有一点 BNB（几毛钱够）
+
+**D. 验收**
+
+```bash
+node contracts/tools/check-safe-batch.cjs    # 签之前：确认文件会被 Safe 接受
+node contracts/tools/verify-safe-batch.cjs   # 执行之后：确认链上真的落地
+```
+
+`verify-safe-batch.cjs` 应当四项全 PASS：
+`referral.airdrop()` 指向 `0x0A25dfe1…`、`staking.market()` 指向
+`0x996289D0…`、`rewardLiquidity == 5,000,000 OMC`、余额与 allowance 对得上。
+
+### 2.2 自己打印 calldata（不想用 JSON 文件时）
+
+```bash
+node contracts/tools/safe-tx-calldata.cjs --funding 5000000   # 市场地址已内置
+```
+
+四笔的 to / value / data 都打出来，逐笔在 Safe 界面里手填。
+
+### 2.3 签之前先演练（不签名、不发交易）
 
 ```bash
 node contracts/tools/rehearse-safe-batch.cjs
@@ -225,22 +274,16 @@ node contracts/tools/rehearse-safe-batch.cjs
 `OMC: insufficient allowance`——**这是对的**，因为 approve 还没落地，顺序反了
 就是这个报错。
 
-### 2.3 签完之后验收（只读）
+### 2.4 不走网页版的替代路径
 
-```bash
-node contracts/tools/verify-safe-batch.cjs
-```
+如果不想用浏览器，还有两条路：
 
-四个断言：`referral.airdrop()` 已指向 `0x0A25dfe1…`、`staking.market()` 已指向
-`0x996289D0…`、`rewardLiquidity == 5,000,000 OMC`、余额与 allowance 对得上。
+- **Safe CLI**（`npx @safe-global/safe-cli`）：`safe tx import` 读同一个 JSON
+  文件，然后 `safe tx sign` / `safe tx execute`。适合想用硬件钱包的人。
+- **Protocol Kit**（`@safe-global/protocol-kit`）：写脚本离线签两把钥匙，
+  再推给交易服务或直接上链执行。适合要做成可重复流程。
 
-### 2.4 自己打印 calldata（不想用 JSON 文件时）
-
-```bash
-node contracts/tools/safe-tx-calldata.cjs --funding 5000000   # 市场地址已内置
-```
-
-四笔的 to / value / data 都打出来，逐笔在 Safe 界面里手填。
+两条路用的都是**同一个 JSON 文件**，所以 calldata 不会走样。
 
 ---
 

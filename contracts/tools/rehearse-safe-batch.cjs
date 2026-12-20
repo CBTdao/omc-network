@@ -13,7 +13,7 @@
  *
  * Nothing is signed and nothing is sent.
  */
-const { ethers } = require("ethers");
+const { ethers } = require("./ethers-loader.cjs");
 
 const RPC = process.env.BSC_RPC || "https://bsc-dataseed.binance.org";
 const provider = new ethers.JsonRpcProvider(RPC, 56, { staticNetwork: true });

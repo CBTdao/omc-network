@@ -48,6 +48,10 @@ const steps = [
     // Its patterns have to keep matching the site, and the client and the
     // machine-readable feed have to keep naming the same contract.
     "scripts/wire-airdrop.test.mjs",
+    // The Safe batch the owners import to fund the staking reward pool.
+    // Safe drops a file it does not recognise without a message, so the
+    // shape of the file has to stay exactly what the Safe app expects.
+    "scripts/safe-batch.test.mjs",
   ]],
 ];
 

@@ -1,71 +1,97 @@
 {
   "version": "1.0",
-  "chainId": 56,
-  "createdAt": "2026-12-20T13:16:52.514Z",
-  "safe": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
-  "note": "Import into the Safe web app as a batch. Order matters: the approve must land before fundRewards, otherwise call 4 reverts. Nothing here is signed by this tool.",
+  "chainId": "56",
+  "createdAt": 1797774172427,
+  "meta": {
+    "name": "OMC staking reward pool — 5000000 OMC",
+    "description": "Registers the airdrop contract with OMB, registers the compute market with the staking contract, then approves and funds the staking reward pool with 5000000 OMC. The approve must be executed before fundRewards; the four calls are ordered so that it is.",
+    "txBuilderVersion": "1.0",
+    "createdFromSafeAddress": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+    "createdFromOwnerAddress": "",
+    "checksum": "0xd3375f7379f34bd4de7328ebfd44e51e7c76a0c1f94be91a385d40af8732e59a"
+  },
   "transactions": [
     {
       "to": "0x849195E35B62558436644262B568C3D1F9249Dc0",
       "value": "0",
       "data": "0x72820dbc0000000000000000000000000a25dfe1df62c457c94f8656b552341c0b5b62b6",
-      "gasToken": "0x0000000000000000000000000000000000000000",
-      "refundReceiver": "0x0000000000000000000000000000000000000000",
-      "nonce": null,
-      "operation": 0
+      "contractMethod": {
+        "name": "setAirdrop",
+        "payable": false,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newAirdrop",
+            "type": "address"
+          }
+        ]
+      },
+      "contractInputsValues": {
+        "newAirdrop": "0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6"
+      }
     },
     {
       "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
       "value": "0",
       "data": "0x6dcea85f000000000000000000000000996289d03fdfc945caefd914378183bdfafa14fb",
-      "gasToken": "0x0000000000000000000000000000000000000000",
-      "refundReceiver": "0x0000000000000000000000000000000000000000",
-      "nonce": null,
-      "operation": 0
+      "contractMethod": {
+        "name": "setMarket",
+        "payable": false,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "m",
+            "type": "address"
+          }
+        ]
+      },
+      "contractInputsValues": {
+        "m": "0x996289D03FDFC945CaEfD914378183BdFAFa14FB"
+      }
     },
     {
       "to": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
       "value": "0",
       "data": "0x095ea7b30000000000000000000000004349e4011425bcc68582021e848f75368cfe42870000000000000000000000000000000000000000000422ca8b0a00a425000000",
-      "gasToken": "0x0000000000000000000000000000000000000000",
-      "refundReceiver": "0x0000000000000000000000000000000000000000",
-      "nonce": null,
-      "operation": 0
+      "contractMethod": {
+        "name": "approve",
+        "payable": false,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ]
+      },
+      "contractInputsValues": {
+        "spender": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+        "value": "5000000"
+      }
     },
     {
       "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
       "value": "0",
       "data": "0x93707a190000000000000000000000000000000000000000000422ca8b0a00a425000000",
-      "gasToken": "0x0000000000000000000000000000000000000000",
-      "refundReceiver": "0x0000000000000000000000000000000000000000",
-      "nonce": null,
-      "operation": 0
-    }
-  ],
-  "humanReadable": [
-    {
-      "step": 1,
-      "comment": "1 — point the referral reward contract at the claim contract",
-      "to": "0x849195E35B62558436644262B568C3D1F9249Dc0",
-      "data": "0x72820dbc0000000000000000000000000a25dfe1df62c457c94f8656b552341c0b5b62b6"
-    },
-    {
-      "step": 2,
-      "comment": "2 — register the compute market so a failed job can be refunded",
-      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
-      "data": "0x6dcea85f000000000000000000000000996289d03fdfc945caefd914378183bdfafa14fb"
-    },
-    {
-      "step": 3,
-      "comment": "3 — approve the staking contract for 5000000 OMC",
-      "to": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
-      "data": "0x095ea7b30000000000000000000000004349e4011425bcc68582021e848f75368cfe42870000000000000000000000000000000000000000000422ca8b0a00a425000000"
-    },
-    {
-      "step": 4,
-      "comment": "4 — fund the staking reward pool with 5000000 OMC",
-      "to": "0x4349e4011425Bcc68582021E848f75368cFe4287",
-      "data": "0x93707a190000000000000000000000000000000000000000000422ca8b0a00a425000000"
+      "contractMethod": {
+        "name": "fundRewards",
+        "payable": false,
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ]
+      },
+      "contractInputsValues": {
+        "amount": "5000000"
+      }
     }
   ]
 }

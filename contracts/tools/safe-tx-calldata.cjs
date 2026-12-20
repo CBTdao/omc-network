@@ -29,7 +29,7 @@
 "use strict";
 
 const path = require("node:path");
-const { ethers } = require("ethers");
+const { ethers } = require("./ethers-loader.cjs");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 

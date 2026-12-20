@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
@@ -31,6 +32,21 @@ import { test } from "node:test";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TOOLS = join(root, "contracts", "tools");
 const read = (p) => readFileSync(join(root, p), "utf8");
+
+/* ethers lives in db/ and website/, not at the repo root. The repo's other
+   guard (scripts/airdrop-claim.test.mjs) resolves it the same way, so the
+   test works whether it runs from the repo root or from the CI checkout. */
+const require = createRequire(import.meta.url);
+function loadEthers() {
+  for (const base of [import.meta.url, resolve("db", "package.json"), resolve("website", "package.json")]) {
+    try {
+      return createRequire(base)("ethers");
+    } catch {}
+  }
+  throw new Error("ethers not resolvable — run `npm install` in db/");
+}
+/* ethers v6 exposes keccak256 and toUtf8Bytes on the module itself. */
+const { keccak256, toUtf8Bytes } = loadEthers();
 
 const ADDR = {
   token: "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
@@ -93,8 +109,12 @@ test("the batch file carries four ordered transactions", () => {
     );
     const file = JSON.parse(readFileSync(out, "utf8"));
     assert.equal(file.transactions.length, 4, "the batch is four calls, not three or five");
-    assert.equal(file.safe, ADDR.safeProtocol, "the batch is for the 2-of-3 Safe");
-    assert.equal(file.chainId, 56, "BSC mainnet");
+    assert.equal(
+      file.meta.createdFromSafeAddress,
+      ADDR.safeProtocol,
+      "the batch is for the 2-of-3 Safe"
+    );
+    assert.equal(file.chainId, "56", "BSC mainnet");
     assert.equal(file.transactions[0].to, ADDR.referral);
     assert.equal(file.transactions[1].to, ADDR.staking);
     assert.equal(file.transactions[2].to, ADDR.token, "approve goes to the token");
@@ -102,6 +122,119 @@ test("the batch file carries four ordered transactions", () => {
     for (const t of file.transactions) {
       assert.equal(t.value, "0");
       assert.match(t.data, /^0x[0-9a-f]+$/i, "each call needs a plain data payload");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/* The Safe Transaction Builder decides whether a dropped file is a batch by
+   checking for a `meta` object and a `transactions` array. A file missing
+   either one is dropped with no error message at all — the owner drops the
+   file and nothing happens, which is the worst possible failure mode for a
+   signing flow. These assertions are copied from Safe's own code:
+   safe-wallet-monorepo/apps/tx-builder/src/lib/storage.ts. */
+test("the batch file is shaped the way Safe recognises", () => {
+  const dir = mkdtempSync(join(tmpdir(), "omc-safe-batch-"));
+  const out = join(dir, "batch.json");
+  try {
+    execFileSync(
+      process.execPath,
+      [join(TOOLS, "make-safe-batch.cjs"), "--funding", "5000000", "--out", out],
+      { encoding: "utf8" }
+    );
+    const file = JSON.parse(readFileSync(out, "utf8"));
+
+    /* isSingleBatchFile: 'meta' in file && 'transactions' in file */
+    assert.ok("meta" in file, "the file needs a meta object or Safe drops it silently");
+    assert.ok("transactions" in file, "the file needs a transactions array or Safe drops it silently");
+
+    /* BatchFile in typings/models.ts: chainId is a string, createdAt is a
+       unix timestamp in milliseconds. */
+    assert.equal(typeof file.chainId, "string", "chainId must be a string");
+    assert.equal(file.chainId, "56", "chainId must be BNB Smart Chain");
+    assert.equal(typeof file.createdAt, "number", "createdAt must be unix milliseconds");
+    assert.ok(file.createdAt > 1_600_000_000_000, "createdAt looks like milliseconds, not seconds");
+    assert.equal(typeof file.meta.name, "string");
+    assert.ok(file.meta.name.length > 0, "meta.name must be set");
+
+    /* validateTransactionsInBatch: value must be a string, and the
+       contractInputsValues must not contain numbers. */
+    for (const t of file.transactions) {
+      assert.equal(typeof t.value, "string", "value must be a string");
+      for (const v of Object.values(t.contractInputsValues || {})) {
+        assert.notEqual(typeof v, "number", "contractInputsValues must not contain numbers");
+      }
+    }
+
+    /* The checksum is what makes Safe show "this file was modified since it
+       was generated". A missing checksum makes Safe display that warning, so
+       it has to be present and correct. */
+    assert.match(file.meta.checksum, /^0x[0-9a-f]{64}$/i, "the batch needs a checksum");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the checksum survives Safe's own algorithm", () => {
+  const dir = mkdtempSync(join(tmpdir(), "omc-safe-batch-"));
+  const out = join(dir, "batch.json");
+  try {
+    execFileSync(
+      process.execPath,
+      [join(TOOLS, "make-safe-batch.cjs"), "--funding", "5000000", "--out", out],
+      { encoding: "utf8" }
+    );
+    const file = JSON.parse(readFileSync(out, "utf8"));
+
+    /* Safe's checksum.ts: serialise the batch with object keys sorted and
+       undefined mapped to null, with meta.name blanked, then keccak256. */
+    const replacer = (_k, v) => (v === undefined ? null : v);
+    const serialize = (json) => {
+      if (Array.isArray(json)) return "[" + json.map(serialize).join(",") + "]";
+      if (typeof json === "object" && json !== null) {
+        const keys = Object.keys(json).sort();
+        let acc = "{" + JSON.stringify(keys, replacer);
+        for (const k of keys) acc += serialize(json[k]) + ",";
+        return acc + "}";
+      }
+      return JSON.stringify(json, replacer);
+    };
+    const { checksum, ...metaWithoutChecksum } = file.meta;
+    const serialized = serialize({ ...file, meta: { ...metaWithoutChecksum, name: null } });
+    const expected = keccak256(toUtf8Bytes(serialized));
+    assert.equal(file.meta.checksum, expected, "the checksum must match Safe's algorithm");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the calls carry names and values, so the UI shows them instead of hex", () => {
+  const dir = mkdtempSync(join(tmpdir(), "omc-safe-batch-"));
+  const out = join(dir, "batch.json");
+  try {
+    execFileSync(
+      process.execPath,
+      [join(TOOLS, "make-safe-batch.cjs"), "--funding", "5000000", "--out", out],
+      { encoding: "utf8" }
+    );
+    const txs = JSON.parse(readFileSync(out, "utf8")).transactions;
+    assert.equal(txs[0].contractMethod.name, "setAirdrop");
+    assert.equal(txs[0].contractInputsValues.newAirdrop, ADDR.airdrop);
+    assert.equal(txs[1].contractMethod.name, "setMarket");
+    assert.equal(txs[1].contractInputsValues.m, ADDR.market);
+    assert.equal(txs[2].contractMethod.name, "approve");
+    assert.equal(txs[2].contractInputsValues.spender, ADDR.staking);
+    assert.equal(txs[2].contractInputsValues.value, "5000000");
+    assert.equal(txs[3].contractMethod.name, "fundRewards");
+    assert.equal(txs[3].contractInputsValues.amount, "5000000");
+    /* Every named method must carry the ABI inputs the Safe UI needs to
+       render it — without them the UI shows a raw hex blob. */
+    for (const t of txs) {
+      assert.ok(t.contractMethod.inputs?.length, t.contractMethod.name + " needs its ABI inputs");
+      for (const inp of t.contractMethod.inputs) {
+        assert.ok(inp.name && inp.type && inp.internalType, "each ABI input needs a name, type and internalType");
+      }
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

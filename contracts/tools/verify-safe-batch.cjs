@@ -9,7 +9,7 @@
  *   node contracts/tools/verify-safe-batch.cjs
  *   node contracts/tools/verify-safe-batch.cjs --funding 5000000
  */
-const { ethers } = require("ethers");
+const { ethers } = require("./ethers-loader.cjs");
 
 const RPC = process.env.BSC_RPC || "https://bsc-dataseed.binance.org";
 const provider = new ethers.JsonRpcProvider(RPC, 56, { staticNetwork: true });
