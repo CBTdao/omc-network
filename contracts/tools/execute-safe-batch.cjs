@@ -152,6 +152,7 @@ async function main() {
       "function getThreshold() view returns (uint256)",
       "function getOwners() view returns (address[])",
       "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 nonce) view returns (bytes32)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
       "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
     ],
     provider
@@ -184,6 +185,13 @@ async function main() {
   }
   console.log("  safeTxHash " + onChain);
   console.log("  the Safe's own value and the local EIP-712 reproduction agree");
+
+  /* The preimage is the bytes the owners actually signed. Safe's
+     checkNSignatures takes the hash and the preimage separately, and the
+     preimage is what an eth_sign-style signature is verified against. */
+  const preimage = await safe.encodeTransactionData(
+    MULTISEND_CALL_ONLY, 0, data, 1, 0, 0, 0, ethers.ZeroAddress, ethers.ZeroAddress, nonce
+  );
 
   /* ---- the key ---- */
   const key = loadKeyFile();
@@ -273,16 +281,39 @@ async function main() {
   }
   all.sort((a, b) => (a.owner.toLowerCase() < b.owner.toLowerCase() ? -1 : 1));
 
+  /* The service stores each signature as {r}{s}{v} — 65 bytes, v last.
+     That is exactly the layout Safe's signatureSplit reads, so the
+     signatures go into the blob unchanged. An earlier version of this
+     script rewrote the byte order and every execution failed with GS026;
+     the layout is verified against the contract's own decoder below. */
   const blob = "0x" + all
-    .map((s) => {
-      const sig = s.signature.replace(/^0x/, "");
-      /* The service stores r||s||v, which is what Safe expects. A signature
-         that arrives with the v in front is the other convention. */
-      return sig.length === 130
-        ? sig.slice(2, 130) + sig.slice(0, 2)
-        : sig;
-    })
+    .map((s) => s.signature.replace(/^0x/, "").toLowerCase())
     .join("");
+
+  /* Check the blob against the contract's own decoder before it is sent.
+     Safe 1.3.0's signatureSplit reads {r}{s}{v}, and checkNSignatures
+     reverts with GS026 if the order is wrong or a signer is not an owner.
+     An eth_call costs nothing, so a wrong blob is caught here rather than
+     in a transaction that costs gas and does nothing.
+     The function returns nothing, so it is called through a raw eth_call:
+     ethers would try to decode a bool that is not there. */
+  const checker = new ethers.Interface([
+    "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+  ]);
+  try {
+    await provider.call({
+      to: SAFE,
+      data: checker.encodeFunctionData("checkNSignatures", [
+        onChain, preimage, blob, threshold,
+      ]),
+    });
+    console.log("  the contract accepts this signature bundle");
+  } catch (e) {
+    console.error("the contract does not accept this signature bundle:");
+    console.error("  " + String(e.reason || e.shortMessage || e.message).slice(0, 200));
+    console.error("  nothing was sent.");
+    process.exit(1);
+  }
 
   console.log("");
   console.log("=== executing ===");

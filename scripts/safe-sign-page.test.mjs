@@ -135,6 +135,52 @@ test("the page names the multisig, the threshold and the owners", () => {
   assert.match(PAGE, /0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814/);
 });
 
+test("the page prints every owner's full address, not an abbreviation", () => {
+  const tx = pageTx();
+  for (const o of tx.owners) {
+    /* An owner comparing the page with their wallet needs the whole
+       address. A truncated one cannot be compared with anything. */
+    assert.ok(
+      PAGE.includes(o),
+      "the page does not print the full address of owner " + o
+    );
+  }
+  /* And it says which account the wallet is using, before the signature
+     is requested. */
+  assert.match(PAGE, /Your wallet is using/);
+  assert.match(PAGE, /eth_accounts/);
+});
+
+test("the page checks the signer against the chain before it sends anything", () => {
+  /* The service rejects a signature from an account that is not an owner,
+     and answers with a wall of JSON. The page recovers the signer itself
+     first, so the owner reads one sentence instead. */
+  assert.match(PAGE, /recoverOnChain/);
+  /* The ecrecover precompile is the same question the Safe asks, so the
+     answer is the one that counts. */
+  assert.match(PAGE, /0x0000000000000000000000000000000000000001/);
+  /* And both signature flavours are understood: a typed-data signature
+     over the raw digest, and an eth_sign signature over the prefixed
+     message. */
+  assert.match(PAGE, /prefixedHash/);
+  assert.match(PAGE, /v >= 31/);
+  /* The signer is compared against the owner list. */
+  assert.match(PAGE, /isOwner\(signer\)/);
+});
+
+test("the page turns the service's JSON into one sentence", () => {
+  /* The failure an owner actually hits: the wallet is on an account that
+     is not an owner. */
+  assert.match(PAGE, /Signer=\(0x\[0-9a-fA-F\]\{40\}\) is not an owner/i);
+  /* And the other cases that show up: already signed, wrong digest,
+     already executed, unknown batch. */
+  assert.match(PAGE, /is duplicated/i);
+  assert.match(PAGE, /is not valid/i);
+  assert.match(PAGE, /already executed/i);
+  /* The raw text is kept for the cases that are not worth guessing at. */
+  assert.match(PAGE, /Could not record the signature/);
+});
+
 test("the builder refuses to write a page that would not sign", () => {
   /* The guard that compares the wallet's digest with the Safe's own hash.
      Without it the builder would happily write a page that signs the wrong

@@ -117,3 +117,26 @@ test("the execute tool signs and executes without touching the key in the clear"
   /* And it never runs against a key that is not one of the Safe's owners. */
   assert.match(tool, /this key is not an owner of the Safe/);
 });
+
+test("the execute tool sends the signatures in the byte order Safe reads", () => {
+  const tool = read("contracts/tools/execute-safe-batch.cjs");
+  /* Safe 1.3.0's signatureSplit reads {r}{s}{v} — v last — which is the
+     layout the Transaction Service already stores. An earlier version of
+     this script rewrote the order and every execution failed with GS026
+     after the owners had both signed. */
+  assert.doesNotMatch(
+    tool,
+    /sig\.slice\(2,\s*130\)\s*\+\s*sig\.slice\(0,\s*2\)/
+  );
+  /* The blob is the stored signatures, unchanged. */
+  assert.match(
+    tool,
+    /\.map\(\(s\) => s\.signature\.replace\(\/\^0x\/, ""\)\.toLowerCase\(\)\)/
+  );
+  /* And the bundle is checked against the contract's own decoder with an
+     eth_call before it is sent, so a wrong bundle costs nothing rather
+     than a transaction that does nothing. */
+  assert.match(tool, /checkNSignatures/);
+  assert.match(tool, /the contract accepts this signature bundle/);
+  assert.match(tool, /nothing was sent/);
+});

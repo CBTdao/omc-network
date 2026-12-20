@@ -240,6 +240,17 @@ function render(ctx) {
   .steps { color:var(--dim); font-size:13px; margin:14px 0 0; padding-left:18px; }
   .steps li { margin:4px 0; }
   .foot { color:var(--dim); font-size:12px; text-align:center; margin-top:22px; }
+  .owner { padding:10px 0; border-top:1px solid var(--line); }
+  .owner:first-child { border-top:0; }
+  .ostate { color:var(--dim); font-size:12px; margin-top:5px; }
+  .ostate.signed { color:var(--ok); }
+  .ostate.you { color:var(--accent); font-weight:600; }
+  .note { color:var(--dim); font-size:13px; margin-top:8px; }
+  .note.bad { color:var(--err); }
+  .who { word-break:break-all; text-align:right; }
+  .who.bad { color:var(--err); }
+  .btnrow { display:flex; gap:10px; }
+  .btnrow button { flex:1; }
 </style>
 </head>
 <body>
@@ -251,6 +262,8 @@ function render(ctx) {
     <div class="kv"><span>Multisig</span><span><code>${esc(SAFE)}</code></span></div>
     <div class="kv"><span>Signatures needed</span><span>${threshold} of ${owners.length}</span></div>
     <div class="kv"><span>Transaction id</span><span><code>${esc(safeTxHash)}</code></span></div>
+    <div class="kv"><span>Your wallet is using</span><span id="who" class="who">checking…</span></div>
+    <div class="note" id="whonote"></div>
   </div>
 
   <div class="card">
@@ -260,6 +273,11 @@ function render(ctx) {
     <div class="row"><div class="n">4</div><div><div class="t">${esc(rows[3].title)}</div><div class="d">${esc(rows[3].target)} · ${esc(rows[3].to)}${rows[3].detail ? " · " + esc(rows[3].detail) : ""}</div></div></div>
   </div>
 
+  <div class="card" id="ownerscard">
+    <div class="kv"><span>Owners who can sign</span><span id="sigcount">${threshold} needed</span></div>
+    ${owners.map((o, i) => `<div class="owner" data-owner="${esc(o.toLowerCase())}"><code>${esc(o)}</code><div class="ostate" data-state="${esc(o.toLowerCase())}">not signed yet</div></div>`).join("\n    ")}
+  </div>
+
   <button id="go">Sign with my wallet</button>
   <div class="status" id="s"></div>
   <ol class="steps">
@@ -267,6 +285,13 @@ function render(ctx) {
     <li>Approve it. That is a signature, not a payment.</li>
     <li>Come back here: the page reports whether the multisig is complete.</li>
   </ol>
+  <div class="card">
+    <div class="t">If your wallet keeps refusing</div>
+    <div class="d">A wallet can sign a message the Safe cannot use. The owner key can
+    do the same thing without a browser: put it in a file on the machine that holds the
+    batch and run one command. No page, no wallet, no app.</div>
+    <div class="d">The key never leaves that machine and is never printed.</div>
+  </div>
   <p class="foot">Owner-facing tool page. Nothing on this page is indexed.</p>
 </div>
 
@@ -275,8 +300,11 @@ function render(ctx) {
   var TX = ${JSON.stringify(tx)};
   var HASH = ${JSON.stringify(safeTxHash)};
   var SERVICE = ${JSON.stringify(TX_SERVICE)};
+  var RPCS = ${JSON.stringify(RPCS)};
   var btn = document.getElementById("go");
   var st = document.getElementById("s");
+  var who = document.getElementById("who");
+  var whonote = document.getElementById("whonote");
 
   function say(kind, msg) {
     st.className = "status show " + kind;
@@ -284,6 +312,12 @@ function render(ctx) {
   }
 
   function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
+
+  function isOwner(a) {
+    if (!a) return false;
+    var t = a.toLowerCase();
+    return TX.owners.some(function (o) { return o.toLowerCase() === t; });
+  }
 
   /* The service returns a paginated list, so the rows live under "results".
      An older endpoint returns a bare array; both are accepted. */
@@ -297,11 +331,100 @@ function render(ctx) {
       .catch(function () { return []; });
   }
 
+  /* Who is the wallet using, and is that account one of the three owners?
+     This is shown before the signature is requested, because the service
+     rejects a signature from an account that is not an owner, and the
+     error it returns for that is a wall of JSON. Better to say it here,
+     in one line, before the owner is asked to approve anything. */
+  function showAccount(a) {
+    if (!a) {
+      who.textContent = "not connected";
+      who.className = "who";
+      whonote.className = "note";
+      whonote.textContent = "Open this page in your wallet's browser, then tap the button below.";
+      return;
+    }
+    who.textContent = a;
+    if (isOwner(a)) {
+      who.className = "who";
+      whonote.className = "note";
+      whonote.textContent = "This account is one of the three owners. It can sign this batch.";
+    } else {
+      who.className = "who bad";
+      whonote.className = "note bad";
+      whonote.textContent =
+        "This account is not one of the three owners, so the multisig will reject its signature. " +
+        "Switch to one of the addresses in the owners list below, then tap the button again.";
+    }
+  }
+
+  function currentAccount() {
+    if (!window.ethereum) return Promise.resolve(null);
+    return Promise.resolve(window.ethereum.request({ method: "eth_accounts" }))
+      .then(function (a) { return (a && a.length) ? a[0] : null; })
+      .catch(function () { return null; });
+  }
+
+  /* Who signed this, according to the chain?
+     The ecrecover precompile at 0x…01 is on every EVM chain and returns the
+     address that produced a signature over a hash. Asking it is the same
+     question the Safe asks, so the answer is the one that counts — and it
+     is available before the signature is sent anywhere.
+
+     This is what turns a wall of service JSON into one sentence: the page
+     recovers the signer itself and says who it is. */
+  function recoverOnChain(hashHex, v, r, s) {
+    var word = function (h) {
+      return h.replace(/^0x/, "").padStart(64, "0");
+    };
+    var data = "0x" + word(hashHex) +
+      word("0x" + v.toString(16)) + word(r) + word(s);
+
+    var call = function (url) {
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0", id: 1, method: "eth_call",
+          params: [{ to: "0x0000000000000000000000000000000000000001", data: data }, "latest"],
+        }),
+      }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.result || j.result === "0x") throw new Error("no result");
+          return "0x" + j.result.slice(-40);
+        });
+    };
+
+    var i = 0;
+    function next() {
+      if (i >= RPCS.length) return Promise.reject(new Error("no node answered"));
+      var url = RPCS[i++];
+      return call(url).catch(function () { return next(); });
+    }
+    return next();
+  }
+
+  /* A signature arrives as r||s||v. Work out who signed it. A wallet that
+     used the typed-data method signs the raw digest; one that used the
+     eth_sign method signs the prefixed message and sets v to 31 or 32.
+     Both are legitimate for a Safe, so both are tried. */
+  function identifySigner(sigHex) {
+    var h = String(sigHex).replace(/^0x/, "");
+    var r = "0x" + h.slice(0, 64);
+    var s = "0x" + h.slice(64, 128);
+    var v = parseInt(h.slice(128, 130), 16);
+    if (v >= 31) {
+      /* eth_sign: the contract adds 4 to v and hashes with the message prefix */
+      return recoverOnChain(TX.prefixedHash, v - 4, r, s)
+        .catch(function () { return null; });
+    }
+    return recoverOnChain(HASH, v, r, s).catch(function () { return null; });
+  }
+
   /* After a signature lands, the multisig is complete and the batch can be
      executed. The page says so plainly and stops asking. */
   function refresh() {
     return loadState().then(function (sigs) {
-      var owners = TX.owners;
       var signed = sigs.length;
       if (signed >= TX.threshold) {
         btn.disabled = true;
@@ -310,29 +433,17 @@ function render(ctx) {
       } else {
         say("busy", signed + " of " + TX.threshold + " signatures so far.");
       }
-      var old = document.getElementById("ownersbox");
-      if (old) old.remove();
-      var box = document.createElement("div");
-      box.id = "ownersbox";
-      box.className = "card";
-      var h = document.createElement("div");
-      h.className = "kv";
-      h.innerHTML = "<span>Owners</span><span>" + signed + " / " + TX.threshold + " signed</span>";
-      box.appendChild(h);
-      owners.forEach(function (o) {
-        var isSigned = sigs.some(function (s) { return s.toLowerCase() === o.toLowerCase(); });
-        var r = document.createElement("div");
-        r.className = "kv";
-        var l = document.createElement("span");
-        l.textContent = short(o);
-        var rr = document.createElement("span");
-        rr.textContent = isSigned ? "signed" : "not yet";
-        rr.style.color = isSigned ? "var(--ok)" : "var(--dim)";
-        r.appendChild(l); r.appendChild(rr);
-        box.appendChild(r);
-      });
-      var anchor = btn.parentNode;
-      anchor.insertBefore(box, btn);
+      /* The owners are printed in the page body with their full addresses.
+         This only fills in whether each one has signed. */
+      var nodes = document.querySelectorAll("[data-state]");
+      for (var i = 0; i < nodes.length; i++) {
+        var o = nodes[i].getAttribute("data-state");
+        var has = sigs.some(function (s) { return String(s).toLowerCase() === o; });
+        nodes[i].textContent = has ? "signed" : "not signed yet";
+        nodes[i].className = "ostate" + (has ? " signed" : "");
+      }
+      var c = document.getElementById("sigcount");
+      if (c) c.textContent = signed + " / " + TX.threshold + " signed";
     });
   }
 
@@ -349,20 +460,42 @@ function render(ctx) {
       .then(function (a) {
         accounts = a;
         if (!accounts || !accounts.length) throw new Error("no account");
+        showAccount(accounts[0]);
+        /* Stop before the wallet asks the owner to approve anything. A
+           signature from an account that is not an owner is rejected by the
+           service, and the owner would have approved a prompt for nothing. */
+        if (!isOwner(accounts[0])) {
+          throw new Error("NOT_OWNER:" + accounts[0]);
+        }
         return window.ethereum.request({
           method: "eth_signTypedData_v4",
           params: [accounts[0], JSON.stringify(TX.typedData)]
         });
       })
       .then(function (signature) {
-        say("busy", "Signature received. Recording it…");
-        return fetch(SERVICE + "/multisig-transactions/" + HASH + "/confirmations/", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ signature: signature })
-        }).then(function (r) {
-          if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); });
-          return r.json();
+        say("busy", "Signature received. Checking it against the chain…");
+        /* Find out who signed before sending it anywhere. If the signer is
+           not an owner, the service would reject it and answer with a wall
+           of JSON. Here it is one line, and it is free. */
+        return identifySigner(signature).then(function (signer) {
+          if (signer && !isOwner(signer)) {
+            throw new Error("WRONG_SIGNER:" + signer);
+          }
+          if (signer) {
+            say("busy", "Signed by " + signer + ". Recording it…");
+          } else {
+            say("busy", "Signature received. Recording it…");
+          }
+          return fetch(SERVICE + "/multisig-transactions/" + HASH + "/confirmations/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ signature: signature })
+          }).then(function (r) {
+            if (!r.ok) {
+              return r.text().then(function (t) { throw new Error(t || String(r.status)); });
+            }
+            return r.json();
+          });
         });
       })
       .then(function () {
@@ -373,15 +506,58 @@ function render(ctx) {
       .catch(function (e) {
         btn.disabled = false;
         var m = (e && e.message) || String(e);
-        if (m.indexOf("User rejected") >= 0 || m.indexOf("denied") >= 0) {
+        if (m.indexOf("NOT_OWNER:") === 0) {
+          say("err",
+            "The wallet is using " + m.slice(9) + ", which is not one of the three owners. " +
+            "Switch to one of the three addresses listed above and try again. Nothing was signed.");
+        } else if (m.indexOf("WRONG_SIGNER:") === 0) {
+          say("err",
+            "This signature was made by " + m.slice(13) + ", which is not one of the three owners " +
+            "of this multisig, so it was not sent. Switch to one of the three addresses listed " +
+            "above and sign again.");
+        } else if (m.indexOf("User rejected") >= 0 || m.indexOf("denied") >= 0) {
           say("err", "You cancelled. Nothing was signed.");
         } else {
-          say("err", "Could not record the signature: " + m.slice(0, 160));
+          say("err", explain(m));
         }
       });
   });
 
+  /* The service answers a bad signature with a wall of JSON. An owner on a
+     phone should not have to read it. This turns the cases that actually
+     happen into one sentence, and keeps the raw text only for the rest. */
+  function explain(raw) {
+    var m = String(raw);
+    var signer = m.match(/Signer=(0x[0-9a-fA-F]{40}) is not an owner/i);
+    if (signer) {
+      return "The wallet signed as " + signer[1] + ", which is not one of the three owners " +
+        "of this multisig. Switch to one of the three addresses listed above and sign again.";
+    }
+    if (/is duplicated/i.test(m)) {
+      return "This owner has already signed this batch. Nothing more to do here.";
+    }
+    if (/is not valid/i.test(m)) {
+      return "The signature did not match this batch. Reload the page and sign again.";
+    }    if (/already executed/i.test(m)) {
+      return "This batch has already been executed.";
+    }
+    if (/was not found/i.test(m)) {
+      return "The service does not have this batch. Reload the page and try again.";
+    }
+    if (/hash must be a 32 bytes|undefined hash/i.test(m)) {
+      return "Your wallet signed this the wrong way and the service could not read it. " +
+        "Reload the page and sign again; if it keeps failing, sign from a key file instead.";
+    }
+    return "Could not record the signature: " + m.slice(0, 160);
+  }
+
   refresh();
+  currentAccount().then(showAccount);
+  if (window.ethereum && window.ethereum.on) {
+    window.ethereum.on("accountsChanged", function (a) {
+      showAccount((a && a.length) ? a[0] : null);
+    });
+  }
 })();
 </script>
 </body>
@@ -455,6 +631,10 @@ async function main() {
       threshold,
       owners,
       typedData: td,
+      /* The eth_sign flavour of the same digest. Some wallets sign with the
+         Ethereum message prefix instead of the typed-data digest, and the
+         page needs to be able to tell the two apart. */
+      prefixedHash: ethers.hashMessage(ethers.getBytes(onChain)),
     },
   };
 
