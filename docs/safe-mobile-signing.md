@@ -1,7 +1,76 @@
-# 手机端 Safe 批次填表清单
+# 手机端 Safe 批次签批指南
 
-TokenPocket / Trust 内置浏览器里打开的 Safe 网页版，Transaction Builder 的
-每一格都照这张表填。**顺序不能换**。
+> **首选路径：批次已经由我组装好、验证好、并推成待签条目了。**
+> 手机上要做的只有一件事——**打开 Safe，点签名**。
+> 下面这份手填清单是**备选**（万一你更想自己看一遍 calldata），不是必经之路。
+
+---
+
+## 路径 0：手机上只签一次名（推荐）
+
+### 这批交易是什么
+
+一笔 MultiSend 批次，把四笔 owner 权限的调用一次做完：
+
+| # | 调用 | 目的 |
+|---|---|---|
+| 1 | `OMCReferral.setAirdrop(0x0A25dfe1…)` | 让 OMB 推荐奖励能判断"被邀请人已领取" |
+| 2 | `OMCStaking.setMarket(0x996289D0…)` | 注册算力市场（任务失败罚没路径依赖它） |
+| 3 | `OMCToken.approve(staking, 5000000)` | 给质押合约授权额度 |
+| 4 | `OMCStaking.fundRewards(5000000)` | 质押奖励池注资 500 万 OMC |
+
+顺序不能动：`approve` 必须在 `fundRewards` 之前，否则第 4 笔必然
+revert（`OMC: insufficient allowance`）。
+
+### 我已经做完的部分
+
+- **组装**：四笔打包成一笔 MultiSend，用 Safe 1.3.0 的 packed 编码
+  （`operation(1) | to(20) | value(32) | len(32) | data`）。
+- **回环自检**：把刚生成的字节重新解一遍，四笔逐笔对得上，一个字节不差。
+- **端到端演练**：在一次性本地链上部署**真实的** Safe 1.3.0（Safe 官方
+  tag `v1.3.0` 源码编译）+ 官方 `MultiSendCallOnly` + 真实 OMCToken/OMCStaking/
+  OMCReferral，用两把钥匙按 owner 地址升序签名，经 `Safe.execTransaction`
+  真实执行。结果：`status 1`，gas 179491，`rewardLiquidity == 5000000`，
+  `market()` / `airdrop()` 已设置，allowance 归零（fundRewards 消耗掉）。
+- **哈希对拍**：Safe 1.3.0 用 EIP-712 算 safeTxHash。我按它源码里的算法
+  离线复算，与链上 Safe 返回的值**逐字符相同**：
+  `0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814`
+- **推进待签队列**：用 Safe Transaction Service 创建提案（免签提案，
+  只落队列，不动链上资产）。
+
+复算命令（可随时重跑自证）：
+
+```bash
+node contracts/tools/cross-check-safe-hash.cjs
+```
+
+### 你要做的
+
+1. 打开 Safe（TP 钱包内置浏览器或 <https://app.safe.global>，
+   切到 **BNB Chain** 网络）。
+2. 找到队列里那笔 **OMC staking reward pool** 提案 —— 四笔调用会显示成
+   四行，金额是 5,000,000 OMC。
+3. 点 **Sign**，钱包里确认。第一个 owner 签完显示 `1/2`。
+4. 第二个 owner 用自己的钱包打开同一笔，**Sign**。显示 `2/2`。
+5. 任意一个 owner 点 **Execute** 上链。
+
+> **gas 谁付**：Safe 自己没有 BNB，**gas 由点 Execute 的那个钱包付**。
+> 执行前确认那把钱包里有一点 BNB（几毛钱够）。
+
+### 验收
+
+```bash
+node contracts/tools/verify-safe-batch.cjs
+```
+
+四项应全 PASS：`referral.airdrop()` → `0x0A25…`、`staking.market()` →
+`0x9962…`、`rewardLiquidity == 5000000`、余额与 allowance 对得上。
+
+---
+
+## 路径 1：自己看一遍 calldata（备选）
+
+如果你想在手机上手动填，下面是完整填表清单。**顺序不能换**。
 
 ## 0. 先把 Cookie 弹窗关掉
 
@@ -71,7 +140,7 @@ Safe 的 Transaction Builder 有一个 `Custom data` 开关（截图里 "New Tra
 | Value (BNB) | `0` |
 | Contract Method Selector | `approve` |
 | spender (address) | `0x4349e4011425Bcc68582021E848f75368cFe4287` |
-| value (uint256) | `5000000` |
+| value (uint256) | `5000000000000000000000000` |
 
 → 点 **Add new transaction**
 
@@ -84,9 +153,13 @@ Safe 的 Transaction Builder 有一个 `Custom data` 开关（截图里 "New Tra
 | To Address | `0x4349e4011425Bcc68582021E848f75368cFe4287` |
 | Value (BNB) | `0` |
 | Contract Method Selector | `fundRewards` |
-| amount (uint256) | `5000000` |
+| amount (uint256) | `5000000000000000000000000` |
 
 → 点 **Add new transaction**
+
+> **金额单位**：`uint256` 收的是**最小单位**。500 万 OMC = 18 位小数，
+> 所以填 `5000000000000000000000000`（25 个零）。填 `5000000` 会变成
+> 0.000000000005 OMC，钱池等于没注。
 
 ---
 
@@ -171,7 +244,7 @@ node contracts/tools/verify-safe-batch.cjs
 
 如果上面四格填着麻烦，还有两条路：
 
-**A. 桌面浏览器**（推荐）——同样的 Transaction Builder，把
+**A. 桌面浏览器**——同样的 Transaction Builder，把
 `contracts/deployments/safe-batch-funding.json` 拖进去就行，四笔带函数名一次成型。
 
 **B. 用「导入文件」按钮**——Transaction Builder 首页有
@@ -179,3 +252,32 @@ node contracts/tools/verify-safe-batch.cjs
 选文件，但前提是那个 JSON 已经在手机里（先发给自己或存到下载目录）。
 
 两条路产出的是同一批 calldata，不会走样。
+
+---
+
+## 自己重建这份待签提案（需要时）
+
+```bash
+# 1. 组装 + 自检 + 从链上 Safe 取哈希（不发送任何东西）
+node contracts/tools/propose-safe-batch.cjs --dry-run
+
+# 2. 推成待签队列条目（需要一枚交易服务 key）
+SAFE_TX_SERVICE_KEY=... node contracts/tools/propose-safe-batch.cjs \
+  --propose --sender 0xB3C388B7ddCa2b6c53F244Ff09529E62cfe68408
+```
+
+`--sender` 填 Safe 的任一 owner 地址。交易服务 key 在
+<https://app.safe.global/settings/api-keys> 免费申请。
+
+这个工具**不签名、不发交易、不碰私钥**——它只在队列里放一条待签记录，
+动 token 需要两个 owner 各自确认。
+
+## 相关工具
+
+| 文件 | 干什么 |
+|---|---|
+| `contracts/tools/propose-safe-batch.cjs` | 组装批次 + 回环自检 + 取哈希 + 推待签提案 |
+| `contracts/tools/prove-safe-batch-local.cjs` | 本地真链端到端演练（部署真实 Safe/合约并执行） |
+| `contracts/tools/cross-check-safe-hash.cjs` | safeTxHash 离线复算 vs 链上取值对拍 |
+| `contracts/tools/check-safe-batch.cjs` | 检查批次文件能被 Safe 正确识别 |
+| `contracts/tools/verify-safe-batch.cjs` | 执行之后核对链上终态 |

@@ -1,14 +1,14 @@
 {
   "version": "1.0",
   "chainId": "56",
-  "createdAt": 1797774172427,
+  "createdAt": 1797777286868,
   "meta": {
     "name": "OMC staking reward pool — 5000000 OMC",
     "description": "Registers the airdrop contract with OMB, registers the compute market with the staking contract, then approves and funds the staking reward pool with 5000000 OMC. The approve must be executed before fundRewards; the four calls are ordered so that it is.",
     "txBuilderVersion": "1.0",
     "createdFromSafeAddress": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
     "createdFromOwnerAddress": "",
-    "checksum": "0xd3375f7379f34bd4de7328ebfd44e51e7c76a0c1f94be91a385d40af8732e59a"
+    "checksum": "0xc435fb49d00d3e935f612494e390bce4321ebec41ad02531225c03e93c156922"
   },
   "transactions": [
     {
@@ -71,7 +71,7 @@
       },
       "contractInputsValues": {
         "spender": "0x4349e4011425Bcc68582021E848f75368cFe4287",
-        "value": "5000000"
+        "value": "5000000000000000000000000"
       }
     },
     {
@@ -90,7 +90,7 @@
         ]
       },
       "contractInputsValues": {
-        "amount": "5000000"
+        "amount": "5000000000000000000000000"
       }
     }
   ]

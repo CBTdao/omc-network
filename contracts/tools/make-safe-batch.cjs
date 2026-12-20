@@ -111,7 +111,7 @@ const CALLS = [
         { internalType: "uint256", name: "value", type: "uint256" },
       ],
     },
-    inputs: { spender: ADDR.staking, value: funding },
+    inputs: { spender: ADDR.staking, value: amount.toString() },
     data: new ethers.Interface([
       "function approve(address spender, uint256 value)",
     ]).encodeFunctionData("approve", [ADDR.staking, amount]),
@@ -124,7 +124,7 @@ const CALLS = [
       payable: false,
       inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
     },
-    inputs: { amount: funding },
+    inputs: { amount: amount.toString() },
     data: new ethers.Interface([
       "function fundRewards(uint256 amount)",
     ]).encodeFunctionData("fundRewards", [amount]),

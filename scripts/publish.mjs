@@ -52,6 +52,17 @@ const steps = [
     // Safe drops a file it does not recognise without a message, so the
     // shape of the file has to stay exactly what the Safe app expects.
     "scripts/safe-batch.test.mjs",
+    // The same batch, run against a local chain with the real Safe, the
+    // real MultiSend and the real contracts, signed by two keys. The
+    // public BSC nodes cannot tell us whether the batch would work: an
+    // eth_call cannot observe the approve inside the batch, so the funding
+    // always looks like it would fail. This runs it for real instead.
+    "scripts/safe-batch-local.test.mjs",
+    // The hash the owners sign. Safe 1.3.0 computes it with EIP-712, so it
+    // is reproducible offline; pinning it means a change to the batch or to
+    // the packing shows up here instead of as a rejected signature (GS026)
+    // on somebody's phone.
+    "scripts/safe-hash.test.mjs",
   ]],
 ];
 

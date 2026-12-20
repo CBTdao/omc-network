@@ -142,10 +142,25 @@ function main() {
     batch.transactions.indexOf(approve) < batch.transactions.indexOf(fund),
     "approve is ordered before fundRewards"
   );
+  /* Check the amount against the calldata, not against the display field.
+     The display field is what the second owner reads; the calldata is what
+     the chain executes. They have to say the same thing, and only one of
+     them is authoritative. */
+  const approveIface = new ethers.Interface(["function approve(address,uint256)"]);
+  const fundIface = new ethers.Interface(["function fundRewards(uint256)"]);
+  const approveAmount = approveIface.decodeFunctionData("approve", approve?.data || "0x")[1];
+  const fundAmount = fundIface.decodeFunctionData("fundRewards", fund?.data || "0x")[0];
+  const expectedAmount = ethers.parseUnits("5000000", 18);
+
   check(
-    approve?.contractInputsValues?.value === "5000000" &&
-      fund?.contractInputsValues?.amount === "5000000",
-    "both calls carry 5,000,000 OMC",
+    approveAmount === expectedAmount && fundAmount === expectedAmount,
+    "the calldata moves 5,000,000 OMC",
+    ethers.formatEther(fundAmount) + " OMC"
+  );
+  check(
+    approve?.contractInputsValues?.value === expectedAmount.toString() &&
+      fund?.contractInputsValues?.amount === expectedAmount.toString(),
+    "the displayed amounts match the calldata",
     String(fund?.contractInputsValues?.amount)
   );
   console.log("");

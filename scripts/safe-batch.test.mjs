@@ -46,7 +46,7 @@ function loadEthers() {
   throw new Error("ethers not resolvable — run `npm install` in db/");
 }
 /* ethers v6 exposes keccak256 and toUtf8Bytes on the module itself. */
-const { keccak256, toUtf8Bytes } = loadEthers();
+const { keccak256, toUtf8Bytes, Interface, parseUnits } = loadEthers();
 
 const ADDR = {
   token: "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
@@ -225,9 +225,30 @@ test("the calls carry names and values, so the UI shows them instead of hex", ()
     assert.equal(txs[1].contractInputsValues.m, ADDR.market);
     assert.equal(txs[2].contractMethod.name, "approve");
     assert.equal(txs[2].contractInputsValues.spender, ADDR.staking);
-    assert.equal(txs[2].contractInputsValues.value, "5000000");
     assert.equal(txs[3].contractMethod.name, "fundRewards");
-    assert.equal(txs[3].contractInputsValues.amount, "5000000");
+    /* The displayed amount has to be the amount in the calldata. The Safe
+       UI shows contractInputsValues to the second owner, who is checking
+       that the batch does what it says; the chain executes the calldata.
+       If the two disagree, the person reading the screen is looking at a
+       different number from the one that moves the money. */
+    const approveIface = new Interface(["function approve(address,uint256)"]);
+    const fundIface = new Interface(["function fundRewards(uint256)"]);
+    const onChain = approveIface.decodeFunctionData("approve", txs[2].data)[1];
+    const onChainFund = fundIface.decodeFunctionData("fundRewards", txs[3].data)[0];
+    const expected = parseUnits("5000000", 18);
+
+    assert.equal(onChain, expected, "the approve must move 5,000,000 OMC");
+    assert.equal(onChainFund, expected, "the funding must move 5,000,000 OMC");
+    assert.equal(
+      txs[2].contractInputsValues.value,
+      expected.toString(),
+      "the displayed approve amount must be the chain amount"
+    );
+    assert.equal(
+      txs[3].contractInputsValues.amount,
+      expected.toString(),
+      "the displayed funding amount must be the chain amount"
+    );
     /* Every named method must carry the ABI inputs the Safe UI needs to
        render it — without them the UI shows a raw hex blob. */
     for (const t of txs) {

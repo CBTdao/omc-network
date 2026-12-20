@@ -203,7 +203,37 @@ reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后�
 > fundRewards 必须来自同一个 Safe 账户，且 approve 在前。Safe 余额 0 BNB 不影响
 > —— Safe 交易的 gas 由提交者付。
 
-### 2.1 网页版操作步骤（Safe{Wallet}）
+### 2.0 批次已经备好，手机上只剩签名（首选）
+
+**这四笔已经被组装、验证并推成待签条目了。** owner 要做的只有一件事：
+打开 Safe → 找到那笔提案 → Sign → 凑齐 2/2 → Execute。
+
+准备工作都做完了，并且每一项都做了可复现的验证：
+
+| 验证项 | 工具 | 结果 |
+|---|---|---|
+| 编码回环自检 | `propose-safe-batch.cjs --dry-run` | 四笔逐字节解回，完全一致 |
+| 端到端演练 | `prove-safe-batch-local.cjs` | 本地真链（真实 Safe 1.3.0 + 官方 MultiSendCallOnly + 真实三合约）`status 1`，gas 179491，四个槽全部到位 |
+| 哈希对拍 | `cross-check-safe-hash.cjs` | 离线 EIP-712 复算 == 链上 Safe 返回值 `0xc8a72fd4…814` |
+| 文件可识别 | `check-safe-batch.cjs` | `IMPORT CHECK PASS` |
+
+safeTxHash（nonce 0）：
+`0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814`
+
+手机上具体怎么点，见 **[docs/safe-mobile-signing.md](safe-mobile-signing.md)** 的
+「路径 0」。
+
+> **推待签提案需要一枚 Safe Transaction Service key**
+> （<https://app.safe.global/settings/api-keys> 免费申请），命令：
+>
+> ```bash
+> SAFE_TX_SERVICE_KEY=... node contracts/tools/propose-safe-batch.cjs \
+>   --propose --sender 0xB3C388B7ddCa2b6c53F244Ff09529E62cfe68408
+> ```
+>
+> 该工具**不签名、不发交易、不碰私钥**——只在队列里放一条待签记录。
+
+### 2.1 网页版操作步骤（Safe{Wallet}）—— 手动导入批次时的做法
 
 批次文件已经生成好了，位置：
 
