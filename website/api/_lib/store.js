@@ -19,21 +19,19 @@ const CAPS = {
 };
 
 /* Slots in the pool: 20,000,000 ÷ 20. Mirrors contracts/params.json airdrop.poolSlots.
-   Once they are gone the campaign is over whatever a wallet's remaining cap says —
-   "first come, first served" is not a slogan if the ledger does not enforce it. */
+   The cap is enforced on chain by OMCAirdrop.claim() (totalEntriesClaimed), NOT
+   here: registration is a free signature while the 0.01 BNB fee is only charged
+   at claim, so blocking registration on a count(*) filled the pool for free and
+   locked real users out before they could ever pay. The registration ledger may
+   hold more entries than slots; the first 1,000,000 entries actually claimed on
+   chain are the ones paid. */
 const POOL_SLOTS = 1_000_000;
 
-/**
- * Slots already taken, counted from the ledger rather than from a counter.
- *
- * count(*) over a million rows costs tens of milliseconds and that is the right
- * trade: a cached counter that drifts turns first-come-first-served into "whoever
- * the cache remembered", and the failure is invisible until the pool is overdrawn.
- */
-async function readPoolUsage(client) {
-  const { rows } = await client.query("select count(*)::int as used from airdrop_entries");
-  return Number((rows[0] && rows[0].used) || 0);
-}
+/* Per-IP registration rate limit (progressive speed bump, not the security
+   boundary — the claim fee is). A single machine registering many wallets in a
+   burst is what a farm looks like from here; a shared NAT or an office has no
+   reason to sign for more than a handful of wallets a day. */
+const RATE_LIMITS = { hour: 10, day: 30 };
 
 /* A pg Pool hands out dedicated clients; PGlite is a single connection. Both
    are treated the same way here so the transactional code has one shape. */
@@ -118,19 +116,30 @@ async function getStatus(pool, address, now) {
   const day = dayKeyUTC8(now || new Date());
   return withClient(pool, async (client) => {
     const counts = await readCounts(client, addr, day);
-    const used = await readPoolUsage(client);
-    const remaining = Math.max(0, POOL_SLOTS - used);
     return {
       address: addr,
       ...counts,
       day,
       allocation: await readAllocation(client, addr),
-      pool: { slots: POOL_SLOTS, used, remaining },
-      canParticipate:
-        remaining > 0 && counts.today === 0 && counts.base < CAPS.base,
+      canParticipate: counts.today === 0 && counts.base < CAPS.base,
       caps: { ...CAPS, total: CAPS.base + CAPS.referral },
     };
   });
+}
+
+/* Wallet registrations already recorded from one IP hash, in the two windows
+   the rate limit reads. Only wallet rows carry an ip_hash worth counting. */
+async function readIpUsage(client, ipHash) {
+  const { rows } = await client.query(
+    `select
+       count(*) filter (where created_at > now() - interval '1 hour') as last_hour,
+       count(*) filter (where created_at > now() - interval '1 day')  as last_day
+     from airdrop_entries
+     where source = 'wallet' and ip_hash = $1`,
+    [ipHash]
+  );
+  const r = rows[0] || {};
+  return { hour: Number(r.last_hour || 0), day: Number(r.last_day || 0) };
 }
 
 /**
@@ -138,7 +147,11 @@ async function getStatus(pool, address, now) {
  * this function only enforces the caps atomically.
  *
  * Returns { code, ...counts } where code is one of
- *   OK | LIMIT_DAILY | LIMIT_TOTAL
+ *   OK | LIMIT_DAILY | LIMIT_TOTAL | RATE_LIMITED
+ *
+ * There is no POOL_EXHAUSTED here on purpose: the 1,000,000-slot pool is
+ * allocated by OMCAirdrop.claim() in claim order, where the 0.01 BNB per-entry
+ * fee is charged. Registration is free, so it cannot be what consumes the pool.
  */
 async function registerEntry(pool, { address, referrer, refCode, message, signature, ipHash, now }) {
   const addr = normalizeAddress(address);
@@ -152,12 +165,6 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
          same instant cannot both pass the "one per day" check. */
       await client.query("select pg_advisory_xact_lock(hashtext($1))", [addr]);
 
-      /* The pool is global, so it needs a global lock too: two wallets on two
-         connections would otherwise both read "one slot left" and both take it.
-         Lock order is fixed (address, then pool) so two transactions cannot
-         deadlock by taking them in opposite orders. */
-      await client.query("select pg_advisory_xact_lock(hashtext($1))", ["omc-airdrop-pool"]);
-
       const before = await readCounts(client, addr, day);
       if (before.today >= 1) {
         await client.query("rollback");
@@ -168,16 +175,16 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
         return { code: "LIMIT_TOTAL", ...before };
       }
 
-      /* First come, first served. Checked after the per-wallet caps because the
-         caps are free and this is a count, and checked before the insert because
-         the alternative is a pool that overdraws quietly. A referral credit in the
-         same transaction can take one slot beyond the limit — the campaign ends
-         with 1,000,001 entries at worst, which is a rounding error against 2% of
-         supply and not worth a second lock to prevent. */
-      const used = await readPoolUsage(client);
-      if (used >= POOL_SLOTS) {
-        await client.query("rollback");
-        return { code: "POOL_EXHAUSTED", used, slots: POOL_SLOTS, ...before };
+      /* Per-IP speed bump, checked in the same transaction as the insert so a
+         refused registration never eats quota. Concurrent requests from one IP
+         can overshoot a window by the number in flight — this is a speed bump
+         on scripted bursts, and the 0.01 BNB claim fee is the real boundary. */
+      if (ipHash) {
+        const ip = await readIpUsage(client, ipHash);
+        if (ip.hour >= RATE_LIMITS.hour || ip.day >= RATE_LIMITS.day) {
+          await client.query("rollback");
+          return { code: "RATE_LIMITED", ...before };
+        }
       }
 
       await client.query(
@@ -187,33 +194,33 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
         [addr, day, CAPS.perEntry, refCode || null, message, signature, ipHash || null]
       );
 
-      /* An invite only pays out on the invitee's very first entry, and only
-         if the inviter is itself a participant and still under its bonus cap. */
-      let credited = false;
+      /* An invite is recorded on the invitee's first own entry and settles
+         only once the invitee has claimed on chain (settle_airdrop_referral,
+         migration 005). Signing is free, so crediting the bonus at signature
+         let one wallet stack five ghost sign-ups next to its five daily
+         entries and reach the 10-entry cap without anyone paying the claim
+         fee. Inviter eligibility (has an entry of their own, under the
+         5-referral cap) is checked at settlement, not here. */
+      let referralPending = false;
       if (ref && ref !== addr && before.base === 0) {
-        const inviter = await readCounts(client, ref, day);
-        if (inviter.referral < CAPS.referral && inviter.total > 0) {
-          const ins = await client.query(
-            `insert into airdrop_entries
-               (address, day_key, amount, source, referrer, ref_code, message, signature, ip_hash)
-             values ($1, $2, $3, 'referral', $4, null, $5, $6, $7)
-             on conflict do nothing
-             returning id`,
-            [ref, day, CAPS.perEntry, addr, message, signature, ipHash || null]
-          );
-          credited = ins.rows.length > 0;
-        }
+        const ins = await client.query(
+          `insert into airdrop_referral_pending (invitee, inviter)
+           values ($1, $2)
+           on conflict (invitee) do nothing
+           returning invitee`,
+          [addr, ref]
+        );
+        referralPending = ins.rows.length > 0;
       }
 
       /* Keep the credit row in step with the events, inside the same
          transaction: an entry that commits without its allocation would be a
          participant the claim window has no record of. */
       const allocation = await refreshAllocation(client, addr);
-      if (credited && ref) await refreshAllocation(client, ref);
 
       const after = await readCounts(client, addr, day);
       await client.query("commit");
-      return { code: "OK", credited, ...after, allocation };
+      return { code: "OK", referralPending, ...after, allocation };
     } catch (err) {
       try { await client.query("rollback"); } catch (_) { /* connection gone */ }
       /* Backstop: the partial unique index fired despite the advisory lock. */
@@ -228,4 +235,4 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
   });
 }
 
-module.exports = { CAPS, POOL_SLOTS, getStatus, registerEntry, withClient, readPoolUsage };
+module.exports = { CAPS, POOL_SLOTS, RATE_LIMITS, getStatus, registerEntry, withClient };

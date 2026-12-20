@@ -89,4 +89,7 @@ first come first served. Registering is free (a wallet signature); claiming carr
 **0.01 BNB processing fee per entry, not refunded**, kept by the treasury and split
 60% ecosystem development / 40% team operations. Entries are delivered in full at
 claim. The claim window opens with TGE, 1 January 2027 (UTC+8), and has no closing
-date: it runs until the pool is empty. See `models/claim.mjs` for the fee arithmetic.
+date: it runs until the pool is empty. The pool is a claim-time gate — the first
+1,000,000 entries claimed are paid, so registration may exceed the slots — and a
+referral bonus becomes owed once the invited wallet has claimed on chain. See
+`models/claim.mjs` for the fee arithmetic.

@@ -38,11 +38,11 @@ CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20261208f" />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />"""
 
-SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261208f"></script>
-  <script src="/assets/js/lang/zh.js?v=20261208f"></script>
+SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261220a"></script>
+  <script src="/assets/js/lang/zh.js?v=20261220a"></script>
   <script src="/assets/js/i18n.js?v=20261027a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
-  <script src="/assets/js/main.js?v=20261208f"></script>
+  <script src="/assets/js/main.js?v=20261220a"></script>
 </body>
 </html>"""
 
@@ -106,7 +106,7 @@ EN_BODY = f"""
       <ol style="line-height: 1.9; font-size: 16px;">
         <li>Connect a BNB Smart Chain wallet on <a href="/airdrop">omc.network/airdrop</a> and register
             up to 5 base entries. Registering is a signature, not a transaction — it costs no gas.
-            Each invited wallet that registers its first entry adds one entry, up to 5 more.</li>
+            Each invited wallet that claims on chain adds one entry for the inviter, up to 5 more.</li>
         <li><b>Optional, not a gate:</b> follow <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a> on X and retweet the pinned post (both are verified on the airdrop page, not on X).
             Skipping these two X tasks does not affect registration or claiming.</li>
       </ol>
@@ -222,7 +222,7 @@ ZH_BODY = f"""
       <h2>如何参与</h2>
       <ol style="line-height: 1.9; font-size: 16px;">
         <li>在 <a href="/zh/airdrop">omc.network/zh/airdrop</a> 连接 BNB Smart Chain 钱包，登记最多 5 份基础名额。
-            登记是钱包签名、不是交易，不消耗 gas。每有一个受邀钱包完成首次登记，邀请人多得 1 份，最多 5 份。</li>
+            登记是钱包签名、不是交易，不消耗 gas。每有一个受邀钱包上链领取，邀请人多得 1 份，最多 5 份。</li>
         <li><b>选做，不是门槛：</b>在 X 上关注 <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a>，并转发置顶推文（两项都在空投页内验证，不在 X 上验证）。
             不做这两项 X 任务，不影响登记，也不影响领取。</li>
       </ol>

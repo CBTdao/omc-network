@@ -74,7 +74,7 @@ test("duplicate addresses are refused instead of summed", () => {
   );
 });
 
-test("the per-wallet cap and the pool cap are enforced", () => {
+test("the per-wallet cap is enforced", () => {
   assert.throws(
     () => normalizeRows([{ address: FIXTURE[0].address, entries: 11 }]),
     /cap is 10/
@@ -83,6 +83,21 @@ test("the per-wallet cap and the pool cap are enforced", () => {
     () => normalizeRows([{ address: FIXTURE[0].address, entries: 0 }]),
     /positive integer/
   );
+});
+
+test("a ledger larger than the pool is a valid tree: the pool is a claim-time gate", () => {
+  /* 100,001 wallets x 10 entries = 1,000,010 entries, past the 1,000,000
+     slots. OMCAirdrop.claim() pays the first 1,000,000 entries claimed and
+     reverts after that, so the tree commits the full ledger. */
+  const rows = Array.from({ length: 100001 }, (_, i) => ({
+    address: "0x" + (i + 1).toString(16).padStart(40, "0"),
+    entries: 10,
+  }));
+  const clean = normalizeRows(rows);
+  assert.equal(clean.length, 100001);
+  const total = clean.reduce((a, r) => a + r.entries, 0);
+  assert.equal(total, 1000010);
+  assert.ok(total > 1000000);
 });
 
 test("malformed addresses are refused", () => {

@@ -384,6 +384,7 @@ window.I18N.en = {
   "js.toast_participated": "+20 OMC registered! {t}/{c} total · {d}/1 today.",
   "js.err_daily": "You have already registered today. The next entry unlocks at 00:00 UTC+8.",
   "js.err_total": "You have reached the per-wallet cap of entries.",
+  "js.err_rate": "Too many registrations from this connection in a short time. Please try again later.",
   "js.err_stale": "This signature was for a different day. Reload the page and sign again.",
   "js.err_sig": "The signature could not be verified. Sign again with the connected wallet.",
   "js.err_provider": "No wallet provider is available.",
@@ -423,7 +424,7 @@ window.I18N.en = {
   /* ===== airdrop referral · invite friends → extra entries ===== */
   "ref.title": "Invite friends, earn extra entries",
   "ref.chip_preview": "Preview",
-  "ref.sub": "Share your link. Each friend who joins through it and registers their first entry adds <b>+1 extra entry</b> to your cap — up to <b>+5</b>, so a wallet can reach <b>10 entries (200 OMC)</b>.",
+  "ref.sub": "Share your link. When a friend joins through it and claims their first entry, they add <b>+1 extra entry</b> to your cap — up to <b>+5</b>, so a wallet can reach <b>10 entries (200 OMC)</b>.",
   "ref.copy": "Copy invite link",
   "ref.copied": "Invite link copied ✓",
   "ref.need_wallet": "Connect your wallet first to get your invite link.",
@@ -437,7 +438,7 @@ window.I18N.en = {
   "ref.note_preview": "Preview — counts are illustrative until the referral backend is live. The invite link already works.",
   "ref.locked": "Connect your wallet to get your personal invite link.",
   "ref.banner_a": "You were invited by",
-  "ref.banner_b": "— register your first entry and they earn +1 extra entry.",
+  "ref.banner_b": "— claim your first entry and they earn +1 extra entry.",
 
   /* ===== news page · wallet sign-in · airdrop progress ticker ===== */
   "meta.title_news": "OMC News — Testnet & Airdrops — Omniverse Compute (OMC)",

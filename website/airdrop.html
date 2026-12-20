@@ -72,7 +72,7 @@
       "name": "How many entries can one wallet earn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A wallet can register up to 5 base entries (100 OMC) plus up to 5 referral entries earned by inviting friends who register their first entry — a maximum of 10 entries, or 200 OMC. There is a daily cap of 1 entry per calendar day (resets 00:00 UTC+8)."
+        "text": "A wallet can register up to 5 base entries (100 OMC) plus up to 5 referral entries earned by inviting friends who claim on chain — a maximum of 10 entries, or 200 OMC. There is a daily cap of 1 entry per calendar day (resets 00:00 UTC+8)."
       }
     },
     {
@@ -88,7 +88,7 @@
       "name": "How do referrals work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You receive an invite link. Each friend who joins through it and registers their first entry adds +1 extra entry to your cap, up to +5. Rewards are extra entry slots only — never token transfers — so the 20,000,000 OMC pool is unchanged. There are no downlines or team bonuses."
+        "text": "You receive an invite link. Each friend who joins through it and claims their airdrop on chain adds +1 extra entry to your cap, up to +5. Rewards are extra entry slots only — never token transfers — so the 20,000,000 OMC pool is unchanged. There are no downlines or team bonuses."
       }
     },
     {
@@ -137,7 +137,7 @@
       "@type": "HowToStep",
       "position": 3,
       "name": "Connect a wallet and register entries",
-      "text": "Connect a BNB Smart Chain wallet and register up to 5 base entries. Registration is a signature, not a transaction, so it costs no gas. Each invited wallet that registers its first entry earns one additional entry, up to 5 more.",
+      "text": "Connect a BNB Smart Chain wallet and register up to 5 base entries. Registration is a signature, not a transaction, so it costs no gas. Each invited wallet that claims on chain earns the inviter one additional entry, up to 5 more.",
       "url": "https://omc.network/airdrop#claim"
     },
     {
@@ -264,7 +264,7 @@
       <!-- Invitee banner — shown only when the page is opened through ?ref=… -->
       <div class="ref-banner reveal" id="refBanner" hidden>
         <span class="ic">🎁</span>
-        <p><span data-i18n="ref.banner_a">You were invited by</span> <b class="mono" id="refFrom">OMC-XXXXXXXX</b> <span data-i18n="ref.banner_b">— register your first entry and they earn +1 extra entry.</span></p>
+        <p><span data-i18n="ref.banner_a">You were invited by</span> <b class="mono" id="refFrom">OMC-XXXXXXXX</b> <span data-i18n="ref.banner_b">— claim your first entry and they earn +1 extra entry.</span></p>
       </div>
 
       <div class="task-list reveal">
@@ -380,7 +380,7 @@
           <h3 data-i18n="ref.title">Invite friends, earn extra entries</h3>
           <span class="ref-chip" id="refChip" hidden data-i18n="ref.chip_preview">Preview</span>
         </div>
-        <p class="ref-sub" data-i18n="ref.sub">Share your link. Each friend who joins through it and registers their first entry adds <b>+1 extra entry</b> to your cap — up to <b>+5</b>, so a wallet can reach <b>10 entries (200 OMC)</b>.</p>
+        <p class="ref-sub" data-i18n="ref.sub">Share your link. When a friend joins through it and claims their first entry, they add <b>+1 extra entry</b> to your cap — up to <b>+5</b>, so a wallet can reach <b>10 entries (200 OMC)</b>.</p>
 
         <div class="ref-link-row">
           <div class="ref-link" id="refLink">https://omc.network/airdrop?ref=OMC-XXXXXXXX</div>
@@ -586,8 +586,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/lang/en.js?v=20261208f"></script>
-  <script src="assets/js/lang/zh.js?v=20261208f"></script>
+  <script src="assets/js/lang/en.js?v=20261220a"></script>
+  <script src="assets/js/lang/zh.js?v=20261220a"></script>
   <script src="assets/js/i18n.js?v=20261027a"></script>
   <script src="assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="assets/js/binance-w3w.js?v=20261027a"></script>
@@ -596,7 +596,7 @@
   <script src="assets/js/airdrop-api.js?v=20261217a"></script>
   <script src="assets/js/airdrop-claim.js?v=20261201a"></script>
   <script src="assets/js/stake-core.js?v=20261204a"></script>
-  <script src="assets/js/main.js?v=20261208f"></script>
-  <script src="assets/js/airdrop-stats.js?v=20261027a"></script>
+  <script src="assets/js/main.js?v=20261220a"></script>
+  <script src="assets/js/airdrop-stats.js?v=20261220a"></script>
 </body>
 </html>

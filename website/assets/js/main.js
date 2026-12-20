@@ -129,8 +129,9 @@ function showToast(msg) {
    - Pool: 20,000,000 OMC = 1,000,000 entries × 20 OMC
    - Per wallet: base 5 entries (lifetime) = 100 OMC; with referrals the cap
      is 10 entries = 200 OMC
-   - Referral bonus: each friend who joins through your link adds +1 entry,
-     up to +5, so the cap can reach 10 entries = 200 OMC. The bonus is
+   - Referral bonus: each friend who joins through your link and claims adds
+     +1 entry once they claim on chain, up to +5, so the cap can reach 10
+     entries = 200 OMC. The bonus is
      read from window.OMCReferral (assets/js/referral.js); the pool itself
      is unchanged — referral entries only redistribute slots inside it.
    - Daily cap: 1 entry / calendar day (resets 00:00 UTC+8)
@@ -471,6 +472,7 @@ document.addEventListener("omc:wallet", refreshClaimStatus);
 const ERR_KEY = {
   LIMIT_DAILY: "js.err_daily",
   LIMIT_TOTAL: "js.err_total",
+  RATE_LIMITED: "js.err_rate",
   STALE_MESSAGE: "js.err_stale",
   BAD_SIGNATURE: "js.err_sig",
   BAD_MESSAGE: "js.err_sig",
@@ -516,7 +518,7 @@ if (participateBtn) {
     entries.push(Date.now());
     state.entries = entries;
     saveState(state);
-    /* referral.js listens for this and credits the inviter on the first entry */
+    /* referral.js listens for this; the server records the pending invite on the first entry */
     document.dispatchEvent(new CustomEvent("omc:participated", {
       detail: { total: entries.length, first: first }
     }));

@@ -36,7 +36,9 @@ async function register(db, wallet, when, { referrer = null } = {}) {
   return store.registerEntry(db, { address: wallet.address, referrer, message, signature, now: when });
 }
 
-/** Three wallets, one referral: alice invites bob on bob's first entry. */
+/** Three wallets, one referral: alice invites bob on bob's first entry, and
+ *  the referral is settled the way it will be in production — after bob has
+ *  claimed on chain (migration 005: registration records it as pending). */
 async function seed() {
   const db = await createDb();
   const alice = Wallet.createRandom();
@@ -47,6 +49,8 @@ async function seed() {
   assert.equal((await register(db, alice, DAY2)).code, "OK");
   assert.equal((await register(db, bob, DAY2, { referrer: alice.address.toLowerCase() })).code, "OK");
   assert.equal((await register(db, carol, DAY3)).code, "OK");
+  const s = await db.query("select settle_airdrop_referral($1) as status", [bob.address.toLowerCase()]);
+  assert.equal(s.rows[0].status, "settled");
 
   return { db, alice, bob, carol };
 }

@@ -27,7 +27,7 @@ Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are gi
 
 1. Connect a BNB Smart Chain wallet at omc.network/airdrop and register up to 5 base entries.
 
-Registering is a signature, not a transaction. It costs no gas and sends no payment. Each wallet you invite that registers its first entry earns you one more entry, up to five. The daily cap is one entry per calendar day, which applies to everyone including people who arrive with ten wallets.
+Registering is a signature, not a transaction. It costs no gas and sends no payment. Each wallet you invite that claims on chain earns you one more entry, up to five. The daily cap is one entry per calendar day, which applies to everyone including people who arrive with ten wallets.
 
 Two optional X tasks sit alongside registration: follow **@Omniverse_Depin** on X and retweet the pinned post. Neither is required, and skipping them does not affect registration or claiming.
 

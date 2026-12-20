@@ -107,7 +107,7 @@
       "minBnbNote": "0.05 BNB for a five-entry base claim plus a gas budget of 0.0004 BNB. A capped ten-entry claim needs 0.1 BNB.",
       "kyc": false,
       "geographicRestrictions": "Standard excluded jurisdictions apply; see https://omc.network/aup",
-      "referralBonus": "Each invited wallet that registers its first entry earns the inviter one additional entry, up to 5."
+      "referralBonus": "Each invited wallet that claims its airdrop on chain earns the inviter one additional entry, up to 5. The invite is recorded on the invitee's first registration and settled after the claim."
     },
     "disclosures": {
       "impliedPricePerOmcUsd": 0.371,

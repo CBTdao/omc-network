@@ -23,8 +23,10 @@
  *   --check <file>   re-verify an existing root file: rebuild the root from the
  *                    proofs and check every proof against it
  *
- * Caps enforced here mirror the contract: entries in 1..10 per wallet, and
- * totalEntries * 20 OMC must fit the 20,000,000 pool.
+ * Caps enforced here mirror the contract: entries in 1..10 per wallet. The
+ * tree may commit more than the 1,000,000 pool slots: the pool is a claim-time
+ * gate (OMCAirdrop.claim() stops at MAX_ENTRIES_TOTAL in claim order), so an
+ * oversubscribed ledger is a valid, fully committed tree.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -158,13 +160,9 @@ export function normalizeRows(rows) {
   if (problems.length) throw new Error(problems.slice(0, 10).join("\n") + (problems.length > 10 ? `\n… ${problems.length - 10} more` : ""));
 
   const wallets = [...seen.keys()].sort();
-  const totalEntries = wallets.reduce((a, w) => a + seen.get(w), 0);
-  if (totalEntries > POOL / PER_ENTRY) {
-    throw new Error(
-      `${totalEntries} entries exceed the pool of ${POOL / PER_ENTRY} slots ` +
-        `(${totalEntries * PER_ENTRY} OMC > ${POOL} OMC)`
-    );
-  }
+  /* No pool check here: the 1,000,000 slots are allocated at claim time in
+     claim order, not reserved by the ledger, so a tree summing to more than
+     the pool is valid (the contract pays the first 1,000,000 entries claimed). */
   return wallets.map((address) => ({ address, entries: seen.get(address) }));
 }
 
@@ -251,7 +249,6 @@ export function checkLedger(doc) {
   if (totalEntries * PER_ENTRY !== doc.totals.totalOmc) {
     problems.push(`totalOmc inconsistent with entries (${totalEntries} x ${PER_ENTRY})`);
   }
-  if (totalEntries > POOL / PER_ENTRY) problems.push("entries exceed the pool");
 
   return { ok: problems.length === 0, problems, wallets: addresses.length, totalEntries, root: doc.root };
 }

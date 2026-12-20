@@ -535,7 +535,10 @@ Release checklist for stage 2 (do these in this order):
    `airdrop.claimContract` in `website/airdrop.json` to the deployed address —
    `scripts/airdrop-claim.test.mjs` fails if the two disagree.
 4. Transfer the 20,000,000 OMC pool to the contract; `poolRemaining()` must read
-   `1000000`.
+   `1000000`. `GET /api/airdrop/summary` reads the same number from the chain
+   and starts reporting `pool.claimed` from that moment (before deployment it
+   reports `claimed: null`); the address comes from `airdrop.json` →
+   `airdrop.claimContract`, or from `AIRDROP_CLAIM_CONTRACT` if set.
 5. `node scripts/publish.mjs` and re-run `bash contracts/tools/verify-mainnet.sh`.
 
 One thing that will bite later: rotating the root invalidates every proof in
@@ -545,11 +548,16 @@ proof`) rather than paying a wrong amount — but it does mean a rotation during
 claim rush shows up as failed claims for a minute.
 
 **Cadence: once a week**, on a fixed weekday, for as long as registrations keep
-arriving. Each rotation is the same four steps as the first freeze — freeze the
-new rows, export, rebuild the root, `setMerkleRoot` — and the endpoint cache
-makes it a sub-minute window rather than an outage. Weekly is the balance: daily
-would mean a rotation window every day for registrations that trickle in, and
-monthly would leave late registrants waiting weeks to be able to claim.
+arriving. Each rotation repeats the first freeze, preceded by referral
+settlement: settle pending invites whose invitee has claimed
+(`node db/scripts/settle-referrals.mjs --execute`; it adds the +1 to each
+inviter, including frozen rows), then freeze the new rows, export, rebuild the
+root, `setMerkleRoot`. The endpoint cache makes it a sub-minute window rather
+than an outage. Weekly is the balance: daily would mean a rotation window every
+day for registrations that trickle in, and monthly would leave late registrants
+waiting weeks to be able to claim. The keeper itself can run on any schedule
+once claims are live; a settled bonus reaches the claim tree only at the next
+rotation.
 
 ### 8.3 Freeze → export → root (the 31 December sequence)
 
@@ -586,7 +594,6 @@ defensive noise:
 | no frozen rows | building a root from `accruing` rows and calling it final |
 | some rows still `accruing` | a partial freeze silently dropping wallets that registered minutes earlier |
 | a wallet above 10 entries | a hand-edited allocation reaching a root the contract will honour |
-| total above 1,000,000 slots | a tree the pool cannot pay, where the last claimer reverts |
 | `airdrop_totals` disagreeing with the rows | the public ticker and the root being two different claims |
 
 Two details worth knowing before the night itself:
@@ -599,6 +606,27 @@ Two details worth knowing before the night itself:
   26 December dry run uses it; a rehearsal file accidentally pushed to the
   airdrop module would publish a root nobody committed to, so the flag exists to
   make that mistake visible.
+- **The pool is a claim-time gate, not an export gate.** Since migration 005 the
+  ledger may hold more entries than the 1,000,000 slots (registration is free;
+  the fee is paid at claim), and the export and tree builder accept a tree
+  larger than the pool (`summary.oversubscribed: true`). `OMCAirdrop.claim()`
+  pays entries in claim order until `totalEntriesClaimed` reaches
+  `MAX_ENTRIES_TOTAL`; the first 1,000,000 entries actually claimed are paid.
+
+**Referral settlement (migration 005).** An invite is only pending until the
+invitee claims on chain; the +1 for the inviter is written by
+`settle_airdrop_referral()`, which the keeper calls for every pending invitee
+whose `claimed(invitee) > 0`:
+
+```bash
+DATABASE_URL="postgres://…" node db/scripts/settle-referrals.mjs            # dry run
+DATABASE_URL="postgres://…" node db/scripts/settle-referrals.mjs --execute  # writes referral rows
+```
+
+Run it before the freeze in every rotation once claims are live. It reads the
+claim contract from `--contract`, `AIRDROP_CLAIM_CONTRACT` or
+`website/airdrop.json` → `airdrop.claimContract`; an RPC error aborts the run
+instead of treating everyone as unclaimed.
 
 ### 8.4 Staking on mainnet (deployed and wired 2026-12-04)
 

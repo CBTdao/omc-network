@@ -77,11 +77,14 @@ module.exports = async function handler(req, res) {
       ipHash: hashIp(req),
     });
 
-    const status = result.code === "OK" ? 200 : 409;
+    /* 429 for RATE_LIMITED (this IP signed for too many wallets in a burst),
+       409 for a per-wallet cap. There is no POOL_EXHAUSTED here any more: the
+       1,000,000-slot pool is allocated by OMCAirdrop.claim() in claim order. */
+    const status = result.code === "OK" ? 200 : result.code === "RATE_LIMITED" ? 429 : 409;
     return send(res, status, {
       ok: result.code === "OK",
       code: result.code,
-      creditedReferrer: !!result.credited,
+      referralPending: !!result.referralPending,
       entries: {
         base: result.base,
         referral: result.referral,

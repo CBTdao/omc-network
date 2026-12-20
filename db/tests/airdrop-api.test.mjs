@@ -139,6 +139,75 @@ test("the service reports its caps when called without an address", async () => 
   assert.equal(r.body.caps.base, 5);
   assert.equal(r.body.caps.referral, 5);
   assert.equal(r.body.caps.perEntry, PER_ENTRY);
+
+  /* The "claimed so far" ticker number is on-chain only. With no claim
+     contract deployed (airdrop.json.claimContract = null) it degrades to null
+     instead of pretending the registration ledger is the pool. */
+  assert.equal(r.body.pool.slots, PARAMS.airdrop.poolSlots);
+  const feed = require("../../website/airdrop.json");
+  if (!process.env.AIRDROP_CLAIM_CONTRACT && feed.airdrop.claimContract === null) {
+    assert.equal(r.body.pool.claimed, null);
+    assert.equal(r.body.pool.remaining, null);
+  }
+  await db.close();
+});
+
+test("an invite is reported as pending, not credited, until the invitee claims", async () => {
+  const db = await withDb();
+  const alice = Wallet.createRandom();
+  const bob = Wallet.createRandom();
+  const day = msgLib.dayKeyUTC8(new Date());
+
+  const a = await call(entryHandler, { method: "POST", body: await signedBody(alice, { day }) });
+  assert.equal(a.status, 200);
+  assert.equal(a.body.referralPending, false);
+
+  const b = await call(entryHandler, {
+    method: "POST",
+    body: await signedBody(bob, { day, referrer: alice.address }),
+  });
+  assert.equal(b.status, 200);
+  assert.equal(b.body.referralPending, true, "recorded on the invitee's first entry");
+
+  const s = await call(summaryHandler, { method: "GET", query: { address: alice.address } });
+  assert.equal(s.body.entries.referral, 0, "signing is free: nothing is credited yet");
+  assert.equal(s.body.entries.total, 1);
+  await db.close();
+});
+
+test("a burst from one IP is answered with 429 RATE_LIMITED and records nothing", async () => {
+  const db = await withDb();
+  const ip = "203.0.113.7";
+  const ipHash = dbLib.hashIp({ headers: { "x-forwarded-for": ip }, socket: {} });
+  assert.match(ipHash, /^[0-9a-f]{32}$/);
+
+  for (let i = 0; i < store.RATE_LIMITS.hour; i++) {
+    await db.query(
+      `insert into airdrop_entries (address, day_key, amount, source, message, signature, ip_hash)
+       values ($1, '2026-01-01', $2, 'wallet', 'm', 's', $3)`,
+      ["0x" + i.toString(16).padStart(40, "0"), PER_ENTRY, ipHash]
+    );
+  }
+
+  const w = Wallet.createRandom();
+  const day = msgLib.dayKeyUTC8(new Date());
+  const body = await signedBody(w, { day });
+  const r = await call(entryHandler, { method: "POST", headers: { "x-forwarded-for": ip }, body });
+  assert.equal(r.status, 429);
+  assert.equal(r.body.code, "RATE_LIMITED");
+  assert.equal(r.body.ok, false);
+
+  const n = await db.query("select count(*)::int as n from airdrop_entries where address = $1", [w.address.toLowerCase()]);
+  assert.equal(n.rows[0].n, 0);
+
+  // Another client is not affected by that IP's quota.
+  const other = Wallet.createRandom();
+  const r2 = await call(entryHandler, {
+    method: "POST",
+    headers: { "x-forwarded-for": "198.51.100.20" },
+    body: await signedBody(other, { day }),
+  });
+  assert.equal(r2.status, 200);
   await db.close();
 });
 

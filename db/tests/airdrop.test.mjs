@@ -139,7 +139,7 @@ test("one entry per day across days, capped at five total", async () => {
   await db.close();
 });
 
-test("an invite credits the inviter once, and only for a first entry", async () => {
+test("an invite is recorded on the invitee's first entry and settles only after they claim", async () => {
   const db = await freshDb();
   const alice = Wallet.createRandom();
   const bob = Wallet.createRandom();
@@ -149,31 +149,109 @@ test("an invite credits the inviter once, and only for a first entry", async () 
   const a = await signed(alice, { day });
   await store.registerEntry(db, { address: alice.address, message: a.message, signature: a.signature, now: DAY1 });
 
-  // Bob joins through Alice's link.
+  // Bob joins through Alice's link: the invite is pending, nothing is credited yet.
   const b = await signed(bob, { day, referrer: alice.address });
   const rb = await store.registerEntry(db, {
     address: bob.address, referrer: alice.address, message: b.message, signature: b.signature, now: DAY1,
   });
   assert.equal(rb.code, "OK");
-  assert.equal(rb.credited, true);
+  assert.equal(rb.referralPending, true);
 
-  const aStatus = await store.getStatus(db, alice.address, DAY1);
+  let aStatus = await store.getStatus(db, alice.address, DAY1);
   assert.equal(aStatus.base, 1);
+  assert.equal(aStatus.referral, 0, "signing is free and pays the inviter nothing by itself");
+  assert.equal(aStatus.total, 1);
+
+  const pending = await db.query("select invitee, inviter, settled_at from airdrop_referral_pending");
+  assert.equal(pending.rows.length, 1);
+  assert.equal(pending.rows[0].inviter, alice.address.toLowerCase());
+  assert.equal(pending.rows[0].settled_at, null);
+
+  // Bob's on-chain claim settles it — exactly once, however often the keeper runs.
+  const tx = "0x" + "ab".repeat(32);
+  const s1 = await db.query("select settle_airdrop_referral($1, $2) as status", [bob.address.toLowerCase(), tx]);
+  assert.equal(s1.rows[0].status, "settled");
+  const s2 = await db.query("select settle_airdrop_referral($1, $2) as status", [bob.address.toLowerCase(), tx]);
+  assert.equal(s2.rows[0].status, "already_settled");
+
+  aStatus = await store.getStatus(db, alice.address, DAY1);
   assert.equal(aStatus.referral, 1);
   assert.equal(aStatus.total, 2);
   assert.equal(aStatus.amount, 2 * PER_ENTRY);
 
-  // Bob joining again later must not re-credit the same invite.
+  const rows = await db.query("select address, referrer, signature from airdrop_entries where source = 'referral'");
+  assert.equal(rows.rows.length, 1);
+  assert.equal(rows.rows[0].address, alice.address.toLowerCase(), "the credit belongs to the inviter");
+  assert.equal(rows.rows[0].referrer, bob.address.toLowerCase());
+  assert.equal(rows.rows[0].signature, tx);
+
+  // Bob's later entry carries the referrer again but must not re-credit the same invite.
   const day2 = msg.dayKeyUTC8(DAY2);
   const b2 = await signed(bob, { day: day2, referrer: alice.address });
   const rb2 = await store.registerEntry(db, {
     address: bob.address, referrer: alice.address, message: b2.message, signature: b2.signature, now: DAY2,
   });
   assert.equal(rb2.code, "OK");
-  assert.equal(rb2.credited, false);
+  assert.equal(rb2.referralPending, false, "only the invitee's first entry records the invite");
 
   const after = await store.getStatus(db, alice.address, DAY2);
   assert.equal(after.referral, 1);
+  await db.close();
+});
+
+test("more than ten registrations from one connection within an hour are rate limited", async () => {
+  const db = await freshDb();
+  const ipHash = "a".repeat(32);
+  const now = new Date();
+
+  for (let i = 0; i < store.RATE_LIMITS.hour; i++) {
+    const w = Wallet.createRandom();
+    const { message, signature } = await signed(w, { day: msg.dayKeyUTC8(now) });
+    const r = await store.registerEntry(db, {
+      address: w.address, message, signature, ipHash, now,
+    });
+    assert.equal(r.code, "OK", `registration ${i + 1} from the same IP should pass`);
+  }
+
+  const extra = Wallet.createRandom();
+  const { message, signature } = await signed(extra, { day: msg.dayKeyUTC8(now) });
+  const limited = await store.registerEntry(db, {
+    address: extra.address, message, signature, ipHash, now,
+  });
+  assert.equal(limited.code, "RATE_LIMITED");
+  assert.equal(limited.total, 0, "a refused registration leaves no entry behind");
+
+  const n = await db.query("select count(*)::int as n from airdrop_entries where ip_hash = $1", [ipHash]);
+  assert.equal(n.rows[0].n, store.RATE_LIMITS.hour);
+
+  // A different connection is unaffected by that IP's quota.
+  const other = Wallet.createRandom();
+  const s = await signed(other, { day: msg.dayKeyUTC8(now) });
+  const ok = await store.registerEntry(db, {
+    address: other.address, message: s.message, signature: s.signature, ipHash: "b".repeat(32), now,
+  });
+  assert.equal(ok.code, "OK");
+  await db.close();
+});
+
+test("the registration ledger has no pool gate: the 1,000,000 slots are allocated at claim", async () => {
+  const db = await freshDb();
+  const w = Wallet.createRandom();
+  const day = msg.dayKeyUTC8(DAY1);
+  const { message, signature } = await signed(w, { day });
+  await store.registerEntry(db, { address: w.address, message, signature, now: DAY1 });
+
+  // Status no longer reports a ledger-side pool position; the only "claimed"
+  // number the site may show comes from the chain (summary.js).
+  const st = await store.getStatus(db, w.address, DAY1);
+  assert.equal(st.pool, undefined);
+  assert.equal(st.canParticipate, false, "blocked by the per-wallet daily cap, not by a pool count");
+
+  const src = await import("node:fs/promises").then((fs) =>
+    fs.readFile(new URL("../../website/api/_lib/store.js", import.meta.url), "utf8"));
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /POOL_EXHAUSTED/, "registration must not refuse entries once the ledger passes the pool");
+  assert.doesNotMatch(code, /readPoolUsage/, "no ledger-side pool counter may remain");
   await db.close();
 });
 

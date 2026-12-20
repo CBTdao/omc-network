@@ -3,9 +3,12 @@
 
    Data source
    - OMC_STATS.endpoint: the ledger this widget reads. It defaults to
-     /api/airdrop/summary, which returns { totals: { entries, wallets } }.
-     Entries are the unit the pool is denominated in, so `entries` is what
-     "claimed" means here.
+     /api/airdrop/summary, which returns { totals: { entries, wallets }, pool }.
+     `pool.claimed` is read by the API from OMCAirdrop.poolRemaining() on chain.
+     That is the only number this ticker may call "claimed": totals.entries is
+     the registration ledger (what was registered and what is owed), and the
+     pool is allocated in claim order — the ledger can hold more entries than
+     slots without a single claim having happened.
    - If the ledger cannot be reached the numbers render blank and labelled
      ("Not connected"). They are never estimated: inventing progress on a
      campaign with a hard 1,000,000-slot ceiling tells a visitor the pool is
@@ -104,14 +107,15 @@ window.OMC_STATS = {
     fetch(CFG.endpoint, { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        /* Field names are the API's, not this file's: the ledger reports `entries`
-           and `wallets`, because "entries" is the unit the pool is denominated in.
-           A response without them means the ledger is not connected — a state to
-           show, not one to paper over with generated numbers. */
-        var t = j && j.totals;
-        if (!t || typeof t.entries !== "number") { cb(false); return; }
+        /* pool.claimed comes from the contract (poolRemaining), the only place
+           claims exist. totals.entries is the registration ledger and is NOT a
+           claim count — the pool is allocated in claim order, so the ledger can
+           exceed 1,000,000 entries while zero slots are claimed. */
+        var p = j && j.pool;
+        if (!p || typeof p.claimed !== "number") { cb(false); return; }
+        var t = (j && j.totals) || {};
         state.source = "chain";
-        state.claimed = Number(t.entries || 0);
+        state.claimed = Number(p.claimed || 0);
         state.participants = Number(t.wallets || 0);
         state.updatedAt = Date.now();
         /* There is no public per-claim feed. An empty list renders as an empty

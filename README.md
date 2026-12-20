@@ -190,6 +190,12 @@ entries still append to the event log but cannot move the amount owed — the
 distinction between "what happened" and "what is committed" is explicit instead
 of implied.
 
+A referral bonus is not credited at signature: an invite is recorded as pending
+when the invitee signs their first entry and settled only after the invitee has
+claimed on chain (`db/scripts/settle-referrals.mjs`, migration 005) — the same
+condition the OMB reward token enforces. The 1,000,000-slot pool is likewise a
+claim-time gate in `OMCAirdrop.claim()`, not a registration cap.
+
 ### Protocol parameters
 
 Every number that appears in more than one document lives in

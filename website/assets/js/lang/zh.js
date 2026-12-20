@@ -381,6 +381,7 @@ window.I18N.zh = {
   "js.toast_participated": "已登记 +20 OMC！累计 {t}/{c} · 今日 {d}/1。",
   "js.err_daily": "今天已经登记过了，下一次将在 UTC+8 零点解锁。",
   "js.err_total": "已达到该钱包的登记上限。",
+  "js.err_rate": "此网络短时间内登记次数过多，请稍后再试。",
   "js.err_stale": "该签名属于其他日期，请刷新页面后重新签名。",
   "js.err_sig": "签名校验未通过，请用已连接的钱包重新签名。",
   "js.err_provider": "未检测到可用的钱包。",
@@ -420,7 +421,7 @@ window.I18N.zh = {
   /* ===== 空投邀请：邀请好友换额外名额 ===== */
   "ref.title": "邀请好友，多得参与名额",
   "ref.chip_preview": "预览",
-  "ref.sub": "分享你的专属链接。每有一位好友通过链接加入并登记首份参与，你的名额上限就 <b>+1</b>，最多 <b>+5</b>——单钱包最高可达 <b>10 份（200 OMC）</b>。",
+  "ref.sub": "分享你的专属链接。每有一位好友通过链接加入并完成首次领取，你的名额上限就 <b>+1</b>，最多 <b>+5</b>——单钱包最高可达 <b>10 份（200 OMC）</b>。",
   "ref.copy": "复制邀请链接",
   "ref.copied": "邀请链接已复制 ✓",
   "ref.need_wallet": "请先连接钱包，以获取你的专属邀请链接。",
@@ -434,7 +435,7 @@ window.I18N.zh = {
   "ref.note_preview": "预览——推荐后台上线前，计数为示例数据；邀请链接现已可用。",
   "ref.locked": "连接钱包即可获取你的专属邀请链接。",
   "ref.banner_a": "你由以下用户邀请：",
-  "ref.banner_b": "——登记你的首份参与，对方即获得 +1 额外名额。",
+  "ref.banner_b": "——领取你的首份，对方即获得 +1 额外名额。",
 
   /* ===== news page · wallet sign-in · airdrop progress ticker ===== */
   "meta.title_news": "OMC 动态 — 测试网与空投 — Omniverse Compute (OMC)",

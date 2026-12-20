@@ -67,6 +67,11 @@ test("every hard-coded selector is keccak256(signature)[0..4]", () => {
   }
 });
 
+test("the summary API reads the pool with the same poolRemaining() selector", () => {
+  const summary = readFileSync(WEB + "/api/airdrop/summary.js", "utf8");
+  assert.ok(summary.includes(`"${claim.sel.poolRemaining}"`), "summary.js POOL_REMAINING_SEL drifted");
+});
+
 /* ------------------------------ calldata ------------------------------ */
 
 test("claim calldata is byte-identical to ethers ABI encoding", () => {

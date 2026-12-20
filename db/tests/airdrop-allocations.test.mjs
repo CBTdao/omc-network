@@ -58,6 +58,7 @@ test("002 applies on top of 001 and creates its objects", async () => {
     "002_airdrop_allocations.sql",
     "003_airdrop_per_entry_40.sql",
     "004_airdrop_per_entry_20.sql",
+    "005_airdrop_referral_on_claim.sql",
   ]);
   const t = await db.query("select to_regclass('public.airdrop_allocations') as t, to_regclass('public.airdrop_totals') as v");
   assert.equal(t.rows[0].t, "airdrop_allocations");
@@ -87,24 +88,62 @@ test("a registration writes a credit row with the split already resolved", async
   await db.close();
 });
 
-test("the inviter's credit row picks up the bonus, the invitee's does not", async () => {
+test("the inviter's credit row picks up the bonus only after the invitee's claim, the invitee's does not", async () => {
   const db = await createDb();
   const alice = Wallet.createRandom();
   const bob = Wallet.createRandom();
 
   await register(db, alice, DAY1);
   const rb = await register(db, bob, DAY1, { referrer: alice.address });
-  assert.equal(rb.credited, true);
+  assert.equal(rb.referralPending, true);
 
-  const a = await allocation(db, alice.address);
+  // Registration alone moves nothing on Alice's credit row: signing is free.
+  let a = await allocation(db, alice.address);
   assert.equal(Number(a.base_entries), 1, "alice's own entry");
-  assert.equal(Number(a.referral_entries), 1, "plus the invite");
+  assert.equal(Number(a.referral_entries), 0, "the invite is pending, not yet paid");
+  assert.equal(Number(a.total_amount), PER_ENTRY);
+  assert.equal(Number(a.rules_version), 3, "untouched while the invite is pending (004)");
+
+  const settled = await db.query("select settle_airdrop_referral($1) as status", [bob.address.toLowerCase()]);
+  assert.equal(settled.rows[0].status, "settled");
+
+  a = await allocation(db, alice.address);
+  assert.equal(Number(a.base_entries), 1, "alice's own entry");
+  assert.equal(Number(a.referral_entries), 1, "plus the settled invite");
   assert.equal(Number(a.total_amount), 2 * PER_ENTRY);
+  assert.equal(Number(a.rules_version), 4, "written by settle_airdrop_referral (005)");
 
   const b = await allocation(db, bob.address);
   assert.equal(Number(b.base_entries), 1);
   assert.equal(Number(b.referral_entries), 0, "being invited pays nothing by itself");
   assert.equal(Number(b.total_amount), PER_ENTRY);
+  await db.close();
+});
+
+test("a frozen inviter still receives a settled referral: a new commitment moves the row upward", async () => {
+  const db = await createDb();
+  const alice = Wallet.createRandom();
+  const bob = Wallet.createRandom();
+
+  await register(db, alice, DAY1);
+  await register(db, bob, DAY1, { referrer: alice.address });
+  await db.query("select freeze_airdrop_allocations()");
+
+  const settled = await db.query("select settle_airdrop_referral($1) as status", [bob.address.toLowerCase()]);
+  assert.equal(settled.rows[0].status, "settled");
+
+  const a = await allocation(db, alice.address);
+  assert.equal(a.status, "frozen", "still a frozen row");
+  assert.equal(Number(a.base_entries), 1);
+  assert.equal(Number(a.referral_entries), 1, "the settled bonus is a new commitment and is added");
+  assert.equal(Number(a.total_amount), 2 * PER_ENTRY);
+
+  // Ordinary later entries still cannot move a frozen base: Alice's own second
+  // day lands in the event log but not in the credit.
+  await register(db, alice, DAY2);
+  const again = await allocation(db, alice.address);
+  assert.equal(Number(again.base_entries), 1);
+  assert.equal(Number(again.total_amount), 2 * PER_ENTRY);
   await db.close();
 });
 
@@ -181,6 +220,7 @@ test("the public totals view reports wallets, entries and OMC owed", async () =>
   await register(db, alice, DAY1);
   await register(db, alice, DAY2);
   await register(db, bob, DAY1, { referrer: alice.address });
+  await db.query("select settle_airdrop_referral($1)", [bob.address.toLowerCase()]);
 
   const { rows } = await db.query("select * from airdrop_totals");
   const t = rows[0];

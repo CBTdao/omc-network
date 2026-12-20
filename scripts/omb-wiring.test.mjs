@@ -52,12 +52,26 @@ test("server binds referrer into the signed message and rejects tampering", () =
   assert.match(entryMsg, /buildMessage\(\{ address, day, referrer, nonce \}\) !== message/);
   assert.match(entryMsg, /referrer === address\) return null/);
   assert.match(entry, /referrer !== parsed\.referrer/);
-  // store writes the referral row as address=inviter, referrer=invitee
-  assert.match(store, /'referral'/);
+  // Since migration 005 the store records a pending invite (invitee, inviter)
+  // on the invitee's first entry; the referral row is written only after the
+  // invitee's on-chain claim, by settle_airdrop_referral().
+  assert.match(store, /insert into airdrop_referral_pending \(invitee, inviter\)/);
   assert.match(store, /ref !== addr/);
-  // keeper reads exactly those rows back as (inviter, invitee) pairs
+  assert.doesNotMatch(store, /values \(\$1, \$2, \$3, 'referral'/, "no referral row at registration any more");
+  // keeper reads the settled referral rows back as (inviter, invitee) pairs
   assert.match(keeper, /source = 'referral'/);
   assert.match(keeper, /lower\(address\) as inviter, lower\(referrer\) as invitee/);
+});
+
+test("referral settlement keeper waits for the invitee's claim, dry-run by default", () => {
+  const settle = read("db/scripts/settle-referrals.mjs");
+  assert.match(settle, /settle_airdrop_referral/);
+  assert.match(settle, /from airdrop_referral_pending/);
+  assert.match(settle, /const DRY = !process\.argv\.includes\("--execute"\)/);
+  assert.match(settle, /airdrop\.claimed\(invitee\)|claimed\(address\)/);
+  assert.match(settle, /const data = CLAIMED_SEL \+ "0"\.repeat\(24\)/);
+  // the settlement function must only ever be reached for an invitee that claimed
+  assert.match(settle, /if \(!claimed\.has\(p\.invitee\)\) continue;/);
 });
 
 test("keeper defaults to dry-run and requires an explicit key to execute", () => {

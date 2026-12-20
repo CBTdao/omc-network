@@ -6,8 +6,9 @@
    - Gives every connected wallet a deterministic invite code derived from
      its own address, so no server is needed just to issue one.
    - Builds a share link:  /airdrop?ref=OMC-XXXXXXXX  (plus UTM tags).
-   - Attributes the invitee on arrival (?ref=) and credits the inviter when
-     the invitee registers their FIRST entry.
+   - Attributes the invitee on arrival (?ref=). The invite is recorded on
+     the invitee's FIRST entry and settles as +1 entry for the inviter once
+     the invitee has claimed on chain (server-side, migration 005).
    - The reward is EXTRA ENTRY SLOTS, never tokens:
        base 5 entries/wallet + up to 5 referral entries = max 10 (200 OMC).
      The pool (20,000,000 OMC = 1,000,000 × 20) is unchanged — referrals

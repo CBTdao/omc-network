@@ -121,9 +121,11 @@ export async function snapshotFromClient(client, { status = "frozen" } = {}) {
     allocations.push({ address, entries });
   }
 
-  if (totalEntries > POOL_SLOTS) {
-    problems.push(`${totalEntries} entries exceed the ${POOL_SLOTS}-slot pool`);
-  }
+  /* totalEntries may legitimately exceed POOL_SLOTS. Registration is free and
+     the 1,000,000-slot pool is allocated by OMCAirdrop.claim() in claim order
+     (migration 005), so an oversubscribed ledger is committed in full and the
+     contract pays the first 1,000,000 entries claimed. Refusing the export here
+     would block the root exactly when the campaign is most in demand. */
   if (problems.length) {
     throw new Error(problems.slice(0, 10).join("\n") + (problems.length > 10 ? `\n… ${problems.length - 10} more` : ""));
   }
@@ -158,6 +160,7 @@ export async function snapshotFromClient(client, { status = "frozen" } = {}) {
       entries: totalEntries,
       amount: String(totalAmount),
       poolUsed: `${((totalEntries / POOL_SLOTS) * 100).toFixed(4)}%`,
+      oversubscribed: totalEntries > POOL_SLOTS,
     },
     fingerprint: fingerprint(allocations),
     allocations,
@@ -171,8 +174,12 @@ function arg(name, fallback = null) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const isMain =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+/* realpath on both sides so a workspace opened through a junction on Windows
+   still runs the CLI instead of silently exiting 0 with no output. */
+function sameFile(a, b) {
+  try { return fs.realpathSync(a) === fs.realpathSync(b); } catch (_) { return path.resolve(a) === path.resolve(b); }
+}
+const isMain = !!process.argv[1] && sameFile(process.argv[1], fileURLToPath(import.meta.url));
 
 if (isMain) {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;

@@ -9,8 +9,56 @@
 
 const { normalizeAddress, ADDRESS_RE } = require("../_lib/entry-message");
 const { getPool, send } = require("../_lib/db");
-const { CAPS, getStatus } = require("../_lib/store");
+const { CAPS, POOL_SLOTS, getStatus } = require("../_lib/store");
 const { ensureSchema } = require("../_lib/migrate");
+
+/* On-chain pool progress. The ledger totals count what was registered and what
+   is owed; only OMCAirdrop knows how many of the 1,000,000 slots have actually
+   been claimed, and since the pool is allocated in claim order that on-chain
+   number is the only one the ticker may call "claimed". */
+const POOL_REMAINING_SEL = "0xa4554484"; /* poolRemaining() — see airdrop-claim.test.mjs */
+const BSC_RPC = process.env.BSC_RPC_URL || "https://bsc-dataseed.bnbchain.org";
+
+function claimContract() {
+  const env = process.env.AIRDROP_CLAIM_CONTRACT;
+  if (env && /^0x[0-9a-fA-F]{40}$/.test(env)) return env;
+  try {
+    /* airdrop.json is the published source the claim page is kept in sync with
+       (airdrop-claim.test.mjs), so the address set on deployment day is picked
+       up here without a second config knob. Missing file → null, never a throw. */
+    const feed = require("../../airdrop.json");
+    const a = feed && feed.airdrop && feed.airdrop.claimContract;
+    return typeof a === "string" && /^0x[0-9a-fA-F]{40}$/.test(a) ? a : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function readPoolOnChain() {
+  const blank = { slots: POOL_SLOTS, claimed: null, remaining: null };
+  const to = claimContract();
+  if (!to) return blank;
+  try {
+    const res = await fetch(BSC_RPC, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_call",
+        params: [{ to, data: POOL_REMAINING_SEL }, "latest"],
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return blank;
+    const j = await res.json();
+    if (!j || typeof j.result !== "string" || !/^0x[0-9a-fA-F]+$/.test(j.result)) return blank;
+    const remaining = Math.max(0, Number(BigInt(j.result)));
+    return { slots: POOL_SLOTS, claimed: Math.max(0, POOL_SLOTS - remaining), remaining };
+  } catch (_) {
+    return blank;
+  }
+}
 
 /**
  * Public progress numbers for the home-page ticker. Reads the credit ledger
@@ -65,6 +113,7 @@ module.exports = async function handler(req, res) {
       service: "airdrop-ledger",
       caps: { ...CAPS, total: CAPS.base + CAPS.referral },
       totals: await readTotals(pool),
+      pool: await readPoolOnChain(),
     });
   }
 

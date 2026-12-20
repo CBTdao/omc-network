@@ -33,7 +33,8 @@
 - **Airdrop.** Registration is a wallet signature against a fixed 20,000,000 OMC pool
   (1,000,000 entries × 20 OMC). Claiming opens on mainnet with a **0.01 BNB per-entry
   processing fee**, split **60% ecosystem development / 40% team operations**. Claim
-  state, daily limits and invite credits are enforced partly off chain.
+  state and the 1,000,000-slot cap are enforced on chain (`OMCAirdrop.claim()`);
+  daily limits and referral settlement are enforced off chain.
 
 ## 3. Privilege matrix
 
@@ -72,7 +73,7 @@ and timelock targets apply there, not to the three contracts above.
 |---|---|---|
 | Fake job / malicious scheduler | Escrow state machine, `onlyScheduler` on settle/fail, verifier attestation | A compromised scheduler can still settle or fail incorrectly; off chain, unreviewed |
 | Provider goes dark | Permissionless `slashOverdue()`, heartbeat requirement | Node cannot unstake until it heartbeats; knowingly documented |
-| Sybil airdrop farming | One daily entry per wallet, invite credit only from a completed first entry, 0.01 BNB claim fee | Signature issuance is off chain and not covered by this review |
+| Sybil airdrop farming | One daily entry per wallet, referral bonus settled only after the invited address claims on chain, per-IP registration rate limit (10/h, 30/d), claim-time pool cap, 0.01 BNB claim fee | Signature issuance is off chain and not covered by this review |
 | Replay / stale signature | Canonical message builder, `BAD_SIGNATURE` / `STALE_MESSAGE` responses | Verify the API's nonce and expiry in the final mainnet pass |
 | Key compromise | Mainnet Gnosis Safe, 48h timelock, cold signer keys, pause flags on both contracts | Testnet still uses two EOAs; mainnet transfer is a launch dependency |
 | Economic logic bug | Property tests over randomised inputs, fixed splits, manual review | Automation misses economic paths; a 2025 Flare contest found 9 high-severity issues a month after a "zero-high" review |
@@ -84,8 +85,9 @@ and timelock targets apply there, not to the three contracts above.
    any path that bypasses verification?
 2. **Economic invariants** — do the 50/30/20 splits, tier ladder and APR ceiling hold
    under adverse sequences, not just random inputs?
-3. **Airdrop final pass** — signature replay, daily-limit enforcement, invite credit
-   and the claim fee flow (60/40) against the published rules.
+3. **Airdrop final pass** — signature replay, daily-limit enforcement, referral
+   settlement (pending → settled after claim) and the claim fee flow (60/40)
+   against the published rules.
 4. **Mainnet role transfer** — is a 48h timelock plus pause sufficient for the
    remaining privileged operations?
 5. **Redeploy safety** — `fundRewards()` is one-way; what is the correct freeze and
