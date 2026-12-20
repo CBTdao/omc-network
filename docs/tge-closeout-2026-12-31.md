@@ -206,7 +206,13 @@ reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后�
 ### 2.0 批次已经备好，手机上只剩签名（首选）
 
 **这四笔已经被组装、验证并推成待签条目了。** owner 要做的只有一件事：
-打开 Safe → 找到那笔提案 → Sign → 凑齐 2/2 → Execute。
+打开 <https://omc.network/tools/safe-sign> → 点 **Sign with my wallet** →
+钱包里确认 → 页面显示「签名已记录」。
+
+不用进 Safe App，不用填 calldata。这个签名页是本站自己的一个静态文件，
+一个框架都没有，批次内容已写死在页面里：让钱包对这一批的确切摘要签一次名，
+再把签名交给 Safe Transaction Service（该接口免鉴权，服务自己拿链上 owner
+列表核对签名者与摘要）。
 
 准备工作都做完了，并且每一项都做了可复现的验证：
 
@@ -217,6 +223,7 @@ reservoir（就是 `funds staking rewards` 那一桶），付 5,000,000 OMC 后�
 | 哈希对拍 | `cross-check-safe-hash.cjs` | 离线 EIP-712 复算 == 链上 Safe 返回值 `0xc8a72fd4…814` |
 | 文件可识别 | `check-safe-batch.cjs` | `IMPORT CHECK PASS` |
 | 队列可见 | `propose-safe-batch-signed.cjs` | 已入 Safe Queue Service，`proposedVia=OWNER`，确认数 `1/2`；Safe App Dashboard 显示 `Batch · 4 actions · 1/2` |
+| 签名页摘要 | `build-safe-sign-page.cjs` | 页面内联 typed data 独立复算 == 链上 Safe 摘要 `0xc8a72fd4…814`；`safe-sign-page.test.mjs` 钉死 |
 
 safeTxHash（nonce 0）：
 `0xc8a72fd4059ad6b21d3fda691fc238383de22edc50cacd62594e894e69cbd814`
@@ -224,9 +231,20 @@ safeTxHash（nonce 0）：
 手机上具体怎么点，见 **[docs/safe-mobile-signing.md](safe-mobile-signing.md)** 的
 「路径 0」。
 
+> **为什么签名页能替代 Safe App**：Safe 1.3.0 的 EIP-712 域只有 chainId 和
+> Safe 地址（没有 name/version），摘要由合约定死；钱包的
+> `eth_signTypedData_v4` 拿到同一个域就算出同一个摘要。实测页面内联的那份
+> typed data 复算出的摘要与链上 Safe 的 `getTransactionHash()` **逐字符相同**，
+> 所以钱包签出的 v=27/28 签名链上直接认。
+>
+> **TP 钱包内建多签队列也值得翻一眼**：TP 的多签本身基于 Gnosis Safe，
+> 提案现在已是 `trusted=true` 且在默认待处理列表里读得到，TP 队列若读同一
+> 套服务，在 TP 里点它签完更快。这一条只能你在手机上确认——TP 的接口是
+> IP 白名单的，服务端探测不到。
+
 > **第一把签名已经用 owner B 的钥匙签好了**（`~/.omc-keys/treasury-b.key`，
 > 地址 `0xB3C388B7ddCa2b6c53F244Ff09529E62cfe68408`）。
-> owner 要做的只剩：**打开 Safe → 点 Confirm → 显示 2/2 → 点 Execute**。
+> owner 要做的只剩：**打开签名页 → 点签名 → 凑齐 2/2 → 点 Execute**。
 >
 > 提交命令（可重跑，服务返回 409 表示已存在、无副作用）：
 >
@@ -245,7 +263,12 @@ safeTxHash（nonce 0）：
 > 提案 —— 之前那条就卡在这里。Queue Service 的接口说明写得很直白：
 > *the first signature determines the proposer and can come from a Safe owner*。
 
-### 2.1 网页版操作步骤（Safe{Wallet}）—— 手动导入批次时的做法
+### 2.1 网页版操作步骤（Safe{Wallet}）—— 兜底 / 手动导入批次时的做法
+
+> **这一节是兜底。** 首选是 2.0 的签名页（打开就签）；这一节适合需要从零
+> 重建批次、或者想在桌面浏览器里看清每一步的时候用。
+>
+> Safe App 在钱包内置浏览器里很卡是已知问题。卡到动不了就别耗——回 2.0。
 
 批次文件已经生成好了，位置：
 

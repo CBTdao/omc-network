@@ -26,9 +26,16 @@ const showAll = args.has("--all");
 
 /* ---------- file discovery ---------- */
 
+/* website/tools/ holds the build scripts and the owner-facing tools, not
+   published pages. They are served but never indexed: the signing page for
+   the Safe batch lives there and carries noindex on purpose. Auditing them
+   as content pages would report the absence of an og:image on a page that
+   is not going to be seen by a crawler. */
+const NOT_PUBLISHED = new Set(["tools", "node_modules", ".git"]);
+
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".git") continue;
+    if (NOT_PUBLISHED.has(name)) continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
     else if (name.endsWith(".html")) out.push(p);

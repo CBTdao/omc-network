@@ -69,6 +69,10 @@ const steps = [
     // handed over: the Transaction Service only copies it once it is
     // trusted, which happens at the first confirmation.
     "scripts/safe-batch-signed.test.mjs",
+    // The page the owners open on their phones instead of the Safe app. The
+    // digest it asks the wallet to sign has to be the one the Safe checks,
+    // or every owner gets GS026 after reading a prompt they cannot verify.
+    "scripts/safe-sign-page.test.mjs",
   ]],
 ];
 
