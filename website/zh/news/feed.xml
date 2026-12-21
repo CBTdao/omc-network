@@ -6,8 +6,16 @@
     <description>泛宇宙算力（OMC）官方动态：测试网里程碑、空投活动、工程进展与治理公告。</description>
     <language>zh-cn</language>
     <atom:link href="https://omc.network/zh/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Tokenomics 标签现区分未售出储备与已承诺份额</title>
+      <link>https://omc.network/zh/omb</link>
+      <guid isPermaLink="false">omc-news-zh-n29</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>工程</category>
+      <description>Tokenomics 页面与白皮书现将 18% 的机构与私募份额明确标注为未售出储备，由链上 vesting 持有，使分配表与已公开的链上状态一致。空投指引也将两个 X 任务标为可选，与钱包注册分开。查看详情 →</description>
+    </item>
     <item>
       <title>OMB 推荐奖励币已上线 BSC 主网</title>
       <link>https://omc.network/zh/omb</link>

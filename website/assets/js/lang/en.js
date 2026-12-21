@@ -575,6 +575,8 @@ window.I18N.en = {
   "nw27.d": "The staking contract is live and the post-claim card now points to it, with ownership handed over to the protocol Safe. No contract addresses are published in this feed.",
   "nw28.t": "OMB referral reward token live on BSC mainnet",
   "nw28.d": "OMB (OMC Bonus) is now on chain: 100,000 fixed supply, one token per invited address that claims its airdrop, freely transferable, with source verified on BscScan and ownership held by the protocol multisig. The existing invitation mechanism is unchanged. Details →",
+  "nw29.t": "Tokenomics labels now distinguish unsold reserves from committed allocations",
+  "nw29.d": "The tokenomics pages and whitepaper now label the 18% institutional and private buckets as unsold reserves held in on-chain vesting, so the allocation table matches the published on-chain state. The airdrop guide also marks the two X tasks as optional and separates them from wallet registration. Details →",
 
   "f.about": "About & Contact",
   "f.press": "Press Kit",

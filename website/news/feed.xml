@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Tokenomics labels now distinguish unsold reserves from committed allocations</title>
+      <link>https://omc.network/omb</link>
+      <guid isPermaLink="false">omc-news-en-n29</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>The tokenomics pages and whitepaper now label the 18% institutional and private buckets as unsold reserves held in on-chain vesting, so the allocation table matches the published on-chain state. The airdrop guide also marks the two X tasks as optional and separates them from wallet registration. Details →</description>
+    </item>
     <item>
       <title>OMB referral reward token live on BSC mainnet</title>
       <link>https://omc.network/omb</link>
