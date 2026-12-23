@@ -263,5 +263,13 @@ window.OMC_NEWS = [
     t: "nw29.t",
     d: "nw29.d",
     href: "/omb"
+  },
+  {
+    id: "n30",
+    date: "2026-12-20",
+    kind: "dev",
+    t: "nw30.t",
+    d: "nw30.d",
+    href: "/omb"
   }
 ];

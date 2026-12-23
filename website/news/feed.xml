@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Stake minimums are now specified in OMC across all five node tiers</title>
+      <link>https://omc.network/omb</link>
+      <guid isPermaLink="false">omc-news-en-n30</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>Published stake minimums are now OMC amounts — 20 / 100 / 500 / 1,000 / 5,000 OMC for tiers 1–5 — matching the values stored in the mainnet and testnet staking contracts. USD targets and re-peg language have been removed from the params, whitepaper and /stake so the published ladder matches what the contract enforces. Details →</description>
+    </item>
     <item>
       <title>Tokenomics labels now distinguish unsold reserves from committed allocations</title>
       <link>https://omc.network/omb</link>
