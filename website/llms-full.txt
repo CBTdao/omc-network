@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-23 from contracts/params.json v13 (2026-12-20) by
+Generated 2026-12-24 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -1475,7 +1475,7 @@ Project Updates
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-29 posts
+30 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
 #### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
@@ -1490,6 +1490,11 @@ Engineering Oct 1, 2026 📌 Pinned
 
 #### OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist
 The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.
+
+Engineering Dec 21, 2026
+
+#### Funding batch visible in the Safe queue with one owner signature
+The four-action funding batch is now proposed with an owner signature verified against Safe's EIP-712 hash, so it appears in the Safe{Wallet} pending queue at 1/2 for owner review. A second owner confirmation in the app brings it to 2/2. Details →
 
 Engineering Dec 20, 2026
 

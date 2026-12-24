@@ -579,6 +579,8 @@ window.I18N.en = {
   "nw29.d": "The tokenomics pages and whitepaper now label the 18% institutional and private buckets as unsold reserves held in on-chain vesting, so the allocation table matches the published on-chain state. The airdrop guide also marks the two X tasks as optional and separates them from wallet registration. Details →",
   "nw30.t": "Stake minimums are now specified in OMC across all five node tiers",
   "nw30.d": "Published stake minimums are now OMC amounts — 20 / 100 / 500 / 1,000 / 5,000 OMC for tiers 1–5 — matching the values stored in the mainnet and testnet staking contracts. USD targets and re-peg language have been removed from the params, whitepaper and /stake so the published ladder matches what the contract enforces. Details →",
+  "nw31.t": "Funding batch visible in the Safe queue with one owner signature",
+  "nw31.d": "The four-action funding batch is now proposed with an owner signature verified against Safe's EIP-712 hash, so it appears in the Safe{Wallet} pending queue at 1/2 for owner review. A second owner confirmation in the app brings it to 2/2. Details →",
 
   "f.about": "About & Contact",
   "f.press": "Press Kit",

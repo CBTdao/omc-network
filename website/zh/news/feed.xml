@@ -6,8 +6,16 @@
     <description>泛宇宙算力（OMC）官方动态：测试网里程碑、空投活动、工程进展与治理公告。</description>
     <language>zh-cn</language>
     <atom:link href="https://omc.network/zh/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>资金批次附一个所有者签名，现已显示在 Safe 待处理队列</title>
+      <link>https://omc.network/zh/omb</link>
+      <guid isPermaLink="false">omc-news-zh-n31</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>工程</category>
+      <description>四笔操作的资金批次现以一个经 Safe EIP-712 哈希校验的所有者签名提交，在 Safe{Wallet} 待处理队列中显示 1/2，便于所有者审阅。第二位所有者在应用内确认后即达 2/2。查看详情 →</description>
+    </item>
     <item>
       <title>五档节点质押门槛统一以 OMC 计价</title>
       <link>https://omc.network/zh/omb</link>
