@@ -33,9 +33,6 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contract_rows import airdrop_row, market_row  # noqa: E402
-
 WEB = Path(__file__).resolve().parent.parent
 NEWS_DATA = WEB / "assets" / "data" / "news.js"
 LANG_EN = WEB / "assets" / "js" / "lang" / "en.js"
@@ -475,14 +472,28 @@ def render_detail(p, lang, d, template):
     </div>
   </section>'''
 
+    # A post with a matching bodies/<slug>.<lang>.html ships its full original
+    # long-form article on the first-party page instead of a "Read full" link.
+    body_path = WEB / "news" / "bodies" / f"{slug}.{'zh' if lang == 'zh' else 'en'}.html"
+    if body_path.exists():
+        body_html = body_path.read_text(encoding="utf-8")
+        read_more = (
+            f'<a class="btn btn-primary" href="{esc(source)}" target="_blank" '
+            f'rel="noopener" data-i18n="nw.read_full" style="display: inline-block; '
+            f'margin-top: 18px;">{esc(d["nw.read_full"])}</a>'
+        )
+        article_html = article_html.replace(read_more, body_html)
+
     page = template
     page = page.replace("__LANG__", "zh" if lang == "zh" else "en")
     page = page.replace("<!-- __META__ -->", meta)
     page = page.replace("<!-- __ARTICLE__ -->", article_html)
-    # The airdrop row is read from the feed at build time, so a rebuilt page
-    # names the contract the feed names — never a stale or a placeholder one.
-    page = page.replace("__AIRDROP_ROW__", airdrop_row(lang))
-    page = page.replace("__MARKET_ROW__", market_row(lang))
+    # Footer contract rows are driven by the feed / parameter file, not by a
+    # hardcoded copy in the template: a rebuild must never publish a placeholder.
+    from contract_rows import airdrop_row, market_row
+    row_lang = "zh" if lang == "zh" else "en"
+    page = page.replace("__AIRDROP_ROW__", airdrop_row(row_lang))
+    page = page.replace("__MARKET_ROW__", market_row(row_lang))
     return page
 
 

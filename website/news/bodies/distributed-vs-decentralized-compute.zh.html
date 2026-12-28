@@ -1,0 +1,76 @@
+<div class="deep-dive">
+<h1 id="分布式算力与去中心化算力-gpu-算力出租到底靠什么成立">分布式算力与去中心化算力：GPU 算力出租到底靠什么成立</h1>
+<p><strong>一份写给技术决策者的深度指南：分清分布式 GPU 计算与去中心化算力网络，拆开算力出租背后的物理约束、可验证性与结算机制。</strong></p>
+<p>「分布式算力」和「去中心化算力」经常被当成同义词混用。它们不是一回事：前者是<strong>系统架构</strong>，回答"一个任务怎么拆到多台机器上跑"；后者是<strong>所有权与结算架构</strong>，回答"谁拥有机器、谁决定准入、谁给谁付钱"。把两者混为一谈，是很多算力出租项目承诺了拓扑结构根本交付不了的能力、以及买家发现"百万张 GPU"里几乎找不到能跑自己负载的真实容量时，最常踩的坑。</p>
+<p>本文把两个概念拆开，再逐层讲清决定一笔 GPU 算力出租能否成立的三个层面：物理、验证、结算。文中每个数字都标了来源与观测日期；项目自报口径单独标注。所有内容不构成报价、算力出售要约或投资建议。</p>
+<hr />
+<h2 id="1-两个被混用的词">1. 两个被混用的词</h2>
+<p><strong>分布式算力（distributed compute）</strong>指一个任务跨多台机器执行。这些机器可以同属一家公司的一个数据中心，也可以分属十个国家的十个陌生人。核心特征是<em>拆分负载</em>——数据并行、张量并行、流水线切分、分片，或一批彼此独立的子任务——并对各 pieces 做协调。</p>
+<p><strong>去中心化算力（decentralized compute）</strong>指没有任何单一运营方控制机器、准入规则或结算账本。所有权、调度与支付分散在独立参与者之间，通常由协议和代币协调。</p>
+<p>四种组合都存在，工程后果截然不同：</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>单一运营方</th><th>多个独立运营方</th></tr></thead><tbody><tr><td><strong>单机 / 彼此独立的任务</strong></td><td>传统云租用（AWS、Lambda、RunPod）</td><td>去中心化现货算力市场（按作业租 GPU）</td></tr><tr><td><strong>一个任务拆到多台机器</strong></td><td>单数据中心分布式训练（NVLink / InfiniBand）</td><td>跨域分布式训练或联邦推理（受 WAN 限制）</td></tr></tbody></table></div>
+<p>所以，去中心化网络可以是<strong>非分布式</strong>的（每个作业只跑在一张租来的卡上），分布式系统也可以是<strong>完全中心化</strong>的（超大规模厂商的集群）。当有人说"我们的去中心化网络训练前沿大模型"时，他 claim 的是最难的那个象限：把紧耦合任务拆到既无共同归属、又无高带宽互联的机器之间。</p>
+<hr />
+<h2 id="2-决定算力出租能否成立的三层">2. 决定算力出租能否成立的三层</h2>
+<p>抛开品牌，任何算力市场都有三层。任一层失守，另外两层都无从谈起。</p>
+<ol><li><strong>拓扑层</strong>：机器在哪、彼此多快、负载能否在不让网络成为瓶颈的前提下拆分。</li><li><strong>验证层</strong>：买家如何确认作业跑在宣称的硬件上、产出了宣称的结果、没有被替换或伪造。</li><li><strong>结算层</strong>：供应商用什么单位拿到报酬，以及网络激励会不会补贴出一个离开排放就不存在的价格。</li></ol>
+<p>行业里关于去中心化算力的大多数争论发生在第 3 层，但答案往往在第 1 层或第 2 层。</p>
+<hr />
+<h2 id="3-先讲物理-wan-延迟划出了负载边界">3. 先讲物理：WAN 延迟划出了负载边界</h2>
+<p>紧耦合训练每步都要在加速器之间多次交换梯度。机柜内 NVLink / InfiniBand 让交换很廉价；跨广域网则不然：针对跨洲分布式训练的公开分析指出，<strong>20 ms 以上 WAN 延迟会把模型 FLOPs 利用率（MFU）压到约 17.8%</strong>，因为 GPU 大部分时间在等同步。</p>
+<p>反例很有启发，但并不推翻这条规律。<strong>INTELLECT-1</strong>（arXiv:2412.01152）用<strong>112 张 H100 跨三大洲</strong>训练 10B 参数模型，达到 <strong>83–96% 利用率</strong>，靠的是把通信量相对标准数据并行最多降低 <strong>2000 倍</strong>、大幅降低同步频率。<strong>Factored Gossip DiLoCo</strong>（arXiv:2606.22768，ICML 2026）把同步拆成非阻塞与阻塞两步来减少 WAN 停顿；<strong>Distributed MoE Pretraining with DiLoCo</strong>（arXiv:2612.01273，2026-12）发现 MoE 层要与共享层一起同步，宁可少同步也不要分层同步。</p>
+<p>三者的共同点是：<strong>改算法去适配拓扑</strong>，而不是让跨洲集群假装成一台本地 NVLink 域。</p>
+<p>这正是<strong>推理、微调、渲染、Agent 工作负载</strong>成为去中心化算力真实需求侧的原因：推理容忍延迟、天然可按独立请求并行、对价格敏感；前沿预训练仍留在高带宽中心化集群。2026 年一份行业综合估计，约 <strong>70% 的 GPU 需求来自推理</strong>。</p>
+<p><strong>算力出租的实用判据</strong>：如果负载每几毫秒就要做全连接同步，去买单一域集群；如果负载是一袋彼此独立的作业，去中心化市场就有竞争力——前提是第 2、3 层站得住。</p>
+<hr />
+<h2 id="4-供给真相-接入的卡-可租的卡">4. 供给真相：接入的卡 ≠ 可租的卡</h2>
+<p>去中心化算力被引用最多的数字是"接入 GPU 总数"，也是最没用的一个。买家需要的是<strong>按卡型、按负载实测的出租率</strong>。</p>
+<ul><li><strong>Akash 独立盘点（AI Token Insights，2026-12-12）</strong>：<strong>实际在线 386–402 张 GPU</strong>，远低于营销口径暗示的规模。<strong>RTX PRO 6000 SE 96GB 出租率 96%、贡献 45% 收入</strong>；<strong>RTX 3090 / 3060Ti 等消费卡基本闲置</strong>。Kairos Signal 遥测（2026-12-05）测得 Akash 利用率上限 <strong>63.5%</strong>。</li><li><strong>Render + Salad（项目自报，2026-04）</strong>：约 <strong>60,000 张日均活跃 GPU</strong>，以消费级 RTX 为主。</li><li><strong>Aethir（项目自报，2026）</strong>：<strong>2.6 亿美元 / 36 个月 / 2,304 张 B300</strong> 合同，预付 <strong>4,300 万美元</strong>——这是提前锁定的企业产能，不是零散消费卡的现货时租。</li></ul>
+<p>两个结论很直接：第一，加一枚代币不会把消费卡变成企业供给，96GB 工作站卡扛了近一半收入，3090 却空着；第二，庞大的消费卡数量抬高了供给数字，却几乎不贡献现金流。真正的大钱集中在 take-or-pay 长约与预付款，而非散户闲置卡的按小时零售。</p>
+<p>规模参照：DePIN 算力年化收入 2026 年初超过 <strong>2 亿美元</strong>（DeFiLlama + Dune，经 Odaily 引用），而公共云基础设施市场仅 2026 年 Q3 单季就达 <strong>1,680 亿美元</strong>（Synergy Research）。去中心化算力今天是补充市场，不是替代。</p>
+<hr />
+<h2 id="5-价格真相-预留划算与否的一条公式">5. 价格真相：预留划算与否的一条公式</h2>
+<p>算力出租报价里充斥着没有日期、没有单位标注的"锚点"。我们在 2026 年 12 月发布了两份可复算的公开基准，把算术摊开。</p>
+<p><strong>BENCH-001（2026-11-10 观测，单台 NVIDIA GB200 NVL72，每机架年 630,720 GPU 小时）：</strong></p>
+<div class="table-wrap"><table><thead><tr><th>卖家</th><th>公开价</th><th>每 GPU 小时</th><th>年化</th></tr></thead><tbody><tr><td>CoreWeave 按需（4-GPU 实例 $42.00/h）</td><td>$42.00 / 实例小时</td><td><strong>$10.50</strong></td><td><strong>$6.62M</strong></td></tr><tr><td>AWS Capacity Block <code>u-p6e-gb200x72</code></td><td>$761.904 / 小时</td><td><strong>$10.582</strong></td><td><strong>$6.67M</strong></td></tr><tr><td>Azure <code>ND128isr_NDR_GB200_v6</code> 按需</td><td>$108.16 / VM 小时</td><td><strong>$27.04</strong></td><td><strong>$17.05M</strong></td></tr></tbody></table></div>
+<p>Azure 自己的承诺档把锚点拉回专业云区间：<strong>1 年 $17.31、3 年 $11.90</strong>。我们的核验脚本还抓到了自己底稿里的一处四舍五入偏差（原文写 $17.06M，而 $27.04 × 630,720 = $17,054,668.80 = $17.05M），并公开记入更正日志。</p>
+<p><strong>BENCH-002（2026-12-25 观测，RunPod Pods 按需，美元 / GPU 小时）：</strong></p>
+<div class="table-wrap"><table><thead><tr><th>卡型</th><th>$/GPU-hr</th><th>满月（730h）</th></tr></thead><tbody><tr><td>RTX 3090 24GB</td><td>$0.50</td><td>$365.00</td></tr><tr><td>RTX 4090 24GB</td><td>$0.89</td><td>$649.70</td></tr><tr><td>L40S 48GB</td><td>$1.09</td><td>$795.70</td></tr><tr><td>A100 PCIe 80GB</td><td>$2.09</td><td>$1,525.70</td></tr><tr><td>A100 SXM 80GB</td><td>$2.19</td><td>$1,599.70</td></tr></tbody></table></div>
+<p>同日 Lambda 报价为 <strong>A100 80GB $3.19</strong>、<strong>H100 $4.59</strong>，同卡跨卖家价差分别达 <strong>1.53×</strong> 与 <strong>1.59×</strong>。</p>
+<p>但更有价值的发现是一项"数据缺失"：<strong>RunPod 与 Lambda 都不公开中小卡的预留价</strong>，一律 "Contact sales"。Lambda 1-Click Clusters 的 B200 报价（$9.86 / $9.36 / $8.87）反而高于其自助 B200 的 $7.69，且带最短租期，属于不同产品，不能当预留折扣解读。所以任何诚实的基准都无法为 4090 印出"预留省 X%"。</p>
+<p>通用判定公式只有一行，对任何卖家书面报价都适用：</p>
+<blockquote><strong>当且仅当利用率 <code>u &gt; r / p</code> 时，价格 <code>r</code> 的预留才优于按需价 <code>p</code>。</strong></blockquote>
+<p>以 Azure GB200 为例，对 $27.04 按需价的盈亏平衡利用率为 <strong>64.0%</strong>（1 年）和 <strong>44.0%</strong>（3 年）。这也是理解去中心化 GPU 出租最干净的框架：现货市场赢在买家利用率低或呈突发状、预留承诺会浪费钱的时候；输在买家长期高利用率稳定运行的时候。</p>
+<hr />
+<h2 id="6-结算真相-补贴出来的便宜不是便宜">6. 结算真相：补贴出来的便宜不是便宜</h2>
+<p>只靠代币排放补差价的价格不是市场价格。2026 年两份审计把这件事讲得很具体。</p>
+<p><strong>Bittensor / Chutes（SN64）</strong>：Pine Analytics（2026-03-23）与 Grey Area Labs（2026-12-03）估算 SN64 占全网排放 <strong>14.4%（约 518 TAO/天，年化约 5,200 万美元）</strong>，而外部年收入仅 <strong>130–240 万美元</strong>——补贴比 <strong>22:1 到 40:1</strong>。剥掉补贴后其推理成本为 <strong>$1.41/M tokens</strong>，对照 Together <strong>$0.88</strong>、DeepSeek <strong>$0.40–0.80</strong>。排放下降时，这个价格只能往上走。</p>
+<p><strong>io.net IDE</strong>：CoinPaprika 2026 年 11 月审计统计，6/11–11/19 期间销毁 <strong>2.94M IO</strong>、发放 <strong>13.62M IO</strong>，销毁仅相当于奖励的 <strong>21.6%</strong>，且高度集中在少数 epoch。真实收入与真实销毁可以同时存在，却仍是净通胀。销毁叙事不等于净收缩。</p>
+<p>这就是为什么<strong>收入门控排放</strong>（把代币释放绑定到实测网络收入，而非固定日历）比任何销毁标题都重要。它不保证币价，但能阻止网络制造一个需求从未真正支付过的租用价格。</p>
+<hr />
+<h2 id="7-验证层-哈希到底证明什么">7. 验证层：哈希到底证明什么</h2>
+<p>如果买家无法确认作业跑在宣称的硬件上，验证就只是表演。2026 年 11 月，研究者公开点名推理服务商 Novita 造假，把<strong>可验证推理</strong>从研究议题推成了采购门槛。三条主流路线的信任假设各不相同：</p>
+<ol><li><strong>TEE 可信执行环境</strong>：硬件证明代码运行在飞地内。信任转移到芯片厂商与证明链，吞吐开销和显存上限仍是现实约束。</li><li><strong>可复现执行</strong>：公开模型版本、驱动 / CUDA / 框架版本、完整命令、原始输出与结果哈希，任何第三方都能重跑比对。对确定性负载而言这是最低信任门槛的做法，也是我们公开基准系列采用的方式。</li><li><strong>争议仲裁 / proof-of-execution</strong>：用挑战博弈或验证网络重跑可疑作业并在链上裁决。Gensyn 的 REE 与 Verde、Akash 2026-12-05 的后量子安全草案 AEP-97（目标 2027-03-31 前支持 ML-DSA-65 账户密钥），代表了这个方向。</li></ol>
+<p>一个关键区分：<strong>证明（attestation）回答"在哪跑"，可复现（reproducibility）回答"跑出了什么"</strong>。严肃的 GPU 算力出租两者都要，并且当数字被查出错时要有公开更正日志。</p>
+<hr />
+<h2 id="8-真实算力出租的五条检查清单">8. 真实算力出租的五条检查清单</h2>
+<p>在相信任何一个分布式或去中心化算力报价之前，问五个问题。若对方拿不出带日期、可核验的证据，那么宣传的 GPU 总数就是营销数字。</p>
+<ol><li><strong>可拆分性</strong>：负载适配拓扑吗？独立作业与推理适配受 WAN 限制的网络；紧耦合预训练不适配。</li><li><strong>按卡型出租率</strong>：实测的出租率<strong>按卡型</strong>是多少，而不是接入总数。</li><li><strong>可复现性</strong>：是否公开精确命令、版本、原始输出与结果哈希，让陌生人能重跑。</li><li><strong>结算单位</strong>：供应商是否按美元等值计价，买家的价格是否独立于排放计划。</li><li><strong>激励一致性</strong>：协议的释放节奏是否响应真实收入，还是无论需求如何都照发不误。</li></ol>
+<hr />
+<h2 id="9-omc-的位置-立场披露-不是推销">9. OMC 的位置（立场披露，不是推销）</h2>
+<p>Omniverse Compute（OMC）是 BNB Chain 上的去中心化 GPU 算力项目。我们自己的定位刻意收窄：围绕<strong>收入门控排放</strong>、<strong>可公开的结果哈希与复现命令</strong>、以及<strong>适配 WAN 边界拓扑的需求</strong>来建设，而不是去争一个宣传用的 GPU 总数或前沿预训练能力。我们的公开价格基准（BENCH-001、BENCH-002）附带独立核验脚本与公开更正日志，其中包括对自己底稿数字的更正。</p>
+<p>这是一种设计立场，不是市场采纳的证明。我们宁愿被更好的遥测数据纠正，也不愿因一个更大的供给数字被称赞。</p>
+<hr />
+<h2 id="10-常见问题-faq">10. 常见问题（FAQ）</h2>
+<p><strong>分布式算力和去中心化算力是一回事吗？</strong> 不是。分布式算力描述任务如何跨机器拆分；去中心化算力描述所有权、调度与结算如何在独立运营方之间分散。两者可以单独存在。</p>
+<p><strong>为什么去中心化网络不能便宜地训练前沿模型？</strong> 紧耦合训练在 20 ms 以上跨洲 WAN 延迟下，MFU 可能降至约 17.8%。DiLoCo 与 INTELLECT-1 这类方案靠把通信量降低几个数量级、减少同步频率来绕开限制，而不是消除物理规律。</p>
+<p><strong>今天哪些负载适合去中心化 GPU 出租？</strong> 推理、微调、渲染、批量图像/视频处理、Agent 工作负载——凡是能拆成彼此独立作业、且容忍延迟的任务。</p>
+<p><strong>GPU 数量越多，租用价格就越低吗？</strong> 不一定。Akash 2026 年 12 月的独立盘点显示实际在线 386–402 张 GPU，其中 96GB 工作站卡贡献 45% 收入，消费级 3090 却闲置。按卡型可用的真实容量比总数更重要。</p>
+<p><strong>"预留省钱 X%" 对中小卡是安全假设吗？</strong> 不是。RunPod 与 Lambda 均不公开 4090、3090、L40S、A100 的预留价。拿着卖家的书面报价代入 <code>u &gt; r / p</code> 自己算，别用假设折扣。</p>
+<hr />
+<h2 id="11-来源与方法">11. 来源与方法</h2>
+<ul><li>INTELLECT-1 技术报告 arXiv:2412.01152；Factored Gossip DiLoCo arXiv:2606.22768（ICML 2026）；Distributed MoE Pretraining with DiLoCo arXiv:2612.01273（2026-12）。</li><li>AI Token Insights《The busiest GPU on Akash is a workstation card》（2026-12-12，按卡型独立盘点）；Kairos Signal《DePIN Supply vs Measured Utilisation》（2026-12-05，遥测 + CSV + 哈希）。</li><li>Odaily 引 DeFiLlama + Dune（2026 年初 DePIN 算力收入）；Synergy Research（2026 Q3 云基础设施市场）。</li><li>Grey Area Labs《How Does Bittensor Make Money?》（2026-12-03）；Pine Analytics（2026-03-23）；CoinPaprika io.net 研究（2026-11）。</li><li>OMC BENCH-001（2026-11-10，CoreWeave / AWS / Azure 公开页面与零售价格 API）与 BENCH-002（2026-12-25，RunPod / Lambda 公开价目页），各附独立 Python 核验脚本。</li><li>Akash AEP-97 后量子安全草案（2026-12-05）；2026 年 11 月关于推理结果造假的公开报道。</li></ul>
+<p><em>方法</em>：只采用公开输入，记录观测日期，标注项目自报口径，派生数字尽量用脚本复算，出现偏差公开记录而非静默修补。</p>
+<hr />
+<p><strong>利益披露</strong>：本文由 OMC 团队撰写（Omniverse Compute，BNB Chain 上的去中心化 GPU 算力网络）。所有第三方数字均注明出处与日期；本文不构成报价、算力出售要约或投资建议。</p>
+</div>

@@ -10,6 +10,24 @@
 
 window.OMC_NEWS = [
   {
+    id: "deep-2026-12-28",
+    date: "2026-12-28",
+    kind: "dev",
+    t: "nw.deep2.t",
+    d: "nw.deep2.d",
+    href: "/news/one-way-resource-loop",
+    slug: "one-way-resource-loop"
+  },
+  {
+    id: "deep-2026-12-27",
+    date: "2026-12-27",
+    kind: "dev",
+    t: "nw.deep1.t",
+    d: "nw.deep1.d",
+    href: "/news/distributed-vs-decentralized-compute",
+    slug: "distributed-vs-decentralized-compute"
+  },
+  {
     id: "airdrop-2026",
     date: "2026-10-27",
     kind: "airdrop",

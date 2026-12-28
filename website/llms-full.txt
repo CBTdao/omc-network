@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-24 from contracts/params.json v13 (2026-12-20) by
+Generated 2026-12-28 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -1475,7 +1475,7 @@ Project Updates
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-30 posts
+32 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
 #### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
@@ -1490,6 +1490,16 @@ Engineering Oct 1, 2026 📌 Pinned
 
 #### OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist
 The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.
+
+Engineering Dec 28, 2026
+
+#### Same AI, Different Species: The One-Way Resource Loop
+Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.
+
+Engineering Dec 27, 2026
+
+#### Distributed vs Decentralized Compute: What Makes GPU Rental Work
+A technical guide to distributed vs decentralized compute: WAN limits, per-model GPU utilization, price break-evens and verifiable execution.
 
 Engineering Dec 21, 2026
 
@@ -2258,6 +2268,127 @@ In 'The Intelligence Age' (Sep 2024), OpenAI's CEO argues intelligence becomes a
 ### Ready to join the grid?
 Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
 
+## Distributed vs Decentralized Compute: What Makes GPU Rental Work
+URL: https://omc.network/news/distributed-vs-decentralized-compute · lang: en
+
+Engineering Dec 27, 2026
+
+## Distributed vs Decentralized Compute: What Makes GPU Rental Work
+A technical guide to distributed vs decentralized compute: WAN limits, per-model GPU utilization, price break-evens and verifiable execution.
+
+## Distributed Compute vs Decentralized Compute: What Actually Makes GPU Rental Work
+A technical field guide to distributed GPU computing, decentralized compute networks, and the economics of renting GPUs across independent machines.
+Distributed compute and decentralized compute are often used as if they were synonyms. They are not. One is a systems architecture; the other is an ownership and settlement architecture. Confusing them is the single most common reason GPU rental projects promise something their network topology cannot physically deliver — and the reason buyers keep discovering that a "million GPUs" marketplace has almost no rentable capacity for the workload they actually need.
+This guide separates the two, then walks through the three layers that decide whether a GPU rental transaction is real: physics, verification, and settlement. Every number below is dated and attributed; project-reported figures are labeled as such. No figure here is a quote, an offer to sell compute, or a price forecast.
+
+### 1. Two words that get mixed up
+Distributed compute means one job runs across multiple machines. The machines may sit in one data center owned by one company, or in ten countries owned by ten strangers. The defining property is splitting a workload — across data parallelism, tensor parallelism, pipeline stages, shards, or independent tasks — and coordinating the pieces.
+Decentralized compute means no single operator controls the machines, the admission rules, or the settlement ledger. Ownership, scheduling, and payment are shared across independent participants, usually coordinated by a protocol and a token.
+The four combinations are all real, and they have very different engineering consequences:
+| Single operator | Multiple independent operators
+
+Single machine / independent jobs | Traditional cloud rental (AWS, Lambda, RunPod) | Decentralized spot marketplace (per-job GPU rental)
+One job split across machines | Distributed training in one data center (NVLink / InfiniBand) | Cross-domain distributed training or federated inference (WAN-bound)
+
+A decentralized network can therefore be non-distributed (each job runs on one rented card) and a distributed system can be fully centralized (a hyperscaler cluster). When someone says "our decentralized network trains frontier models," they are claiming the hardest quadrant: split a tightly coupled job across machines that share neither ownership nor a high-bandwidth fabric.
+
+### 2. The three layers that decide whether GPU rental works
+Strip away the branding and every compute marketplace has three layers. A failure in any one of them makes the other two irrelevant.
+
+- Topology layer — where the machines are, how fast they talk, and whether a workload can be split across them without the network becoming the bottleneck.
+- Verification layer — how the buyer knows the job ran on the advertised hardware, produced the advertised output, and was not substituted or fabricated.
+- Settlement layer — how the provider gets paid in a unit that survives token volatility, and how the network's own incentives avoid subsidizing a price that cannot exist without emissions.
+Most public debates about decentralized compute argue about layer 3 while the answer is usually sitting in layer 1 or layer 2.
+
+### 3. Physics first: why WAN latency defines the workload boundary
+Tightly coupled training sends gradients between accelerators many times per step. Inside a rack, NVLink and InfiniBand make those exchanges cheap. Across a wide-area network, they are not: public analyses of cross-continental training cite 20 ms+ WAN latency cutting model FLOPs utilization (MFU) to roughly 17.8%, because GPUs sit idle waiting on synchronization.
+The counterexamples are instructive rather than contradictory. INTELLECT-1 (arXiv:2412.01152) trained a 10B-parameter model on 112 × H100 across three continents at 83–96% utilization by cutting communication volume by up to 2000× relative to standard data parallelism and synchronizing infrequently. Factored Gossip DiLoCo (arXiv:2606.22768, ICML 2026) splits synchronization into non-blocking and blocking phases to reduce WAN stalls; Distributed MoE Pretraining with DiLoCo (arXiv:2612.01273, Dec 2026) finds that MoE layers should be synchronized together with shared layers, and that synchronizing less often beats synchronizing selectively.
+Notice what all three have in common: they change the algorithm to fit the topology. They do not make a remote 112-GPU cluster behave like a local NVLink domain.
+This is why inference, fine-tuning, rendering, and agent workloads are the demand side that decentralized compute can actually serve. Inference tolerates latency, parallelizes naturally across independent requests, and is price-sensitive. Frontier pretraining stays in high-bandwidth centralized clusters for the foreseeable future. A 2026 industry synthesis estimated roughly 70% of GPU demand comes from inference.
+Practical rule for GPU rental: if your workload needs all-to-all synchronization every few milliseconds, buy a single-domain cluster. If your workload is a bag of independent jobs, a decentralized marketplace can compete — provided layers 2 and 3 hold.
+
+### 4. Supply reality: connected GPUs are not rentable GPUs
+The most quoted number in decentralized compute is total GPUs connected. It is also the least useful one. What buyers need is measured utilization by GPU model and workload.
+
+- Akash, independent count (AI Token Insights, Dec 12, 2026): 386–402 GPUs actually online, despite marketing figures implying orders of magnitude more. RTX PRO 6000 SE 96GB was 96% rented and generated 45% of revenue, while RTX 3090 / 3060Ti consumer cards were effectively idle. Kairos Signal telemetry (Dec 5, 2026) put Akash's measured utilization ceiling at 63.5%.
+- Render + Salad (project-reported, Apr 2026): roughly 60,000 daily-active GPUs, predominantly consumer RTX.
+- Aethir (project-reported, 2026): a $260M / 36-month / 2,304 × B300 contract with $43M prepaid — enterprise capacity bought ahead of time, not spot rental of idle consumer cards.
+Two conclusions follow directly. First, adding a token does not turn consumer cards into enterprise supply; the 96GB workstation card carried nearly half the revenue while 3090s sat empty. Second, large consumer GPU counts inflate the headline supply number while contributing close to zero to cash flow. The real enterprise market is concentrated in take-or-pay contracts and prepayments, not retail hourly rental of scattered hardware.
+For context on scale: DePIN compute annualized revenue was above $200M in early 2026 (DeFiLlama + Dune via Odaily), while the public cloud infrastructure market did $168B in Q3 2026 alone (Synergy Research). Decentralized compute is a supplementary market today, not a replacement.
+
+### 5. Price reality: the reservation break-even formula
+GPU rental pricing is full of anchors with no dates and no unit labels. We published two reproducible price benchmarks in December 2026 to make the arithmetic checkable.
+BENCH-001 (observed 2026-11-10, one NVIDIA GB200 NVL72 rack, 630,720 GPU-hours per rack-year):
+Seller | Published rate | Per GPU-hour | Annualized
+
+CoreWeave on-demand (4-GPU instance, $42.00/h) | $42.00 / instance-hour | $10.50 | $6.62M
+AWS Capacity Block u-p6e-gb200x72 | $761.904 / hour | $10.582 | $6.67M
+Azure ND128isr_NDR_GB200_v6 on-demand | $108.16 / VM-hour | $27.04 | $17.05M
+
+Azure's own committed tiers pull that anchor back toward the specialist band: $17.31 at 1 year and $11.90 at 3 years. Our verification script caught a rounding error in our own source article (it stated $17.06M where $27.04 × 630,720 = $17,054,668.80 = $17.05M) and logged the correction publicly.
+BENCH-002 (observed 2026-12-25, RunPod Pods on-demand, USD per GPU-hour):
+GPU | $/GPU-hr | Full month (730h)
+
+RTX 3090 24GB | $0.50 | $365.00
+RTX 4090 24GB | $0.89 | $649.70
+L40S 48GB | $1.09 | $795.70
+A100 PCIe 80GB | $2.09 | $1,525.70
+A100 SXM 80GB | $2.19 | $1,599.70
+
+Same-day Lambda rates were A100 80GB $3.19 and H100 $4.59, giving cross-seller spreads of 1.53× and 1.59× respectively.
+The more important finding was an absence of data: neither RunPod nor Lambda publishes a reserved price for mid-range cards — both say "Contact sales." Lambda's 1-Click Clusters B200 rates ($9.86 / $9.36 / $8.87) are higher than its own $7.69 self-serve B200 rate and carry a minimum term; they are a different product, not a reserved discount. So no honest benchmark can print "reserve and save X%" on a 4090.
+The general decision rule is one line and works for any seller quote:
+A reservation at r beats on-demand at p only when utilization u > r / p.
+For Azure GB200, the published break-even is 64.0% (1 year) and 44.0% (3 years) against $27.04 on-demand. This is also the cleanest way to think about decentralized GPU rental: a spot marketplace wins when the buyer's utilization is low or bursty enough that a reservation's committed spend would be wasted. It loses when the buyer runs steadily at high utilization.
+
+### 6. Settlement reality: subsidized cheapness is not cheapness
+A rental price that exists only because token emissions pay the difference is not a market price. Two 2026 audits make the point concrete.
+Bittensor / Chutes (SN64): Pine Analytics (Mar 23, 2026) and Grey Area Labs (Dec 3, 2026) estimated SN64 at 14.4% of network emissions (~518 TAO/day, roughly $52M annualized) against $1.3–2.4M of external annual revenue — a subsidy ratio of 22:1 to 40:1. Strip the subsidy and its inference cost is $1.41/M tokens, versus Together at $0.88 and DeepSeek at $0.40–0.80. When emissions fall, that price has nowhere to go but up.
+io.net IDE: CoinPaprika's November 2026 audit counted 2.94M IO burned versus 13.62M IO emitted between Jun 11 and Nov 19 — burn equal to 21.6% of rewards, concentrated in a handful of epochs. Real revenue and real burns can still coexist with net inflation. Burn narratives are not the same as net contraction.
+This is why revenue-gated emissions — tying token release to measured network revenue rather than a fixed calendar — matters more than any burn headline. It does not guarantee a token price, but it stops the network from manufacturing a rental price that demand never paid for.
+
+### 7. Verification: the layer that decides whether a hash means anything
+If a buyer cannot check which hardware ran the job, verification is theater. In November 2026, researchers publicly accused inference provider Novita of falsifying results, which pushed verifiable inference from a research topic into a procurement requirement. Three approaches dominate, with different trust assumptions:
+
+- TEE (trusted execution environments): hardware attestation proves the code ran inside an enclave. Trust shifts to the chip vendor and attestation chain; throughput overhead and GPU memory limits remain practical constraints.
+- Reproducible execution: publish model version, driver, CUDA/framework versions, exact commands, raw output, and a result hash. Any third party can rerun and compare. This is the lowest-trust approach for deterministic workloads and is what our open benchmark series uses.
+- Dispute arbitration / proof-of-execution: a challenge game or verifier network re-executes suspicious jobs and settles disputes on-chain. Gensyn's REE and Verde design, and Akash's AEP-97 post-quantum key exchange draft (Dec 5, 2026, targeting ML-DSA-65 by 2027-03-31), are examples of the security direction.
+A useful distinction: **attestation proves where something ran; reproducibility proves what it produced**. Serious GPU rental needs both, plus a published correction log when a number turns out wrong.
+
+### 8. A five-point checklist for real GPU rental
+Before trusting any distributed or decentralized compute offer, ask five questions. If a project cannot answer all five with dated, checkable evidence, the headline GPU count is marketing.
+
+- Splitability: Does the workload fit the topology? Independent jobs and inference fit WAN-bound networks; tightly coupled pretraining does not.
+- Per-model utilization: What is the measured rental rate by GPU model, not the total number of connected cards?
+- Reproducibility: Are exact commands, versions, raw outputs, and result hashes published so a stranger can rerun the job?
+- Settlement unit: Are suppliers paid in USD-equivalent terms, and is the buyer's price independent of emission schedules?
+- Incentive alignment: Does the protocol's release schedule respond to real revenue, or does it keep emitting regardless of demand?
+
+### 9. Where OMC sits (disclosure, not a pitch)
+Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. Our own position is deliberately narrow: we are building around revenue-gated emissions, publishable result hashes and reproduction commands, and demand that fits a WAN-bound topology rather than claiming a headline GPU count or frontier pretraining capacity. Our public price benchmarks (BENCH-001, BENCH-002) ship with standalone verification scripts and a public correction log — including a correction to our own source article.
+That is a design stance, not proof of market adoption. We would rather be corrected with better telemetry than applauded for a bigger supply number.
+
+### 10. FAQ
+Is distributed compute the same as decentralized compute? No. Distributed compute describes splitting a workload across machines; decentralized compute describes distributing ownership, scheduling, and settlement across independent operators. One can exist without the other.
+Why can't decentralized networks train frontier models cheaply? Cross-continental WAN latency (20 ms+) can cut MFU to roughly 17.8% for tightly coupled training. Specialized algorithms like DiLoCo and INTELLECT-1 work by reducing communication volume by orders of magnitude and synchronizing infrequently, not by eliminating the physics.
+Which workloads fit decentralized GPU rental today? Inference, fine-tuning, rendering, batch image/video processing, and agent workloads — anything that parallelizes across independent jobs and tolerates latency.
+Does a larger GPU count mean lower rental prices? Not necessarily. Akash's independent December 2026 count found 386–402 online GPUs, with a 96GB workstation card carrying 45% of revenue while consumer 3090s sat idle. Usable capacity by model matters more than total count.
+Is "reserve and save X%" a safe assumption for mid-range GPUs? No. RunPod and Lambda do not publish reserved rates for 4090, 3090, L40S, or A100. Use u > r / p with a written seller quote instead of an assumed discount.
+
+### 11. Sources and method
+
+- INTELLECT-1 Technical Report, arXiv:2412.01152; Factored Gossip DiLoCo, arXiv:2606.22768 (ICML 2026); Distributed MoE Pretraining with DiLoCo, arXiv:2612.01273 (Dec 2026).
+- AI Token Insights, "The busiest GPU on Akash is a workstation card," Dec 12, 2026 (independent per-model inventory and rental rate); Kairos Signal, "DePIN Supply vs Measured Utilisation," Dec 5, 2026 (telemetry + CSV + hash).
+- Odaily research citing DeFiLlama + Dune (early 2026 DePIN compute revenue); Synergy Research (Q3 2026 cloud infrastructure market).
+- Grey Area Labs, "How Does Bittensor Make Money?", Dec 3, 2026; Pine Analytics, Mar 23, 2026; CoinPaprika io.net research, Nov 2026.
+- OMC BENCH-001 (2026-11-10, CoreWeave / AWS / Azure public pages and retail price API) and BENCH-002 (2026-12-25, RunPod / Lambda public pricing pages), each with a standalone Python verification script.
+- Akash AEP-97 post-quantum draft (Dec 5, 2026); November 2026 public reporting on inference result falsification.
+Method: published inputs only, observation dates recorded, project-reported figures labeled, derived numbers recomputed by script where possible, and discrepancies logged publicly rather than silently patched.
+Disclosure: Written by the OMC team (Omniverse Compute, a decentralized GPU compute network on BNB Chain). All third-party figures are attributed and dated; nothing above is a quote, an offer to sell compute, or investment advice.
+
+### Ready to join the grid?
+Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+
 ## A gigawatt AI site needs an army of electricians, not just chips
 URL: https://omc.network/news/gigawatt-electricians · lang: en
 
@@ -2298,6 +2429,131 @@ Engineering Oct 30, 2026
 
 ## The interconnect tax: why 800G ports — not GPUs — cap how big a cluster can get
 New on forum.omc.network: a deep dive on the network fabric, the bill everyone prices last. 800G ports, the radix math behind spine-leaf topology, and why one oversubscribed uplink can stall an entire training run. Read →
+
+### Ready to join the grid?
+Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+
+## Same AI, Different Species: The One-Way Resource Loop
+URL: https://omc.network/news/one-way-resource-loop · lang: en
+
+Engineering Dec 28, 2026
+
+## Same AI, Different Species: The One-Way Resource Loop
+Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.
+
+## Same AI, Different Species: Why Resources Flow One Way — and How Distributed Ownership Buffers It
+The poor will keep buying resources from the rich. The rich will stop buying anything from the poor. That single asymmetry is the economic core of the AI transition — and the most serious argument for distributing ownership of energy, compute and natural resources.
+This essay adapts and expands an argument made in a Chinese-language video essay, AI 干掉 80% 的工作后，钱到底去哪了？（下） ("After AI kills 80% of jobs, where does the money actually go?"), by 不严肃观察员 (Douyin, 26 Dec 2026, 4:59). The figures in the three thought experiments below are fictional ledger assumptions, not statistics; every real-world figure is dated and attributed. Nothing here is a quote, an offer, a price forecast, or investment advice.
+
+### 1. The thesis in two lines
+The poor keep buying resources from the rich. The rich stop buying anything from the poor — even when both sides hold the same AI.
+Everything else in this essay is support for those two lines: the currency-velocity ledger, the two parallel loops, the 100-person community that runs to zero in ten months, and the three real-world policy blueprints already on paper.
+The policy conclusion is also the reason this essay belongs on a compute site: if the asymmetry is about who owns resources, then distribution — distributed energy, distributed ownership of resource revenues, and distributed compute — is not a technology aesthetic. It is a buffer against a one-way flow.
+
+### 2. The old equilibrium: the rich needed the poor twice
+Before automation, every unequal distribution carried a built-in circulation loop.
+The rich needed the poor as labor. Landlords needed peasants to farm; factory owners needed workers to run the machines.
+The rich also needed the poor as customers. Workers had to be paid enough to buy what the factory made. Even a company-town model with company scrip needed a market outside the company.
+Exploitation in the industrial era was brutal, but it was circular: wages went out, spending came back. The direction was unequal; it was not one-way.
+AI and robotics are the first technology that allows both links to be cut at once:
+
+- Labor: an owner of energy, land, compute and automated plants can have their own factories build robots, and the robots farm, generate power, maintain the facilities, and run the data centers.
+- Trade: resource owners can exchange among themselves — electricity for chips, minerals for compute — without touching a household.
+What remains is not one economy with unequal shares. It is two near-parallel loops:
+
+- an owner loop that runs efficiently and does not need ordinary people to participate;
+- a household loop in which most people also hold a free, very capable AI — and live on residual gig work and services sold to each other.
+The video's phrase for the household loop is "over nine in ten people." That number is a rhetorical assumption, not a measured statistic. The mechanism does not depend on the exact percentage.
+
+### 3. The one-way loop
+Between those two loops, traffic still flows — but only in one direction.
+Households pay upward every month for electricity, food, rent, water and compute. The owner loop does not need to buy anything from the household loop.
+That is the definition of one-way dependency: you cannot leave the owners' resources, and the owners can leave you.
+The rest of the essay tests how stable that arrangement is — and what actually pushes back against it.
+
+### 4. Three thought experiments
+
+#### 4.1 The velocity ledger
+Take a closed economy with a fixed money supply of 1,000 units.
+Stage | Money held by households | Velocity (turns per year) | Nominal activity
+
+Before automation | 700 | 5 | 5,000
+After automation | 200 (800 sits with owners) | 2 | 2,000
+
+Before automation, households hold 700 and spend it on rent, food and services; each unit changes hands about five times a year, so 1,000 units support 5,000 units of nominal activity.
+After automation, 800 has accumulated on the owners' side. An owner cannot eat ten dinners or wear twenty shirts. Unless that money returns as wages, purchases or dividends, it parks.
+Velocity — the valve the video calls 货币流通速度 — drops from 5 to 2, and nominal activity falls from 5,000 to 2,000. A 60% contraction with no money destroyed and no robot switched off.
+One correction to the video's wording: its spoken line says the economy halves "and halves again" to 2,000. With its own parameters, 5,000 to 2,000 is a 60% fall, not two halvings. The direction is right; the arithmetic is −60%.
+Velocity is not a metaphor. It is one term in the Fisher equation, MV = PQ, and it moves in the real world: US M2 velocity fell from above 2 in the late 1990s to roughly 1.2–1.4 in recent years (FRED series M2V). That does not mean AI caused it. It means a ledger can freeze without anyone burning a banknote.
+
+#### 4.2 The 100-person community
+Can households simply opt out and build their own internal economy?
+100 people with top-tier AI, $1M in pooled cash, trading $500,000 a month among themselves. It looks alive.
+But they own no power plant, no oil field and no land under the building. Every month $100,000 leaves the community for electricity, food and lease payments. Nobody outside buys anything they sell.
+Net loss: $100,000 a month. Month 10: zero. Printing a local currency does not help — the grid and the grain merchant will not accept it.
+The lesson generalizes: consumption can circulate internally; the resource bill cannot. Without ownership of physical inputs, an internal loop is not independence — it is a slow bleed with bookkeeping.
+
+#### 4.3 The limits of intelligence
+The video's sharpest line is about a car factory:
+Your AI may understand every detail of a car's blueprint. It has no steel, no electricity, no factory, and no production license.
+Intelligence can be copied at near-zero marginal cost. Mobilizable physical resources cannot.
+When everyone has equally capable AI, intelligence stops being the scarce variable. What remains scarce — and what sets the distribution — is energy, land, chips, compute capacity, and who owns them.
+
+### 5. What property actually rests on
+Pure economics eventually hits a wall the video puts well: property has never been enforced by robots. It is enforced by the rest of society recognizing the title.
+Why is a plot of land yours? Why does ownership of a mine or an automated factory hold? Not because a robot stands at the gate — because of law, registries, courts and public consensus.
+So a mechanism that leaves most people unable to meet basic needs undermines the legitimacy of ownership itself. Technology does not deliver shared prosperity automatically. But it does force a new distribution rule to be written.
+That is where the three real-world blueprints come from.
+
+### 6. Three blueprints already on paper
+a) Moving the tax base. Fiscal systems built on taxing human labor — income tax, payroll tax, social contributions — shrink as labor's share of output shrinks. The path visible in the blueprint is to tax what still produces value: energy, natural resources, compute, automated capital.
+b) Citizen stakes in resource wealth. Alaska's Permanent Fund (created 1976, paying annual dividends since 1982) and Norway's Government Pension Fund Global (GPFG, over $1 trillion) turn resource rents into an endowment owned by the public. Their logic is the same: households move from "selling labor" to "co-owning the productive asset."
+c) Autonomy of living costs. Distributed energy and community-shared facilities reduce how much cash a household must send out every month. Every unit you generate yourself is a unit the one-way pipe never carries.
+None of these is a blockbuster in the video; the conclusion is the important part.
+
+### 7. What "distributed" actually does
+Here is the argument this site cares about.
+Distribution does not kill the owner loop. It does something narrower and more useful: it turns an absolute one-way dependency into partial self-supply plus exchange.
+
+- Distributed energy shrinks the monthly cash that has to leave the household for power. A rooftop array and a microgrid do not make a household rich; they reduce the leak.
+- Distributed resource ownership puts a portfolio of resource stakes on the household balance sheet. A dividend from an owned asset is not a wage from selling hours; it is income from the other side of the exchange.
+- Distributed compute applies the same logic to the newest resource: GPU capacity that would otherwise be rented only from a handful of platforms is metered, verified and settled on open protocols, so supply comes from many independent owners.
+The mechanism is one sentence: each unit of power or compute a household produces or owns is a unit that never has to cross the tollgate in the one direction. Self-supply plus exchange is what bends the pipe back toward two-way.
+
+### 8. The honest limit: a buffer, not a cure
+This is where the essay refuses to sell a dream.
+At the start of 2026, decentralized GPU networks were doing above $200 million in annualized revenue (DeFiLlama / Dune, via Go2Mars, May 2026). Public cloud infrastructure did $168 billion in Q3 2026 alone (Synergy Research). That is roughly three orders of magnitude.
+So distributed compute is a buffer, and it works slowly:
+
+- it reduces the share of a household's resources that must be bought at a monopoly price;
+- it gives independent hardware owners an asset-side income rather than only selling hours;
+- it puts competitive pressure on rental prices;
+- it builds infrastructure that does not depend on one platform's permission.
+It does not close a gap of that size by itself. Without a tax base that follows resources and public-asset dividends, distribution shaves the leak; it does not close it. And distributed systems bring their own costs — small-scale energy is often more expensive per kilowatt-hour than grid power, and consumer hardware has lower reliability than enterprise fleets. Those are real.
+The claim is not "distribution replaces the cloud." The claim is: distribution shortens the distance between what you own and what you need, and a household that produces or owns a share of its power, food or compute is no longer a pure buyer.
+
+### 9. FAQ
+Does this mean decentralization is a political program? No. Distribution here is an ownership and settlement design: who is allowed to supply a resource, who can verify what was delivered, who gets paid. It can be pursued inside any legal system.
+Can distributed compute replace AWS? No. The workloads that fit independent supply are inference, fine-tuning, rendering and agent workloads — latency-tolerant, parallel, price-sensitive. Tightly coupled frontier pretraining stays inside high-bandwidth centralized clusters.
+If AI is free for everyone, won't the gap close by itself? No. The gap is in resource ownership. When everyone has the same model, the scarce variable is electricity, chips, land, capacity — and those are not equally held.
+Isn't the "one-way loop" just speculation? The exact percentages are a thought experiment. The direction is supported by dated facts: AI capital concentrates in infrastructure owners, labor's share of output is declining, and decentralized compute is still three orders of magnitude below public cloud. Treat it as a structural tendency, not a forecast.
+What can a single person do? Not much alone — and that is part of the thesis. What can be done at household scale is to own a share of what you consume where possible (energy, compute capacity, resource assets), and to ask, of every service: who owns the supply, and am I allowed to be on the supply side? That is a design question, not a call to action.
+
+### 10. Closing
+The video ends with a question: if a universal dividend works, and nobody has to work, does humanity enter a paradise or a different kind of emptiness?
+The answer is less important than a simpler test: after you stop working, are you still entitled to a share of the cake?
+AI cannot answer that. Institutions can. And the first rule of distribution in the AI age is the line this essay started with: intelligence is becoming equal, resources are not. The poor keep buying from the rich, and the rich no longer need to buy from the poor — unless ownership itself gets distributed.
+
+### Sources and notes
+
+- 不严肃观察员, AI 干掉 80% 的工作后，钱到底去哪了？（下）, Douyin, 26 Dec 2026, 4:59 (video ID 7723453316205727010).
+- Fisher equation MV = PQ; US M2 velocity, FRED series M2V (level description: above 2 in the late 1990s, roughly 1.2–1.4 in recent years).
+- Alaska Permanent Fund: created 1976, annual dividends since 1982.
+- Norway Government Pension Fund Global (GPFG), managed by NBIM: over $1 trillion.
+- Decentralized GPU network annualized revenue above $200M in early 2026: DeFiLlama + Dune, cited in Go2Mars, 2026 算力研报：当 AI Agent 成为 DePIN 的最大买家 (PANews, 25 May 2026).
+- Public cloud infrastructure market $168B in Q3 2026: Synergy Research.
+- The velocity ledger (1,000 / 700 / 800 / 5× / 2×) and the 100-person community are fictional thought experiments from the video, restated here with corrected arithmetic.
+Disclosure: written by the OMC team (decentralized GPU compute on BNB Chain). This is an essay on ownership and distribution; it is not investment advice, a price forecast, or a promise of returns.
 
 ### Ready to join the grid?
 Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.

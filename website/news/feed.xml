@@ -6,8 +6,24 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Same AI, Different Species: The One-Way Resource Loop</title>
+      <link>https://omc.network/news/one-way-resource-loop</link>
+      <guid isPermaLink="false">omc-news-en-deep-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.</description>
+    </item>
+    <item>
+      <title>Distributed vs Decentralized Compute: What Makes GPU Rental Work</title>
+      <link>https://omc.network/news/distributed-vs-decentralized-compute</link>
+      <guid isPermaLink="false">omc-news-en-deep-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>A technical guide to distributed vs decentralized compute: WAN limits, per-model GPU utilization, price break-evens and verifiable execution.</description>
+    </item>
     <item>
       <title>Funding batch visible in the Safe queue with one owner signature</title>
       <link>https://omc.network/omb</link>
