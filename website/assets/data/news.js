@@ -10,6 +10,15 @@
 
 window.OMC_NEWS = [
   {
+    id: "deep-2026-12-28-contracts",
+    date: "2026-12-28",
+    kind: "dev",
+    t: "nw.deep3.t",
+    d: "nw.deep3.d",
+    href: "/news/two-gpu-rental-markets",
+    slug: "two-gpu-rental-markets"
+  },
+  {
     id: "deep-2026-12-28",
     date: "2026-12-28",
     kind: "dev",

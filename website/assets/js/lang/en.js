@@ -549,6 +549,8 @@ window.I18N.en = {
   "nw.deep1.d": "A technical guide to distributed vs decentralized compute: WAN limits, per-model GPU utilization, price break-evens and verifiable execution.",
   "nw.deep2.t": "Same AI, Different Species: The One-Way Resource Loop",
   "nw.deep2.d": "Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.",
+  "nw.deep3.t": "Spot GPU-Hours vs Take-or-Pay Contracts: Two GPU Rental Markets",
+  "nw.deep3.d": "GPU rental is two markets: spot GPU-hours and take-or-pay contracts. Dated 2026 prices, the missing reserved rate and the GPU-count gap.",
   "nw.announce.t": "The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join",
   "nw.announce.d": "Registration is live. 20,000,000 OMC is split into 1,000,000 slots of 20 OMC each, first come first served. No purchase and no presale — a wallet signature is enough, with two optional X tasks. Claiming opens 1 January 2027 with a 0.01 BNB processing fee per entry. Read the announcement →",
   "nw15.t": "The one dial that decides if a 70B model fits your GPU: quantization, explained",

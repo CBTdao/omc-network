@@ -17,6 +17,14 @@
       <description>Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.</description>
     </item>
     <item>
+      <title>Spot GPU-Hours vs Take-or-Pay Contracts: Two GPU Rental Markets</title>
+      <link>https://omc.network/news/two-gpu-rental-markets</link>
+      <guid isPermaLink="false">omc-news-en-deep-2026-12-28-contracts</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>GPU rental is two markets: spot GPU-hours and take-or-pay contracts. Dated 2026 prices, the missing reserved rate and the GPU-count gap.</description>
+    </item>
+    <item>
       <title>Distributed vs Decentralized Compute: What Makes GPU Rental Work</title>
       <link>https://omc.network/news/distributed-vs-decentralized-compute</link>
       <guid isPermaLink="false">omc-news-en-deep-2026-12-27</guid>
