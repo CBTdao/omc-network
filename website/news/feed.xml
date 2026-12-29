@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Decentralized GPU Compute: Inference Scales, Training Doesn&#x27;t</title>
+      <link>https://omc.network/news/decentralized-gpu-inference-vs-training</link>
+      <guid isPermaLink="false">omc-news-en-deep-2026-12-29-inference-training</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>Why decentralized GPU networks win inference and lose training: WAN sync costs, INTELLECT-1, DiLoCo, Gensyn&#x27;s pivot, dated 2026 data.</description>
+    </item>
     <item>
       <title>Same AI, Different Species: The One-Way Resource Loop</title>
       <link>https://omc.network/news/one-way-resource-loop</link>

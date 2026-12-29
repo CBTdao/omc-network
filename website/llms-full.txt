@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-28 from contracts/params.json v13 (2026-12-20) by
+Generated 2026-12-29 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -1475,7 +1475,7 @@ Project Updates
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-33 posts
+34 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
 #### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
@@ -1490,6 +1490,11 @@ Engineering Oct 1, 2026 📌 Pinned
 
 #### OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist
 The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.
+
+Engineering Dec 29, 2026
+
+#### Decentralized GPU Compute: Inference Scales, Training Doesn't
+Why decentralized GPU networks win inference and lose training: WAN sync costs, INTELLECT-1, DiLoCo, Gensyn's pivot, dated 2026 data.
 
 Engineering Dec 28, 2026
 
@@ -2269,6 +2274,124 @@ Industry Voices Oct 2, 2026
 
 ## Altman: the cost of intelligence trends toward the cost of energy. Here's why that's our whole thesis
 In 'The Intelligence Age' (Sep 2024), OpenAI's CEO argues intelligence becomes a utility as its cost falls toward the price of energy — making compute supply and power access the hard constraints. OMC is built for exactly that world. Analysis → (industry commentary, not investment advice)
+
+### Ready to join the grid?
+Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+
+## Decentralized GPU Compute: Inference Scales, Training…
+URL: https://omc.network/news/decentralized-gpu-inference-vs-training · lang: en
+
+Engineering Dec 29, 2026
+
+## Decentralized GPU Compute: Inference Scales, Training Doesn't
+Why decentralized GPU networks win inference and lose training: WAN sync costs, INTELLECT-1, DiLoCo, Gensyn's pivot, dated 2026 data.
+
+## Decentralized GPU Compute: Why Inference Crosses the WAN Boundary and Training Does Not
+A 10-billion-parameter model trained on 1 trillion tokens across three continents proved decentralized training is possible. The market that followed proved it is a narrow exception. Decentralized GPU compute is not one capability: inference and training sit on opposite sides of a WAN boundary drawn by synchronization, failure cost and verification.
+On December 2, 2024, the INTELLECT-1 technical report described a 10B-parameter language model trained on 1 trillion tokens using up to 14 concurrent nodes across 3 continents, with contributions from 30 independent compute providers joining and leaving mid-run, at 83–96% compute utilization and 36.2–41.4% model FLOPS utilization (MFU). It achieved a 400× reduction in communication bandwidth versus traditional data-parallel training (arXiv:2412.01152, submitted December 2, 2024). Source type: independent research paper.
+That result is real, and it is the exception that defines the rule. Two years later, the revenue, the customers and most of the paid compute hours in decentralized networks come from inference, rendering and batch workloads — not from frontier training. The reason is not ideology or token design. It is a boundary made of three costs: how often a workload must synchronize, what one failure destroys, and what a buyer can verify.
+This article explains that boundary with definitions, a comparison table, dated numbers from 2023–2026, two counterexamples, and arithmetic you can recompute. Nothing here is a quote or a price forecast.
+
+### 1. Definitions: training, inference and the fine-tuning middle
+Training updates model weights by computing gradients over batches and applying them. In distributed training, workers exchange gradients or parameters at a fixed cadence. The cadence is the whole story: every synchronization is a barrier that waits for the slowest worker.
+Inference runs a trained model on new inputs. Each request is independent. A request can be retried on another GPU; a batch can be split; a slower card can take smaller requests. There is no global barrier per token unless a single model is sharded across nodes.
+Fine-tuning sits between them. Parameter-efficient methods such as LoRA on a model that fits one node behave like inference with a backward pass: no cross-node barrier at all. Full-parameter fine-tuning or large-scale reinforcement-learning post-training behaves like training.
+Dimension | Training (pre-training / large RL) | Inference (serving) | Single-node fine-tuning (LoRA)
+
+Synchronization | Global barrier every step (or every N steps with DiLoCo-style methods) | None between requests | None across nodes
+Interconnect | NVLink / InfiniBand inside a tight domain | Commodity network is fine | None needed
+Unit of work | A run lasting weeks | A request lasting seconds | An adapter run lasting hours
+Failure cost | Straggler stalls every step; node loss can waste hours since the last checkpoint | Retry one request | Retry one job
+Primary efficiency metric | MFU (achieved FLOPs ÷ peak FLOPs) | Tokens per second, $ per million tokens, time-to-first-token | $ per adapter
+Supply fit | Same generation, reserved, high-bandwidth cluster | Heterogeneous, older cards, spot capacity | One GPU or a small group
+Verification surface | Final evals, loss curves, training reproducibility | Per-output checks and recomputation | Adapter evals
+Who sells it in 2026 | Cloud and neoclouds under contract | Decentralized marketplaces and APIs | Mostly self-serve
+
+Only one row is hostile to a wide-area network — and it is the row that consumes the most capital.
+
+### 2. The physics: a barrier every step
+A synchronous data-parallel training step takes at least:
+step time ≥ compute time + synchronization time
+If compute per step is C and the slowest link adds S, the efficiency ceiling from synchronization alone is C ÷ (C + S). The arithmetic is ours, illustrative, and deliberately simple:
+Scenario | Compute per step C | Sync per step S | Efficiency ceiling C ÷ (C + S)
+
+Tightly coupled cluster | 500 ms | 10 ms | 98.0%
+Cross-continent, large step | 500 ms | 200 ms | 71.4%
+Cross-continent, small step | 100 ms | 200 ms | 33.3%
+
+Two consequences follow.
+First, small models suffer most. A model whose step takes 100 ms spends twice as long waiting as computing once sync takes 200 ms. That is why the first successful decentralized runs used models large enough for compute per step to absorb a slow link — and even then only with new algorithms.
+Second, the wait compounds linearly with the number of steps. One million steps × 200 ms of added synchronization = 200,000 seconds ≈ 55.6 hours of pure waiting (our arithmetic). That is before stragglers, retries and rework from nodes that leave.
+
+#### 2.1 What researchers had to change to cross the WAN
+The literature is a catalogue of ways to synchronize less often:
+
+- DiLoCo (arXiv:2311.08105, first submitted November 14, 2023; revised September 23, 2024) trained on 8 poorly connected workers with 500× less communication than fully synchronous training on the C4 dataset, matching its quality. Independent research paper.
+- INTELLECT-1 / PRIME (arXiv:2412.01152, December 2, 2024): up to 14 concurrent nodes, 3 continents, 30 independent providers, 83–96% compute utilization, 36.2–41.4% MFU, 400× less communication bandwidth than traditional data-parallel training. Independent research paper.
+- Factored Gossip DiLoCo (arXiv:2606.22768, ICML 2026): splits synchronization into non-blocking and blocking stages to reduce blocking under low-bandwidth links. Independent research paper.
+- Distributed MoE Pretraining with DiLoCo (arXiv:2612.01273, December 2026): for mixture-of-experts models, synchronize MoE layers together with shared layers and prefer fewer synchronizations over layer-wise schemes. Independent research paper.
+- Cross-Facility LLM Pre-training on HPC (arXiv:2610.03457v2): lease-style data allocation and queue-aware placement across supercomputing facilities. Independent research paper.
+Every one of these methods buys communication tolerance by spending something else: more local steps (which can slow convergence), larger models per worker, or scheduling complexity. The INTELLECT-1 numbers show both sides at once — 83–96% compute utilization is high, while 36.2–41.4% MFU says a large share of peak hardware throughput was not converted into model progress. That gap is the tax a WAN imposes.
+
+### 3. Why inference is a different topology
+Inference has no global barrier. A request that fails is retried; a slow card takes a smaller batch; a 24GB card serves a quantized 7B model while a 96GB card serves something larger. The marketplace only needs a router that knows which model fits which card.
+That is why the dated 2026 numbers on decentralized networks are dominated by serving and batch work:
+
+- io.net reported that OpenRouter traffic it serves grew from roughly 4 billion tokens per day in June 2026 to about 20 billion per day in October 2026, and that cumulative network earnings passed $30.1M on December 9, 2026 and $32M+ by December 14, 2026, including $1.13M in October 2026. Project-reported.
+- Akash reported about 1.7 billion tokens per day through its AkashML endpoint on OpenRouter and a record $5M in Q1 2026 compute spend. Project-reported.
+- Render integrated Salad Network's roughly 60,000 daily active GPUs (consumer RTX cards across 180 countries) after governance proposal RNP-023 passed with 98.86% approval in April 2026, up from about 5,600–5,700 active GPU nodes; it reports 71M+ frames rendered and AI workloads at about 40%. Project-reported and governance record.
+- Aethir reports ARR of about $147–158M, 430,000+ GPU containers in 94 countries, and more than 1.8B cumulative compute hours. Project-reported.
+The context keeps the scale honest. Cloud infrastructure spending was $168B in Q3 2026 alone, up 55% year over year (Synergy Research, Q3 2026). Independent market research.
+Decentralized compute is a small, real inference market, not a replacement for training clusters — and within inference, heterogeneous supply is an asset when requests are independent and a liability when they are not.
+
+### 4. Three tests for any workload
+Before asking "can a decentralized network run this?", ask three questions.
+Test 1 — Synchronization frequency. Does the workload need a global barrier more often than once every few minutes? If it needs one every training step, a WAN is the wrong fabric unless you adopt DiLoCo-style methods and accept their trade-offs.
+Test 2 — Failure cost per unit. If one node disappears, how much work is lost? An inference request loses seconds. A training run loses everything since the last checkpoint, plus the time to reschedule.
+Test 3 — Verification surface. Training is judged by final evals and loss curves; a buyer cannot cheaply re-run a three-week run. Inference is judged per output: a sample of outputs can be re-run and compared, or checked against hashes and attested environments. The cheaper the unit, the cheaper the check.
+Workload | Sync need | Failure cost | Verification | Fit for decentralized supply
+
+Frontier pre-training | Every step | Very high | Expensive | Poor — research exceptions only
+Full-parameter fine-tuning, multi-node | Every step | High | Medium | Weak
+LoRA / single-node fine-tuning | None | Low | Medium | Good if the model fits one node
+Batch inference | None | Low | Per-output | Strong
+Interactive inference | None | Low | Per-output | Conditional on SLA and routing
+Rendering / media batch | None | Low | Per-output | Strong
+RL post-training across nodes | Frequent | Medium | Medium | Mixed — early research
+
+### 5. Two counterexamples that show the boundary
+Counterexample 1: Gensyn. Gensyn raised roughly $78M from investors including a16z crypto, CoinFund and Galaxy, ran a $16.14M community sale, and launched its mainnet on April 22, 2026 with a fixed 10B token supply and a stack built around reproducible execution and dispute arbitration; its token model routes 70% of on-chain revenue to buyback and burn. Yet a December 2026 independent review observed that its training-oriented products, including RL Swarm, had been paused or sunset, with focus shifted to Delphi, its prediction market; investor tokens begin unlocking in April 2027. Project-reported and independent observation. Even a well-funded, research-grade training network found training hard to monetize and pivoted toward faster feedback loops.
+Counterexample 2: Prime Intellect. Prime Intellect, the team behind INTELLECT-1, raised a $130M Series A at a $1B valuation on July 8, 2026 (Radical Ventures led; NVIDIA, Intel Capital and Dell Capital participated); it reports more than $100M ARR and 6,000+ customers including Ramp and Zapier, acquired Moondream on October 13, 2026, and has removed Web3 and token-incentive language from its materials. Company announcement and press reporting; ARR self-reported. Demand is real, but it is buying managed infrastructure and contracts — not tokenized training. Where decentralized networks do sell training-adjacent capacity, they sell enterprise contracts: Aethir's disclosed $260M, 36-month Axe Compute (NASDAQ: AGPU) agreement for 2,304 B300 GPUs, with $43M prepaid (May 27, 2026), is a reserved-cluster deal backed by a counterparty filing, not a marketplace matching idle cards. Project-reported / counterparty disclosure.
+
+### 6. What the boundary means for operators (disclosure, not a pitch)
+For a decentralized compute network, the strategic conclusion is not "give up on training." It is to stop selling a topology you cannot deliver and start pricing the one you can.
+That means: publish utilization by card model rather than registered GPU count; route inference by VRAM, quantization and latency class; treat reproducibility as a product feature because per-output verification is the only check a buyer can afford; and never market a WAN-bound network as a frontier-training cluster.
+Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. Our design choices follow this boundary: we target inference and lightweight batch workloads that tolerate a WAN, pair revenue-gated emissions with verifiable output hashes and reproduction commands, and do not claim a live mainnet compute marketplace. Our GPU compute marketplace is not live on mainnet.
+
+### 7. FAQ
+Can decentralized networks train large language models? Yes, at research scale. INTELLECT-1 trained a 10B-parameter model on 1T tokens across up to 14 concurrent nodes on 3 continents at 36.2–41.4% MFU (arXiv:2412.01152, December 2, 2024). Whether that is economic at frontier scale is another question; the 2026 record shows most value went to inference.
+Why does WAN latency hurt training more than inference? Training synchronizes every step, so the slowest link adds a fixed delay to every step, multiplied across millions of steps. Inference requests are independent, so a slow link delays one request, not the whole run.
+What is MFU? Model FLOPS utilization: achieved model FLOPs per second divided by the hardware's peak FLOPs per second. Compute utilization (busy time) can be high while MFU is much lower — INTELLECT-1 reported 83–96% and 36.2–41.4% respectively.
+Is fine-tuning training or inference? It depends on topology. LoRA on a model that fits one node needs no cross-node synchronization and behaves like inference with a backward pass. Multi-node full-parameter fine-tuning or large RL runs need per-step synchronization and behave like training.
+If inference fits so well, why do consumer GPUs sit idle? Because paid demand targets specific VRAM and throughput profiles. A marketplace can have supply that is technically online but cannot serve the models buyers want at the price they will pay.
+Does this mean decentralized compute cannot compete? It competes on the inference, rendering and batch side of the boundary, where requests are independent and verification is per output. The $168B quarterly cloud market (Synergy, Q3 2026) is not the target; the long tail of inference demand is.
+
+### 8. Sources and method
+
+- INTELLECT-1 Technical Report — arXiv:2412.01152, submitted December 2, 2024; 10B parameters, 1T tokens, up to 14 concurrent nodes, 3 continents, 30 providers, 83–96% compute utilization, 36.2–41.4% MFU, 400× communication bandwidth reduction. Independent research paper.
+- DiLoCo — arXiv:2311.08105, first submitted November 14, 2023, revised September 23, 2024; 8 workers, 500× less communication than fully synchronous training on C4. Independent research paper.
+- Factored Gossip DiLoCo — arXiv:2606.22768, ICML 2026; Distributed MoE Pretraining with DiLoCo — arXiv:2612.01273, December 2026; Cross-Facility LLM Pre-training on HPC — arXiv:2610.03457v2. Independent research papers.
+- Gensyn — mainnet April 22, 2026; fixed 10B supply; ~$78M raised; $16.14M community sale; 70% of on-chain revenue to buyback and burn; December 2026 independent observation of training products paused/sunset and focus on Delphi; investor unlock from April 2027. Project-reported and independent observation.
+- Prime Intellect — $130M Series A at $1B valuation, July 8, 2026; self-reported ARR above $100M and 6,000+ customers; Moondream acquisition October 13, 2026; Web3/token language removed. Company announcement and press reporting.
+- Render — RNP-023 passed 98.86% (April 2026); ~60,000 daily active GPUs via Salad; ~5,600–5,700 active GPU nodes before integration; 71M+ frames; AI workloads ~40%. Project-reported and governance record.
+- io.net — OpenRouter-served volume ~4B tokens/day (June 2026) to ~20B (October 2026); cumulative network earnings $30.1M (December 9, 2026) and $32M+ (December 14, 2026); $1.13M in October 2026. Project-reported.
+- Akash — AkashML ~1.7B tokens/day on OpenRouter; Q1 2026 compute spend $5M. Project-reported.
+- Aethir — ARR ~$147–158M; 430,000+ GPU containers; 94 countries; 1.8B+ compute hours; $260M/36-month Axe Compute agreement for 2,304 B300 with $43M prepaid (May 27, 2026). Project-reported / counterparty disclosure.
+- Synergy Research — cloud infrastructure spend $168B in Q3 2026, up 55% year over year. Independent market research.
+Method note. Project-reported figures are labelled and not treated as independent verification. The synchronization-efficiency table and the 55.6-hour waiting figure are illustrative arithmetic on stated assumptions, not measurements of any specific cluster. All ratios are recomputable from the numbers shown.
+
+### 9. Disclosure
+Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. This is research and education, not investment advice, a quote, or an offer to sell compute. Project-reported figures are identified as such. OMC's GPU compute marketplace is not live on mainnet.
 
 ### Ready to join the grid?
 Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.

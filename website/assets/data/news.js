@@ -10,6 +10,15 @@
 
 window.OMC_NEWS = [
   {
+    id: "deep-2026-12-29-inference-training",
+    date: "2026-12-29",
+    kind: "dev",
+    t: "nw.deep4.t",
+    d: "nw.deep4.d",
+    href: "/news/decentralized-gpu-inference-vs-training",
+    slug: "decentralized-gpu-inference-vs-training"
+  },
+  {
     id: "deep-2026-12-28-contracts",
     date: "2026-12-28",
     kind: "dev",
