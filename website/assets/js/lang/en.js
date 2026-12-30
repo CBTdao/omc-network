@@ -61,6 +61,7 @@ window.I18N.en = {
   "f.tokenomics": "Tokenomics",
   "f.airdrop": "Airdrop",
   "f.x": "X / Twitter",
+  "f.yt": "YouTube",
   "f.tg": "Telegram",
   "f.wppdf": "Whitepaper PDF",
   "f.deckpdf": "Whitepaper Deck",

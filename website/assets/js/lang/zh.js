@@ -58,6 +58,7 @@ window.I18N.zh = {
   "f.tokenomics": "代币经济",
   "f.airdrop": "空投",
   "f.x": "X（推特）",
+  "f.yt": "YouTube 频道",
   "f.tg": "Telegram 电报群",
   "f.wppdf": "白皮书 PDF",
   "f.deckpdf": "白皮书演示版",

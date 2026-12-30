@@ -81,6 +81,7 @@ SAME_AS = [
     "https://x.com/Omniverse_Depin",
     "https://t.me/OmniverseCompute",
     "https://dev.to/omniverse_depin",
+    "https://www.youtube.com/@OmniverseCompute",
 ]
 
 DESC_EN = (
