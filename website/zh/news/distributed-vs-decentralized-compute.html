@@ -13,7 +13,7 @@
 {"@id":"https://omc.network/#organization","alternateName":["Omniverse Compute","OMC"],"disambiguatingDescription":"泛宇宙算力（OMC）是 BNB Chain 上一个独立的 DePIN 项目，做的是出租闲置 GPU 的去中心化算力网络；该名称与 NVIDIA 的 Omniverse 3D 平台、美联储公开市场委员会（FOMC）及任何中央银行的机构无关。","@type":"Organization","name":"Omniverse Compute","url":"https://omc.network","logo":"https://omc.network/assets/img/logo.png","sameAs":["https://github.com/CBTdao","https://x.com/Omniverse_Depin","https://t.me/OmniverseCompute","https://dev.to/omniverse_depin"],"@context":"https://schema.org"}
   </script>
   <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"分布式算力与去中心化算力：GPU 算力出租靠什么成立","url":"https://omc.network/zh/news/distributed-vs-decentralized-compute","description":"技术深度指南：拆解 WAN 延迟、按卡型出租率、预留盈亏平衡与可验证执行，讲清 GPU 算力出租成立的三层条件。","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},"dateModified": "2026-12-28"}
+{"@context":"https://schema.org","@type":"WebPage","name":"分布式算力与去中心化算力：GPU 算力出租靠什么成立","url":"https://omc.network/zh/news/distributed-vs-decentralized-compute","description":"技术深度指南：拆解 WAN 延迟、按卡型出租率、预留盈亏平衡与可验证执行，讲清 GPU 算力出租成立的三层条件。","isPartOf":{"@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network"},"dateModified": "2026-12-30"}
   </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://omc.network/"},{"@type":"ListItem","position":2,"name":"动态","item":"https://omc.network/zh/news"},{"@type":"ListItem","position":3,"name":"分布式算力与去中心化算力：GPU 算力出租靠什么成立","item":"https://omc.network/zh/news/distributed-vs-decentralized-compute"}]}
@@ -117,6 +117,13 @@
 <p><strong>一份写给技术决策者的深度指南：分清分布式 GPU 计算与去中心化算力网络，拆开算力出租背后的物理约束、可验证性与结算机制。</strong></p>
 <p>「分布式算力」和「去中心化算力」经常被当成同义词混用。它们不是一回事：前者是<strong>系统架构</strong>，回答"一个任务怎么拆到多台机器上跑"；后者是<strong>所有权与结算架构</strong>，回答"谁拥有机器、谁决定准入、谁给谁付钱"。把两者混为一谈，是很多算力出租项目承诺了拓扑结构根本交付不了的能力、以及买家发现"百万张 GPU"里几乎找不到能跑自己负载的真实容量时，最常踩的坑。</p>
 <p>本文把两个概念拆开，再逐层讲清决定一笔 GPU 算力出租能否成立的三个层面：物理、验证、结算。文中每个数字都标了来源与观测日期；项目自报口径单独标注。所有内容不构成报价、算力出售要约或投资建议。</p>
+<figure style="margin:30px auto 26px;max-width:380px;text-align:center;">
+<video controls playsinline preload="metadata" poster="/assets/video/poster-distributed-compute-zh.jpg" width="360" height="640" style="display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:18px;border:1px solid rgba(128,128,128,.28);background:#070b16;" aria-label="分布式算力：28 秒视频讲解">
+<source src="/assets/video/distributed-compute-zh.mp4" type="video/mp4">
+<a href="/assets/video/distributed-compute-zh.mp4">下载视频（MP4，28 秒）</a>
+</video>
+<figcaption style="margin-top:10px;font-size:14px;line-height:1.55;opacity:.8;">视频版：28 秒看懂「分布式算力」在解决什么问题。</figcaption>
+</figure>
 <hr />
 <h2 id="1-两个被混用的词">1. 两个被混用的词</h2>
 <p><strong>分布式算力（distributed compute）</strong>指一个任务跨多台机器执行。这些机器可以同属一家公司的一个数据中心，也可以分属十个国家的十个陌生人。核心特征是<em>拆分负载</em>——数据并行、张量并行、流水线切分、分片，或一批彼此独立的子任务——并对各 pieces 做协调。</p>

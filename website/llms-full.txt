@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-29 from contracts/params.json v13 (2026-12-20) by
+Generated 2026-12-30 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -579,6 +579,7 @@ Whitepaper · v3.0
 Decentralized GPU Computing Network — BNB Chain Ecosystem & Layer 2 Rollup Dedicated Scaling Network. Native Token: OMC (BEP-20).
 
 📄 Whitepaper v3.0 (English)Full document · PDF · 22 pages 📊 Whitepaper DeckPresentation deck · PDF · 13 slides
+Watch or download the 30-second explainer (MP4) Watch: OMC in 30 seconds — why a GPU “shortage” is mostly a utilization problem, and how verified tasks get paid.
 
 ### Contents
 1 · Executive Summary 2 · Problem and Opportunity 3 · Supported Workloads and Limits 4 · Architecture 5 · Verification and Trust 6 · Security and Privacy 7 · Economics and the OMC Token 8 · Governance 9 · Competitive Landscape 10 · Roadmap 11 · Team, Audits and Legal 12 · Risk Factors 13 · References and Data Sources This document is provided for informational purposes only. It is not an offer to sell, or a solicitation of an offer to buy, any token or security, and it is not investment, legal, tax or accounting advice. OMC is a utility token intended for use within the OMC network; no return, price appreciation or liquidity is promised or implied. Statements about future development are forward-looking and may not be realized. The availability of the token may be restricted in some jurisdictions; it is the reader's responsibility to comply with local laws. Readers should review Section 12 (Risk Factors) and obtain independent professional advice before participating.
@@ -2408,6 +2409,7 @@ A technical guide to distributed vs decentralized compute: WAN limits, per-model
 A technical field guide to distributed GPU computing, decentralized compute networks, and the economics of renting GPUs across independent machines.
 Distributed compute and decentralized compute are often used as if they were synonyms. They are not. One is a systems architecture; the other is an ownership and settlement architecture. Confusing them is the single most common reason GPU rental projects promise something their network topology cannot physically deliver — and the reason buyers keep discovering that a "million GPUs" marketplace has almost no rentable capacity for the workload they actually need.
 This guide separates the two, then walks through the three layers that decide whether a GPU rental transaction is real: physics, verification, and settlement. Every number below is dated and attributed; project-reported figures are labeled as such. No figure here is a quote, an offer to sell compute, or a price forecast.
+Download the video (MP4, 48 seconds) Watch: the 48-second version of this guide — distributed vs decentralized compute, with voiceover.
 
 ### 1. Two words that get mixed up
 Distributed compute means one job runs across multiple machines. The machines may sit in one data center owned by one company, or in ten countries owned by ten strangers. The defining property is splitting a workload — across data parallelism, tensor parallelism, pipeline stages, shards, or independent tasks — and coordinating the pieces.
