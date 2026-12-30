@@ -1476,7 +1476,7 @@ Project Updates
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-34 posts
+35 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
 #### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
@@ -1491,6 +1491,11 @@ Engineering Oct 1, 2026 📌 Pinned
 
 #### OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist
 The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.
+
+Engineering Dec 30, 2026
+
+#### Revenue-Gated Emissions: Three Mechanisms Behind One Phrase
+Fee burns, emission ceilings and formula gates all get called revenue-gated. Dated 2026 data from io.net, Akash, Gensyn and Bittensor shows how to tell them apart.
 
 Engineering Dec 29, 2026
 
@@ -2706,6 +2711,120 @@ Ecosystem Oct 26, 2026
 
 ## The one dial that decides if a 70B model fits your GPU: quantization, explained
 New on top.omc.network: a plain-English glossary entry on quantization, the one formula (VRAM ≈ params × bytes/weight) every local-LLM buyer needs, and why Q4_K_M is the default. Read the glossary →
+
+### Ready to join the grid?
+Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+
+## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase
+URL: https://omc.network/news/revenue-gated-emissions · lang: en
+
+Engineering Dec 30, 2026
+
+## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase
+Fee burns, emission ceilings and formula gates all get called revenue-gated. Dated 2026 data from io.net, Akash, Gensyn and Bittensor shows how to tell them apart.
+
+## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase, and How to Tell Them Apart
+In 2026, almost every decentralized compute network says its token supply is tied to revenue. Three mechanisms hide behind that sentence — a fee burn, an emission ceiling and a formula gate — and only one makes supply a function of revenue. One question, one formula and two divisions tell them apart.
+On June 11, 2026, io.net switched on its Incentive Dynamic Engine: suppliers are paid in USD terms and at least 50% of revenue after the supplier share is burned. In March 2026, Akash moved to Burn-Mint Equilibrium, where payments buy and burn AKT. On April 22, 2026, Gensyn launched its mainnet with 70% of on-chain revenue routed to buyback and burn. One slogan, three designs — and "follows" does a lot of work.
+All figures are dated and attributed by type; nothing here is a quote, forecast or investment advice.
+
+### 1. Three mechanisms, not one
+A fee burn leaves emission on its schedule and destroys a slice of each fee. Revenue changes the burn, not the emission. Net supply change = emission minus burn.
+An emission ceiling releases tokens by a published schedule, capped per year or per block, sometimes at a rate a DAO sets. Revenue is not in the formula: a ceiling caps dilution, it does not link supply to revenue.
+A formula gate makes emission itself a function of revenue: daily emission = min(annual ceiling ÷ 365, k × trailing-30-day fee revenue ÷ 30). Zero revenue, zero emission.
+Mechanism | What revenue changes | What sets emission | Emission if revenue = 0 | Number to ask for
+
+Fee burn | The burn | A calendar | Unchanged | Burn ÷ emission, per epoch
+Emission ceiling | Nothing | A published ceiling | Unchanged | Ceiling, who can change the rate, unlocks
+Formula gate | The emission | k × trailing revenue | Zero | Formula, k, the contract computing it
+
+The designs combine, and the labels usually do. So is the test: ask what happens to emission if revenue falls to zero tomorrow. "The schedule keeps releasing, but we burn a share" describes a fee burn with a ceiling — possibly good design, but not revenue-gated emission.
+
+### 2. The arithmetic of a gate
+A gate turns the burn-to-emission ratio into a parameter. If a network burns a share b of fee revenue R and emits k × R while revenue is the binding constraint, then:
+burn ÷ emission = (b × R) ÷ (k × R) = b ÷ k
+Revenue cancels. With b = 50% of fee revenue, coverage depends only on k:
+k (emission multiple of fee revenue) | Burn ÷ emission | Net supply, revenue-bound
+
+3 | 16.7% | Net issuance of 83.3% of emission
+2 | 25.0% | Net issuance
+1.5 | 33.3% | Net issuance
+1 | 50.0% | Net issuance
+0.75 | 66.7% | Net issuance
+0.5 | 100.0% | Net zero: burn equals emission
+
+Two limits matter as much. First, the min() binds: once k × monthly revenue exceeds the annual ceiling, emission is capped and coverage rises above b ÷ k. Second, zero revenue means zero emission and zero burn — supply stops growing, but nothing is destroyed, and no formula creates the revenue that moves the gate.
+
+### 3. What the 2026 public record shows
+A fee burn in practice: io.net. Suppliers get USD terms and at least 50% of revenue after the supplier share is burned; first-year target 12M IO (project-reported). CoinPaprika counted 2.94M IO burned against 13.62M IO emitted from June 11 to November 19, 2026 — 21.6% coverage, annualized 6.6M–10.3M, below target (independent review). Burns were lumpy: 70 epochs made up 90%, one 500,000 IO burn 15.4%. Own Your Mind reviewed 889 settlement periods: daily rewards fell only from 87,773 IO (June–July) to 83,271 IO (November–December), tracking the release schedule more than demand (December 3, 2026). Revenue was real — $30.1M cumulative on December 9, $32M+ by December 14, including $1.13M in October (project-reported) — but so was issuance: 800M supply, a 13.29M IO unlock on December 11, and a mid-December price of $0.068–0.098 against a $6.438 high.
+The pure calendar: Bittensor. The network issues about 3,600 TAO a day after the December 2025 halving (≈$0.98M at ~$271), set by schedule, not by who pays for inference. SubConnect's external-revenue index rose from $28–35M a year (August 2026) to about $70M (November 4, 2026), with nine compute and infrastructure subnets at 78–82% (independent index). Chutes (SN64) takes 14.4% of emissions — about 518 TAO a day, $51.2M a year on our arithmetic — against $1.3–2.4M external revenue: 21.3–39.4×, quoted as 22:1–40:1 by Grey Area Labs (December 3, 2026) and Pine Analytics (March 23, 2026). That is the subsidy ratio: rewards divided by external revenue. At 22:1–40:1, dilution funds 95.5–97.5% of supplier compensation; without it, Chutes' inference costs $1.41 per million tokens vs Together $0.88 and DeepSeek $0.40–0.80.
+A spend-triggered burn: Akash. No spend, no burn — honest. But the burn can only be as large as the business: $5M of Q1 2026 compute spend and about 1.7B tokens a day on AkashML (project-reported) against independent telemetry counting 386–402 GPUs actually online, a 63.5% utilization ceiling, one workstation card (RTX PRO 6000 SE 96GB) at 96% rented and 45% of revenue, consumer cards near idle, and annualized revenue around $3.36M (AI Token Insights, December 12, 2026; Kairos Signal, December 5, 2026).
+A burn share is not a business: Gensyn. Routing 70% of on-chain revenue to buyback and burn cannot make revenue exist; by December 2026 an independent review observed its training products paused or sunset, focus moved to Delphi, and investor tokens unlocking from April 2027. Counterexample: Prime Intellect. It raised $130M at a $1B valuation on July 8, 2026, reports over $100M ARR and 6,000+ customers with Web3 and token language removed, and acquired Moondream on October 13 (company announcements; ARR self-reported). The strongest version of "emissions follow revenue" is having the revenue and not needing the emission.
+For scale: cloud infrastructure spending was $168B in Q3 2026 alone, up 55% (Synergy Research), while DePIN compute ran above $200M annualized in early 2026 (DeFiLlama and Dune, via Odaily).
+
+### 4. The second number: the subsidy ratio
+Burn ÷ emission compares two token-side numbers, not whether buyers paid for what was burned. The subsidy ratio compares both sides:
+subsidy ratio = market value of token rewards distributed to suppliers ÷ external revenue collected from customers
+At a ratio of 1, rewards equal customer revenue. At 22, every $1 of customer revenue comes with $22 of token rewards. The share of supplier compensation funded by dilution is ratio ÷ (1 + ratio):
+Subsidy ratio | Share of supplier compensation funded by dilution
+
+1 | 50.0%
+3 | 75.0%
+10 | 90.9%
+22 | 95.7%
+40 | 97.6%
+
+Three rules make it hard to game: count only external customer revenue (first-party or affiliated jobs are a pilot, not a market); use a trailing period, not an annualized best week; state the token price and date. A network with a subsidy ratio above 1 is selling at a promotional price funded by its emission schedule — and the promotion ends when the schedule slows.
+
+### 5. Six questions that separate the three mechanisms
+
+- If revenue went to zero tomorrow, what happens to emission? A formula with revenue in it is a gate; "the schedule, but we burn" is a fee burn. Only one is revenue-gated.
+- Is the formula executable on-chain today, or only a paragraph? Ask for the contract, the current k, who can change it, and the timelock.
+- Are suppliers paid in USD terms or in the token? Token pay means the token price sets the rental price and the subsidy ratio does the work.
+- What is burn ÷ emission per epoch, from someone outside the network? A cumulative burn headline is a vanity number; coverage should reconcile to chain.
+- What is the subsidy ratio, and what is in the revenue denominator? If it excludes first-party jobs, related-party volume or token appreciation, it is not a market number.
+- Who can raise supply? A fixed cap with no owner and no mint differs from a cap a team or DAO can raise by a vote.
+A good answer to all six is rare. That is why the questions are worth asking.
+
+### 6. What gating does not do
+
+- It does not create revenue. Zero revenue means zero emission and zero burn: supply stops growing, but the token still has no cash flow, and a published ceiling still releases tokens on schedule unless a burn covers it.
+- It does not make compute cheap. If true cost exceeds centralized alternatives — Chutes at $1.41 per million tokens vs Together $0.88 — gating turns a subsidized price into an honest, uncompetitive one.
+- It can be gamed through parameters. k, the fee rate and the definition of revenue are all chosen; a high k is a calendar in a revenue costume if the revenue comes from affiliates. Watch the denominator.
+- It is largely untested. We could not find a published multi-quarter record of any network's gate holding emission at zero through a revenue drought. Until one exists, gating is a design, not a track record.
+
+### 7. OMC's own numbers, checked by the same rules
+Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project; we apply the test above to ourselves. Nothing here claims a mainnet compute marketplace or mainnet staking is live, or forecasts price.
+Supply: a ceiling, not a gate. OMC's published tokenomics set a fixed supply of 1,000,000,000 OMC with no owner and no mint. The 500M reward pool is 400M scheduled plus a 100M DAO reserve not mintable before 2037-01-01 without a governance vote. Scheduled ceilings: 10M OMC in year 1, 20M in year 2, 30M in year 3, 40M in year 4, then 50M a year from year 5 to year 10, linear by the second within each year. On-chain, the DAO sets the rate one year at a time, clamped by a stake-based ceiling (20% on mainnet, binding below 50M OMC staked). Project parameters. Because our earlier drafts used the phrase loosely: this is an emission ceiling plus a revenue-linked burn, not a formula gate. OMC does not publish a k × trailing-revenue formula today.
+Revenue: 30% of the fee destroyed at settlement. The design charges a 3% protocol fee per settled job; 30% of it is destroyed at settlement — 0.9% of settled job volume — and 70% goes to the reputation reward pool; paying in OMC takes 10% off the fee. Whitepaper illustration, not a forecast: at $10M of monthly settled volume, the monthly burn would be about $90,000.
+The break-even we publish against ourselves. Fee burn ÷ year-1 ceiling = (0.9% × annual settled volume) ÷ (10M OMC × P), with P the OMC price. Coverage hits 100% only when annual settled volume = $1.11B × P. P is an assumed input, not a quote or forecast.
+Assumed price P (not a quote) | Annual settled volume needed for fee burn to equal the year-1 ceiling
+
+$0.05 | $55.6M
+$0.10 | $111M
+$0.25 | $278M
+$1.00 | $1.11B
+
+At a $0.10 assumed price, covering the year-1 ceiling needs $111M of annual settled volume — more than half the sector's $200M annualized revenue in early 2026. With no settled volume, coverage is 0%. Two disclosures we owe our own test. The whitepaper states that OMC's own first-party AI workloads run on the same terms and fee split as any buyer; we count them separately because they are a pilot, not external demand. And OMC has no multi-quarter record of a gate holding emission at zero either. The difference between us and the networks above is not that we solved it — it is that we will publish the number when there is one.
+
+### 8. FAQ
+What are revenue-gated emissions? Tokens released as a function of network revenue: daily emission = min(annual ceiling ÷ 365, k × trailing-30-day fee revenue ÷ 30). Fee burns and ceilings are different mechanisms.
+Is a token burn the same thing? No. A burn destroys a share of fee revenue; it does not change what the schedule releases. Net supply is emission minus burn, and coverage below 100% is still issuance.
+What is a subsidy ratio? Token rewards distributed to suppliers divided by external customer revenue. At Chutes' estimated 22:1–40:1, dilution funds about 95.5–97.6% of supplier compensation.
+
+### 9. Sources and method
+
+- io.net — IDE launch (June 11, 2026), USD-terms supplier pay, burn design and cumulative network earnings: project disclosures. Burn and emission counts: CoinPaprika io.net research, November 2026. Settlement-period and daily-reward review: Own Your Mind, December 3, 2026. Total supply, unlock and price data: project disclosures and market data, December 2026.
+- Bittensor — emission schedule, December 2025 halving and subnet count: Bittensor documentation and ecosystem trackers. External-revenue index: SubConnect, August 2026 and November 4, 2026. Chutes (SN64) emission share, external revenue and unsubsidized inference cost: Grey Area Labs, December 3, 2026; Pine Analytics, March 23, 2026.
+- Akash — Burn-Mint Equilibrium, Q1 2026 compute spend and AkashML volume: project disclosures. Per-model GPU telemetry and utilization ceiling: AI Token Insights, December 12, 2026; Kairos Signal, December 5, 2026. Annualized revenue estimate: DeFiLlama, December 2026.
+- Gensyn — mainnet, token model, fundraising and unlock schedule: project disclosures. Training-product status and focus shift: independent observation, December 2026.
+- Prime Intellect — Series A, Moondream acquisition and removal of Web3 language: company announcements and press reporting, July–October 2026. ARR and customer count: company-reported.
+- Market context — Synergy Research, Q3 2026 cloud infrastructure spending; DeFiLlama and Dune via Odaily, early 2026 DePIN compute revenue.
+- Omniverse Compute — token supply, reward-pool schedule, staking ceiling, protocol fee, fee split and whitepaper illustration: OMC whitepaper, tokenomics page and public parameters file, December 2026.
+Method note. All ratios (burn ÷ emission, subsidy ratio, break-even volume) are computed from the dated figures in the body. The k-table in Section 2 and the break-even table in Section 7 are arithmetic on stated assumptions, not measurements or forecasts. Project-reported figures are labelled and not treated as independently verified.
+
+### 10. Disclosure
+Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. This is research and education, not investment advice, a price forecast, a quote or an offer to sell compute or tokens. Project-reported figures are identified as such. No statement here should be read as a claim that a mainnet compute marketplace or mainnet staking is live.
 
 ### Ready to join the grid?
 Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.

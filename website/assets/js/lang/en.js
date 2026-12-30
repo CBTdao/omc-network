@@ -553,6 +553,8 @@ window.I18N.en = {
   "nw.deep3.d": "GPU rental is two markets: spot GPU-hours and take-or-pay contracts. Dated 2026 prices, the missing reserved rate and the GPU-count gap.",
   "nw.deep4.t": "Decentralized GPU Compute: Inference Scales, Training Doesn't",
   "nw.deep4.d": "Why decentralized GPU networks win inference and lose training: WAN sync costs, INTELLECT-1, DiLoCo, Gensyn's pivot, dated 2026 data.",
+  "nw.deep5.t": "Revenue-Gated Emissions: Three Mechanisms Behind One Phrase",
+  "nw.deep5.d": "Fee burns, emission ceilings and formula gates all get called revenue-gated. Dated 2026 data from io.net, Akash, Gensyn and Bittensor shows how to tell them apart.",
   "nw.announce.t": "The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join",
   "nw.announce.d": "Registration is live. 20,000,000 OMC is split into 1,000,000 slots of 20 OMC each, first come first served. No purchase and no presale — a wallet signature is enough, with two optional X tasks. Claiming opens 1 January 2027 with a 0.01 BNB processing fee per entry. Read the announcement →",
   "nw15.t": "The one dial that decides if a 70B model fits your GPU: quantization, explained",

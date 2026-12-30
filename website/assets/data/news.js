@@ -10,6 +10,15 @@
 
 window.OMC_NEWS = [
   {
+    id: "deep-2026-12-30-emissions",
+    date: "2026-12-30",
+    kind: "dev",
+    t: "nw.deep5.t",
+    d: "nw.deep5.d",
+    href: "/news/revenue-gated-emissions",
+    slug: "revenue-gated-emissions"
+  },
+  {
     id: "deep-2026-12-29-inference-training",
     date: "2026-12-29",
     kind: "dev",

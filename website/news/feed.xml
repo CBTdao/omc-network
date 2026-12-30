@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Revenue-Gated Emissions: Three Mechanisms Behind One Phrase</title>
+      <link>https://omc.network/news/revenue-gated-emissions</link>
+      <guid isPermaLink="false">omc-news-en-deep-2026-12-30-emissions</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>Fee burns, emission ceilings and formula gates all get called revenue-gated. Dated 2026 data from io.net, Akash, Gensyn and Bittensor shows how to tell them apart.</description>
+    </item>
     <item>
       <title>Decentralized GPU Compute: Inference Scales, Training Doesn&#x27;t</title>
       <link>https://omc.network/news/decentralized-gpu-inference-vs-training</link>
