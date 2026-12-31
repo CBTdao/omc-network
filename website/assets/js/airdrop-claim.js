@@ -48,6 +48,7 @@
        publishes the same value under airdrop.claimContract and the test
        suite keeps the two in sync. */
     airdrop: "0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6",
+    instantClaim: "0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9",
     token: "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B"
   };
 
@@ -60,7 +61,8 @@
     claim: "0xae0b51df",          /* claim(uint256,uint256,bytes32[]) */
     claimed: "0xc884ef83",        /* claimed(address)                 */
     merkleRoot: "0x2eb4a7ab",     /* merkleRoot()                     */
-    poolRemaining: "0xa4554484"   /* poolRemaining()                  */
+    poolRemaining: "0xa4554484",  /* poolRemaining()                  */
+    instantClaim: "0x38926b6d"    /* claim(uint256,bytes)             */
   };
 
   function T(key, params) {
@@ -91,6 +93,19 @@
     var tail = "";
     for (var i = 0; i < nodes.length; i++) tail += pad32(nodes[i]);
     return "0x" + head + tail;
+  }
+
+  /* claim(uint256 entries, bytes signature) — head word 0 = entries,
+     head word 1 = offset 64, then signature length and padded bytes. */
+  function encodeInstantClaim(entries, signature) {
+    var sig = String(signature || "").replace(/^0x/i, "").toLowerCase();
+    if (!/^[0-9a-f]{130}$/.test(sig)) return "0x";
+    return "0x" +
+      SEL.instantClaim.slice(2) +
+      hex(entries, 64) +
+      hex(64, 64) +
+      hex(65, 64) +
+      sig.padEnd(130, "0");
   }
 
   function encodeAddressCall(selector, addr) {
@@ -170,6 +185,35 @@
       .catch(function () { return { ok: false, code: "NETWORK" }; });
   }
 
+  /* Post-freeze registrations get an EIP-712 ticket instead of a Merkle proof. */
+  function fetchTicket(addr) {
+    var a = String(addr || "").toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(a)) return Promise.resolve({ ok: false, code: "BAD_ADDRESS" });
+    return fetch("/api/airdrop/instant-auth?address=" + encodeURIComponent(a), {
+      headers: { Accept: "application/json" },
+      cache: "no-store"
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (b) { return { status: res.status, body: b }; });
+      })
+      .then(function (r) {
+        var b = r.body || {};
+        if (r.status === 503 || b.ok === false) return { ok: false, code: b.code || "TICKET_UNAVAILABLE" };
+        if (!b.eligible) return { ok: true, eligible: false, entries: 0 };
+        return {
+          ok: true,
+          eligible: true,
+          entries: Number(b.entries),
+          nonce: Number(b.nonce),
+          signature: b.signature,
+          contract: b.contract || CFG.instantClaim,
+          feeWei: BigInt(b.feeWei),
+          amountOmc: Number(b.amountOmc)
+        };
+      })
+      .catch(function () { return { ok: false, code: "NETWORK" }; });
+  }
+
   /* ---------------- chain switching ---------------- */
 
   function ensureChain() {
@@ -215,7 +259,19 @@
     if (!a) return Promise.resolve({ ok: false, code: "NO_WALLET" });
     return fetchProof(a).then(function (p) {
       if (!p.ok) return p;
-      if (!p.eligible) return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
+      if (!p.eligible) {
+        if (!CFG.instantClaim) return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
+        return fetchTicket(a).then(function (t) {
+          if (!t.ok || !t.eligible || t.entries <= 0) {
+            return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
+          }
+          return {
+            ok: true, eligible: true, instant: true, frozen: t.entries,
+            already: 0, remaining: t.entries, feeWei: t.feeWei,
+            amountOmc: t.amountOmc, ticket: t
+          };
+        });
+      }
       var base = { ok: true, eligible: true, frozen: p.entries };
       if (!CFG.airdrop) return Object.assign(base, { deployed: false, already: 0, remaining: p.entries });
       return readClaimed(a)
@@ -235,6 +291,37 @@
 
   /* ---------------- claim ---------------- */
 
+  function sendInstantClaim(a, t) {
+    var value = BigInt(t.feeWei);
+    var provider = wallet().provider();
+    return provider
+      .request({
+        method: "eth_sendTransaction",
+        params: [{
+          from: a,
+          to: t.contract,
+          value: "0x" + value.toString(16),
+          data: encodeInstantClaim(t.entries, t.signature)
+        }]
+      })
+      .then(function (hash) {
+        return {
+          ok: true,
+          hash: hash,
+          entries: t.entries,
+          amountOmc: t.amountOmc,
+          feeWei: value,
+          url: CFG.explorer + "/tx/" + hash
+        };
+      })
+      .catch(function (err) {
+        var code = err && (err.code === 4001 || err.code === "ACTION_REJECTED")
+          ? "USER_REJECTED"
+          : "SEND_FAILED";
+        return { ok: false, code: code };
+      });
+  }
+
   var busy = false;
 
   function claim() {
@@ -248,7 +335,14 @@
       .then(function () { return fetchProof(a); })
       .then(function (p) {
         if (!p.ok) return p;
-        if (!p.eligible) return { ok: false, code: "NOT_ELIGIBLE" };
+        if (!p.eligible) {
+          if (!CFG.instantClaim) return { ok: false, code: "NOT_ELIGIBLE" };
+          return fetchTicket(a).then(function (t) {
+            if (!t.ok) return t;
+            if (!t.eligible || t.entries <= 0) return { ok: false, code: "NOT_ELIGIBLE" };
+            return sendInstantClaim(a, t);
+          });
+        }
         /* Re-read the consumed entries on chain: the button may have been open
            on a shared screen for a while, and the wallet may hold a claim that
            this browser never saw. */
@@ -325,8 +419,10 @@
     isDeployed: function () { return !!CFG.airdrop; },
     perEntryOmc: PER_ENTRY_OMC,
     encodeClaim: encodeClaim,
+    encodeInstantClaim: encodeInstantClaim,
     sel: SEL,
     proof: fetchProof,
+    ticket: fetchTicket,
     status: status,
     claim: claim,
     waitForReceipt: waitForReceipt,

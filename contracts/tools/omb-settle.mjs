@@ -141,7 +141,7 @@ async function main() {
   /* 2. Chain state. */
   const record = JSON.parse(fs.readFileSync(RECORD, "utf8"));
   const omb = record.address;
-  const airdrop = record.airdrop || ethers.ZeroAddress;
+  const airdrop = process.env.OMB_AIRDROP_ADDRESS || record.airdrop || ethers.ZeroAddress;
   const provider = new ethers.JsonRpcProvider(RPC, 56);
   const chainId = Number((await provider.getNetwork()).chainId);
   if (chainId !== CHAIN_ID) throw new Error(`wrong chain ${chainId}, expected ${CHAIN_ID}`);

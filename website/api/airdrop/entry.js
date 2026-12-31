@@ -14,6 +14,7 @@ const { parseMessage, dayKeyUTC8, normalizeAddress, ADDRESS_RE } = require("../_
 const { getPool, hashIp, send } = require("../_lib/db");
 const { registerEntry } = require("../_lib/store");
 const { ensureSchema } = require("../_lib/migrate");
+const { attachTicket } = require("../_lib/instant-claim");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -94,6 +95,7 @@ module.exports = async function handler(req, res) {
         cap: result.cap,
       },
       allocation: result.allocation || null,
+      instantClaim: result.code === "OK" ? await attachTicket(pool, address) : null,
     });
   } catch (err) {
     console.error("airdrop entry failed", err && err.message);
