@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
     const ticket = await ticketFor(pool, addr);
     if (!ticket) return send(res, 200, { ok: true, eligible: false, reason: "NOTHING_TO_CLAIM" });
     if (!ticket.ok) {
-      const status = ticket.code === "USE_LEGACY" ? 200 : 503;
+      const status = ticket.code === "USE_LEGACY" || ticket.code === "POOL_EXHAUSTED" ? 200 : 503;
       return send(res, status, { ok: false, eligible: false, code: ticket.code });
     }
     return send(res, 200, { ok: true, eligible: true, ...ticket });

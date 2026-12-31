@@ -12,6 +12,7 @@ const { ethers, Wallet, JsonRpcProvider } = require("ethers");
 const LEDGER = require("./ledger.generated");
 
 const CONTRACT = "0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9";
+const OMC = "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B";
 const CHAIN_ID = 56;
 const RPC = "https://bsc-dataseed.binance.org";
 const NAME = "OMC Instant Claim";
@@ -32,6 +33,24 @@ const ABI = [
   "function nonces(address) view returns (uint256)",
   "function instantClaimed(address) view returns (uint256)",
 ];
+const OMC_ABI = ["function balanceOf(address) view returns (uint256)"];
+const OMC_UNIT = 10n ** 18n;
+
+/** The instant pool is 100,000 OMC = 5,000 entries; the contract's own
+ *  MAX_ENTRIES_TOTAL cannot gate on pool balance, so the ticket issuer must. */
+function poolEntriesFromBalance(balanceWei) {
+  const cost = BigInt(PER_ENTRY_OMC) * OMC_UNIT;
+  return balanceWei > 0n ? Number(balanceWei / cost) : 0;
+}
+
+function computeEntries({ earned, claimed, poolBalanceWei }) {
+  const poolEntries = poolEntriesFromBalance(poolBalanceWei);
+  return {
+    poolEntries,
+    exhausted: poolEntries <= 0,
+    remaining: Math.max(0, Math.min(earned - claimed, MAX_ENTRIES - claimed, poolEntries)),
+  };
+}
 
 let provider = null;
 function getProvider() {
@@ -79,10 +98,20 @@ async function ticketFor(pool, address) {
   const earned = Number(status.total || 0);
   if (earned <= 0) return null;
 
-  const c = new ethers.Contract(CONTRACT, ABI, getProvider());
-  const [chainInstant, nonce] = await Promise.all([c.instantClaimed(addr), c.nonces(addr)]);
-  const claimed = Number(chainInstant);
-  const remaining = Math.min(earned - claimed, MAX_ENTRIES - claimed);
+  const p = getProvider();
+  const c = new ethers.Contract(CONTRACT, ABI, p);
+  const omc = new ethers.Contract(OMC, OMC_ABI, p);
+  const [chainInstant, nonce, poolBalance] = await Promise.all([
+    c.instantClaimed(addr),
+    c.nonces(addr),
+    omc.balanceOf(CONTRACT),
+  ]);
+  const { poolEntries, exhausted, remaining } = computeEntries({
+    earned,
+    claimed: Number(chainInstant),
+    poolBalanceWei: poolBalance,
+  });
+  if (exhausted) return { ok: false, code: "POOL_EXHAUSTED" };
   if (remaining <= 0) return null;
 
   const signature = await s.signTypedData(domain(), TYPES, {
@@ -99,6 +128,7 @@ async function ticketFor(pool, address) {
     signature,
     feeWei: (BigInt(remaining) * FEE_PER_ENTRY).toString(),
     amountOmc: remaining * PER_ENTRY_OMC,
+    poolRemaining: poolEntries,
   };
 }
 
@@ -112,4 +142,7 @@ async function attachTicket(pool, address) {
   }
 }
 
-module.exports = { CONTRACT, CHAIN_ID, NAME, VERSION, TYPES, domain, isConfigured, ticketFor, attachTicket };
+module.exports = {
+  CONTRACT, OMC, CHAIN_ID, NAME, VERSION, TYPES, domain,
+  isConfigured, poolEntriesFromBalance, computeEntries, ticketFor, attachTicket,
+};

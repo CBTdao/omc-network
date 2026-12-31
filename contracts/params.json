@@ -175,6 +175,14 @@
     "claimCloses": null,
     "claimEndsWhen": "pool-exhausted",
     "claimEndsNote": "There is no closing date. The campaign runs until the 1,000,000th entry is claimed, and then it is over because the pool is empty — the pool is the deadline, not the calendar. A wallet holding a frozen allocation can claim it at any hour of any day until the last slot goes. The claim contract's powers are published in full and limited to the ledger: its owner is a multisig that can rotate the allocation tree (for registrations that arrive after the first freeze), transfer that role, or renounce it for good. The fee, the per-entry amount, both caps, the token, both treasury addresses and the opening time are immutable, and no function moves tokens out of the contract — the pool leaves only through claim().",
+    "instantClaimPool": {
+      "contract": "0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9",
+      "poolOMC": 100000,
+      "poolSlots": 5000,
+      "source": "A separate referral/promotion pool funded from SAFE_PROTOCOL through a payout hot wallet, outside the 20,000,000 OMC / 1,000,000-entry airdrop pool above. It serves wallets registered after the 2026-12-31 allocation freeze.",
+      "terms": "Same 0.01 BNB/entry fee, 60/40 treasury split, 20 OMC/entry and 10-entry wallet cap as the main airdrop; users sign and pay their own claim transaction. The ticket issuer caps entries by the contract's live on-chain OMC balance so the pool cannot be oversold.",
+      "ombCompatibility": "OMB.airdrop points to this contract; its claimed(address) returns the maximum of the frozen-tree claim count and the instant claim count, so referral rewards work on both paths."
+    },
     "vesting": "100% at claim",
     "vestingRationale": "An entry is paid for: 0.01 BNB per entry, non-refundable, charged in the claim transaction. Withholding 75% of what someone has already paid for is a second lock on the same thing, and it makes the headline number false — a page that says 20 OMC and delivers 5 is a page nobody trusts. The investor allocations carry the lock-ups instead: private 10% at TGE then 18 months, institutional 5% at TGE then 24 months. The airdrop is the one allocation that is fully delivered, because it is the one allocation that was paid for at the claim window rather than bought at a discount.",
     "note": "A base claim is 5 entries = 100 OMC; with five referral entries the cap is 10 entries = 200 OMC. 1,000,000 slots at 20 OMC each, first come first served: the per-wallet cap does not reserve anything, and a wallet that arrives after the pool is empty gets nothing. The staking ladder is set in OMC (20 / 100 / 500 / 1,000 / 5,000): a full claim of 200 OMC covers the tier-2 minimum of 100 OMC outright and is 40% of the tier-3 minimum of 500 OMC.",
@@ -193,8 +201,11 @@
         "ecosystemDevelopmentBps": 6000,
         "teamOperationsBps": 4000
       },
-      "treasuryAddress": null,
-      "treasuryAddressNote": "Deliberately not fixed yet. The claim function hard-codes the receiving address and pays the 60/40 split as two transfers, so the address has to exist before the contract can be written — and the multisig is being created alongside the real deployment, not ahead of it. Nothing else depends on it: every figure on the site reads feeBnb and treasurySplit, never an address, and the copy says 'paid to the treasury' rather than naming one. The wallet is set once, at deployment, and published in README with the transaction that created it.",
+      "treasuryAddress": {
+        "ecosystemDevelopment": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+        "teamOperations": "0x033491551A29929Ece160a8156C6D89FF5E90A3b"
+      },
+      "treasuryAddressNote": "Fixed at deployment in both claim contracts. OMCAirdrop and OMCInstantClaim hard-code the same two recipients and pay the 0.01 BNB/entry fee as two transfers (60% ecosystem development, 40% team operations). Neither contract has a function to change them.",
       "model": "models/claim.mjs",
       "whyFee": [
         "The fee is a flat, one-off charge per entry. It is not indexed to the token price and it is not a percentage of anything: the same 0.01 BNB is charged whether OMC trades at $0.01 or $1. That is the point — the protocol is not selling tokens at a discount or at a premium, it is charging a processing fee on a campaign, and the entry is worth whatever the market later decides.",
