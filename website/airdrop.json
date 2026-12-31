@@ -30,7 +30,7 @@
     "claimContractNote": "Published on deployment day, together with the transaction that created it: the address could not be fixed before the frozen allocation tree was, because the Merkle root is a constructor argument. The claim page sends claim(entries, frozenEntries, proof) to this address on BNB Smart Chain.",
     "status": "registration-open",
     "tags": [
-      "free-airdrop",
+      "claim-fee",
       "bnb-chain",
       "bep-20",
       "depin",
@@ -64,19 +64,24 @@
       "dailyEntryCap": 1
     },
     "cost": {
-      "model": "free to participate; flat processing fee per entry at claim",
+      "model": "free registration (one wallet signature, no gas, no payment); 0.01 BNB per entry at claim, non-refundable — claim n entries, pay n × 0.01 BNB",
       "airdropIsFree": true,
+      "airdropIsFreeNote": "Refers to registration only: registering is free and no OMC is sold. Claiming is not free — see claimFeeRequired.",
+      "registrationIsFree": true,
+      "registrationRequiresPayment": false,
+      "claimFeeRequired": true,
       "registrationCost": 0,
       "registrationCostNote": "Registering is free. An entry is a wallet signature, not a transaction, so it costs no gas and no payment.",
       "tokenPurchaseRequired": false,
       "tokenPurchaseNote": "No OMC is sold and no allocation is bought. The two X tasks are optional free social actions, and the 20,000,000 OMC is given for registering entries.",
       "claimFeePerEntry": 0.01,
       "claimFeeUnit": "BNB",
+      "claimFeeFormula": "entries × 0.01 BNB (0.05 BNB for 5 entries, 0.1 BNB for 10 entries)",
       "claimFeeRefundable": false,
       "maxClaimFee": 0.1,
       "maxClaimFeeUnit": "BNB",
       "paidAt": "claim, not registration",
-      "whyFee": "The fee is a flat processing charge for the claim transaction, in the same way the network charges gas for a transfer. It is not a price for OMC: it is not a percentage of anything, it is not indexed to the OMC price, and it is the same 0.01 BNB per entry whether OMC trades at $0.01 or at $1. It funds development and team operations through a treasury split of 60% ecosystem development / 40% team operations.",
+      "whyFee": "The fee is a flat, non-refundable processing charge paid into the project treasury when the allocation is claimed, not a price for OMC: it is not a percentage of anything, it is not indexed to the OMC price, and it is the same 0.01 BNB per entry whether OMC trades at $0.01 or at $1. It funds development and team operations through a treasury split of 60% ecosystem development / 40% team operations. Network gas is separate and paid to the chain.",
       "sybilCost": "A farm pays per entry, so its cost is linear in entries. 100,000 wallets taking 5 entries each spend 5,000 BNB, and the pool caps any participant at 1,000,000 entries."
     },
     "tasks": [
@@ -104,18 +109,16 @@
     "eligibility": {
       "walletsPerParticipant": 1,
       "minBnbForClaim": 0.0504,
-      "minBnbNote": "0.05 BNB for a five-entry base claim plus a gas budget of 0.0004 BNB. A capped ten-entry claim needs 0.1 BNB.",
+      "maxBnbForClaim": 0.1004,
+      "minBnbNote": "0.05 BNB for a five-entry base claim plus a gas budget of 0.0004 BNB. A capped ten-entry claim needs 0.1 BNB plus gas (0.1004 BNB total).",
       "kyc": false,
       "geographicRestrictions": "Standard excluded jurisdictions apply; see https://omc.network/aup",
       "referralBonus": "Each invited wallet that claims its airdrop on chain earns the inviter one additional entry, up to 5. The invite is recorded on the invitee's first registration and settled after the claim."
     },
     "disclosures": {
-      "impliedPricePerOmcUsd": 0.371,
-      "bnbReferenceUsd": 742,
-      "bnbReferenceAt": "2026-10-27",
-      "note": "Recorded because it is arithmetic, not because it is a target. 0.01 BNB per 20 OMC entry is $0.371/OMC at the reference BNB price, and a five-entry base claim is $37.10. Neither the fee nor the design depends on this number.",
-      "whatTheFeeCovers": "The 0.01 BNB per entry covers processing of the claim transaction and funds development (60%) and team operations (40%). Nothing is deducted from the 20 OMC an entry delivers: the entry arrives in full, in the claim transaction.",
-      "risks": "OMC has no established market yet, so the value of a claimed allocation may be zero. The claim processing fee is not refunded."
+      "whatTheFeeCovers": "The 0.01 BNB per entry is a non-refundable claim processing fee paid into the project treasury (60% ecosystem development / 40% team operations). Nothing is deducted from the 20 OMC an entry delivers: the entry arrives in full, in the claim transaction.",
+      "feeNotATokenPrice": "The fee is fixed in BNB per entry and is not a price per OMC, a discount, a deposit, or an investment. It is not converted into a per-token price in this feed.",
+      "risks": "OMC has no established market yet, so the value of a claimed allocation may be zero. The claim fee is charged per entry (0.01 BNB × entries) and is not refunded."
     }
   },
   "links": {

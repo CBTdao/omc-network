@@ -1,4 +1,4 @@
-# Free Airdrop: 20,000,000 OMC on BNB Chain — Everything You Need to Know (Including the Fee)
+# OMC Airdrop: 20,000,000 OMC on BNB Chain — Everything You Need to Know (Including the Fee)
 
 *Publish as-is on Medium, Mirror, Hackernoon or your own blog. Replace nothing. The numbers are generated from `contracts/params.json`, and `scripts/announcement.test.mjs` fails the build if this copy drifts from them.*
 
@@ -6,7 +6,7 @@
 
 Most airdrop announcements are written to be screenshotted, not read. They lead with a number, bury the conditions, and let people discover the catch at the wallet prompt. This one is written the other way round: the conditions are in the third paragraph, and the fee is in the fourth.
 
-Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are giving away **20,000,000 OMC** — two percent of a fixed supply of 1,000,000,000 — to anyone who registers a wallet. It is free to join. There is no presale, no private round, no allowlist to beg into, and nothing to buy.
+Omniverse Compute is a decentralized GPU compute network on BNB Chain. We are giving away **20,000,000 OMC** — two percent of a fixed supply of 1,000,000,000 — to anyone who registers a wallet. Registration is free (one wallet signature, no gas); claiming costs 0.01 BNB per entry (0.05 BNB for 5, 0.1 BNB for 10), non-refundable. Nothing is sold at registration.
 
 ## The numbers, in one table
 
@@ -39,15 +39,13 @@ Claiming costs **0.01 BNB per entry**, charged once, inside the claim transactio
 
 Three things about that fee, stated plainly:
 
-**It is not a price for the token.** It is a processing charge for the claim transaction, in the same way the network charges gas for a transfer. It is not a percentage of anything and it is not indexed to the OMC price: the same 0.01 BNB applies whether OMC trades at $0.01 or at $1.
+**It is not a price for the token.** It is a fixed per-entry processing charge paid into the project treasury when you claim — not a price per OMC, not a percentage of anything, not a deposit, and not indexed to the OMC price: the same 0.01 BNB applies whether OMC trades at $0.01 or at $1. Network gas is separate and paid to the chain.
 
-**It is not refunded.** It funds work that has already happened — 60% to ecosystem development (audits, testnet incentives, RPC and indexer costs, the node client, the sub-sites) and 40% to team operations. There is no private round behind this project, so the fee is the funding path before compute revenue exists.
+**It is not refunded.** It funds the build — 60% to ecosystem development (testnet incentives, RPC and indexer costs, the node client, the sub-sites) and 40% to team operations.
 
 **None of it is deducted from what you receive.** An entry is 20 OMC and delivers 20 OMC in the claim transaction. There is no cliff and no vesting tail on the airdrop.
 
-Why charge anything at all? Because free tokens are farmed by wallets that have no intention of ever running a GPU, and a project that hands out its only source of early liquidity to those wallets has nothing left to build with. A wallet that will not spend 0.01 BNB does not intend to use the network. A wallet that will has already priced its own interest.
-
-That trade-off is worth being honest about: below roughly **$0.374 per OMC**, a five-entry claim is a net cash cost rather than a gain. We are not going to pretend the arithmetic promises a profit. The campaign asks people to claim because they intend to use a compute network, and the tokens are worth whatever the market decides after listing.
+Why charge anything at all? Because a free claim is farmed by wallets that have no intention of ever running a GPU, and charging per entry keeps the public ledger tied to real participation while funding the remaining work. The campaign asks people to claim because they intend to use a compute network; no return is promised, and the tokens are worth whatever the market decides after listing.
 
 ## Why 100% at claim, when everything else is locked
 

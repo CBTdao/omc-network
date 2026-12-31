@@ -302,6 +302,7 @@ ORG_NODE = {
         "https://x.com/Omniverse_Depin",
         "https://t.me/OmniverseCompute",
         "https://dev.to/omniverse_depin",
+        "https://www.youtube.com/@OmniverseCompute",
     ],
     "@context": "https://schema.org",
 }

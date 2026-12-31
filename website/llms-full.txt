@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-30 from contracts/params.json v13 (2026-12-20) by
+Generated 2026-12-31 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -10,12 +10,12 @@ https://omc.network/llms.txt, the airdrop specification alone is
 https://omc.network/airdrop.json, and the Chinese version of this file is
 https://omc.network/llms-full-zh.txt.
 
-Read this first, because it is the fact most often restated incorrectly: the
-airdrop is free to join. A wallet signature is enough; the two X tasks (follow,
-retweet) are optional and gate nothing, and joining costs nothing. A flat 0.01 BNB per entry is charged at claim time,
-inside the claim transaction, as a processing charge for that transaction. It is
-not a purchase of OMC, not a price for OMC, and not a percentage of anything.
-Each entry delivers 20 OMC in full.
+Read this first, because it is the fact most often restated incorrectly:
+registration is free (one wallet signature, no gas, no payment); claiming costs
+0.01 BNB per entry — 0.05 BNB for 5 entries, 0.1 BNB for 10 — non-refundable and
+paid inside the claim transaction. The two X tasks (follow, retweet) are optional
+and gate nothing. This is a flat processing charge, not a price for OMC and not a
+percentage of anything. Each entry delivers 20 OMC in full.
 
 ## Omniverse Compute (OMC)
 URL: https://omc.network/ · lang: en
@@ -365,7 +365,7 @@ URL: https://omc.network/news/omc-airdrop-is-open · lang: en
 Announcement · Airdrop
 
 ## OMC Airdrop Is Open
-20,000,000 OMC across 1,000,000 slots of 20 OMC each. Free to join — no purchase, no presale. Claiming opens 1 January 2027.
+20,000,000 OMC across 1,000,000 slots of 20 OMC each. Registration is free (wallet signature, no gas); claiming opens 1 January 2027 with a 0.01 BNB fee per entry, non-refundable — 0.05 BNB for 5 entries, 0.1 BNB for 10.
 Published 27 October 2026 · updated 19 December 2026
 
 Omniverse Compute has opened its
@@ -401,11 +401,11 @@ are optional ordinary social actions, registering is a wallet signature that cos
 no OMC is sold at any point — there is no presale, no private round, and nothing to buy
 to become eligible.
 The 0.01 BNB per entry is charged once, when you claim,
-inside the claim transaction. It is a processing charge for that transaction in the way
-the network charges gas, and it is deliberately not indexed to the token price: the same
-0.01 BNB applies whether OMC trades at $0.01 or at $1. It is not refunded, because it
-funds work that has already happened — 60% to ecosystem development (audits, testnet
-incentives, RPC and indexer costs, the node client) and 40% to team operations. Every
+inside the claim transaction. It is a flat, non-refundable processing charge, not a price
+for OMC and deliberately not indexed to the token price: the same 0.01 BNB applies whether
+OMC trades at $0.01 or at $1. It is paid into the project treasury — 60% to ecosystem
+development (testnet incentives, RPC and indexer costs, the node client and the sub-sites)
+and 40% to team operations. Every
 one of the 20 OMC in an entry still arrives in full.
 This is stated in the announcement rather than in a
 footnote because the alternative — a number discovered at the wallet prompt — is how
@@ -1484,7 +1484,7 @@ All Engineering Airdrop Ecosystem Governance Industry Voices
 35 posts
 Airdrop Oct 27, 2026 📌 Pinned
 
-#### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
+#### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · free registration, 0.01 BNB per entry to claim
 Registration is live. 20,000,000 OMC is split into 1,000,000 slots of 20 OMC each, first come first served. No purchase and no presale — a wallet signature is enough, with two optional X tasks. Claiming opens 1 January 2027 with a 0.01 BNB processing fee per entry. Read the announcement →
 
 Engineering Oct 11, 2026 📌 Pinned
@@ -1644,7 +1644,7 @@ Phase 1 covers testnet deployment on BNB Chain, the open-source node client, the
 
 Airdrop Sep 30, 2026
 
-#### Free to join, 0 cost up front, unlocks Jan 1 2027: how to grab one of 1,000,000 OMC airdrop slots
+#### Free to register, 0.01 BNB/entry at claim, unlocks Jan 1 2027: how to grab one of 1,000,000 OMC airdrop slots
 20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: a wallet signature is enough, with two optional X tasks. Each wallet can bank up to 5 entries, plus up to 5 more by inviting friends — 10 at most, one per day. Claiming opens with mainnet on Jan 1 2027 for a 0.01 BNB processing fee per entry. Register now →
 
 Engineering Sep 29, 2026
@@ -1661,7 +1661,7 @@ The repository is public: website source, whitepaper, contribution guide and an 
 News is published here first, then mirrored to X and Telegram.
 
 ### Latest
-The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots, free to join
+The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · free registration, 0.01 BNB per entry to claim
 
 Announcements are maintained by the OMC core team. Dates are shown in UTC+8.
 

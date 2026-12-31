@@ -262,7 +262,7 @@ Read the analysis → omc.network/news/vitalik-dacc-decentralized-compute
 推 1:
 🧵 OMC's airdrop is live. 20,000,000 OMC. 1,000,000 slots. 20 OMC each.
 
-Free to join. Here's exactly how to grab one.
+Free to register. Here's exactly how to grab one.
 
 推 2:
 No purchase. No presale. Three social tasks + one wallet signature. That's the whole gate.
@@ -274,7 +274,7 @@ Each wallet can bank up to 5 entries. Five friends' wallets = five more shots. F
 Claiming opens Jan 1, 2027 with mainnet + staking. The OMC you stack during the campaign becomes claimable and stakeable the same day it exists.
 
 推 5:
-The 0.01 BNB fee per claim funds development and filters bots. One human, one claim path, on-chain.
+Registration is free (one signature, no gas). Claiming costs 0.01 BNB per entry — claim n entries, pay n × 0.01 BNB (0.05 BNB for 5, 0.1 BNB for 10), non-refundable, paid into the project treasury on-chain.
 
 推 6:
 1,000,000 slots won't last forever. The early crowd is small right now. That's the window.

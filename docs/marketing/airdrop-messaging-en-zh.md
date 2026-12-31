@@ -60,7 +60,7 @@ Register free: omc.network/airdrop
 ### 3.1 X 主推文（英文）
 
 ```
-🎁 FREE AIRDROP — 20,000,000 $OMC
+🎁 OMC AIRDROP — 20,000,000 $OMC · 登记免费 / 领取每份 0.01 BNB
 
 1,000,000 slots × 20 OMC. First come, first served.
 No lottery. No snapshot. No allowlist.
@@ -91,7 +91,7 @@ Claim window: opens 1 Jan 2027 — no closing date, runs until the pool is empty
 · optional X tasks (follow / RT) — they gate nothing
 
 3/ Why a fee at claim? Because the alternative is a network nobody funds.
-0.01 BNB per entry pays for audits, testnet incentives, RPC, the node
+0.01 BNB per entry pays for testnet incentives, RPC, the node
 client. It is flat, it is not indexed to the OMC price, and it is spent
 on the protocol rather than on anyone's allocation.
 
@@ -126,7 +126,7 @@ omc.network/airdrop
 公告：https://omc.network/news/omc-airdrop-is-open
 
 ---
-EN: 20,000,000 $OMC free airdrop · 1,000,000 slots × 20 OMC.
+EN: 20,000,000 $OMC airdrop · 1,000,000 slots × 20 OMC · free registration, 0.01 BNB/entry at claim.
 Register free (wallet signature) → omc.network/airdrop
 Claim opens 1 Jan 2027 · 0.01 BNB processing fee per entry at claim.
 ```
