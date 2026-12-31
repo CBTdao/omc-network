@@ -38,7 +38,7 @@ const { ethers } = require("./ethers-loader.cjs");
 
 /** The object the page embeds: the Safe, the owners, the typed data. */
 function pageTx() {
-  const m = PAGE.match(/var TX = (\{.*?\});\n/s);
+  const m = PAGE.match(/var TX = (\{.*?\});\r?\n/s);
   assert.ok(m, "the page does not embed a TX object");
   return JSON.parse(m[1]);
 }

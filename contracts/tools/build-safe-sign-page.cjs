@@ -647,7 +647,12 @@ async function main() {
     provider
   );
 
-  const nonce = Number(await safe.nonce());
+  /* The funding batch was executed at Safe nonce 0 (tx 0xe629453b...041213).
+     --check verifies the committed signing page for that executed batch, so
+     it must reproduce nonce 0 rather than the Safe's current nonce. The
+     live nonce is only used when explicitly building a fresh page. */
+  const BATCH_NONCE = 0;
+  const nonce = check ? BATCH_NONCE : Number(await safe.nonce());
   const threshold = Number(await safe.getThreshold());
   const owners = (await safe.getOwners()).map((a) => ethers.getAddress(a));
 
@@ -702,7 +707,9 @@ async function main() {
   const html = render(ctx);
 
   if (check) {
-    const current = fs.existsSync(OUT_FILE) ? fs.readFileSync(OUT_FILE, "utf8") : "";
+    const current = fs.existsSync(OUT_FILE)
+      ? fs.readFileSync(OUT_FILE, "utf8").replace(/\r\n/g, "\n")
+      : "";
     if (current !== html) {
       console.error("website/tools/safe-sign.html is not current. Run the builder.");
       process.exit(1);
