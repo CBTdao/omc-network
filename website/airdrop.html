@@ -420,14 +420,13 @@
       <div class="card reveal" style="margin-top: 22px;">
         <h3 data-i18n="rules.title">📋 Airdrop Rules</h3>
         <div class="rules-list">
-          <p data-i18n="rules.r1">· Airdrop pool: <b>20,000,000 OMC</b> (2% of max supply) = <b>1,000,000 entries × 20 OMC</b>, each entry paid out <b>in full at claim</b>.</p>
-          <p data-i18n="rules.r2">· The X tasks are optional — a wallet alone can claim. One wallet per participant.</p>
-          <p data-i18n="rules.r3">· Per-wallet cap: <b>5 base entries = 100 OMC</b>, plus <b>up to 5 referral entries</b> earned by inviting friends — <b>10 entries (200 OMC)</b> at most.</p>
-          <p data-i18n="rules.r4">· Daily cap: <b>1 entry per calendar day</b> (resets at 00:00 UTC+8).</p>
-          <p data-i18n="rules.r5">· No separate registration step: connecting a wallet and confirming one claim transaction records the entry and pays for it at the same time — 20 OMC per entry, 0.01 BNB per entry.</p>
-          <p data-i18n="rules.r6">· Participation is open now: connect a wallet and confirm one claim transaction — the entry and the 20 OMC per entry are recorded against your address on our server, so they follow you to any browser or device. The <b>claim window is open now</b> (since 1 January 2027, 00:00 UTC) and has no closing date — it runs until the pool is empty.</p>
-          <p data-i18n="rules.r7">· Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.</p>
-          <p data-i18n="rules.r8">· <b>Claim fee — read this before you rely on the balance above.</b> There is no registration transaction and no registration fee, and no OMC is sold at any point: the 20 OMC per entry is an airdrop allocation, not a purchase. Claiming carries a <b>0.01 BNB fee per entry</b>, not per transaction — claim n entries and pay n × 0.01 BNB in the same transaction: 5 entries cost <b>0.05 BNB</b>, the 10-entry cap costs <b>0.1 BNB</b>. The fee is paid into the project treasury inside the claim transaction and is <b>not refunded</b>; network gas (~0.0004 BNB) is on top. It is fixed and per entry: it does not move with the OMC price, is not a percentage of anything, and is not a price per OMC. The treasury split is <b>60% ecosystem development</b> (testnet incentives, RPC and indexer costs, the node client and the sub-sites) and <b>40% team operations</b>. Charging per entry keeps the public ledger from being farmed by wallets that will never run a GPU, and funds the remaining build. Each entry is delivered <b>in full when you claim it</b> — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.</p>
+          <p data-i18n="rules.r1">· Pool: <b>20,000,000 OMC</b> = 1,000,000 entries × 20 OMC, paid in full at claim.</p>
+          <p data-i18n="rules.r2">· Claim in one transaction: <b>0.01 BNB per entry</b> (plus gas) → <b>20 OMC per entry</b>, paid immediately. The fee is non-refundable.</p>
+          <p data-i18n="rules.r3">· <b>1 entry per calendar day</b> (resets 00:00 UTC+8); up to <b>5 base entries</b> per wallet.</p>
+          <p data-i18n="rules.r4">· Invite friends: each invited wallet that claims on chain earns you <b>+1 entry</b>, up to <b>5 bonus entries</b> — <b>10 entries (200 OMC)</b> max.</p>
+          <p data-i18n="rules.r5">· The X tasks below are optional — a wallet alone can claim.</p>
+          <p data-i18n="rules.r6">· Claiming is <b>open now</b> (since 1 January 2027, 00:00 UTC) with no closing date — it runs until the pool is empty.</p>
+          <p data-i18n="rules.r7">· Sybil clusters, bot accounts and mass-created accounts are disqualified.</p>
         </div>
       </div>
     </div>
@@ -593,8 +592,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/lang/en.js?v=20270101a"></script>
-  <script src="assets/js/lang/zh.js?v=20270101a"></script>
+  <script src="assets/js/lang/en.js?v=20270101b"></script>
+  <script src="assets/js/lang/zh.js?v=20270101b"></script>
   <script src="assets/js/i18n.js?v=20261027a"></script>
   <script src="assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="assets/js/binance-w3w.js?v=20261027a"></script>
