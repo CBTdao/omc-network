@@ -14,6 +14,11 @@
 
 const PURPOSE = "Omniverse Compute (OMC) — airdrop entry";
 const ADDRESS_RE = /^0x[0-9a-f]{40}$/;
+/* The null address is a valid 40-hex string but no wallet: it can never sign
+   a claim, and an entry keyed to it would sit in the ledger forever as junk
+   (it also happens to hold every burned-BNB wei on chain, which makes it a
+   favourite of API probes). Reject it wherever an entry address is parsed. */
+const ZERO_ADDR_RE = /^0x0{40}$/;
 const NONCE_RE = /^[0-9a-f]{16}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -79,6 +84,7 @@ function parseMessage(message) {
 module.exports = {
   PURPOSE,
   ADDRESS_RE,
+  ZERO_ADDR_RE,
   dayKeyUTC8,
   normalizeAddress,
   buildMessage,

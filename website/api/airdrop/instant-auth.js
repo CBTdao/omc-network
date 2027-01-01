@@ -6,7 +6,7 @@
  * entries * 0.01 BNB in the user's own transaction.
  */
 const { getPool, hashIp, send } = require("../_lib/db");
-const { normalizeAddress, ADDRESS_RE } = require("../_lib/entry-message");
+const { normalizeAddress, ADDRESS_RE, ZERO_ADDR_RE } = require("../_lib/entry-message");
 const { ticketFor } = require("../_lib/instant-claim");
 
 module.exports = async function handler(req, res) {
@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
     return send(res, 405, { ok: false, code: "METHOD" });
   }
   const addr = normalizeAddress(String((req.query && req.query.address) || ""));
-  if (!ADDRESS_RE.test(addr)) return send(res, 400, { ok: false, code: "BAD_ADDRESS" });
+  if (!ADDRESS_RE.test(addr) || ZERO_ADDR_RE.test(addr)) return send(res, 400, { ok: false, code: "BAD_ADDRESS" });
   /* Optional invite attribution carried by the share link: the full inviter
      wallet (0x…) and the inviter's short code. Recorded with the wallet's
      first entry only; it settles after that entry is actually claimed. */

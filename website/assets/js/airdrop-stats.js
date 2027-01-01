@@ -56,6 +56,15 @@ window.OMC_STATS = {
 
   var state = { claimed: 0, participants: 0, source: "pre", events: [], updatedAt: 0 };
 
+  /* Milestones are real protocol events with fixed on-chain timestamps. They
+     pin the top of the feed so a quiet first day still shows what actually
+     happened on mainnet — they are history, not estimated activity. */
+  var MILESTONES = [
+    { kind: "job", ts: Date.parse("2027-01-01T02:58:00Z") },
+    { kind: "node", ts: Date.parse("2027-01-01T02:45:00Z") },
+    { kind: "open", ts: Date.parse("2027-01-01T00:00:00Z") },
+  ];
+
   function T(k, p) { return window.i18nT ? window.i18nT(k, p) : k; }
   function nf(n) { return Number(n || 0).toLocaleString(window.i18nCurrent ? langTag() : "en-US"); }
   function langTag() {
@@ -122,10 +131,12 @@ window.OMC_STATS = {
            (each row is a real registration, 20 OMC each). Empty stays empty —
            it must not be filled with addresses nobody claimed from. */
         var recent = (j && Array.isArray(j.recent)) ? j.recent : [];
-        state.events = recent
+        var rows = recent
           .filter(function (r) { return r && r.addr && r.ts; })
-          .slice(0, CFG.maxRows)
           .map(function (r) { return { addr: r.addr, amount: r.amount || CFG.perEntry, ts: Number(r.ts) }; });
+        state.events = MILESTONES.concat(rows)
+          .sort(function (a, b) { return b.ts - a.ts; })
+          .slice(0, CFG.maxRows);
         cb(true);
       })
       .catch(function () { cb(false); });
@@ -228,6 +239,9 @@ window.OMC_STATS = {
     }
 
     var rows = state.events.map(function (ev) {
+      if (ev.kind) {
+        return '<div class="tk-row rule">' + T("tk.ms_" + ev.kind) + "<i>" + ago(ev.ts) + "</i></div>";
+      }
       return '<div class="tk-row">' +
         '<span class="tk-a">' + (ev.addr ? ev.addr.slice(0, 6) + "…" + ev.addr.slice(-4) : "0x…") + "</span>" +
         "<b>+" + nf(ev.amount || CFG.perEntry) + " OMC</b>" +

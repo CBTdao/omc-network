@@ -10,7 +10,7 @@
  */
 
 const { verifyMessage } = require("ethers");
-const { parseMessage, dayKeyUTC8, normalizeAddress, ADDRESS_RE } = require("../_lib/entry-message");
+const { parseMessage, dayKeyUTC8, normalizeAddress, ADDRESS_RE, ZERO_ADDR_RE } = require("../_lib/entry-message");
 const { getPool, hashIp, send } = require("../_lib/db");
 const { registerEntry } = require("../_lib/store");
 const { ensureSchema } = require("../_lib/migrate");
@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
   const address = normalizeAddress(body.address);
   const { message, signature } = body;
 
-  if (!ADDRESS_RE.test(address) || typeof message !== "string" || typeof signature !== "string") {
+  if (!ADDRESS_RE.test(address) || ZERO_ADDR_RE.test(address) || typeof message !== "string" || typeof signature !== "string") {
     return send(res, 400, { ok: false, code: "BAD_REQUEST" });
   }
 
