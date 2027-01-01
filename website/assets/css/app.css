@@ -372,6 +372,44 @@ img { max-width: 100%; display: block; }
 
 .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
+/* First-screen claim widget (homepage hero) — same controls as /airdrop,
+   rendered inline so a claim starts without leaving the landing page. */
+.hero-claim {
+  margin: 30px auto 0;
+  max-width: 640px;
+  padding: 22px 24px 20px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+.hero-claim .hc-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hero-claim .wallet-addr {
+  font-family: Consolas, monospace;
+  font-size: 13.5px;
+  color: var(--green);
+  word-break: break-all;
+}
+.hero-claim .claim-note { margin-top: 12px; }
+.hero-claim .hc-links {
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.hero-claim .hc-links a { color: var(--muted); text-decoration: none; }
+.hero-claim .hc-links a:hover { color: var(--accent); }
+.hero-claim .hero-chain { margin-top: 18px; }
+
 .hero-chain {
   margin-top: 40px;
   display: flex;

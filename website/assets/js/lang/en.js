@@ -94,13 +94,14 @@ window.I18N.en = {
   "wlt.open_app_note": "The Binance Web3 Wallet lives inside the Binance App, not as a browser extension. This reopens the current page there, on BNB Smart Chain Testnet.",
 
   /* ===== INDEX ===== */
-  "hero.badge": "Testnet Phase 1 is Live",
+  "hero.badge": "Live: Mainnet compute market · Airdrop claim open",
   "hero.t1": "Compute for the",
   "hero.t2": "Agent Economy",
   "hero.sub": "Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.",
   "facts.airdrop": "Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.",
   "hero.cta1": "Join the Testnet →",
   "hero.cta2": "Read Whitepaper",
+  "hero.link_rules": "Airdrop rules",
   "chip.chain": "⛓ Root Settlement <b>BNB Chain</b>",
   "chip.scaling": "⚡ Scaling <b>L2 rollup planned</b>",
   "chip.token": "🪙 Token <b>OMC · BEP-20</b>",

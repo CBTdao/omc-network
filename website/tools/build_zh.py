@@ -82,6 +82,14 @@ def load_zh_dict():
 # left alone by not having an entry.
 # ---------------------------------------------------------------------------
 
+# head JSON-LD: the builder copies the EN head verbatim, but the zh pages
+# hand-keep a Chinese disambiguatingDescription for crawlers. Applied as a
+# plain string replace on the serialised page before writing.
+HEAD_MANUAL = {
+    "Omniverse Compute (OMC) is an independent BNB Chain DePIN project building a decentralised GPU compute network that rents out idle GPUs. The name is distinct from NVIDIA's Omniverse 3D platform, from the Federal Open Market Committee (FOMC) and from any central bank.":
+        "泛宇宙算力（OMC）是 BNB Chain 上一个独立的 DePIN 项目，做的是出租闲置 GPU 的去中心化算力网络；该名称与 NVIDIA 的 Omniverse 3D 平台、美联储公开市场委员会（FOMC）及任何中央银行的机构无关。",
+}
+
 GLOBAL_MANUAL = {
     # breadcrumb crumb on every page (the rest of the crumb is a data-i18n key)
     "About": "关于",
@@ -149,6 +157,24 @@ GLOBAL_MANUAL = {
     # index page
     "Live": "实时",
     "Verification policy": "验证政策",
+    # index page — YouTube band (untagged in markup, hand-kept in zh)
+    "Watch on YouTube": "在 YouTube 看我们的视频",
+    "Explainers on distributed vs decentralized compute, public benchmark data and honest shipping updates. New videos land on our channel first.":
+        "分布式算力与去中心化算力的区别、公开算力价格基准、项目进展——新视频第一时间发在 YouTube 频道。",
+    "▶ Watch on YouTube": "▶ 在 YouTube 观看",
+    "Omniverse Compute YouTube channel": "Omniverse Compute YouTube 频道",
+    "Omniverse Compute on YouTube": "Omniverse Compute YouTube 频道",
+    # footer facts version line (every page, untagged; norm() strips the
+    # trailing space of the text node, so the key has none either)
+    "Facts v13 · 2026-12-20 ·": "数据版本 v13 · 2026-12-20 ·",
+    "source": "来源",
+    # compute page — deep dives strip (untagged, hand-kept in zh)
+    "Deep dives": "延伸阅读",
+    "Three deeper reads on where the network is heading: always-on agent workloads, verification priced per result, and the signature migration path.":
+        "三篇延伸阅读，讲网络正在走向哪里：常驻智能体负载、按结果计费的验证机制，以及签名迁移路径。",
+    "Compute for the Agent Economy": "面向智能体经济的算力",
+    "Verifiable Compute": "可验证算力",
+    "Post-Quantum Signature Migration": "后量子签名迁移",
     # tokenomics tables
     "Tokenomics": "代币经济",
     "🪙 Token": "🪙 代币",
@@ -609,7 +635,16 @@ def build_page(name, slug, zh):
     hit = set()
 
     def try_replace(owner, attr):
-        raw = getattr(owner, attr) or ""
+        is_attr = attr not in ("text", "tail")
+        if is_attr:
+            # lxml has no getattr for hyphenated attribute names ("aria-label"),
+            # so attribute-type replacements go through get()/set() instead.
+            raw = owner.get(attr) or ""
+        else:
+            try:
+                raw = getattr(owner, attr) or ""
+            except AttributeError:
+                return
         if not raw.strip():
             return
         # skip anything inside a tagged element
@@ -617,11 +652,16 @@ def build_page(name, slug, zh):
             return
         t = norm(raw)
         if t in manual:
-            setattr(owner, attr, manual[t])
+            if is_attr:
+                owner.set(attr, manual[t])
+            else:
+                setattr(owner, attr, manual[t])
             hit.add(t)
 
     for el in list(doc.body.iter()):
         try_replace(el, "text")
+        try_replace(el, "alt")         # img alt labels, hand-kept in zh
+        try_replace(el, "aria-label")  # accessible names, hand-kept in zh
     for el in list(doc.body.iter()):
         for c in list(el):
             try_replace(c, "tail")
@@ -647,8 +687,12 @@ def build_page(name, slug, zh):
 
     out = WEB / "zh" / f"{name}.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text("<!DOCTYPE html>\n" + LH.tostring(doc, encoding="unicode"),
-                   encoding="utf-8")
+    text = "<!DOCTYPE html>\n" + LH.tostring(doc, encoding="unicode")
+    # head JSON-LD: the builder copies the EN head verbatim, but the zh pages
+    # hand-keep a Chinese disambiguatingDescription for crawlers. Restore it.
+    for old, new in HEAD_MANUAL.items():
+        text = text.replace(old, new)
+    out.write_text(text, encoding="utf-8")
     return report, out
 
 

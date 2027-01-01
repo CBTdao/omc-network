@@ -1,896 +1,463 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
   <!-- Bing Webmaster Tools site verification. Same token as /BingSiteAuth.xml;
-
        both are kept so losing one does not drop the site out of Bing's index,
-
        which is what ChatGPT search and Copilot read. -->
-
   <meta name="msvalidate.01" content="5335DB876B2315C0358C088A62BF3596">
-
   <!-- Baidu Search Resource Platform site verification (ziyuan.baidu.com). -->
-
   <meta name="baidu-site-verification" content="codeva-kss2G6Hc7q">
-
   <!-- Sogou Webmaster Platform site verification (zhanzhang.sogou.com); also feeds WeChat Search (搜一搜) web results. -->
-
   <meta name="sogou_site_verification" content="1LTDHVwf8m">
-
   <title data-i18n="meta.title_index">Omniverse Compute (OMC) — 去中心化 GPU 网络</title>
-
   <link rel="canonical" href="https://omc.network/zh">
-
   <link rel="alternate" hreflang="en" href="https://omc.network/">
-
   <link rel="alternate" hreflang="x-default" href="https://omc.network/">
-
   <link rel="alternate" hreflang="zh" href="https://omc.network/zh">
-
   <meta property="og:site_name" content="Omniverse Compute">
-
   <meta property="og:type" content="website">
-
   <meta property="og:title" data-i18n-content="meta.title_index" content="Omniverse Compute (OMC) — 去中心化 GPU 网络">
-
   <meta property="og:description" data-i18n-content="meta.desc_index" content="面向智能体经济的算力——OMC 是 BNB Chain 上的去中心化 GPU 算力网络：逐任务验证、按硬件档位质押，总量固定 10 亿枚。">
-
   <meta property="og:url" content="https://omc.network/zh">
-
   <meta property="og:image" content="https://omc.network/og-image.png">
-
   <meta property="og:image:width" content="1200">
-
   <meta property="og:image:height" content="630">
-
   <meta property="og:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
-
   <meta property="og:locale" data-i18n-content="meta.og_locale" content="zh_CN">
-
   <meta name="twitter:card" content="summary_large_image">
-
   <meta name="twitter:site" content="@Omniverse_Depin">
-
   <meta name="twitter:title" data-i18n-content="meta.title_index" content="Omniverse Compute (OMC) — 去中心化 GPU 网络">
-
   <meta name="twitter:description" data-i18n-content="meta.desc_index" content="面向智能体经济的算力——OMC 是 BNB Chain 上的去中心化 GPU 算力网络：逐任务验证、按硬件档位质押，总量固定 10 亿枚。">
-
   <meta name="twitter:image" content="https://omc.network/og-image.png">
-
   <meta name="twitter:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
-
   <meta name="description" data-i18n-content="meta.desc_index" content="面向智能体经济的算力——OMC 是 BNB Chain 上的去中心化 GPU 算力网络：逐任务验证、按硬件档位质押，总量固定 10 亿枚。">
-
-  <link rel="stylesheet" href="/assets/css/app.css?v=20270101a">
-
+  <link rel="stylesheet" href="/assets/css/app.css?v=20270101b">
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a">
-
   <link rel="stylesheet" href="/assets/css/net-canvas.css?v=20261027a">
-
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
-
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
-
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2694516805115904" crossorigin="anonymous"></script>
-
   <script type="application/ld+json">
-
   {"@id":"https://omc.network/#organization","alternateName":["Omniverse Compute","OMC"],"disambiguatingDescription":"泛宇宙算力（OMC）是 BNB Chain 上一个独立的 DePIN 项目，做的是出租闲置 GPU 的去中心化算力网络；该名称与 NVIDIA 的 Omniverse 3D 平台、美联储公开市场委员会（FOMC）及任何中央银行的机构无关。","@context":"https://schema.org","@type":"Organization","name":"Omniverse Compute","url":"https://omc.network","logo":"https://omc.network/assets/img/logo.png","sameAs":["https://github.com/CBTdao","https://x.com/Omniverse_Depin","https://t.me/OmniverseCompute","https://dev.to/omniverse_depin","https://www.youtube.com/@OmniverseCompute"]}
-
   </script>
-
   <script type="application/ld+json">
-
   {"@context":"https://schema.org","@type":"WebSite","name":"Omniverse Compute","url":"https://omc.network",
-
   "dateModified": "2027-01-01"
-
 }
-
   </script>
-
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-
   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
-
 </head>
-
 <body>
 
   <!-- ===== LIVE CLAIM STRIP ===== -->
   <a class="live-strip" href="/zh/airdrop"><span data-i18n="live.claim_open">🎉 <b>空投领取已开启</b> — 每份 20 OMC，无截止日期。立即领取 →</span></a>
 
   <!-- ===== NAV ===== -->
-
   <nav class="nav">
-
     <div class="nav-inner">
-
       <a class="brand" href="/zh">
-
         <img class="logo" src="/assets/img/logo.png" alt="OMC" width="36" height="36" loading="eager" decoding="async">
-
         <span>Omniverse Compute<small>OMC · BNB Chain</small></span>
-
       </a>
-
       <div class="nav-links" id="navLinks">
-
         <a href="/zh" data-i18n="nav.home">首页</a>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.product">产品</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="/zh/compute" data-i18n="nav.compute">算力</a>
-
             <a href="/zh/ai-tools" data-i18n="nav.aitools">AI 工具</a>
-
             <a href="/zh/calculator" data-i18n="nav.calc">计算器</a>
-
           </div>
-
         </div>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.eco">生态</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="https://game.omc.network" target="_blank" rel="noopener" data-i18n="nav.game">真图还是 AI</a>
-
             <a href="https://forum.omc.network" target="_blank" rel="noopener" data-i18n="nav.forum">算力论坛</a>
-
             <a href="https://top.omc.network" target="_blank" rel="noopener" data-i18n="nav.top">AI 工具站</a>
-
           </div>
-
         </div>
-
         <div class="nav-drop">
-
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.network">网络</span> <span class="caret">▾</span></button>
-
           <div class="nav-drop-menu">
-
             <a href="/zh/testnet" data-i18n="nav.testnet">测试网</a>
-
             <a href="/zh/stake" data-i18n="nav.stake">质押</a>
-
           </div>
-
         </div>
-
         <a href="/zh/news" data-i18n="nav.news">动态</a>
-
         <a href="/zh/whitepaper" data-i18n="nav.wp">白皮书</a>
-
         <a href="/zh/airdrop" class="nav-cta" data-i18n="nav.claim">🎁 参与空投</a>
-
         <div class="nav-wallet" id="walletNav"></div>
-
         <select class="lang-select" id="langSelect" aria-label="Language">
-
           <option value="en">EN</option>
-
           <option value="zh">中文</option>
-
         </select>
-
         </div>
-
       <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
-
     </div>
-
   </nav>
 
-
-
   <!-- ===== HERO ===== -->
-
   <header class="hero">
-
     <canvas class="net-canvas" aria-hidden="true"></canvas>
-
     <div class="container">
-
-      <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">第一阶段测试网已上线</span></div>
-
+      <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">已上线：主网算力市场 · 空投领取开放</span></div>
       <h1><span data-i18n="hero.t1">面向</span><br><span class="grad" data-i18n="hero.t2">智能体经济</span></h1>
-
       <p class="sub" data-i18n="hero.sub">Omniverse Compute（OMC）是一个去中心化物理基础设施网络（DePIN），把全球闲置 GPU 汇聚成可验证、低信任依赖的算力网络，服务于自主 AI 智能体与 AI 团队，由 BNB Chain 结算、按任务以加密资产支付。</p>
-
       <p class="sub facts-line" data-i18n="facts.airdrop">每份领取一次性发放 20 OMC，一笔交易完成领取；OMC 代币在 2027 年 1 月 1 日 TGE 时部署。</p>
-
-      <div class="hero-actions">
-
-        <a href="/zh/testnet" class="btn btn-primary btn-lg" data-i18n="hero.cta1">加入测试网 →</a>
-
-        <a href="/zh/whitepaper" class="btn btn-ghost btn-lg" data-i18n="hero.cta2">阅读白皮书</a>
-
+      <!-- First-screen claim: the real airdrop action lives here, not behind
+           a link. main.js binds these IDs automatically when present. -->
+      <div class="hero-claim">
+        <div class="hc-row">
+          <button class="btn btn-primary btn-lg" id="claimAllBtn" disabled>🏆 <span data-i18n="claim.btn_claim_open">领取每份 20 OMC</span></button>
+          <button class="btn btn-ghost btn-lg" id="connectBtn">🦊 <span data-i18n="claim.connect">连接钱包</span></button>
+          <span class="wallet-addr" id="walletAddr"></span>
+        </div>
+        <div class="claim-note" id="claimHint" data-i18n="js.hint_step1">连接钱包即可领取。</div>
+        <div class="hc-links">
+          <a href="/zh/airdrop" data-i18n="hero.link_rules">空投规则</a>
+          <a href="/zh/testnet" data-i18n="hero.cta1">加入测试网 →</a>
+          <a href="/zh/whitepaper" data-i18n="hero.cta2">阅读白皮书</a>
+        </div>
+        <div class="hero-chain">
+          <span class="chip" data-i18n="chip.chain">⛓ 根结算层 <b>BNB Chain</b></span>
+          <span class="chip" data-i18n="chip.scaling">⚡ 扩容方案 <b>L2 Rollup（规划中）</b></span>
+          <span class="chip" data-i18n="chip.token">🪙 代币 <b>OMC · BEP-20</b></span>
+          <span class="chip" data-i18n="chip.supply">🔥 总量 <b>1,000,000,000</b></span>
+        </div>
       </div>
-
-      <div class="hero-chain">
-
-        <span class="chip" data-i18n="chip.chain">⛓ 根结算层 <b>BNB Chain</b></span>
-
-        <span class="chip" data-i18n="chip.scaling">⚡ 扩容方案 <b>L2 Rollup（规划中）</b></span>
-
-        <span class="chip" data-i18n="chip.token">🪙 代币 <b>OMC · BEP-20</b></span>
-
-        <span class="chip" data-i18n="chip.supply">🔥 总量 <b>1,000,000,000</b></span>
-
-      </div>
-
     </div>
-
   </header>
 
-
-
   <!-- ===== STATS ===== -->
-
   <div class="stats reveal">
-
     <div class="stat"><div class="num">4×</div><div class="label" data-i18n="stat1.label">H100 各供应商价差（2026 实测）</div></div>
-
     <div class="stat"><div class="num">$1T+</div><div class="label" data-i18n="stat2.label">AI 与 DeAI 市场潜力</div></div>
-
     <div class="stat"><div class="num">2%</div><div class="label" data-i18n="stat3.label">预留社区空投的供应量</div></div>
-
     <div class="stat"><div class="num">~0</div><div class="label" data-i18n="stat4.label">闲置 GPU 接入边际成本</div></div>
-
   </div>
 
-
-
   <!-- ===== AIRDROP PROGRESS (live ticker) ===== -->
-
   <section class="section" id="airdrop-progress" style="padding-bottom: 40px;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="tk.eyebrow">空投进展</div>
-
-        <h2 data-i18n="tk.title">免费社区空投</h2>
-
+        <h2 data-i18n="tk.title">社区空投 — 登记免费</h2>
         <p data-i18n="tk.sub">奖池 20,000,000 OMC。登记免费（钱包签名，无 gas），现已开放；领取已开启（自 2027 年 1 月 1 日 00:00 UTC 起），一笔交易每份 20 OMC。</p>
-
       </div>
-
-
 
       <div class="ticker-panel reveal" id="airdropTicker">
-
         <div class="tk-left">
-
           <div class="tk-status">
-
             <span class="tk-live-dot"></span>
-
             <span class="tk-live">实时</span>
-
             <span class="tk-demo" hidden data-i18n="tk.demo">预览数据</span>
-
           </div>
-
           <div class="tk-metrics">
-
             <div class="tk-m"><span data-i18n="tk.participants">已登记钱包</span><b id="tkParts">0</b></div>
-
             <div class="tk-m"><span data-i18n="tk.claimed">已领取份数</span><b id="tkClaimed">0</b><i>/ 1,000,000</i></div>
-
             <div class="tk-m"><span data-i18n="tk.your">我的份数</span><b id="tkMine">—</b></div>
-
             <div class="tk-m"><span data-i18n="tk.remaining">剩余份数</span><b id="tkLeft">1,000,000</b></div>
-
           </div>
-
           <div class="tk-progress">
-
             <div class="tk-progress-head">
-
               <span data-i18n="tk.pool">空投池进度</span>
-
               <span id="tkPct">0.000%</span>
-
             </div>
-
             <div class="progress-track"><div class="progress-fill" id="tkFill"></div></div>
-
           </div>
-
           <div class="tk-actions">
-
             <a class="btn btn-primary" href="/zh/airdrop" data-i18n="tk.cta">打开空投页 →</a>
-
             <span class="tk-note" id="tkNote" hidden></span>
-
           </div>
-
         </div>
-
-
 
         <div class="tk-right">
-
           <div class="tk-window-head">
-
             <span data-i18n="tk.feed">最新参与</span>
-
             <span class="tk-before" id="tkBefore" data-i18n="tk.before">领取已开放（自 2027 年 1 月 1 日 00:00 UTC 起）</span>
-
           </div>
-
           <div class="tk-window"><div class="tk-feed" id="tkFeed"></div></div>
-
           <div class="tk-window-foot">
-
             <span data-i18n="tk.wallet_note">登录钱包即可查看你自己的进度</span>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== WHY OMC ===== -->
-
   <section class="section" id="about">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="about.eyebrow">执行摘要</div>
-
         <h2 data-i18n="about.title">智能体时代的「可验证算力」</h2>
-
         <p data-i18n="about.sub">面向智能体经济的算力——AI 需求已从训练转向常驻推理——自主智能体在规划、调用工具、编写代码时持续消耗 Token。中心化云的答案是资本开支、配额墙与厂商锁定，而 OMC 的答案是可验证、低信任依赖的 GPU 网格，智能体可直接按任务用加密资产支付。</p>
-
       </div>
-
       <div class="grid-3">
-
         <div class="card reveal">
-
           <div class="icon">🖥️</div>
-
           <h3 data-i18n="card1.t">激活闲置 GPU</h3>
-
           <p data-i18n="card1.d">全球数十万张消费级显卡（RTX 4090/3090）、数据中心闲置算力，以及曾用于工作量证明（PoW）的硬件仍在空转。OMC 以近乎零边际成本将它们接入网络。</p>
-
           <span class="tag">DePIN</span>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">💸</div>
-
           <h3 data-i18n="card2.t">超低 Gas 与高扩展</h3>
-
           <p data-i18n="card2.d">专用 BNB Chain L2 Rollup 用于承载节点心跳、任务分配和按秒/按任务的微支付，目前处于规划阶段、尚未部署；现阶段这些功能直接运行在 BNB Chain 上，由 L1 负责最终结算与争议仲裁。</p>
-
           <span class="tag">L2 Rollup</span>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🛡️</div>
-
           <h3 data-i18n="card3.t">无信任验证</h3>
-
           <p data-i18n="card3.d">按任务选择的验证策略：抽样重执行、可选的 2–3 节点冗余，以及面向机密负载的硬件 TEE。结果在付款前完成验证，请求方无需信任提供方。</p>
-
           <span class="tag">验证政策</span>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== THESIS DEEP DIVES ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="dives.eyebrow">深入技术主线</div>
-
         <h2 data-i18n="dives.title">塑造网络的三个方向</h2>
-
       </div>
-
       <div class="grid-3">
-
         <div class="card reveal">
-
           <div class="icon">🤖</div>
-
           <h3 data-i18n="dive1.t">面向智能体经济的算力</h3>
-
           <p data-i18n="dive1.d">自主智能体按任务购买图形算力、按验证结果付费，并在币安链上完成机器对机器结算。</p>
-
           <a class="tag" href="/zh/agent-economy" data-i18n="dive1.cta">阅读专题 →</a>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🔐</div>
-
           <h3 data-i18n="dive2.t">可验证算力</h3>
-
           <p data-i18n="dive2.d">资金托管、抽样重执行、多节点冗余与可信执行环境——为通过验证的结果付费，而非按显卡工时计费。</p>
-
           <a class="tag" href="/zh/verifiable-compute" data-i18n="dive2.cta">了解验证机制 →</a>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🛡️</div>
-
           <h3 data-i18n="dive3.t">抗量子迁移路线图</h3>
-
           <p data-i18n="dive3.d">链下采用抗量子数字签名算法，合约保持签名可演进，并跟随底层公链完成迁移。</p>
-
           <a class="tag" href="/zh/post-quantum" data-i18n="dive3.cta">阅读路线图 →</a>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== CLIENT SEGMENTS ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="seg.eyebrow">目标客户</div>
-
         <h2 data-i18n="seg.title">四大核心客户群体</h2>
-
         <p data-i18n="seg.lead">买家不是唯一的需求来源。OMC 自研的 AI 项目也作为第一方负载在同一张网络上运行，按同样的可验证、按结果结算规则付费。</p>
-
       </div>
-
       <div class="grid-4">
-
         <div class="card reveal">
-
           <div class="icon">🤖</div>
-
           <h3 data-i18n="seg1.t">AI 创业团队</h3>
-
           <p data-i18n="seg1.d">推理、微调与批量任务——无需企业折扣，也没有 GPU 配额墙。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🧩</div>
-
           <h3 data-i18n="seg2.t">DeAI 项目</h3>
-
           <p data-i18n="seg2.d">7×24 小时常驻的自主 Agent 推理与微调——按任务支付，原生加密、机器对机器。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🎬</div>
-
           <h3 data-i18n="seg3.t">3D 与 VFX 工作室</h3>
-
           <p data-i18n="seg3.d">Unreal Engine 5 实时渲染、Blender 离线批渲染与高斯泼溅重建的极端算力峰值。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🔌</div>
-
           <h3 data-i18n="seg4.t">GPU 供给方</h3>
-
           <p data-i18n="seg4.d">把闲置硬件接入协议，凭你提供的已验证算力赚取 OMC 报酬。</p>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== ARCHITECTURE ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="arch.eyebrow">网络架构</div>
-
         <h2 data-i18n="arch.title">三层网络堆栈</h2>
-
       </div>
-
       <div style="max-width: 860px; margin: 0 auto;">
-
         <div class="arch-row reveal">
-
           <div class="tier"><span class="n">L1</span><span data-i18n="arch1.tier">结算层</span></div>
-
           <p data-i18n="arch1.d"><b>BNB Chain 主网</b>——OMC 代币发行、质押智能合约、DAO 治理与最终争议仲裁。</p>
-
         </div>
-
         <div class="arch-row reveal">
-
           <div class="tier"><span class="n">L2</span><span data-i18n="arch2.tier">编排层</span></div>
-
           <p data-i18n="arch2.d"><b>L2 Rollup</b>——高频节点心跳、任务分配状态映射、状态通道结算与低成本微支付，随扩容路线图上场；在此之前由 BNB Chain 承载这些功能。</p>
-
         </div>
-
         <div class="arch-row reveal">
-
           <div class="tier"><span class="n">GPU</span><span data-i18n="arch3.tier">算力网格</span></div>
-
           <p data-i18n="arch3.d"><b>链下容器化网格</b>——Docker/Kubernetes 沙箱，支持 CUDA/ROCm 硬件加速、NVLink 卡间互联与 P2P 数据传输。</p>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== WORKFLOW ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="wf.eyebrow">工作流程</div>
-
         <h2 data-i18n="wf.title">任务分发与匹配</h2>
-
         <p data-i18n="wf.sub">每个任务都由加权二部图匹配引擎进行评分与调度。</p>
-
       </div>
-
       <div class="steps" style="max-width: 980px; margin: 0 auto;">
-
         <div class="step reveal">
-
           <div class="sn">1</div>
-
           <h3 data-i18n="step1.t">任务锁定</h3>
-
           <p data-i18n="step1.d">需求方在分发前将 OMC 费用代币锁定进托管合约。</p>
-
         </div>
-
         <div class="step reveal">
-
           <div class="sn">2</div>
-
           <h3 data-i18n="step2.t">智能调度</h3>
-
           <p data-i18n="step2.d">按显存、TFLOPS、带宽、时延与信誉分匹配节点。</p>
-
         </div>
-
         <div class="step reveal">
-
           <div class="sn">3</div>
-
           <h3 data-i18n="step3.t">沙箱执行</h3>
-
           <p data-i18n="step3.d">任务在隔离容器中执行，输出经冗余与 ZK 证明双重验证。</p>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== TOKEN UTILITY ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="util.eyebrow">价值捕获</div>
-
         <h2 data-i18n="util.title">代币效用与通缩机制</h2>
-
       </div>
-
       <div class="grid-4">
-
         <div class="card reveal">
-
           <div class="icon">💠</div>
-
           <h3 data-i18n="util1.t">算力支付</h3>
-
           <p data-i18n="util1.d">推理、微调与 3D 渲染任务的结算货币。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🔒</div>
-
           <h3 data-i18n="util2.t">节点质押</h3>
-
           <p data-i18n="util2.d">按硬件等级质押相应抵押品后方可接单。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🗳️</div>
-
           <h3 data-i18n="util3.t">DAO 治理</h3>
-
           <p data-i18n="util3.d">对协议参数与国库分配进行投票。</p>
-
         </div>
-
         <div class="card reveal" style="border-color: rgba(94,162,255,0.5);">
-
           <div class="icon">🔥</div>
-
           <h3 data-i18n="util4.t">销毁</h3>
-
           <p data-i18n="util4.d">每笔任务 3% 协议费中的 30% 直接销毁，相当于结算额的 0.9%；罚没另销毁 20%。</p>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== COMPUTE STATION ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="cs.eyebrow">AI 算力服务站</div>
-
         <h2 data-i18n="cs.title">买算力。卖方的质押就是担保。</h2>
-
       </div>
-
       <div class="grid-3">
-
         <div class="card reveal">
-
           <div class="icon">🧾</div>
-
           <h3 data-i18n="cs1.t">上限由你自己定</h3>
-
           <p data-i18n="cs1.d">你填入参考费率，合约按不超过它的金额结算，差额退回。站内不公布任何价目表 —— 这里只展示算术过程，不构成要约。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">🔒</div>
-
           <h3 data-i18n="cs2.t">质押就是抵押品</h3>
-
           <p data-i18n="cs2.d">只有当服务方质押的 OMC 达到对应硬件档位，它才有资格接单。同一笔质押，也是它交付失败时赔给你的钱。</p>
-
         </div>
-
         <div class="card reveal">
-
           <div class="icon">⚖️</div>
-
           <h3 data-i18n="cs3.t">48 小时争议窗口</h3>
-
           <p data-i18n="cs3.d">通过验证的结果自动放款。有争议的进入 48 小时窗口处理，被罚没的质押按买方 50%、金库 30%、销毁 20% 拆分。</p>
-
         </div>
-
       </div>
-
       <div style="text-align:center; margin-top: 26px;" class="reveal">
-
         <a class="btn btn-primary" href="/zh/compute" data-i18n="cs.cta">打开算力服务站 →</a>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== ROADMAP ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="section-head reveal">
-
         <div class="eyebrow" data-i18n="rd.eyebrow">路线图</div>
-
         <h2 data-i18n="rd.title">从测试网到全球算力网格</h2>
-
       </div>
-
       <div class="timeline">
-
         <div class="tl-item done reveal">
-
           <div class="dot"></div>
-
           <div class="phase" data-i18n="ph1.tag">第 1 阶段 · 2026 Q4 · 进行中</div>
-
           <h3 data-i18n="ph1.title">基础设施与测试网</h3>
-
           <ul>
-
             <li data-i18n="ph1.l1">BNB Chain 测试网智能合约部署</li>
-
             <li data-i18n="ph1.l2">开源节点客户端发布</li>
-
             <li data-i18n="ph1.l3">公共测试网上线</li>
-
             <li data-i18n="ph1.l4">2% 社区空投活动搭建完成——参与已开放，领取随主网开启</li>
-
           </ul>
-
         </div>
-
         <div class="tl-item reveal">
-
           <div class="dot"></div>
-
           <div class="phase" data-i18n="ph2.tag">第 2 阶段 · 2027 Q1 · 计划中</div>
-
           <h3 data-i18n="ph2.title">主网与算力激活</h3>
-
           <ul>
-
             <li data-i18n="ph2.l1">主网上线——2027 年 1 月 1 日</li>
-
             <li data-i18n="ph2.l2">空投领取开放——领取窗口与质押于首日同步开启</li>
-
             <li data-i18n="ph2.l3">提供方奖励与算力激活</li>
-
             <li data-i18n="ph2.l4">HuggingFace 与 Blender 插件集成</li>
-
           </ul>
-
         </div>
-
         <div class="tl-item reveal">
-
           <div class="dot"></div>
-
           <div class="phase" data-i18n="ph3.tag">第 3 阶段 · 2027 Q4 及以后</div>
-
           <h3 data-i18n="ph3.title">完全 DAO 与高级验证</h3>
-
           <ul>
-
             <li data-i18n="ph3.l1">TEE 机密计算档位（ZK 证明为研究课题）</li>
-
             <li data-i18n="ph3.l2">全面过渡至 DAO 治理</li>
-
             <li data-i18n="ph3.l3">跨链算力结算扩展</li>
-
           </ul>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== GAME ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="game-band reveal">
-
         <span class="g-tag" data-i18n="game.tag">浏览器小游戏 · 免费玩</span>
-
         <h2 data-i18n="game.title">真图还是 AI — 每日照片挑战</h2>
-
         <p data-i18n="game.sub">每天五组图。一张是真实照片，另一张由模型生成。不用安装、不用注册，只有一张成绩单和一条连击记录。这也是我们整个网络想要回答的那个问题的一次小演示：哪一段算力产出的结果，你真的信？</p>
-
         <div class="hero-actions">
-
           <a href="https://game.omc.network" class="btn btn-primary btn-lg" target="_blank" rel="noopener" data-i18n="game.cta">开始今天的挑战</a>
-
           <a href="https://game.omc.network/guide" class="btn btn-ghost btn-lg" target="_blank" rel="noopener" data-i18n="game.cta2">怎么分辨 AI 照片</a>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== YOUTUBE ===== -->
   <section class="section" id="watch" style="padding-top: 0;">
@@ -900,163 +467,88 @@
         <p>分布式算力与去中心化算力的区别、公开算力价格基准、项目进展——新视频第一时间发在 YouTube 频道。</p>
       </div>
       <a href="https://www.youtube.com/@OmniverseCompute" target="_blank" rel="noopener" aria-label="Omniverse Compute YouTube 频道" style="position:relative;display:block;max-width:820px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(128,128,128,.28);background:#070b16;text-decoration:none;">
-        <img src="/assets/img/youtube-channel.jpg" alt="Omniverse Compute YouTube 频道" width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;" />
+        <img src="/assets/img/youtube-channel.jpg" alt="Omniverse Compute YouTube 频道" width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;">
         <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;background:rgba(7,11,22,.82);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);">▶ 在 YouTube 观看</span>
       </a>
     </div>
   </section>
 
   <!-- ===== CTA ===== -->
-
   <section class="section" style="padding-top: 20px;">
-
     <div class="container">
-
       <div class="cta-band reveal">
-
         <h2 data-i18n="cta.title">准备好加入网格了吗？</h2>
-
         <p data-i18n="cta.sub">领取属于你的 20,000,000 OMC 社区空投份额，或立即把闲置 GPU 接入测试网。</p>
-
         <div class="hero-actions">
-
           <a href="/zh/airdrop" class="btn btn-primary btn-lg" data-i18n="cta.b1">🎁 参与空投</a>
-
           <a href="/zh/testnet" class="btn btn-ghost btn-lg" data-i18n="cta.b2">运行节点</a>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
-
-
 
   <!-- ===== SECURITY POSTURE ===== -->
-
   <section class="section" style="padding-top: 0;">
-
     <div class="container">
-
       <div class="sec-band reveal">
-
         <span class="sec-tag" data-i18n="sec.posture.tag">安全路线图</span>
-
         <h3 data-i18n="sec.posture.title">资产托管、权限控制与签名演进</h3>
-
         <p data-i18n="sec.posture.body">主网合约几乎没有可被夺取的权力：<b>代币与归属金库根本没有 owner 私钥</b>，空投合约的私钥只能轮换领取台账——碰不到费率、份数上限、代币与收款地址。这把钥匙由多签持有，台账定稿后即弃权。安全自审报告已公开可查，独立审计安排在主网后首个季度。OMC 签发的链下服务流量已采用 <b>ML-DSA（FIPS 204）</b> 签名——迁移节奏见<a href="https://github.com/CBTdao/omc-network/blob/main/docs/post-quantum-roadmap.md" target="_blank" rel="noopener">抗量子路线图</a>。</p>
-
       </div>
-
     </div>
-
   </section>
 
-
-
   <!-- ===== FOOTER ===== -->
-
   <footer>
-
     <div class="footer-inner">
-
       <div class="footer-grid">
-
         <div>
-
           <a class="brand" href="/zh">
-
             <img class="logo" src="/assets/img/logo.png" alt="OMC" width="36" height="36" loading="lazy" decoding="async">
-
             <span>Omniverse Compute<small>OMC · BNB Chain</small></span>
-
           </a>
-
           <p data-i18n="footer.tag">去中心化高性能 GPU 基础设施网络，构建 DeAI 的未来。</p>
-
           <div class="socials">
-
             <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener" title="X / Twitter">𝕏</a>
-
             <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener" title="Telegram">✈️</a>
-
             <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener" title="GitHub">🐙</a>
-
           </div>
-
         </div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_protocol">协议</h3>
-
           <a href="/zh/whitepaper" data-i18n="f.wp">白皮书</a>
-
           <a href="/zh/testnet" data-i18n="f.testnet">测试网</a>
-
           <a href="/about#about" data-i18n="f.arch">网络架构</a>
-
           <a href="/zh/tokenomics" data-i18n="f.tokenomics">代币经济</a>
-
         </div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_community">社区</h3>
-
           <a href="/zh/airdrop" data-i18n="f.airdrop">空投</a>
-
           <a href="/zh/news" data-i18n="nav.news">动态</a>
-
           <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener" data-i18n="f.x">X（推特）</a>
-
-          <a href="https://www.youtube.com/@OmniverseCompute" target="_blank" rel="noopener" data-i18n="f.yt">YouTube</a>
+          <a href="https://www.youtube.com/@OmniverseCompute" target="_blank" rel="noopener" data-i18n="f.yt">YouTube 频道</a>
           <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener" data-i18n="f.tg">Telegram 电报群</a>
-
         </div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_ecosystem">生态</h3>
-
           <a href="https://top.omc.network" target="_blank" rel="noopener" data-i18n="f.aitop">AITop — AI 工具对比</a>
-
           <a href="https://forum.omc.network" target="_blank" rel="noopener" data-i18n="f.dcf">DCF — 算力论坛</a>
-
           <a href="https://game.omc.network" target="_blank" rel="noopener" data-i18n="f.game">真图还是 AI — 每日照片小游戏</a>
-
         </div>
-
         <div class="f-col">
-
           <h3 class="as-h5" data-i18n="footer.h_resources">资源</h3>
-
           <a href="/zh/calculator" data-i18n="f.calculator">GPU 成本计算器</a>
-
           <a href="/zh/compute" data-i18n="f.compute">AI 算力服务站</a>
-
           <a href="/zh/ai-tools" data-i18n="f.aitools">图像超分</a>
-
           <a href="/assets/docs/OMC-Whitepaper-EN.pdf" target="_blank" data-i18n="f.wppdf">白皮书 PDF</a>
-
           <a href="/assets/docs/OMC-Whitepaper-Deck.pdf" target="_blank" data-i18n="f.deckpdf">白皮书演示版</a>
-
           <a href="/testnet#endpoints" data-i18n="f.rpc">RPC 端点</a>
-
           <a href="/zh/about" data-i18n="f.about">关于与联系</a>
-
           <a href="/zh/press" data-i18n="f.press">媒体资料包</a>
-
           <a href="/zh/privacy" data-i18n="f.privacy">隐私政策</a>
-
           <a href="/zh/aup" data-i18n="f.aup">可接受使用政策</a>
-
         </div>
-
       </div>
-
       <!-- omc:contracts-block — network + deployed contracts, published for verification -->
       <div class="footer-chain">
         <div class="fc-head">
@@ -1066,7 +558,7 @@
         <div class="fc-rows">
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_net">网络</span>
-            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 &middot; 主网（chainId 56）</span>
+            <span class="fc-v fc-plain" data-i18n="footer.chain_netv">BNB 智能链 · 主网（chainId 56）</span>
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_token">OMC 代币（OMCToken）</span>
@@ -1086,44 +578,31 @@
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_sec">安全</span>
-            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 &rarr;</a>
+            <a class="fc-v fc-plain" href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.chain_seclink">安全实践 →</a>
           </div>
         </div>
         <p class="fc-note" data-i18n="footer.chain_note">总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。</p>
       </div>
 
       <div class="footer-bottom">
-
         <div class="disc" data-i18n="footer.disclaimer">免责声明：Omniverse Compute（OMC）是去中心化基础设施协议的功能型代币。本站内容不构成任何投资建议。数字资产风险极高，请自行研究并遵守所在司法辖区的法律法规。空投与 OMC 代币不面向中国大陆及美国居民发行，本站亦不针对该地区；部分司法辖区可能受限。</div>
-
         <div>© 2026 Omniverse Compute · omc.network<br><span class="facts-v">数据版本 v13 · 2026-12-20 · <a href="https://github.com/CBTdao/omc-network/blob/main/contracts/params.json" target="_blank" rel="noopener">来源</a></span></div>
-
       </div>
-
     </div>
-
   </footer>
 
-
-
-  <script src="/assets/js/lang/en.js?v=20270101g"></script>
-
-  <script src="/assets/js/lang/zh.js?v=20270101g"></script>
-
+  <script src="/assets/js/lang/en.js?v=20270101h"></script>
+  <script src="/assets/js/lang/zh.js?v=20270101h"></script>
   <script src="/assets/js/i18n.js?v=20261027a"></script>
-
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
-
-  <script src="/assets/js/main.js?v=20270101g"></script>
-
   <script src="/assets/js/binance-w3w.js?v=20261027a"></script>
-
   <script src="/assets/js/wallet.js?v=20270101a"></script>
-
+  <script src="/assets/js/referral.js?v=20261217a"></script>
+  <script src="/assets/js/airdrop-api.js?v=20261217a"></script>
+  <script src="/assets/js/airdrop-claim.js?v=20270101e"></script>
+  <script src="/assets/js/stake-core.js?v=20261204a"></script>
+  <script src="/assets/js/main.js?v=20270101g"></script>
   <script src="/assets/js/airdrop-stats.js?v=20270101b"></script>
-
   <script src="/assets/js/net-canvas.js?v=20261027a" defer></script>
-
 </body>
-
 </html>

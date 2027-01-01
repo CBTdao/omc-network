@@ -20,13 +20,15 @@ percentage of anything. Each entry delivers 20 OMC in full.
 ## Omniverse Compute (OMC)
 URL: https://omc.network/ · lang: en
 
-🎉 Airdrop claim is now open — 20 OMC per entry, 0.01 BNB claim fee per entry, no closing date. Claim now → Testnet Phase 1 is Live
+🎉 Airdrop claim is now open — 20 OMC per entry, no closing date. Claim now → Testnet Phase 1 is Live
 
 ## Compute for the
 Agent Economy
 Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.
-Each entry delivers 20 OMC in full at claim and carries a 0.01 BNB processing charge for that claim; the OMC token deploys at TGE on 1 January 2027.
+Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
 
+Connect your wallet to claim.
+Airdrop rules Join the Testnet → Read Whitepaper
 ⛓ Root Settlement BNB Chain ⚡ Scaling L2 rollup planned 🪙 Token OMC · BEP-20 🔥 Supply 1,000,000,000
 
 4×
@@ -44,13 +46,13 @@ Marginal Cost of Idle GPU Onboarding
 Airdrop Progress
 
 ### Free Community Airdrop
-Pool of 20,000,000 OMC. Registration is free and open now (wallet signature, no gas); claiming is open now (since 1 January 2027, 00:00 UTC) with a 0.01 BNB fee per entry, non-refundable.
+Pool of 20,000,000 OMC. Registration is free and open now (wallet signature, no gas); claiming is open now (since 1 January 2027, 00:00 UTC) — one transaction, 20 OMC per entry.
 
 Live Preview data
+Registered wallets0
 Entries claimed0/ 1,000,000
-Participants0
-Entries remaining1,000,000
 Your entries—
+Entries remaining1,000,000
 
 Pool claimed 0.000%
 
@@ -251,11 +253,11 @@ The mainnet contracts ship with almost nothing to capture: the token and the ves
 ## OMC Airdrop Open
 URL: https://omc.network/airdrop · lang: en
 
-🎉 Airdrop claim is now open — 20 OMC per entry, 0.01 BNB claim fee per entry, no closing date. Claim now → 🔥 Claim Window Open — 0.01 BNB/Entry
+🎉 Airdrop claim is now open — 20 OMC per entry, no closing date. Claim now → 🔥 Claim Window Open — 20 OMC/Entry
 
 ## 20,000,000 OMC
-Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. Registering is free (a wallet signature, no gas); claiming from 1 January 2027 costs 0.01 BNB per entry, non-refundable — 0.05 BNB for 5 entries, 0.1 BNB for 10. Register up to 5 entries, plus up to 5 more by inviting friends. The X tasks are optional.
-✅ Free to Register No Purchase 🎯 Participation Open Now 🔓 Claiming Open Now 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ Claim Fee 0.01 BNB/entry
+Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. One transaction claims and pays: 20 OMC per entry arrives on confirmation. Up to 5 base entries per wallet, plus up to 5 more by inviting friends. The X tasks are optional.
+✅ One Step No Purchase 🎯 Participation Open Now 🔓 Claiming Open Now 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ One transaction claims and pays
 Claim opens in
 00Days
 : 00Hours
@@ -269,12 +271,28 @@ Early Supporters Boost for the first wave of community members
 🛡️
 Fair & Sybil-Resistant Anti-bot verification protects the pool for real users
 
+🎁 You were invited by OMC-XXXXXXXX — claim your first entry and they earn +1 extra entry.
+
+My accumulated rewards 0 OMC
+Claiming is open now (since 1 January 2027, 00:00 UTC). Connect a wallet once, confirm one transaction, and the 20 OMC per entry arrives in the same transaction.
+
+My participations0 / 5
+Today0 / 2
+Per entry20 OMC
+How to claimOne transaction · no registration step
+
+Connect your wallet to claim.
+🎯 One step: connect a wallet and confirm the claim transaction — 20 OMC per entry, 0.01 BNB per entry, and today's entry is recorded with it. The social tasks below are optional. 🔓 Claiming is open since 1 January 2027, 00:00 UTC and runs until the pool is empty; there is no closing date.
+⚡Your OMC is ready for staking
+Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.
+Claimed this time: 0 OMC
+
+View transaction ↗
+
 Optional extras
 
 ### Two free X tasks — neither is a gate
-Your wallet alone is enough to register entries. These two keep you close to the project and each takes under a minute. Both are optional.
-
-🎁 You were invited by OMC-XXXXXXXX — claim your first entry and they earn +1 extra entry.
+Claiming takes one step: connect a wallet, confirm the transaction, and 20 OMC arrives. These two X actions are optional and simply keep you close to the project.
 
 𝕏
 Follow our official X (Twitter) Stay tuned for testnet updates & mainnet announcements
@@ -285,22 +303,6 @@ Retweet the pinned post Tell us what you would build on the OMC compute grid
 Optional
 
 Task progress (optional) 0 / 2
-
-My accumulated rewards 0 OMC
-Claiming is open now (since 1 January 2027, 00:00 UTC) — the same day staking went live. Register now and claim in the same step.
-
-My participations0 / 5
-Today0 / 1
-Per entry20 OMC
-Cost at registrationZero · claim 0.01 BNB/entry
-
-Step 1 — connect your wallet to continue.
-🎯 Participation is open now — connect a wallet and register entries; the social tasks are optional. 🔓 Claiming is open since 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
-⚡Your OMC is ready for staking
-Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.
-Claimed this time: 0 OMC
-
-View transaction ↗
 
 Verify before you claim Only omc.network
 Contracts Token and vault on BscScan, verified byte for byte. Whitepaper 1B fixed supply, 2% to the community, no mint. Developer docs Chain 56, public RPC, the proof endpoint. Security Review report, CI gates, audit schedule.
@@ -317,22 +319,21 @@ Wallet cap5 / 10
 
 · One layer only — you are credited for the friends you invite directly. No recursion, no downlines, no team bonuses.
 · Rewards are extra entry slots, never token transfers — the 20,000,000 OMC pool is unchanged.
-· Free to take part: registering is a signature, not a payment. The only money in the campaign is the claim fee: 0.01 BNB per entry at claim (0.05 BNB for 5, 0.1 BNB for 10), not refundable.
+· Free to take part: nothing is paid to join — the only payment is the per-entry claim fee inside the claim transaction (see the rules), not refundable.
 
 Preview — counts are illustrative until the referral backend is live. The invite link already works.
 Connect your wallet to get your personal invite link.
 
-⚠️ Anti-scam notice: registering is free and the only payment in this campaign is the 0.01 BNB per entry claim fee (0.05 BNB for 5 entries, 0.1 BNB for 10) paid inside the claim transaction. We will never ask for your seed phrase or private key, and never ask you to send BNB to a wallet address. Only trust links published on omc.network and our verified social accounts. Only the contract addresses printed in the footer of this site are official — any other contract using the OMC name is fraudulent.
+⚠️ Anti-scam notice: there is no registration payment — the only payment is the per-entry claim fee inside your own claim transaction (see the airdrop rules above). We will never ask for your seed phrase or private key, and never ask you to send BNB to a wallet address. Only trust links published on omc.network and our verified social accounts. Only the contract addresses printed in the footer of this site are official — any other contract using the OMC name is fraudulent.
 
 #### 📋 Airdrop Rules
-· Airdrop pool: 20,000,000 OMC (2% of max supply) = 1,000,000 entries × 20 OMC, each entry paid out in full at claim.
-· The X tasks are optional — connecting a wallet is enough to register. One wallet per participant.
-· Per-wallet cap: 5 base entries = 100 OMC, plus up to 5 referral entries earned by inviting friends — 10 entries (200 OMC) at most.
-· Daily cap: 1 entry per calendar day (resets at 00:00 UTC+8).
-· Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.
-· Participation is open now: the page displays your accumulated amount and keeps your registered entries in this browser. The claim window is open now (since 1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in one claim on this page and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.
-· Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.
-· Claim fee — read this before you rely on the balance above. Registering is free (a wallet signature, no gas, no payment), and no OMC is sold at any point: the 20 OMC per entry is an airdrop allocation, not a purchase. Claiming carries a 0.01 BNB fee per entry, not per transaction — claim n entries and pay n × 0.01 BNB in the same transaction: 5 entries cost 0.05 BNB, the 10-entry cap costs 0.1 BNB. The fee is paid into the project treasury inside the claim transaction and is not refunded; network gas (~0.0004 BNB) is on top. It is fixed and per entry: it does not move with the OMC price, is not a percentage of anything, and is not a price per OMC. The treasury split is 60% ecosystem development (testnet incentives, RPC and indexer costs, the node client and the sub-sites) and 40% team operations. Charging per entry keeps the public ledger from being farmed by wallets that will never run a GPU, and funds the remaining build. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
+· Pool: 20,000,000 OMC = 1,000,000 entries × 20 OMC, paid in full at claim.
+· Claim in one transaction: 0.01 BNB per entry (plus gas) → 20 OMC per entry, paid immediately. The fee is non-refundable.
+· 2 entries per calendar day (resets 00:00 UTC+8); up to 5 base entries per wallet.
+· Invite friends: each invited wallet that claims on chain earns you +1 entry, up to 5 bonus entries — 10 entries (200 OMC) max.
+· The X tasks below are optional — a wallet alone can claim.
+· Claiming is open now (since 1 January 2027, 00:00 UTC) with no closing date — it runs until the pool is empty.
+· Sybil clusters, bot accounts and mass-created accounts are disqualified.
 
 ### What 20 OMC is actually for
 The airdrop does not pay out cash — it hands out a share of a compute network. Here is what one entry, and a full claim, actually buys.
@@ -382,7 +383,7 @@ Per entry | 20 OMC, delivered in full in the claim transaction
 Slots | 1,000,000 — first come, first served, no lottery
 Cost to join | Free — no purchase, no presale, no deposit
 Entry cap | 5 base entries + up to 5 referral entries = 10 entries (200 OMC) per wallet
-Daily limit | 1 entry per calendar day
+Daily limit | 2 entries per calendar day
 Claim processing fee | 0.01 BNB per entry, not refunded (0.05 BNB for a base claim)
 Registration | Open now — since 27 October 2026
 Claim window | Opened 1 January 2027 and stays open — the campaign ends when the pool is empty, not on a date
@@ -715,7 +716,7 @@ Treasury and liquidity | 5% | 50,000,000 | 50% at TGE for initial liquidity; the
 
 The airdrop is listed separately from the other allocations. Circulating supply at TGE is about 52.5 million OMC (5.25% of maximum supply): 20M of the airdrop (the pool is delivered in full at claim), 7.5M ecosystem and 25M treasury liquidity. Neither reserve has been sold: no private round has closed and no institutional investor has committed to date. Both sit in on-chain vesting with the treasury multisig as beneficiary; the amounts unlocked at TGE (8M private, 5M institutional) go to that multisig and are held there as treasury holdings, not to any investor, so they are not counted in the circulating float on day one. A public vesting dashboard shows locked and unlocked balances for every category.
 Why the claim pays in full. An entry is not a discount and not a reservation somebody else funded: it costs 0.01 BNB, it is not refundable, and the 20 OMC is what the participant receives for paying that and doing the tasks. Withholding 75% of it would mean advertising a number the claimer never sees on the day — the gap that turns a claim window into a complaint queue. What limits farming is the price and the caps, not a cliff: every wallet pays per entry, the per-wallet cap is ten entries, and the pool is first come, first served. The whole of the day-one pressure the airdrop can create is 20,000,000 OMC — 2% of supply — and every wallet that sells into it paid 0.01 BNB per entry for the position. The lock-ups sit on the other buckets: private reserve 10% at TGE then 18 months, institutional reserve 5% then 24 months, ecosystem 5% then 36 months, and the team receives nothing for a year.
-Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: entries can be registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — the token does not circulate before launch. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Two X tasks (follow, retweet) are offered as optional extras; they gate nothing, and skipping them does not affect registration or claiming. Registration is paced at 1 entry per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over ten days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address has claimed on chain, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $7.42 at a BNB price near $742, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
+Airdrop mechanics. The 20,000,000 OMC airdrop pool is fixed and is paid out as 1,000,000 entries of 20 OMC each. Registration opens ahead of launch: entries can be registered from the moment the campaign page goes live, because an entry is a reservation against the pool rather than a token — the token does not circulate before launch. A participant can register up to 5 entries (100 OMC) through the campaign itself, plus up to 5 additional entries earned by inviting new participants — at most 10 entries (200 OMC) per wallet. Two X tasks (follow, retweet) are offered as optional extras; they gate nothing, and skipping them does not affect registration or claiming. Registration is paced at 2 entries per calendar day (resetting at 00:00 UTC+8), so the cap is reached by returning over five days rather than in one sitting. Referral entries are drawn from that same fixed pool: the referral program changes how entries are distributed, never how many exist. A referral credit is granted only once the invited address has claimed on chain, and only for direct invites — the program is strictly single-layer, with no recursion, no downlines and no team commissions. Registering is free throughout: an entry is a signature, not a transaction, so there is no gas and no payment before the claim. Claiming is not free. The claim transaction carries a 0.01 BNB fee per entry (about $7.42 at a BNB price near $742, so 0.05 BNB for a base claim of five entries and 0.1 BNB at the ten-entry cap) that the treasury keeps, split 60% to ecosystem development — audits, testnet incentives, RPC and indexer costs, the node client and the sub-sites — and 40% to team operations. It is charged for two stated reasons: a claim that costs nothing is farmed by wallets that will never run a GPU, and this project is not raising a private round, so the fee is how the remaining work is funded. The fee is a flat processing charge, not a price: it does not move with the OMC price and it is not set as a share of the airdrop's value, because the listing price is unknowable when the parameter is fixed. It is published with its dollar equivalent so that no one discovers it at the wallet. Each entry is delivered in full at claim: 20 OMC per entry means 20 OMC, with no cliff and no linear tail. The claim runs on chain: OMCAirdrop verifies a Merkle proof built from the frozen registration ledger, pays 20 OMC per entry, forwards the fee as two transfers (60/40) to addresses fixed at deployment, and records claimed(wallet) so a wallet can claim in parts. Nothing in the pool leaves except through claim().
 TGE, mainnet launch, staking and the airdrop claim window open on the same date (1 January 2027, UTC+8). Registration, by contrast, is open earlier, so the community is assembled before the token exists. Holding the claim to the TGE date is deliberate: the OMC a participant needs in order to stake is the OMC they accumulate during the campaign, and that OMC only comes into existence with mainnet. Entries become claimable the moment mainnet and staking open, so what a participant earns is stakeable from day one. A wallet that completes the campaign itself holds 100 OMC; a participant who also invites others can accumulate up to 200 OMC. Neither is enough to buy a staking bond at any price this token is likely to trade at, which is deliberate: the airdrop distributes a claim on the network, it does not fund a node. The claim window has no closing date: it opens with mainnet and stays open until the 1,000,000-slot pool is empty.
 
 #### 7.4 Emission Schedule for Node Rewards
@@ -850,7 +851,7 @@ Phase 1 — Testnet Staking is Live
 ## Stake for a Tier.
 Keep the Node Alive.
 Real contracts, real slashing, real testnet rewards. Deposit tOMC against a hardware tier, register your node, publish a heartbeat — and get cut down if you go dark.
-Each entry delivers 20 OMC in full at claim and carries a 0.01 BNB processing charge for that claim; the OMC token deploys at TGE on 1 January 2027.
+Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
 BNB Smart Chain Testnet · Chain 97 tOMC has no monetary value
 
 Testnet only. This is a live contract on BNB Smart Chain Testnet. Deal only in tOMC and tBNB — both are worthless and neither is sold anywhere. Never send real funds to these addresses.
@@ -1011,7 +1012,7 @@ Phase 1 — Requester side on testnet
 ## Buy Compute.
 Pay for Work That Verifies.
 The station is where a job gets created: pick a hardware tier, choose how hard the result is checked, see every part of the price, and escrow it on chain. If the job fails, the requester is made whole out of the provider's stake — not out of somebody else's escrow.
-Each entry delivers 20 OMC in full at claim and carries a 0.01 BNB processing charge for that claim; the OMC token deploys at TGE on 1 January 2027.
+Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
 BNB Smart Chain Testnet · Chain 97 tOMC has no monetary value
 
 Testnet only. Jobs settle in tOMC on BNB Smart Chain Testnet. tOMC and tBNB are worthless and are sold nowhere. The GPU actually runs off chain; the contract holds the escrow, the assignment record and the verdict. Never send real funds to these addresses.
@@ -1153,7 +1154,7 @@ Phase 1 — Testnet is Live
 ## Run a Node.
 Shape the Grid.
 The OMC public testnet is the proving ground for the compute grid. Connect your GPU, execute verification tasks, earn testnet rewards — and secure your position before mainnet.
-Each entry delivers 20 OMC in full at claim and carries a 0.01 BNB processing charge for that claim; the OMC token deploys at TGE on 1 January 2027.
+Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
 Testnet: ONLINE Mainnet: 1 Jan 2027
 
 GPU

@@ -91,13 +91,14 @@ window.I18N.zh = {
   "wlt.open_app_note": "Binance Web3 Wallet 内置在币安 App 里，不是浏览器插件。这个链接会在币安 App 中重新打开当前页面，并切到 BNB 智能链测试网。",
 
   /* ===== 首页 ===== */
-  "hero.badge": "第一阶段测试网已上线",
+  "hero.badge": "已上线：主网算力市场 · 空投领取开放",
   "hero.t1": "面向",
   "hero.t2": "智能体经济",
   "hero.sub": "Omniverse Compute（OMC）是一个去中心化物理基础设施网络（DePIN），把全球闲置 GPU 汇聚成可验证、低信任依赖的算力网络，服务于自主 AI 智能体与 AI 团队，由 BNB Chain 结算、按任务以加密资产支付。",
   "facts.airdrop": "每份领取一次性发放 20 OMC，一笔交易完成领取；OMC 代币在 2027 年 1 月 1 日 TGE 时部署。",
   "hero.cta1": "加入测试网 →",
   "hero.cta2": "阅读白皮书",
+  "hero.link_rules": "空投规则",
   "chip.chain": "⛓ 根结算层 <b>BNB Chain</b>",
   "chip.scaling": "⚡ 扩容方案 <b>L2 Rollup（规划中）</b>",
   "chip.token": "🪙 代币 <b>OMC · BEP-20</b>",
