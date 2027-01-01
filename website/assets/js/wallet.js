@@ -11,9 +11,9 @@
      no injected provider — the QR / deep-link flow. The ~1 MB bundle is
      loaded lazily, only when the visitor actually picks that option, so
      the first paint is unaffected.
-   - Connect → personal_sign challenge → local session
-     (localStorage `omc_session_v1`). The signature proves address
-     ownership; it costs no gas and grants no spending rights.
+   - Connect → local session (localStorage `omc_session_v1`). No signature
+     is asked at connect: the session is a display convenience and the only
+     transaction is the one the visitor confirms on purpose (a claim).
    - Detects the active chain and can switch to BNB Smart Chain
      Testnet (97) via wallet_switchEthereumChain / wallet_addEthereumChain.
    - Renders: the nav entry, the account dropdown and the sign-in modal.
@@ -201,7 +201,7 @@
       '  <button class="wl-x" data-wl-close aria-label="Close">✕</button>',
       '  <div class="wl-logo"><img src="assets/img/logo.png" alt="OMC" /></div>',
       '  <h3 data-i18n="wl.title">Connect wallet</h3>',
-      '  <p class="wl-sub" data-i18n="wl.sub">Sign in to track your airdrop progress.</p>',
+      '  <p class="wl-sub" data-i18n="wl.sub">Connect your wallet to see your airdrop and claim.</p>',
       '  <div class="wl-opts">',
       '    <button class="wl-opt" id="wlOptInjected">',
       '      <span class="ic">🦊</span>',
@@ -222,8 +222,8 @@
       '  </details>',
       '  <p class="wl-none" id="wlNone" hidden data-i18n="wl.none">No Web3 wallet detected.</p>',
       '  <a class="wl-install" id="wlInstall" href="https://metamask.io/download/" target="_blank" rel="noopener" hidden data-i18n="wl.install">Install MetaMask ↗</a>',
-      '  <div class="wl-busy" id="wlBusy" hidden><span class="spin"></span><span data-i18n="wl.signing">Waiting for your signature…</span></div>',
-      '  <p class="wl-hint" data-i18n="wl.sign_hint">🔒 Signing is free.</p>',
+      '  <div class="wl-busy" id="wlBusy" hidden><span class="spin"></span><span data-i18n="wl.signing">Confirm in your wallet…</span></div>',
+      '  <p class="wl-hint" data-i18n="wl.sign_hint">🔒 Connecting asks for no signature and moves no funds. The only transaction is the claim you confirm yourself.</p>',
       '  <p class="wl-note" data-i18n="wl.note">Browsing never requires a wallet.</p>',
       '</div>'
     ].join("");
@@ -373,6 +373,10 @@
     ].join("\n");
   }
 
+  /* Connect only: ask the wallet for its account and chain. No signature is
+     requested here — signing at connect time was an extra prompt that did
+     nothing the claim transaction does not already prove. The claim itself
+     is the one confirmation the visitor gives. */
   function connect() {
     var p = provider();
     if (!p) { toast(T("wl.err_no")); return; }
@@ -386,33 +390,13 @@
         });
       })
       .then(function (res) {
-        var msg = challenge(res.address, res.chainId);
-        return p.request({ method: "personal_sign", params: [msg, res.address] })
-          .then(function (sig) {
-            res.message = msg;
-            res.signature = sig;
-            return res;
-          });
-      })
-      .then(function (sess) {
-        sess.ts = Date.now();
-        writeSession(sess);
+        res.ts = Date.now();
+        writeSession(res);
         busy(false);
         closeModal();
         renderNav();
         notify();
         toast(T("js.toast_connected"));
-        if (VERIFY_ENDPOINT) {
-          try {
-            fetch(VERIFY_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                address: sess.address, message: sess.message, signature: sess.signature
-              })
-            }).catch(function () {});
-          } catch (e) {}
-        }
       })
       .catch(function (err) {
         busy(false);

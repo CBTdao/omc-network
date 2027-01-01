@@ -185,11 +185,49 @@
       .catch(function () { return { ok: false, code: "NETWORK" }; });
   }
 
-  /* Post-freeze registrations get an EIP-712 ticket instead of a Merkle proof. */
+  /* The share link's inviter, when the visitor arrived through one. The server
+     records it with the wallet's first entry and settles the +1 after the
+     invitee's claim; it never gates the claim itself. */
+  function inviter() {
+    try {
+      var r = window.OMCReferral;
+      if (r && typeof r.inviterAddress === "function") {
+        var a = String(r.inviterAddress() || "").toLowerCase();
+        if (/^0x[0-9a-f]{40}$/.test(a)) return a;
+      }
+    } catch (e) {}
+    try {
+      var m = /[?&]ref=([^&#]+)/.exec(location.search);
+      if (m) {
+        var p = decodeURIComponent(m[1]).toLowerCase();
+        if (/^0x[0-9a-f]{40}$/.test(p)) return p;
+      }
+    } catch (e) {}
+    return "";
+  }
+  function ownCode() {
+    try {
+      var r = window.OMCReferral;
+      if (r && typeof r.myCode === "function") {
+        var c = r.myCode() || "";
+        if (/^OMC-[A-Z0-9]{8}$/.test(c)) return c;
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  /* Post-freeze wallets, and any wallet new today, get an EIP-712 ticket:
+     the server records today's entry and signs it, the wallet sends one
+     claim(entries, signature) transaction paying 0.01 BNB per entry. */
   function fetchTicket(addr) {
     var a = String(addr || "").toLowerCase();
     if (!/^0x[0-9a-f]{40}$/.test(a)) return Promise.resolve({ ok: false, code: "BAD_ADDRESS" });
-    return fetch("/api/airdrop/instant-auth?address=" + encodeURIComponent(a), {
+    var url = "/api/airdrop/instant-auth?address=" + encodeURIComponent(a);
+    var ref = inviter() && inviter() !== a ? inviter() : "";
+    if (ref) url += "&ref=" + ref;
+    var code = ownCode();
+    if (code) url += "&code=" + encodeURIComponent(code);
+    return fetch(url, {
       headers: { Accept: "application/json" },
       cache: "no-store"
     })
@@ -262,8 +300,12 @@
       if (!p.eligible) {
         if (!CFG.instantClaim) return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
         return fetchTicket(a).then(function (t) {
-          if (!t.ok || !t.eligible || t.entries <= 0) {
-            return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
+          if (!t.ok) {
+            if (t.code === "POOL_EXHAUSTED") return { ok: true, eligible: false, exhausted: true, reason: "POOL_EXHAUSTED" };
+            return { ok: false, code: t.code || "NETWORK" };
+          }
+          if (!t.eligible || t.entries <= 0) {
+            return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0, reason: "NOTHING_TO_CLAIM" };
           }
           return {
             ok: true, eligible: true, instant: true, frozen: t.entries,
@@ -291,6 +333,24 @@
 
   /* ---------------- claim ---------------- */
 
+  /* A fraction of BNB kept back for network gas on top of the per-entry fee.
+     If the wallet cannot cover fee + this buffer the page says so before the
+     wallet popup, instead of letting the node reject the transaction. */
+  var GAS_BUFFER = 5n * 10n ** 14n;   /* 0.0005 BNB */
+
+  function canAfford(addr, value) {
+    return rpc("eth_getBalance", [addr, "latest"])
+      .then(function (out) { return BigInt(out || "0x0") >= value + GAS_BUFFER; })
+      .catch(function () { return true; });   /* RPC hiccup: let the wallet decide */
+  }
+
+  function sendErrCode(err) {
+    if (err && (err.code === 4001 || err.code === "ACTION_REJECTED")) return "USER_REJECTED";
+    var m = (err && (err.message || (err.data && err.data.message))) || "";
+    if (/insufficient funds|exceeds balance|insufficient balance/i.test(m)) return "INSUFFICIENT_FUNDS";
+    return "SEND_FAILED";
+  }
+
   function sendInstantClaim(a, t) {
     var value = BigInt(t.feeWei);
     var provider = wallet().provider();
@@ -314,12 +374,7 @@
           url: CFG.explorer + "/tx/" + hash
         };
       })
-      .catch(function (err) {
-        var code = err && (err.code === 4001 || err.code === "ACTION_REJECTED")
-          ? "USER_REJECTED"
-          : "SEND_FAILED";
-        return { ok: false, code: code };
-      });
+      .catch(function (err) { return { ok: false, code: sendErrCode(err) }; });
   }
 
   var busy = false;
@@ -340,7 +395,10 @@
           return fetchTicket(a).then(function (t) {
             if (!t.ok) return t;
             if (!t.eligible || t.entries <= 0) return { ok: false, code: "NOT_ELIGIBLE" };
-            return sendInstantClaim(a, t);
+            return canAfford(a, BigInt(t.feeWei)).then(function (enough) {
+              if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: BigInt(t.feeWei) };
+              return sendInstantClaim(a, t);
+            });
           });
         }
         /* Re-read the consumed entries on chain: the button may have been open
@@ -351,33 +409,31 @@
           if (remaining <= 0) return { ok: false, code: "ALREADY_CLAIMED", entries: p.entries };
 
           var value = BigInt(remaining) * FEE_PER_ENTRY;
-          var provider = wallet().provider();
-          return provider
-            .request({
-              method: "eth_sendTransaction",
-              params: [{
-                from: a,
-                to: CFG.airdrop,
-                value: "0x" + value.toString(16),
-                data: encodeClaim(remaining, p.entries, p.proof)
-              }]
-            })
-            .then(function (hash) {
-              return {
-                ok: true,
-                hash: hash,
-                entries: remaining,
-                amountOmc: remaining * PER_ENTRY_OMC,
-                feeWei: value,
-                url: CFG.explorer + "/tx/" + hash
-              };
-            })
-            .catch(function (err) {
-              var code = err && (err.code === 4001 || err.code === "ACTION_REJECTED")
-                ? "USER_REJECTED"
-                : "SEND_FAILED";
-              return { ok: false, code: code };
-            });
+          return canAfford(a, value).then(function (enough) {
+            if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: value };
+            var provider = wallet().provider();
+            return provider
+              .request({
+                method: "eth_sendTransaction",
+                params: [{
+                  from: a,
+                  to: CFG.airdrop,
+                  value: "0x" + value.toString(16),
+                  data: encodeClaim(remaining, p.entries, p.proof)
+                }]
+              })
+              .then(function (hash) {
+                return {
+                  ok: true,
+                  hash: hash,
+                  entries: remaining,
+                  amountOmc: remaining * PER_ENTRY_OMC,
+                  feeWei: value,
+                  url: CFG.explorer + "/tx/" + hash
+                };
+              })
+              .catch(function (err) { return { ok: false, code: sendErrCode(err) }; });
+          });
         });
       })
       .catch(function (err) {

@@ -83,7 +83,7 @@ function domain() {
  * Returns null when nothing is claimable, or { ok:false, code } on a hard
  * precondition (in frozen tree, signer not configured, chain read failed).
  */
-async function ticketFor(pool, address) {
+async function ticketFor(pool, address, opts) {
   const addr = ethers.getAddress(address);
   const lower = addr.toLowerCase();
   if ((LEDGER.claims || {})[lower]) return { ok: false, code: "USE_LEGACY" };
@@ -93,9 +93,24 @@ async function ticketFor(pool, address) {
     return { ok: false, code: "SIGNER_MISMATCH" };
   }
 
-  const { getStatus } = require("./store");
+  const { getStatus, ensureInstantEntry } = require("./store");
+  /* A wallet that has never registered can still claim in one transaction:
+     the claim tx is sent from the wallet and pays 0.01 BNB per entry, which
+     proves control of the address. Record today's free entry first so caps
+     and the ledger stay identical to a signed registration. */
+  let entry = null;
+  try {
+    entry = await ensureInstantEntry(pool, {
+      address: addr,
+      referrer: (opts && opts.referrer) || null,
+      refCode: (opts && opts.refCode) || null,
+      ipHash: opts && opts.ipHash,
+    });
+  } catch (err) {
+    console.error("instant entry failed", err && err.message);
+  }
   const status = await getStatus(pool, addr);
-  const earned = Number(status.total || 0);
+  const earned = Number((entry && entry.code === "OK" ? entry.total : status.total) || 0);
   if (earned <= 0) return null;
 
   const p = getProvider();

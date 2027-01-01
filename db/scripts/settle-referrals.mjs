@@ -11,7 +11,9 @@
  * The keeper is deliberately simple because it only moves the ledger:
  *
  *   1. read every open row of airdrop_referral_pending;
- *   2. ask OMCAirdrop.claimed(invitee) on BNB Smart Chain (pure view call);
+ *   2. ask OMCAirdrop.claimed(invitee) and, for wallets that claimed through
+ *      the one-step instant claim, OMCInstantClaim.instantClaimed(invitee) on
+ *      BNB Smart Chain (pure view calls);
  *   3. for each invitee that has claimed, call settle_airdrop_referral().
  *
  * What settle_airdrop_referral() does (see migration 005):
@@ -45,6 +47,12 @@ const SITE = path.resolve(HERE, "..", "..", "website");
 const ADDRESS_RE = /^0x[0-9a-f]{40}$/;
 /* keccak256("claimed(address)")[0..4] — OMCAirdrop.claimed(address) view. */
 export const CLAIMED_SEL = "0xc884ef83";
+/* keccak256("instantClaimed(address)")[0..4] — OMCInstantClaim.instantClaimed
+   view. A post-freeze wallet claims through OMCInstantClaim instead of the
+   frozen Merkle tree, so an invitee counts as claimed when either counter is
+   above zero. Both are read before calling a wallet unclaimed. */
+export const INSTANT_CLAIMED_SEL = "0x6749a4e3";
+export const INSTANT_CLAIM_CONTRACT = "0xf794d9b2b60746cfedb86fe2e56126879349add9";
 export const BSC_RPC = process.env.BSC_RPC_URL || "https://bsc-dataseed.bnbchain.org";
 
 /** Where the claim contract is recorded: env first, then the published feed. */
@@ -100,16 +108,20 @@ async function ethCall(fetchImpl, rpc, to, data) {
  * is safe, but a keeper that treats it as claimed would settle wrongly — so
  * any transport error aborts the run instead of guessing.
  */
-export async function claimedOnChain(invitees, { rpc = BSC_RPC, contract, fetchImpl = fetch, concurrency = 8 } = {}) {
+export async function claimedOnChain(invitees, { rpc = BSC_RPC, contract, instantContract = null, fetchImpl = fetch, concurrency = 8 } = {}) {
   const claimed = new Set();
   const list = [...new Set(invitees.map((a) => a.toLowerCase()))];
   let next = 0;
   async function worker() {
     while (next < list.length) {
       const a = list[next++];
-      const data = CLAIMED_SEL + "0".repeat(24) + a.slice(2);
-      const n = await ethCall(fetchImpl, rpc, contract, data);
-      if (n > 0n) claimed.add(a);
+      const word = "0".repeat(24) + a.slice(2);
+      const n = await ethCall(fetchImpl, rpc, contract, CLAIMED_SEL + word);
+      if (n > 0n) { claimed.add(a); continue; }
+      if (instantContract) {
+        const m = await ethCall(fetchImpl, rpc, instantContract, INSTANT_CLAIMED_SEL + word);
+        if (m > 0n) claimed.add(a);
+      }
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, list.length) }, worker));
@@ -173,7 +185,8 @@ async function main() {
       return;
     }
 
-    const claimed = await claimedOnChain(pending.map((p) => p.invitee), { rpc, contract });
+    const instantContract = arg("--instant-contract", process.env.INSTANT_CLAIM_CONTRACT || INSTANT_CLAIM_CONTRACT);
+    const claimed = await claimedOnChain(pending.map((p) => p.invitee), { rpc, contract, instantContract });
     const ready = pending.filter((p) => claimed.has(p.invitee));
     console.log(`invitees claimed     : ${ready.length}`);
 

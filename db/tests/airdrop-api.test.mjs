@@ -239,3 +239,40 @@ test("the API caps and contracts/params.json cannot drift apart", () => {
   assert.equal(PARAMS.airdrop.claimCost.chargePer, "entry",
     "the fee is per entry: five entries cost five times one entry");
 });
+
+test("ensureInstantEntry records today's entry without a signature and keeps the invite pending", async () => {
+  const db = await withDb();
+  const w = Wallet.createRandom();
+  const inviter = Wallet.createRandom();
+
+  const r = await store.ensureInstantEntry(db, { address: w.address, referrer: inviter.address });
+  assert.equal(r.code, "OK");
+  assert.equal(r.today, 1);
+  assert.equal(r.base, 1);
+  assert.equal(r.amount, PER_ENTRY);
+
+  /* a second call the same day is a no-op, not a second entry */
+  const again = await store.ensureInstantEntry(db, { address: w.address, referrer: inviter.address });
+  assert.equal(again.code, "EXISTS");
+  assert.equal(again.today, 1);
+  assert.equal(again.base, 1);
+
+  const p = await db.query(
+    "select invitee, inviter from airdrop_referral_pending where invitee = $1",
+    [w.address.toLowerCase()]
+  );
+  assert.equal(p.rows.length, 1);
+  assert.equal(p.rows[0].inviter, inviter.address.toLowerCase());
+
+  const st = await store.getStatus(db, w.address);
+  assert.equal(st.total, 1);
+  assert.equal(st.canParticipate, false);
+
+  /* no self-referral row, and a wallet cannot invite itself */
+  const w2 = Wallet.createRandom();
+  const self = await store.ensureInstantEntry(db, { address: w2.address, referrer: w2.address });
+  assert.equal(self.code, "OK");
+  const p2 = await db.query("select 1 from airdrop_referral_pending where invitee = $1", [w2.address.toLowerCase()]);
+  assert.equal(p2.rows.length, 0);
+  await db.close();
+});

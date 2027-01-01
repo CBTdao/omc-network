@@ -69,7 +69,10 @@ test("referral settlement keeper waits for the invitee's claim, dry-run by defau
   assert.match(settle, /from airdrop_referral_pending/);
   assert.match(settle, /const DRY = !process\.argv\.includes\("--execute"\)/);
   assert.match(settle, /airdrop\.claimed\(invitee\)|claimed\(address\)/);
-  assert.match(settle, /const data = CLAIMED_SEL \+ "0"\.repeat\(24\)/);
+  assert.match(settle, /const word = "0"\.repeat\(24\) \+ a\.slice\(2\)/);
+  assert.match(settle, /CLAIMED_SEL \+ word/);
+  // post-freeze wallets claim through OMCInstantClaim, so both counters are read
+  assert.match(settle, /INSTANT_CLAIMED_SEL \+ word/);
   // the settlement function must only ever be reached for an invitee that claimed
   assert.match(settle, /if \(!claimed\.has\(p\.invitee\)\) continue;/);
 });

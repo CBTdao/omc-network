@@ -235,4 +235,73 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
   });
 }
 
-module.exports = { CAPS, POOL_SLOTS, RATE_LIMITS, getStatus, registerEntry, withClient };
+/**
+ * Record today's entry for a wallet that is claiming without a separate
+ * registration signature. The claim transaction is sent from the wallet and
+ * carries the 0.01 BNB per-entry fee, so control of the address is proven by
+ * the transaction itself; this only keeps the ledger, the daily cap and the
+ * five-entry base cap identical to a signed registration.
+ *
+ * Returns { code: "OK" | "EXISTS" | "RATE_LIMITED", ...counts }.
+ */
+async function ensureInstantEntry(pool, { address, referrer, refCode, ipHash, now }) {
+  const addr = normalizeAddress(address);
+  const ref = referrer ? normalizeAddress(referrer) : null;
+  const day = dayKeyUTC8(now || new Date());
+
+  return withClient(pool, async (client) => {
+    await client.query("begin");
+    try {
+      await client.query("select pg_advisory_xact_lock(hashtext($1))", [addr]);
+
+      const before = await readCounts(client, addr, day);
+      if (before.today >= 1 || before.base >= CAPS.base) {
+        await client.query("rollback");
+        return { code: "EXISTS", ...before };
+      }
+
+      if (ipHash) {
+        const ip = await readIpUsage(client, ipHash);
+        if (ip.hour >= RATE_LIMITS.hour || ip.day >= RATE_LIMITS.day) {
+          await client.query("rollback");
+          return { code: "RATE_LIMITED", ...before };
+        }
+      }
+
+      await client.query(
+        `insert into airdrop_entries
+           (address, day_key, amount, source, referrer, ref_code, message, signature, ip_hash)
+         values ($1, $2, $3, 'wallet', null, $4, $5, $6, $7)`,
+        [addr, day, CAPS.perEntry, refCode || null, "OMC instant claim: entry recorded with the claim transaction (no separate registration signature)", "", ipHash || null]
+      );
+
+      /* Same invite rule as a signed registration (005): record the pending
+         invite on the invitee's first own entry; it settles only after the
+         invitee has claimed on chain. */
+      if (ref && ref !== addr && before.base === 0) {
+        await client.query(
+          `insert into airdrop_referral_pending (invitee, inviter)
+           values ($1, $2)
+           on conflict (invitee) do nothing`,
+          [addr, ref]
+        );
+      }
+
+      const allocation = await refreshAllocation(client, addr);
+      const after = await readCounts(client, addr, day);
+      await client.query("commit");
+      return { code: "OK", ...after, allocation };
+    } catch (err) {
+      try { await client.query("rollback"); } catch (_) { /* connection gone */ }
+      if (err && err.code === "23505") {
+        const counts = await readCounts(client, addr, day).catch(() => ({
+          base: 0, referral: 0, today: 1, total: 0, amount: 0,
+        }));
+        return { code: "EXISTS", ...counts };
+      }
+      throw err;
+    }
+  });
+}
+
+module.exports = { CAPS, POOL_SLOTS, RATE_LIMITS, getStatus, registerEntry, ensureInstantEntry, withClient };

@@ -344,21 +344,14 @@ function renderAirdrop() {
   if (ct) ct.textContent = total + " / " + cap;
   if (cd) cd.textContent = today + " / " + MAX_DAILY;
 
-  /* Participate button + hint */
-  const p = document.getElementById("participateBtn");
+  /* Claim button + hint. There is no separate registration step any more:
+     the claim transaction records today's entry and pays for it in one go, so
+     the single control below does both. */
   const hint = document.getElementById("claimHint");
-  /* Participation is gated by a wallet and the caps only. The X
-     tasks are optional since the campaign went open-ended: a wallet that never
-     follows or retweets still registers and still claims. Claiming is
-     the part that waits for TGE. */
-  const ready = !ended && connected && total < cap && today < MAX_DAILY;
-  if (p) p.disabled = !ready;
   if (hint) {
     if (ended) hint.textContent = i18n("js.hint_ended");
     else if (!connected) hint.textContent = i18n("js.hint_step1");
-    else if (total >= cap) hint.textContent = i18n("js.hint_limit_total", { n: cap });
-    else if (today >= MAX_DAILY) hint.textContent = i18n("js.hint_limit_daily");
-    else hint.textContent = i18n("js.hint_ready");
+    else hint.textContent = i18n("js.hint_checking");
   }
 
   renderClaimButton(now);
@@ -389,6 +382,7 @@ function renderClaimButton(now) {
   if (!walletAddress()) {
     btn.disabled = true;
     setLabeledBtn(btn, "🦊", i18n("claim.btn_need_wallet"));
+    setClaimHint(i18n("js.hint_step1"));
     return;
   }
   const st = claimStatus;
@@ -404,17 +398,25 @@ function renderClaimButton(now) {
   }
   if (!st.eligible) {
     btn.disabled = true;
-    setLabeledBtn(btn, "🗒️", i18n("claim.btn_not_in_ledger"));
+    if (st.exhausted) {
+      setLabeledBtn(btn, "🎉", i18n("claim.btn_pool_empty"));
+      setClaimHint(i18n("js.hint_pool_empty"));
+    } else {
+      setLabeledBtn(btn, "🗒️", i18n("claim.btn_not_in_ledger"));
+      setClaimHint(i18n("js.hint_not_eligible"));
+    }
     return;
   }
   if (typeof st.remaining === "number" && st.remaining === 0) {
     btn.disabled = true;
     setLabeledBtn(btn, "✅", i18n("claim.btn_already", { n: st.frozen }));
+    setClaimHint(i18n("js.hint_limit_daily"));
     return;
   }
   if (st.degraded) {
     btn.disabled = true;
     setLabeledBtn(btn, "⚠️", i18n("claim.btn_unavailable"));
+    setClaimHint(i18n("js.err_net"));
     return;
   }
   btn.disabled = false;
@@ -423,6 +425,12 @@ function renderClaimButton(now) {
     omc: st.amountOmc,
     fee: (Number(st.feeWei) / 1e18).toFixed(2)
   }));
+  setClaimHint(i18n("js.hint_ready"));
+}
+
+function setClaimHint(text) {
+  const h = document.getElementById("claimHint");
+  if (h) h.textContent = text;
 }
 
 function refreshClaimStatus() {
@@ -431,7 +439,13 @@ function refreshClaimStatus() {
   claimStatus = "loading";
   renderClaimButton();
   OMCClaim.status()
-    .then((st) => { claimStatus = st; renderClaimButton(); })
+    .then((st) => {
+      claimStatus = st;
+      renderClaimButton();
+      /* Asking for a ticket records today's entry on the server, so the
+         counters above are re-read instead of waiting for a reload. */
+      syncServer();
+    })
     .catch(() => { claimStatus = { ok: false }; renderClaimButton(); });
 }
 
@@ -458,7 +472,7 @@ if (connectBtn) {
   connectBtn.addEventListener("click", () => {
     if (!window.OMCWallet) return;
     if (OMCWallet.isConnected()) { OMCWallet.signOut(); return; }
-    OMCWallet.open();          /* sign-in modal (connect + personal_sign) */
+    OMCWallet.open();          /* connect modal (account + chain, no signature) */
   });
 }
 
@@ -468,78 +482,14 @@ document.addEventListener("omc:wallet", renderAirdrop);
    claimed() counter, so the claim button is re-read, not just re-painted. */
 document.addEventListener("omc:wallet", refreshClaimStatus);
 
-/* ---------- Participate: +20 OMC (open now — no calendar gate) ---------- */
-const ERR_KEY = {
-  LIMIT_DAILY: "js.err_daily",
-  LIMIT_TOTAL: "js.err_total",
-  RATE_LIMITED: "js.err_rate",
-  STALE_MESSAGE: "js.err_stale",
-  BAD_SIGNATURE: "js.err_sig",
-  BAD_MESSAGE: "js.err_sig",
-  NO_WALLET: "js.hint_step1",
-  NO_PROVIDER: "js.err_provider",
-  USER_REJECTED: "js.err_rejected",
-  UNAVAILABLE: "js.err_unavailable",
-  NETWORK: "js.err_net",
-  SERVER_ERROR: "js.err_net"
-};
-
-const participateBtn = document.getElementById("participateBtn");
-if (participateBtn) {
-  participateBtn.addEventListener("click", () => {
-    const { total, today, cap } = airdropTotals();
-    if (!walletAddress()) { showToast(i18n("js.hint_step1")); return; }
-    if (total >= cap) { showToast(i18n("js.hint_limit_total", { n: cap })); return; }
-    if (today >= MAX_DAILY) { showToast(i18n("js.hint_limit_daily")); return; }
-
-    /* Ledger mode: sign, then let the server record the entry against the
-       wallet. The server re-checks the address, the day and both caps. */
-    if (window.OMCAirdrop && OMCAirdrop.isOnline()) {
-      participateBtn.disabled = true;
-      OMCAirdrop.register().then((r) => {
-        participateBtn.disabled = false;
-        if (!r.ok) { showToast(i18n(ERR_KEY[r.code] || "js.err_net")); return; }
-        const e = r.entries || {};
-        applyServerEntries(e);
-        document.dispatchEvent(new CustomEvent("omc:participated", {
-          detail: { total: e.total, first: (e.base || 0) <= 1 }
-        }));
-        renderAirdrop();
-        showToast(i18n("js.toast_participated", { t: e.total, c: e.cap || cap, d: e.today }));
-      });
-      return;
-    }
-
-    /* No ledger configured: keep the browser-local preview rather than
-       pretending an entry was stored, and say so in the rules. */
-    const state = loadState();
-    const entries = state.entries || [];
-    const first = entries.length === 0;
-    entries.push(Date.now());
-    state.entries = entries;
-    saveState(state);
-    /* referral.js listens for this; the server records the pending invite on the first entry */
-    document.dispatchEvent(new CustomEvent("omc:participated", {
-      detail: { total: entries.length, first: first }
-    }));
-    renderAirdrop();
-    showToast(
-      i18n("js.toast_participated", {
-        t: entries.length,
-        c: maxTotal(),
-        d: todayCount(entries)
-      })
-    );
-  });
-}
-
-/* ---------- Claim all — the real transaction ----------
-   What the button used to do: clear a localStorage counter and show a toast
-   saying tokens were sent. Nothing left the pool, nothing reached the wallet,
-   and a user who trusted it would have waited for a transfer that was never
-   created. What it does now: fetch the published proof, read how much of the
-   frozen allocation is already claimed on chain, and send claim(...) with
-   0.01 BNB per remaining entry attached. */
+/* ---------- Claim — one step, one transaction ----------
+   There is no separate registration any more. Connecting a wallet and
+   confirming the claim transaction does both: the server records today's
+   entry and signs a ticket, and the wallet sends claim(entries, signature)
+   from the visitor's own address with 0.01 BNB per entry attached. 20 OMC per
+   entry arrives in the same transaction. What the button does: read the
+   published proof or the instant ticket, read what is already claimed on
+   chain, and send the transaction with the fee attached. */
 const claimAllBtn = document.getElementById("claimAllBtn");
 if (claimAllBtn) {
   claimAllBtn.addEventListener("click", () => {
@@ -590,6 +540,11 @@ const CLAIM_ERR_KEY = {
   USER_REJECTED: "js.err_rejected",
   WRONG_CHAIN: "js.err_wrong_chain",
   BUSY: "js.err_busy",
+  INSUFFICIENT_FUNDS: "js.err_insufficient_bnb",
+  POOL_EXHAUSTED: "js.err_pool_empty",
+  SIGNER_NOT_CONFIGURED: "js.err_unavailable",
+  SIGNER_MISMATCH: "js.err_unavailable",
+  TICKET_UNAVAILABLE: "js.err_net",
   SEND_FAILED: "js.err_net",
   NETWORK: "js.err_net"
 };

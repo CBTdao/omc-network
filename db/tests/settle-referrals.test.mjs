@@ -8,11 +8,13 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { createRequire } from "node:module";
 import { Wallet, ethers } from "ethers";
 import { createDb } from "./helpers.mjs";
 import {
-  CLAIMED_SEL, openPending, settleClaimed, claimedOnChain, claimContract,
+  CLAIMED_SEL, INSTANT_CLAIMED_SEL, INSTANT_CLAIM_CONTRACT,
+  openPending, settleClaimed, claimedOnChain, claimContract,
 } from "../scripts/settle-referrals.mjs";
 
 const require = createRequire(import.meta.url);
@@ -189,10 +191,11 @@ test("the claim contract comes from the override, the environment, or the publis
   const prev = process.env.AIRDROP_CLAIM_CONTRACT;
   delete process.env.AIRDROP_CLAIM_CONTRACT;
   try {
-    // airdrop.json publishes null until deployment day.
-    assert.equal(claimContract(), null);
+    // the feed publishes the deployed claim contract; the override still wins.
+    const feed = JSON.parse(fs.readFileSync(new URL("../../website/airdrop.json", import.meta.url), "utf8"));
+    assert.equal(claimContract(), String(feed.airdrop.claimContract).toLowerCase());
     assert.equal(claimContract("0x" + "AB".repeat(20)), "0x" + "ab".repeat(20));
-    assert.equal(claimContract("not-an-address"), null);
+    assert.equal(claimContract("not-an-address"), String(feed.airdrop.claimContract).toLowerCase(), "an invalid override falls back to the feed");
     process.env.AIRDROP_CLAIM_CONTRACT = "0x" + "CD".repeat(20);
     assert.equal(claimContract(), "0x" + "cd".repeat(20));
     assert.equal(claimContract("0x" + "AB".repeat(20)), "0x" + "ab".repeat(20), "override wins over env");
@@ -200,4 +203,34 @@ test("the claim contract comes from the override, the environment, or the publis
     if (prev === undefined) delete process.env.AIRDROP_CLAIM_CONTRACT;
     else process.env.AIRDROP_CLAIM_CONTRACT = prev;
   }
+});
+
+test("an invitee who claimed through OMCInstantClaim also settles the inviter", async () => {
+  const calls = [];
+  const instant = "0x" + "ee".repeat(20);
+  const fetchImpl = async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push(body.params[0]);
+    const to = body.params[0].to;
+    const wallet = "0x" + body.params[0].data.slice(-40);
+    let claimed = "0x0";
+    if (to === instant && wallet === "0x" + "33".repeat(20)) claimed = "0x" + (1).toString(16).padStart(64, "0");
+    return { ok: true, json: async () => ({ jsonrpc: "2.0", id: 1, result: claimed }) };
+  };
+  const contract = "0x" + "cc".repeat(20);
+  const set = await claimedOnChain(
+    ["0x" + "11".repeat(20), "0x" + "33".repeat(20)],
+    { rpc: "http://rpc.test", contract, instantContract: instant, fetchImpl }
+  );
+  assert.deepEqual([...set], ["0x" + "33".repeat(20)]);
+  const hit = calls.find((c) => c.to === instant);
+  assert.ok(hit, "the instant claim contract is queried");
+  assert.ok(hit.data.startsWith(INSTANT_CLAIMED_SEL));
+  assert.equal(hit.data.length, 10 + 64);
+});
+
+test("the instant claim selector and address match the deployed contract", () => {
+  assert.equal(INSTANT_CLAIMED_SEL, ethers.id("instantClaimed(address)").slice(0, 10));
+  const src = fs.readFileSync(new URL("../../website/api/_lib/instant-claim.js", import.meta.url), "utf8");
+  assert.match(src, new RegExp(INSTANT_CLAIM_CONTRACT.slice(2), "i"));
 });
