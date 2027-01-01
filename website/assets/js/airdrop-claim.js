@@ -154,6 +154,18 @@
     });
   }
 
+  /* Same-origin API fetch with a hard timeout: a hung request on a phone
+     network must fail fast and be retried, not spin forever. */
+  function apiFetch(url, opts) {
+    var o = Object.assign({ headers: { Accept: "application/json" } }, opts || {});
+    if (typeof AbortController === "function") {
+      var c = new AbortController();
+      o.signal = c.signal;
+      setTimeout(function () { c.abort(); }, 8000);
+    }
+    return fetch(url, o);
+  }
+
   /* ---------------- the published ledger ---------------- */
 
   /* Resolves to { ok, eligible, entries, proof, root } — the proof the contract
@@ -162,7 +174,7 @@
   function fetchProof(addr) {
     var a = String(addr || "").toLowerCase();
     if (!/^0x[0-9a-f]{40}$/.test(a)) return Promise.resolve({ ok: false, code: "BAD_ADDRESS" });
-    return fetch("/api/airdrop/proof?address=" + encodeURIComponent(a), {
+    return apiFetch("/api/airdrop/proof?address=" + encodeURIComponent(a), {
       headers: { Accept: "application/json" }
     })
       .then(function (res) {
@@ -227,7 +239,7 @@
     if (ref) url += "&ref=" + ref;
     var code = ownCode();
     if (code) url += "&code=" + encodeURIComponent(code);
-    return fetch(url, {
+    return apiFetch(url, {
       headers: { Accept: "application/json" },
       cache: "no-store"
     })
@@ -295,39 +307,53 @@
   function status(addr) {
     var a = String(addr || address() || "").toLowerCase();
     if (!a) return Promise.resolve({ ok: false, code: "NO_WALLET" });
-    return fetchProof(a).then(function (p) {
-      if (!p.ok) return p;
-      if (!p.eligible) {
-        if (!CFG.instantClaim) return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0 };
-        return fetchTicket(a).then(function (t) {
-          if (!t.ok) {
-            if (t.code === "POOL_EXHAUSTED") return { ok: true, eligible: false, exhausted: true, reason: "POOL_EXHAUSTED" };
-            return { ok: false, code: t.code || "NETWORK" };
-          }
-          if (!t.eligible || t.entries <= 0) {
-            return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0, reason: "NOTHING_TO_CLAIM" };
-          }
-          return {
-            ok: true, eligible: true, instant: true, frozen: t.entries,
-            already: 0, remaining: t.entries, feeWei: t.feeWei,
-            amountOmc: t.amountOmc, ticket: t
-          };
-        });
+    /* Both sources in parallel: the frozen Merkle proof for pre-freeze
+       wallets, the instant ticket for everyone else. If one endpoint is
+       unreachable from the visitor's network, the other still decides. */
+    return Promise.all([fetchProof(a), fetchTicket(a)]).then(function (rs) {
+      var p = rs[0];
+      var t = rs[1];
+
+      if (t && t.ok && t.eligible && t.entries > 0) {
+        return {
+          ok: true, eligible: true, instant: true, frozen: t.entries,
+          already: 0, remaining: t.entries, feeWei: t.feeWei,
+          amountOmc: t.amountOmc, ticket: t
+        };
       }
-      var base = { ok: true, eligible: true, frozen: p.entries };
-      if (!CFG.airdrop) return Object.assign(base, { deployed: false, already: 0, remaining: p.entries });
-      return readClaimed(a)
-        .then(function (already) {
-          var remaining = Math.max(0, p.entries - already);
-          return Object.assign(base, {
-            deployed: true,
-            already: already,
-            remaining: remaining,
-            feeWei: BigInt(remaining) * FEE_PER_ENTRY,
-            amountOmc: remaining * PER_ENTRY_OMC
-          });
-        })
-        .catch(function () { return Object.assign(base, { deployed: true, degraded: true }); });
+      if (t && !t.ok && t.code === "POOL_EXHAUSTED") {
+        return { ok: true, eligible: false, exhausted: true, reason: "POOL_EXHAUSTED" };
+      }
+
+      if (p.ok && p.eligible) {
+        var base = { ok: true, eligible: true, frozen: p.entries };
+        if (!CFG.airdrop) return Object.assign(base, { deployed: false, already: 0, remaining: p.entries });
+        return readClaimed(a)
+          .then(function (already) {
+            var remaining = Math.max(0, p.entries - already);
+            return Object.assign(base, {
+              deployed: true,
+              already: already,
+              remaining: remaining,
+              feeWei: BigInt(remaining) * FEE_PER_ENTRY,
+              amountOmc: remaining * PER_ENTRY_OMC
+            });
+          })
+          .catch(function () { return Object.assign(base, { deployed: true, degraded: true }); });
+      }
+
+      if (p.ok) {
+        /* The proof endpoint answered and the wallet is not in the tree; the
+           ticket agrees (or there is simply nothing to claim). */
+        return { ok: true, eligible: false, frozen: 0, already: 0, remaining: 0, reason: "NOTHING_TO_CLAIM" };
+      }
+
+      /* The proof endpoint is unreachable. A USE_LEGACY ticket means the
+         wallet is in the frozen tree, so its proof really is required. */
+      if (t && !t.ok && t.code === "USE_LEGACY") {
+        return { ok: false, code: p.code || "NETWORK" };
+      }
+      return { ok: false, code: (t && !t.ok && t.code) || p.code || "NETWORK" };
     });
   }
 
@@ -387,19 +413,23 @@
 
     busy = true;
     return ensureChain()
-      .then(function () { return fetchProof(a); })
-      .then(function (p) {
+      .then(function () { return Promise.all([fetchProof(a), fetchTicket(a)]); })
+      .then(function (rs) {
+        var p = rs[0];
+        var t = rs[1];
+        /* The instant ticket is self-contained (entry + signature), so it is
+           tried first: it covers every non-tree wallet even when the proof
+           endpoint is unreachable from the visitor's network. */
+        if (t && t.ok && t.eligible && t.entries > 0) {
+          return canAfford(a, BigInt(t.feeWei)).then(function (enough) {
+            if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: BigInt(t.feeWei) };
+            return sendInstantClaim(a, t);
+          });
+        }
         if (!p.ok) return p;
         if (!p.eligible) {
-          if (!CFG.instantClaim) return { ok: false, code: "NOT_ELIGIBLE" };
-          return fetchTicket(a).then(function (t) {
-            if (!t.ok) return t;
-            if (!t.eligible || t.entries <= 0) return { ok: false, code: "NOT_ELIGIBLE" };
-            return canAfford(a, BigInt(t.feeWei)).then(function (enough) {
-              if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: BigInt(t.feeWei) };
-              return sendInstantClaim(a, t);
-            });
-          });
+          if (t && !t.ok && t.code === "POOL_EXHAUSTED") return t;
+          return { ok: false, code: "NOT_ELIGIBLE" };
         }
         /* Re-read the consumed entries on chain: the button may have been open
            on a shared screen for a while, and the wallet may hold a claim that

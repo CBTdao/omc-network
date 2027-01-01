@@ -395,10 +395,11 @@ function renderClaimButton(now) {
   }
   if (st.ok === false) {
     /* A failed read is not a verdict: the button stays tappable and re-reads
-       the entries instead of leaving the page stuck on an error. */
+       the entries instead of leaving the page stuck on an error. The code is
+       shown so a stuck visitor can report what actually failed. */
     btn.disabled = false;
     setLabeledBtn(btn, "🔄", i18n("claim.btn_retry"));
-    setClaimHint(i18n("js.hint_retry"));
+    setClaimHint(i18n("js.hint_retry", { code: st.code || "NETWORK" }));
     return;
   }
   if (!st.eligible) {
@@ -421,7 +422,7 @@ function renderClaimButton(now) {
   if (st.degraded) {
     btn.disabled = false;
     setLabeledBtn(btn, "🔄", i18n("claim.btn_retry"));
-    setClaimHint(i18n("js.hint_retry"));
+    setClaimHint(i18n("js.hint_retry", { code: "RPC" }));
     return;
   }
   btn.disabled = false;

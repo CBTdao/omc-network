@@ -375,7 +375,7 @@ window.I18N.zh = {
   "js.hint_step2": "X 上的关注与转发任务均为选做——不做也能登记、也能领取。",
   "js.hint_ready": "钱包已连接。点击「领取」并在钱包中确认每份 0.01 BNB，即可收到每份 20 OMC。",
   "js.hint_checking": "正在读取你的份额…",
-  "js.hint_retry": "刚才没读到份额——多半是网络抖动，点一下按钮重试即可。",
+  "js.hint_retry": "读取份额失败（{code}）——点一下按钮重试即可。",
   "js.hint_not_eligible": "当前没有可领取的份额——请稍后再试。",
   "js.hint_pool_empty": "即领池已领完——没有可领取的份额。",
   "js.hint_limit_total": "已达单钱包上限（{n} 份）——名额已用完。邀请好友可提升上限。",

@@ -378,7 +378,7 @@ window.I18N.en = {
   "js.hint_step2": "The X tasks are optional — you can register and claim without them.",
   "js.hint_ready": "Wallet connected. Click Claim and confirm 0.01 BNB per entry in your wallet to receive 20 OMC per entry.",
   "js.hint_checking": "Checking your allocation…",
-  "js.hint_retry": "Couldn't read your entries just now — probably a network hiccup. Tap the button to try again.",
+  "js.hint_retry": "Reading your entries failed ({code}) — tap the button to try again.",
   "js.hint_not_eligible": "No entry to claim right now — try again shortly.",
   "js.hint_pool_empty": "The instant-claim pool is empty — there is nothing left to claim.",
   "js.hint_limit_total": "Per-wallet limit reached ({n} entries) — max entries used. Invite friends to raise your cap.",
