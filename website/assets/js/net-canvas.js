@@ -15,6 +15,12 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) return; // CSS already hides the canvas; nothing to animate
 
+  // Small screens: decorative mesh is barely visible on a phone but costs
+  // continuous 60fps canvas work (battery + scroll jank). CSS hides the
+  // canvas below 768px; skip the animation loop entirely as well.
+  var MOBILE = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+  if (MOBILE) return;
+
   // jsdom (headless regression harness) does not implement canvas getContext:
   // its stub logs a "Not implemented" jsdomError that the harness counts as a
   // runtime failure. Real browsers use the native implementation and are untouched.
@@ -107,6 +113,7 @@
 
   Mesh.prototype.init = function () {
     if (!this.ctx) return; // no 2D context (headless/SSR): skip animation
+    if (window.innerWidth < 768) return; // narrow viewport: no animation (CSS hides it)
     this.resize();
     var self = this;
     window.addEventListener("resize", this._onResize);
@@ -135,13 +142,14 @@
     var rect = c.getBoundingClientRect();
     var w = Math.max(1, rect.width || (c.parentElement && c.parentElement.clientWidth) || 800);
     var h = Math.max(1, rect.height || (c.parentElement && c.parentElement.clientHeight) || 400);
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
     this.w = w;
     this.h = h;
     this.dpr = dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (w < 768) { this.stop(); return; }
     this.build();
   };
 
@@ -190,12 +198,13 @@
 
   Mesh.prototype.loop = function (now) {
     if (!this.running) return;
+    this._raf(this._loop);
     var dt = Math.min(40, now - this.last) || 16;
+    if (dt < 30) return; // ~30fps cap: half the canvas work, still smooth
     this.last = now;
     this.t += dt;
     this.step(dt);
     this.draw();
-    this._raf(this._loop);
   };
 
   Mesh.prototype.step = function (dt) {

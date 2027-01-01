@@ -275,10 +275,11 @@ window.OMC_STATS = {
   }
 
   function boot() {
+    var MOBILE = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
     advance();
     render();
-    setInterval(function () { if (phase() === "live") advance(); else tickTimes(); }, CFG.refreshMs);
-    setInterval(tickTimes, 1000);
+    setInterval(function () { if (phase() === "live") advance(); else tickTimes(); }, MOBILE ? 20000 : CFG.refreshMs);
+    setInterval(tickTimes, MOBILE ? 5000 : 1000);
     document.addEventListener("i18n:changed", render);
     document.addEventListener("omc:wallet", renderNumbers);
   }

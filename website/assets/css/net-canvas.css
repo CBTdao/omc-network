@@ -21,3 +21,9 @@
 @media (prefers-reduced-motion: reduce) {
   .net-canvas { display: none; }
 }
+
+/* Small screens: decorative mesh costs continuous canvas work without adding
+   much on a phone; hide it and let the gradient background carry the hero. */
+@media (max-width: 767px) {
+  .net-canvas { display: none; }
+}

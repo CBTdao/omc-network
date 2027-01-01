@@ -949,6 +949,7 @@ if (window.OMCAirdrop) {
    ============================================================ */
 (function initLiveAtmosphereII() {
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MOBILE = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
   var T = function (k) { return typeof window.i18nT === "function" ? window.i18nT(k) : k; };
   var tidy = function (s) {
     return String(s).replace(/[<>&"]/g, function (c) {
@@ -999,7 +1000,7 @@ if (window.OMCAirdrop) {
     var num = el.querySelector(".omc-online-num");
     var paint = function () { num.textContent = fmt(onlineValue()); };
     paint();
-    setInterval(paint, 10000);
+    setInterval(paint, MOBILE ? 20000 : 10000);
   }
 
   /* ---- On-chain live board: real eth_blockNumber, chain-sourced only ---- */
@@ -1037,7 +1038,7 @@ if (window.OMCAirdrop) {
         .catch(function () { /* keep the dash when the RPC is unavailable */ });
     };
     refresh();
-    setInterval(refresh, 12000);
+    setInterval(refresh, MOBILE ? 30000 : 12000);
   }
 
   /* ---- Count-up numbers: animate to the real value, then restore it ---- */

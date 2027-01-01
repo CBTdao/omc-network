@@ -24,6 +24,24 @@
      re-judged once, ignoring whatever was stored before. */
   var LANG_VERSION = "2";
 
+  /* Lazy dictionary loading: pages ship only their own language dictionary,
+     saving ~90 KB on mobile first load. Switching languages fetches the other
+     dictionary once, on demand. Pages that still ship both dictionaries are
+     unaffected (ensureDict sees them already loaded). */
+  var DICT_VERSION = "20270101h";
+  var LANG_BASE = (document.currentScript && document.currentScript.src
+      ? document.currentScript.src.replace(/i18n\.js[^/]*$/, "lang/")
+      : (/^\/zh(\/|$)/.test(location.pathname) ? "/assets/js/lang/" : "assets/js/lang/"));
+
+  function ensureDict(lang, cb) {
+    if (window.I18N && window.I18N[lang]) return cb();
+    var s = document.createElement("script");
+    s.src = LANG_BASE + lang + ".js?v=" + DICT_VERSION;
+    s.onload = cb;
+    s.onerror = cb;
+    document.head.appendChild(s);
+  }
+
   /* Hard default — not configurable, not detected. */
   var DEFAULT_LANG = "en";
 
@@ -64,7 +82,7 @@
   }
 
   /* persist = true only for an explicit user switch. */
-  function apply(lang, persist) {
+  function applyNow(lang, persist) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
 
     var d = dict(lang);
@@ -89,6 +107,10 @@
     if (persist) store(LS_KEY, lang);
 
     document.dispatchEvent(new CustomEvent("i18n:changed", { detail: { lang: lang } }));
+  }
+
+  function apply(lang, persist) {
+    ensureDict(lang, function () { applyNow(lang, persist); });
   }
 
   /* Translate with {param} substitution — used by main.js for dynamic strings */

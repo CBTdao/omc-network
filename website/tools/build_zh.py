@@ -676,6 +676,13 @@ def build_page(name, slug, zh):
         if h in hrefs:
             a.set("href", hrefs[h])
 
+    # the en pages ship only the en dictionary (lazy i18n.js loads the other
+    # language on demand); zh mirrors ship only the zh dictionary instead.
+    for el in doc.iter():
+        s = el.get("src")
+        if s and "/lang/en.js" in s:
+            el.set("src", s.replace("/lang/en.js", "/lang/zh.js"))
+
     # the en pages reference assets relative to the site root ("assets/...").
     # From /zh/<page> that would resolve to /zh/assets/... — 404. Make the
     # zh copies root-absolute.
