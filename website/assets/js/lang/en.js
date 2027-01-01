@@ -1192,5 +1192,18 @@ window.I18N.en = {
   "atm.fx.news": "Dispatches · updated weekly",
   "atm.fx.doc": "Specification · v3.0",
   "atm.fx.legal": "Policy · effective 2026",
+  "receipt.hook": "Real output. Real settlement. Claim your share below.",
+  "receipt.live": "Live receipt · Mainnet Job #1",
+  "receipt.in": "Input · 63,651 B",
+  "receipt.out": "4× Upscaled · 964,676 B",
+  "receipt.k_infer": "Inference",
+  "receipt.k_fee": "Settled fee",
+  "receipt.k_burn": "Burned",
+  "receipt.k_hash": "Result hash",
+  "receipt.k_tx": "On-chain steps",
+  "receipt.more": "▸ Full verifiable record",
+  "receipt.less": "▾ Hide full record",
+  "receipt.cycle": "CYCLE 01 · 7–10 DAYS",
+  "receipt.next": "Next task rotates in <b>07d 00h</b>",
 
 };

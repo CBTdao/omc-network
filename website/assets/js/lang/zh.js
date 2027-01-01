@@ -1174,5 +1174,18 @@ window.I18N.zh = {
   "atm.fx.news": "动态 · 每周更新",
   "atm.fx.doc": "技术规范 · v3.0",
   "atm.fx.legal": "政策 · 2026 年生效",
+  "receipt.hook": "真实产出、真实结算，领取你的一份算力。",
+  "receipt.live": "实时收据 · 主网任务 #1",
+  "receipt.in": "输入 · 63,651 B",
+  "receipt.out": "4× 放大 · 964,676 B",
+  "receipt.k_infer": "推理耗时",
+  "receipt.k_fee": "结算费用",
+  "receipt.k_burn": "已销毁",
+  "receipt.k_hash": "结果哈希",
+  "receipt.k_tx": "链上四笔交易",
+  "receipt.more": "▸ 展开完整可验证记录",
+  "receipt.less": "▾ 收起完整记录",
+  "receipt.cycle": "第 01 期 · 7–10 天",
+  "receipt.next": "下期任务轮换倒计时 <b>07d 00h</b>",
 
 };

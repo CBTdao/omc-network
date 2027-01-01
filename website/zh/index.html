@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://omc.network/og-image.png">
   <meta name="twitter:image:alt" content="Omniverse Compute — Decentralized GPU Infrastructure. Project card with the omc.network wordmark on a violet gradient.">
   <meta name="description" data-i18n-content="meta.desc_index" content="面向智能体经济的算力——OMC 是 BNB Chain 上的去中心化 GPU 算力网络：逐任务验证、按硬件档位质押，总量固定 10 亿枚。">
-  <link rel="stylesheet" href="/assets/css/app.css?v=20270101g">
+  <link rel="stylesheet" href="/assets/css/app.css?v=20270101h">
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a">
   <link rel="stylesheet" href="/assets/css/net-canvas.css?v=20270101e">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -146,6 +146,44 @@
           <span class="chip" data-i18n="chip.scaling">⚡ 扩容方案 <b>L2 Rollup（规划中）</b></span>
           <span class="chip" data-i18n="chip.token">🪙 代币 <b>OMC · BEP-20</b></span>
           <span class="chip" data-i18n="chip.supply">🔥 总量 <b>1,000,000,000</b></span>
+        </div>
+      </div>
+      <!-- 主网真实任务收据：job #1 的 4× 放大结果，拖动对比 -->
+      <div class="hero-receipt">
+        <div class="hr-head">
+          <span class="hr-live"><span class="dot"></span><span data-i18n="receipt.live">实时收据 · 主网任务 #1</span></span>
+          <span class="hr-time">2027-01-01 02:59 UTC</span>
+        </div>
+        <div class="hr-hook" data-i18n="receipt.hook">真实产出、真实结算，领取你的一份算力。</div>
+        <div class="hr-compare" id="rcCompare">
+          <img src="/assets/img/job1-after.png" alt="主网任务 #1 的 4× 放大结果" loading="lazy" />
+          <div class="hr-clip" id="rcClip"><img src="/assets/img/job1-before.png" alt="主网任务 #1 的原始输入" loading="lazy" /></div>
+          <span class="hr-tag hr-tag-l" data-i18n="receipt.in">输入 · 63,651 B</span>
+          <span class="hr-tag hr-tag-r" data-i18n="receipt.out">4× 放大 · 964,676 B</span>
+          <div class="hr-handle" id="rcHandle"></div>
+        </div>
+        <div class="hr-stats">
+          <div class="hr-stat"><span data-i18n="receipt.k_infer">推理耗时</span><b>77.0 s · CPU</b></div>
+          <div class="hr-stat"><span data-i18n="receipt.k_fee">结算费用</span><b>0.27 OMC</b></div>
+          <div class="hr-stat"><span data-i18n="receipt.k_burn">已销毁</span><b class="hr-burn">0.081 OMC</b></div>
+        </div>
+        <div class="hr-ev">
+          <div><span data-i18n="receipt.k_hash">结果哈希</span><code>0x90b89a01…25a96</code></div>
+          <div><span data-i18n="receipt.k_tx">链上四笔交易</span><code>0x9375dd53… · 0x922db368… · 0x9c953368… · 0x0265170a…</code></div>
+        </div>
+        <button class="hr-proof" id="rcProof" data-i18n="receipt.more">▸ 展开完整可验证记录</button>
+        <div class="hr-proof-body" id="rcProofBody">
+          输入 imageHash: 0xc3bec9ce004912ae235c761700f2de5969ffc127cc821a9d34dc6ef62b579c19<br />
+          任务 specHash: 0xcf28056cb0a4dc99e365c2aa6b1d46cbf463f93c5f782969a2dbd127abb2a147<br />
+          结果 resultHash: 0x90b89a01a9e8a0d2d4251a24ec5405a57396cc6774482c803c69afb9b2725a96<br />
+          执行节点: CPUExecutionProvider · stub: false · 63,651 B → 964,676 B<br />
+          支付 10 OMC · 手续费 0.27 OMC（3% × 0.9 OMC 折扣）· 节点 9.73 OMC<br />
+          手续费 30% 通过 token.burn() 销毁 · 70% 进入需求方奖励池<br />
+          算力市场合约: 0x996289d03fdfc945CaEfD914378183BdFAFa14FB
+        </div>
+        <div class="hr-cycle">
+          <span data-i18n="receipt.cycle">第 01 期 · 7–10 天</span>
+          <span data-i18n="receipt.next">下期任务轮换倒计时 <b>07d 00h</b></span>
         </div>
       </div>
     </div>
@@ -607,8 +645,8 @@
     </div>
   </footer>
 
-  <script defer src="/assets/js/lang/zh.js?v=20270101i"></script>
-  <script defer src="/assets/js/i18n.js?v=20270101j"></script>
+  <script defer src="/assets/js/lang/zh.js?v=20270101j"></script>
+  <script defer src="/assets/js/i18n.js?v=20270101k"></script>
   <script defer src="/assets/js/i18n-meta.js?v=20261027a"></script>
   <script defer src="/assets/js/binance-w3w.js?v=20261027a"></script>
   <script defer src="/assets/js/wallet.js?v=20270101a"></script>
@@ -616,6 +654,7 @@
   <script defer src="/assets/js/airdrop-api.js?v=20261217a"></script>
   <script defer src="/assets/js/airdrop-claim.js?v=20270101e"></script>
   <script defer src="/assets/js/main.js?v=20270101h"></script>
+  <script defer src="/assets/js/compute-receipt.js?v=20270101a"></script>
   <script defer src="/assets/js/airdrop-stats.js?v=20270101c"></script>
   <script defer src="/assets/js/net-canvas.js?v=20270101i"></script>
 </body>

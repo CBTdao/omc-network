@@ -2583,8 +2583,8 @@ body:has(.hero-claim) .hero-badge { order: 1; margin-bottom: 14px; }
 body:has(.hero-claim) .hero h1 { order: 2; }
 body:has(.hero-claim) .hero-claim { order: 3; margin-top: 22px; max-width: 780px; }
 body:has(.hero-claim) .hero-meta { order: 4; margin-top: 16px; }
-body:has(.hero-claim) .hero p.sub { order: 5; margin: 26px auto 0; }
-body:has(.hero-claim) .hero p.facts-line { order: 6; margin: 10px auto 0; }
+body:has(.hero-claim) .hero p.sub { order: 6; margin: 26px auto 0; }
+body:has(.hero-claim) .hero p.facts-line { order: 7; margin: 10px auto 0; }
 /* Secondary links and chain chips sit outside the claim card so the card
    holds only the action and its hint — clean, focused, and short. */
 .hero-meta .hc-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 13px; }
@@ -2641,3 +2641,58 @@ body:has(.hero-claim) .hero p.facts-line { order: 6; margin: 10px auto 0; }
   .hero-claim { padding: 12px 10px; }
   .live-strip { font-size: 12px; padding: 8px 10px; }
 }
+
+/* ============ LIVE MAINNET JOB RECEIPT (hero) ============
+   Real input/output of OMCComputeMarket job #1. Sits below the claim action
+   so the claim button stays above the fold on both desktop and phone. */
+body:has(.hero-claim) .hero-receipt { order: 5; }
+.hero-receipt {
+  width: 100%;
+  max-width: 780px;
+  margin: 28px auto 0;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  text-align: left;
+}
+.hr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.hr-live { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-weight: 600; }
+.hr-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(47, 191, 113, .16); }
+.hr-hook { font-size: 13.5px; color: var(--accent-2); margin: 10px 0 12px; }
+.hr-compare { position: relative; width: 100%; aspect-ratio: 5 / 3; max-height: 300px; border-radius: 10px; overflow: hidden; background: #050914; user-select: none; touch-action: none; cursor: ew-resize; }
+.hr-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hr-clip { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+.hr-tag { position: absolute; bottom: 10px; z-index: 3; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: rgba(6, 11, 26, .78); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; color: var(--text); }
+.hr-tag-l { left: 10px; }
+.hr-tag-r { right: 10px; }
+.hr-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; z-index: 4; box-shadow: 0 0 12px rgba(94, 162, 255, .9); pointer-events: none; }
+.hr-handle::after { content: "⇄"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--bg-deep); display: grid; place-items: center; font-size: 16px; font-weight: 700; box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
+.hr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.hr-stat { background: rgba(255, 255, 255, .035); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; }
+.hr-stat span { display: block; font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+.hr-stat b { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.hr-burn { color: var(--orange); }
+.hr-ev { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 11px; font-size: 11.5px; color: var(--muted); line-height: 1.8; }
+.hr-ev > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hr-ev code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--accent-2); font-size: 11px; }
+.hr-proof { margin-top: 9px; background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 100%; padding: 7px 12px; font-size: 11.5px; cursor: pointer; text-align: left; font-family: inherit; }
+.hr-proof:hover { color: var(--text); border-color: var(--border-strong); }
+.hr-proof-body { display: none; margin-top: 8px; font-size: 11px; line-height: 1.85; color: var(--muted); word-break: break-all; }
+.hr-proof-body.open { display: block; }
+.hr-cycle { margin-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 11px; letter-spacing: .04em; }
+.hr-cycle b { color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .hero-receipt { margin-top: 18px; padding: 12px; }
+  .hr-head { font-size: 10px; letter-spacing: .04em; }
+  .hr-live { white-space: nowrap; }
+  .hr-compare { max-height: 220px; }
+  .hr-hook { font-size: 12.5px; margin: 8px 0 10px; }
+  .hr-stat { padding: 8px; }
+  .hr-stat b { font-size: 12px; }
+  .hr-ev { font-size: 10.5px; }
+  .hr-ev code { font-size: 10px; word-break: break-all; text-align: right; }
+  .hr-cycle { flex-wrap: wrap; font-size: 10.5px; }
+}
+
