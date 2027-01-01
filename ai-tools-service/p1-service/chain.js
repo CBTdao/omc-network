@@ -16,17 +16,29 @@ const os = require("os");
 const { ethers } = require("ethers");
 
 const ROOT = path.resolve(__dirname, "..", "..");             // workspace root
-const REPO = path.join(ROOT, "omc-network-repo");
+/* Defaults target BSC testnet (historical layout). Point these env vars at
+   mainnet for real runs:
+     OMC_CHAIN_ID=56
+     OMC_REPO=<omc-network repo root>
+     OMC_DEPLOYMENTS=contracts/deployments/bsc-mainnet.json
+     OMC_RPC_LIST=https://bsc-dataseed.binance.org,...
+     OMC_TOKEN_ARTIFACT=OMCToken
+     OMC_SCHEDULER_PRIVATE_KEY / OMC_REQUESTER_PRIVATE_KEY            */
+const REPO = process.env.OMC_REPO || path.join(ROOT, "omc-network-repo");
 const ART = path.join(REPO, "contracts", "artifacts");
-const DEPLOYMENTS = path.join(REPO, "contracts", "deployments", "bsc-testnet.json");
+const DEPLOYMENTS = process.env.OMC_DEPLOYMENTS
+  ? path.resolve(process.env.OMC_DEPLOYMENTS)
+  : path.join(REPO, "contracts", "deployments", "bsc-testnet.json");
 
-const RPCS = [
-  "https://bsc-testnet-rpc.publicnode.com",
-  "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
-  "https://bsc-testnet.public.blastapi.io",
-];
+const RPCS = process.env.OMC_RPC_LIST
+  ? process.env.OMC_RPC_LIST.split(",").map((s) => s.trim()).filter(Boolean)
+  : [
+      "https://bsc-testnet-rpc.publicnode.com",
+      "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "https://bsc-testnet.public.blastapi.io",
+    ];
 
-const CHAIN_ID = 97;
+const CHAIN_ID = Number(process.env.OMC_CHAIN_ID || 97);
 
 /* JobState enum, mirrored from OMCComputeMarket.sol. Order matters. */
 const JOB_STATE = [
@@ -71,14 +83,25 @@ async function provider() {
       if (net.chainId === BigInt(CHAIN_ID)) return p;
     } catch (e) { /* try next */ }
   }
-  throw new Error("no working BSC testnet RPC in " + RPCS.join(", "));
+  throw new Error("no working BSC RPC in " + RPCS.join(", "));
 }
 
-/** Scheduler wallet (the deployer key). Holds the only key allowed to assign/settle. */
+/** Scheduler wallet. OMC_SCHEDULER_PRIVATE_KEY env wins; falls back to the
+ *  testnet deployer key from the shared secrets file. */
 async function schedulerWallet() {
-  const env = secrets();
-  const pk = env.OMC_TESTNET_DEPLOYER_PRIVATE_KEY;
-  if (!pk) throw new Error("OMC_TESTNET_DEPLOYER_PRIVATE_KEY missing from ~/.workbuddy/omc-secrets.env");
+  const pk = process.env.OMC_SCHEDULER_PRIVATE_KEY ||
+    (secrets().OMC_TESTNET_DEPLOYER_PRIVATE_KEY);
+  if (!pk) throw new Error("no scheduler key: set OMC_SCHEDULER_PRIVATE_KEY (mainnet) " +
+    "or OMC_TESTNET_DEPLOYER_PRIVATE_KEY in ~/.workbuddy/omc-secrets.env (testnet)");
+  const p = await provider();
+  return new ethers.Wallet(pk, p);
+}
+
+/** Requester wallet. OMC_REQUESTER_PRIVATE_KEY env wins; falls back to the
+ *  scheduler key (one funded key, like the rehearsal always did). */
+async function requesterWallet() {
+  const pk = process.env.OMC_REQUESTER_PRIVATE_KEY;
+  if (!pk) return schedulerWallet();
   const p = await provider();
   return new ethers.Wallet(pk, p);
 }
@@ -95,7 +118,8 @@ async function staking(signerOrProvider) {
 
 async function token(signerOrProvider) {
   const d = deployments();
-  return new ethers.Contract(d.token, artifact("OMCTestToken").abi, signerOrProvider);
+  const name = process.env.OMC_TOKEN_ARTIFACT || "OMCTestToken";
+  return new ethers.Contract(d.token, artifact(name).abi, signerOrProvider);
 }
 
 /** Human-readable one-liner for a job struct. */
@@ -148,6 +172,6 @@ module.exports = {
   ROOT, REPO, ART, DEPLOYMENTS, RPCS, CHAIN_ID,
   JOB_STATE, FAIL_REASON, VERIFY_POLICY, PROTECTION,
   deployments, artifact, secrets, provider,
-  schedulerWallet, market, staking, token,
+  schedulerWallet, requesterWallet, market, staking, token,
   jobState, describeJob, normalizeJob, readJob, readAllJobs,
 };

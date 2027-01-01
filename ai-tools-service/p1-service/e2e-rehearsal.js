@@ -78,8 +78,8 @@ async function main() {
   const sk = await C.staking(provider);
   const tok = await C.token(provider);
 
-  const scheduler = await C.schedulerWallet();       // deployer key
-  const requester = await C.schedulerWallet();       // reuse it: one funded key
+  const scheduler = await C.schedulerWallet();       // scheduler role
+  const requester = await C.requesterWallet();       // OMC_REQUESTER_PRIVATE_KEY, else same key
 
   console.log("OMC AI Tools · end-to-end rehearsal");
   console.log("  market     " + d.market);

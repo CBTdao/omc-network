@@ -1,0 +1,11 @@
+{
+  "chainId": 56,
+  "network": "BNB Smart Chain Mainnet",
+  "token": "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B",
+  "staking": "0x4349e4011425Bcc68582021E848f75368cFe4287",
+  "market": "0x996289D03FDFC945CaEfD914378183BdFAFa14FB",
+  "marketOwner": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+  "marketScheduler": "0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4",
+  "tierLadder": ["20", "100", "500", "1000", "5000"],
+  "note": "Scheduler moved to the ops hot wallet via Safe batch on 2027-01-01 for live compute-market runs; ownership stays with SAFE_PROTOCOL."
+}
