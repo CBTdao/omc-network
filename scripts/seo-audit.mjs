@@ -31,7 +31,7 @@ const showAll = args.has("--all");
    the Safe batch lives there and carries noindex on purpose. Auditing them
    as content pages would report the absence of an og:image on a page that
    is not going to be seen by a crawler. */
-const NOT_PUBLISHED = new Set(["tools", "node_modules", ".git"]);
+const NOT_PUBLISHED = new Set(["tools", "node_modules", ".git", "bodies"]); // bodies/ holds fragments spliced into news pages, not standalone pages
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {

@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# Article body fragments spliced into the news pages — not pages of their own.
+Disallow: /news/bodies/
+
 # Answer engines and AI crawlers: allowed explicitly. The same descriptions
 # they would summarise are published in /llms.txt, and the airdrop figures are
 # also available as structured data at /airdrop.json.

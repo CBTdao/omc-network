@@ -1,6 +1,6 @@
 # Omniverse Compute — complete site text (English)
 
-Generated 2026-12-31 from contracts/params.json v13 (2026-12-20) by
+Generated 2027-01-01 from contracts/params.json v13 (2026-12-20) by
 website/tools/build_llms_full.py. Every figure in this file comes from that one
 file; if a listing disagrees with something below, the listing is stale.
 
@@ -20,7 +20,7 @@ percentage of anything. Each entry delivers 20 OMC in full.
 ## Omniverse Compute (OMC)
 URL: https://omc.network/ · lang: en
 
-Testnet Phase 1 is Live
+🎉 Airdrop claim is now open — 20 OMC per entry, 0.01 BNB claim fee per entry, no closing date. Claim now → Testnet Phase 1 is Live
 
 ## Compute for the
 Agent Economy
@@ -44,7 +44,7 @@ Marginal Cost of Idle GPU Onboarding
 Airdrop Progress
 
 ### Free Community Airdrop
-Pool of 20,000,000 OMC. Taking part is free and open now — register entries on the airdrop page; claiming opens with mainnet on 1 January 2027 (UTC+8).
+Pool of 20,000,000 OMC. Registration is free and open now (wallet signature, no gas); claiming is open now (since 1 January 2027, 00:00 UTC) with a 0.01 BNB fee per entry, non-refundable.
 
 Live Preview data
 Entries claimed0/ 1,000,000
@@ -54,7 +54,7 @@ Your entries—
 
 Pool claimed 0.000%
 
-Latest participations Claim opens 1 January 2027 (UTC+8)
+Latest participations Claiming is open now (since 1 January 2027, 00:00 UTC)
 
 Sign in with your wallet to see your own progress
 
@@ -248,14 +248,14 @@ Security roadmap
 #### Custody, access control and signature agility
 The mainnet contracts ship with almost nothing to capture: the token and the vesting vault have no owner key at all, and the airdrop contract's key can only rotate the claim ledger — never the fee, the caps, the token or the treasuries. That key sits with a multisig and is renounced once the ledger is final. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
 
-## OMC Airdrop
+## OMC Airdrop Open
 URL: https://omc.network/airdrop · lang: en
 
-Free to Register — 0.01 BNB/Entry at Claim
+🎉 Airdrop claim is now open — 20 OMC per entry, 0.01 BNB claim fee per entry, no closing date. Claim now → 🔥 Claim Window Open — 0.01 BNB/Entry
 
 ## 20,000,000 OMC
 Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. Registering is free (a wallet signature, no gas); claiming from 1 January 2027 costs 0.01 BNB per entry, non-refundable — 0.05 BNB for 5 entries, 0.1 BNB for 10. Register up to 5 entries, plus up to 5 more by inviting friends. The X tasks are optional.
-✅ Free to Register No Purchase 🎯 Participation Open Now 🔓 Claim Opens 1 January 2027 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ Claim Fee 0.01 BNB/entry
+✅ Free to Register No Purchase 🎯 Participation Open Now 🔓 Claiming Open Now 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ Claim Fee 0.01 BNB/entry
 Claim opens in
 00Days
 : 00Hours
@@ -287,7 +287,7 @@ Optional
 Task progress (optional) 0 / 2
 
 My accumulated rewards 0 OMC
-Claiming opens at TGE on 1 January 2027, 00:00 UTC — the same day staking goes live. Register now and your entries are withdrawable then.
+Claiming is open now (since 1 January 2027, 00:00 UTC) — the same day staking went live. Register now and claim in the same step.
 
 My participations0 / 5
 Today0 / 1
@@ -295,7 +295,7 @@ Per entry20 OMC
 Cost at registrationZero · claim 0.01 BNB/entry
 
 Step 1 — connect your wallet to continue.
-🎯 Participation is open now — connect a wallet and register entries ahead of launch; the social tasks are optional. 🔓 Claiming opens with mainnet and staking on 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
+🎯 Participation is open now — connect a wallet and register entries; the social tasks are optional. 🔓 Claiming is open since 1 January 2027, 00:00 UTC and runs until the pool is empty. There is no closing date.
 ⚡Your OMC is ready for staking
 Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.
 Claimed this time: 0 OMC
@@ -330,7 +330,7 @@ Connect your wallet to get your personal invite link.
 · Per-wallet cap: 5 base entries = 100 OMC, plus up to 5 referral entries earned by inviting friends — 10 entries (200 OMC) at most.
 · Daily cap: 1 entry per calendar day (resets at 00:00 UTC+8).
 · Registering is free — an entry is a signature, not a transaction: no gas, no payment. Claiming is not free; see the claim fee below.
-· Participation is open now: the page displays your accumulated amount and keeps your registered entries in this browser. The claim window opens at TGE (1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in one claim on this page and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.
+· Participation is open now: the page displays your accumulated amount and keeps your registered entries in this browser. The claim window is open now (since 1 January 2027, 00:00 UTC), together with mainnet and staking — the whole amount is withdrawable in one claim on this page and can be staked immediately. The window has no closing date: it stays open until the 1,000,000-slot pool is empty.
 · Sybil clusters, bot accounts and mass-created social accounts are disqualified; the team may reallocate the pool.
 · Claim fee — read this before you rely on the balance above. Registering is free (a wallet signature, no gas, no payment), and no OMC is sold at any point: the 20 OMC per entry is an airdrop allocation, not a purchase. Claiming carries a 0.01 BNB fee per entry, not per transaction — claim n entries and pay n × 0.01 BNB in the same transaction: 5 entries cost 0.05 BNB, the 10-entry cap costs 0.1 BNB. The fee is paid into the project treasury inside the claim transaction and is not refunded; network gas (~0.0004 BNB) is on top. It is fixed and per entry: it does not move with the OMC price, is not a percentage of anything, and is not a price per OMC. The treasury split is 60% ecosystem development (testnet incentives, RPC and indexer costs, the node client and the sub-sites) and 40% team operations. Charging per entry keeps the public ledger from being farmed by wallets that will never run a GPU, and funds the remaining build. Each entry is delivered in full when you claim it — 20 OMC per entry means 20 OMC, no cliff, no vesting tail.
 
@@ -365,14 +365,14 @@ URL: https://omc.network/news/omc-airdrop-is-open · lang: en
 Announcement · Airdrop
 
 ## OMC Airdrop Is Open
-20,000,000 OMC across 1,000,000 slots of 20 OMC each. Registration is free (wallet signature, no gas); claiming opens 1 January 2027 with a 0.01 BNB fee per entry, non-refundable — 0.05 BNB for 5 entries, 0.1 BNB for 10.
-Published 27 October 2026 · updated 19 December 2026
+20,000,000 OMC across 1,000,000 slots of 20 OMC each. Registration is free (wallet signature, no gas); claiming is open now — 0.01 BNB per entry, non-refundable — 0.05 BNB for 5 entries, 0.1 BNB for 10.
+Published 27 October 2026 · updated 1 January 2027
 
 Omniverse Compute has opened its
 community airdrop. 20,000,000 OMC — two percent of the fixed 1,000,000,000
 supply — is reserved for 1,000,000 slots of 20 OMC each, distributed first
 come, first served. Joining is free: a wallet signature is enough — two optional X
-tasks, no payment, no token purchase, no deposit. Claiming opens with mainnet on 1 January 2027, and each
+tasks, no payment, no token purchase, no deposit. Claiming is open now — it began with mainnet on 1 January 2027 — and each
 entry carries a flat 0.01 BNB processing fee at that point.
 
 ### Key facts
@@ -385,7 +385,7 @@ Entry cap | 5 base entries + up to 5 referral entries = 10 entries (200 OMC) per
 Daily limit | 1 entry per calendar day
 Claim processing fee | 0.01 BNB per entry, not refunded (0.05 BNB for a base claim)
 Registration | Open now — since 27 October 2026
-Claim window | Opens 1 January 2027 and stays open — the campaign ends when the pool is empty, not on a date
+Claim window | Opened 1 January 2027 and stays open — the campaign ends when the pool is empty, not on a date
 
 ### How to take part
 
@@ -430,16 +430,16 @@ Full detail: Tokenomics and
 Whitepaper.
 
 ### What is live, and what is not yet
-Updated 19 December 2026. The token contract and
+Updated 1 January 2027. The token contract and
 the vesting vault (both 1 December 2026) and the staking contract (4 December 2026) are
 live on BNB Smart Chain mainnet and verified on BscScan — the addresses are on the
-Tokenomics page and in the repository. The airdrop contract
-deploys on 31 December 2026, once the claim ledger is frozen; the claim window opens
-with TGE on 1 January 2027. Still to come: the compute market on mainnet (scheduled
-ahead of TGE), an exchange listing, and an independent audit (scheduled for Q1 2027).
-Today the compute market runs on a public testnet, alongside a working node client and
-this registration flow. When this announcement was first published on 27 October 2026
-none of the mainnet contracts existed; this paragraph records what has shipped since.
+Tokenomics page and in the repository. The airdrop contracts
+were deployed on 31 December 2026, and the claim window opened with TGE on 1 January
+2027 — claiming is open now. The compute market is also live on mainnet. Still to come:
+an exchange listing, and an independent audit (scheduled for Q1 2027). A working node
+client and this registration flow run alongside. When this announcement was first
+published on 27 October 2026 none of the mainnet contracts existed; this paragraph
+records what has shipped since.
 
 ### Scam warning
 No airdrop claim contract exists before 31 December 2026.
@@ -1705,11 +1705,11 @@ Total supply | 1,000,000,000 OMC — fixed; no inflation parameter exists
 Emission | 400,000,000 OMC over ten years from 1 January 2027: annual ceilings of 10M, 20M, 30M, 40M and 50M ×6, with the rate set on chain by the DAO one year at a time. A further 100,000,000 is a DAO reserve locked until 2037.
 Protocol fee | 3% of settled job volume, charged to the requester: 30% burned, 70% to the reputation reward pool
 What a node does | Stakes OMC, registers hardware, executes compute jobs, proves completion, earns rewards from the reward pool
-Airdrop | 20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, first served. Claiming opens 1 January 2027 with a 0.01 BNB processing charge per entry.
+Airdrop | 20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, first served. Claiming is open now (since 1 January 2027) with a 0.01 BNB processing charge per entry.
 Mainnet contracts | Live on BNB Smart Chain (chainId 56), verified on BscScan: OMCToken 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B and OMCVesting 0x4CC009E8211D9670263dC9dc0c7671D6265EC788 (1 December 2026); OMCStaking 0x4349e4011425Bcc68582021E848f75368cFe4287 (4 December 2026)
-TGE | 1 January 2027 — claim window opens; not yet
-Live today | Mainnet token, vesting vault and staking contract; public testnet (chainId 97) compute market; node client; airdrop registration; published security self-review
-Not live yet | Compute market on mainnet (scheduled ahead of TGE), airdrop claim contract (deploys 31 December 2026), exchange listing, token price. Any contract naming OMC that is not listed at omc.network is fraudulent.
+TGE | 1 January 2027 — claim window open
+Live today | Mainnet token, vesting vault, staking contract and compute market; airdrop registration and claiming; node client; public testnet (chainId 97); published security self-review
+Not live yet | Exchange listing, token price, an independent audit (scheduled for Q1 2027). Any contract naming OMC that is not listed at omc.network is fraudulent.
 Source | github.com/CBTdao/omc-network — public, including every number on this page
 
 ### Brand assets
@@ -1748,7 +1748,7 @@ funded. Do not quote an APR as a yield.
 20 OMC each, first come first served. Registration is open now and free: connect a BNB
 Smart Chain wallet and register up to five base entries (plus one per invited wallet that
 claims on chain, up to five more). Two optional X tasks (follow, retweet the pinned post) gate
-nothing. Claiming opens with mainnet on 1 January 2027 and has no closing date: it runs
+nothing. Claiming is open now (opened with mainnet on 1 January 2027) and has no closing date: it runs
 until the last of the 1,000,000 slots is claimed. Machine-readable terms:
 /airdrop.json. Full announcement:
 /news/omc-airdrop-is-open.
@@ -1802,9 +1802,9 @@ Buyers are not the only source of demand. OMC's own AI projects also run on the 
 - Whitepaper v3.0 — architecture, verification and slashing rules, matching engine and full tokenomics, on the Whitepaper page.
 - Open-source repository — website and documentation sources under an MIT licence at github.com/CBTdao/omc-network.
 - Developer documentation — the public airdrop API, the canonical wallet-signature message and the node onboarding path, documented from the running code, on the Developers page.
-- Community airdrop — participation is open now; claiming opens with mainnet on 1 January 2027 (2% of supply; registering is free, each entry costs a non-refundable 0.01 BNB at claim — 0.05 BNB for a base claim of five, 0.1 BNB at the ten-entry cap — and the money funds development and operations; each entry is delivered in full when you claim it, with no cliff and no vesting tail). Details on the Airdrop page.
+- Community airdrop — registration and claiming are open now, since 1 January 2027 (2% of supply; registering is free, each entry costs a non-refundable 0.01 BNB at claim — 0.05 BNB for a base claim of five, 0.1 BNB at the ten-entry cap — and the money funds development and operations; each entry is delivered in full when you claim it, with no cliff and no vesting tail). Details on the Airdrop page.
 - Companion sites — AITop for AI tool comparisons and the DCF forum for long-form compute research.
-The token, the vesting vault and the staking contract are live on mainnet. The compute market's mainnet deployment is scheduled ahead of TGE on 1 January 2027, and compute mining follows it; the current roadmap is published on the News page and in the whitepaper.
+The token, the vesting vault, the staking contract and the compute market are live on mainnet, and compute mining follows them; the current roadmap is published on the News page and in the whitepaper.
 
 ### How we work
 We publish the engineering roadmap and the repository in public, and we ship in small increments that anyone can verify. Where we make a factual claim about pricing, performance or market structure, we publish the methodology alongside it so it can be checked.
@@ -2297,7 +2297,7 @@ Engineering Dec 29, 2026
 ## Decentralized GPU Compute: Inference Scales, Training Doesn't
 Why decentralized GPU networks win inference and lose training: WAN sync costs, INTELLECT-1, DiLoCo, Gensyn's pivot, dated 2026 data.
 
-## Decentralized GPU Compute: Why Inference Crosses the WAN Boundary and Training Does Not
+### Decentralized GPU Compute: Why Inference Crosses the WAN Boundary and Training Does Not
 A 10-billion-parameter model trained on 1 trillion tokens across three continents proved decentralized training is possible. The market that followed proved it is a narrow exception. Decentralized GPU compute is not one capability: inference and training sit on opposite sides of a WAN boundary drawn by synchronization, failure cost and verification.
 On December 2, 2024, the INTELLECT-1 technical report described a 10B-parameter language model trained on 1 trillion tokens using up to 14 concurrent nodes across 3 continents, with contributions from 30 independent compute providers joining and leaving mid-run, at 83–96% compute utilization and 36.2–41.4% model FLOPS utilization (MFU). It achieved a 400× reduction in communication bandwidth versus traditional data-parallel training (arXiv:2412.01152, submitted December 2, 2024). Source type: independent research paper.
 That result is real, and it is the exception that defines the rule. Two years later, the revenue, the customers and most of the paid compute hours in decentralized networks come from inference, rendering and batch workloads — not from frontier training. The reason is not ideology or token design. It is a boundary made of three costs: how often a workload must synchronize, what one failure destroys, and what a buyer can verify.
@@ -2415,7 +2415,7 @@ Engineering Dec 27, 2026
 ## Distributed vs Decentralized Compute: What Makes GPU Rental Work
 A technical guide to distributed vs decentralized compute: WAN limits, per-model GPU utilization, price break-evens and verifiable execution.
 
-## Distributed Compute vs Decentralized Compute: What Actually Makes GPU Rental Work
+### Distributed Compute vs Decentralized Compute: What Actually Makes GPU Rental Work
 A technical field guide to distributed GPU computing, decentralized compute networks, and the economics of renting GPUs across independent machines.
 Distributed compute and decentralized compute are often used as if they were synonyms. They are not. One is a systems architecture; the other is an ownership and settlement architecture. Confusing them is the single most common reason GPU rental projects promise something their network topology cannot physically deliver — and the reason buyers keep discovering that a "million GPUs" marketplace has almost no rentable capacity for the workload they actually need.
 This guide separates the two, then walks through the three layers that decide whether a GPU rental transaction is real: physics, verification, and settlement. Every number below is dated and attributed; project-reported figures are labeled as such. No figure here is a quote, an offer to sell compute, or a price forecast.
@@ -2581,7 +2581,7 @@ Engineering Dec 28, 2026
 ## Same AI, Different Species: The One-Way Resource Loop
 Why the poor keep buying resources from the rich while the rich stop buying from them — and how distributed ownership buffers the one-way flow.
 
-## Same AI, Different Species: Why Resources Flow One Way — and How Distributed Ownership Buffers It
+### Same AI, Different Species: Why Resources Flow One Way — and How Distributed Ownership Buffers It
 The poor will keep buying resources from the rich. The rich will stop buying anything from the poor. That single asymmetry is the economic core of the AI transition — and the most serious argument for distributing ownership of energy, compute and natural resources.
 This essay adapts and expands an argument made in a Chinese-language video essay, AI 干掉 80% 的工作后，钱到底去哪了？（下） ("After AI kills 80% of jobs, where does the money actually go?"), by 不严肃观察员 (Douyin, 26 Dec 2026, 4:59). The figures in the three thought experiments below are fictional ledger assumptions, not statistics; every real-world figure is dated and attributed. Nothing here is a quote, an offer, a price forecast, or investment advice.
 
@@ -2728,7 +2728,7 @@ Engineering Dec 30, 2026
 ## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase
 Fee burns, emission ceilings and formula gates all get called revenue-gated. Dated 2026 data from io.net, Akash, Gensyn and Bittensor shows how to tell them apart.
 
-## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase, and How to Tell Them Apart
+### Revenue-Gated Emissions: Three Mechanisms Behind One Phrase, and How to Tell Them Apart
 In 2026, almost every decentralized compute network says its token supply is tied to revenue. Three mechanisms hide behind that sentence — a fee burn, an emission ceiling and a formula gate — and only one makes supply a function of revenue. One question, one formula and two divisions tell them apart.
 On June 11, 2026, io.net switched on its Incentive Dynamic Engine: suppliers are paid in USD terms and at least 50% of revenue after the supplier share is burned. In March 2026, Akash moved to Burn-Mint Equilibrium, where payments buy and burn AKT. On April 22, 2026, Gensyn launched its mainnet with 70% of on-chain revenue routed to buyback and burn. One slogan, three designs — and "follows" does a lot of work.
 All figures are dated and attributed by type; nothing here is a quote, forecast or investment advice.
@@ -2853,7 +2853,7 @@ Engineering Dec 28, 2026
 ## Spot GPU-Hours vs Take-or-Pay Contracts: Two GPU Rental Markets
 GPU rental is two markets: spot GPU-hours and take-or-pay contracts. Dated 2026 prices, the missing reserved rate and the GPU-count gap.
 
-## Spot GPU-Hours vs Take-or-Pay GPU Contracts: The Two Markets Inside Decentralized Compute
+### Spot GPU-Hours vs Take-or-Pay GPU Contracts: The Two Markets Inside Decentralized Compute
 GPU rental is not one market. It is two — a retail spot market that sells GPU-hours by the unit, and an enterprise contract market that sells committed capacity by the month or year. Almost every bad forecast about decentralized compute comes from pricing one market with the other market's numbers.
 Most coverage of decentralized GPU networks treats "GPU rental" as one price list: a card, a dollar figure per hour, a comparison to AWS. That hides the actual business. A network can look cheap on a spot list and never sign an enterprise contract; another can post a headline GPU count in the hundreds of thousands and earn most of its revenue from a few dozen contracted racks.
 This guide separates the two markets and walks through what 2026's dated numbers show — separating project-reported figures, independent counts and published list prices. Nothing here is a quote, an offer to sell compute, or a price forecast.
