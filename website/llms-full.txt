@@ -28,6 +28,7 @@ Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePI
 Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
 
 Connect your wallet to claim.
+
 Airdrop rules Join the Testnet → Read Whitepaper
 ⛓ Root Settlement BNB Chain ⚡ Scaling L2 rollup planned 🪙 Token OMC · BEP-20 🔥 Supply 1,000,000,000
 
@@ -45,8 +46,8 @@ Marginal Cost of Idle GPU Onboarding
 
 Airdrop Progress
 
-### Free Community Airdrop
-Pool of 20,000,000 OMC. Registration is free and open now (wallet signature, no gas); claiming is open now (since 1 January 2027, 00:00 UTC) — one transaction, 20 OMC per entry.
+### Community Airdrop — Claim Live
+Pool of 20,000,000 OMC. Claim is open — one transaction delivers 20 OMC per entry, with no closing date.
 
 Live Preview data
 Registered wallets0
