@@ -2506,3 +2506,26 @@ a:hover { text-shadow: 0 0 14px rgba(94, 162, 255, .45); }
   .omc-pagefx-bar, .omc-pagefx-chip, .omc-stake-stream,
   .omc-home-milestones { display: none !important; }
 }
+
+/* Live claim strip — top-of-page announcement once the claim window is open */
+.live-strip {
+  display: block;
+  position: relative;
+  z-index: 60;
+  padding: 11px 18px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(90deg, #1b43c9 0%, #2b6bf3 45%, #5ea2ff 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.live-strip b { color: #fff; font-weight: 800; }
+.live-strip:hover { filter: brightness(1.08); }
+.live-strip:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media (max-width: 560px) {
+  .live-strip { font-size: 13px; padding: 9px 12px; }
+}

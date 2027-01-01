@@ -37,7 +37,7 @@
   <meta name="twitter:image" content="https://omc.network/assets/img/press/omc-airdrop-zh-1200x630.png">
   <meta name="twitter:image:alt" content="OMC 空投分享卡 —— 2000 万 OMC，100 万份免费名额，每份 20 OMC，2027 年 1 月 1 日起领取。">
   <meta name="description" data-i18n-content="meta.desc_airdrop" content="面向智能体经济的算力——OMC 空投：2000 万 OMC、100 万份 × 每份 20 OMC。关注 X（选做）。2027 年 1 月 1 日起领取，每份 0.01 BNB 手续费。">
-  <link rel="stylesheet" href="/assets/css/app.css?v=20261208f">
+  <link rel="stylesheet" href="/assets/css/app.css?v=20270101a">
   <link rel="stylesheet" href="/assets/css/headings.css?v=20261027a">
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a">
   <link rel="stylesheet" href="/assets/css/referral.css?v=20261027a">
@@ -155,6 +155,9 @@
 </head>
 <body>
 
+  <!-- ===== LIVE CLAIM STRIP ===== -->
+  <a class="live-strip" href="#claimAllBtn"><span data-i18n="live.claim_open">🎉 <b>空投领取已开启</b> — 每份 20 OMC，每份 0.01 BNB 领取手续费，无截止日期。立即领取 →</span></a>
+
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="/zh">
@@ -202,13 +205,13 @@
   <!-- ===== HERO ===== -->
   <header class="hero" style="padding-bottom: 40px;">
     <div class="container">
-      <div class="hero-badge"><span class="dot"></span><span data-i18n="ad.badge">登记免费 — 领取每份 0.01 BNB</span></div>
+      <div class="hero-badge"><span class="dot"></span><span data-i18n="ad.badge">🔥 领取窗口已开启 — 每份 0.01 BNB</span></div>
       <h1 class="airdrop-hero-num">20,000,000 OMC</h1>
       <p class="sub" style="margin-top: 16px;" data-i18n="ad.sub">面向智能体经济的算力。总量 10 亿的 2% 预留给社区——<b>1,000,000 份 × 每份 20 OMC</b>。登记免费（一次钱包签名，无 gas）；2027 年 1 月 1 日起领取，<b>每份 0.01 BNB 手续费</b>，按份合计、不退还——5 份 0.05 BNB，10 份 0.1 BNB。可登记最多 5 份，邀请好友最多再加 5 份；X 任务均为选做。</p>
       <div class="hero-chain">
         <span class="chip" data-i18n="ad.chip_free">✅ 登记免费 <b>无需购买</b></span>
         <span class="chip" data-i18n="ad.chip_start">🎯 参与 <b>已开放</b></span>
-        <span class="chip" data-i18n="ad.chip_claim">🔓 领取 <b>2027 年 1 月 1 日</b>开启</span>
+        <span class="chip" data-i18n="ad.chip_claim">🔓 领取 <b>现已开放</b></span>
         <span class="chip" data-i18n="ad.chip_per">🎁 每份 <b>20 OMC</b></span>
         <span class="chip" data-i18n="ad.chip_wallet">♻️ 单钱包 <b>5 份 + 邀请最多 5 份</b></span>
         <span class="chip" data-i18n="ad.chip_daily">📅 每日限额 <b>1 次</b></span>
@@ -314,7 +317,7 @@
         <div class="accum-box">
           <span data-i18n="claim.accum_label">我的累计奖励</span>
           <div class="accum-num"><b id="accumNum">0</b> OMC</div>
-          <div class="accum-note" data-i18n="claim.accum_note">领取于 TGE（2027 年 1 月 1 日 00:00 UTC）开启，与质押同步上线。现在登记，届时即可领取。</div>
+          <div class="accum-note" data-i18n="claim.accum_note">领取已开启（自 2027 年 1 月 1 日 00:00 UTC 起），与质押同步上线。现在登记即可领取。</div>
         </div>
 
         <div class="claim-stats">
@@ -329,7 +332,7 @@
           <button class="btn btn-ghost btn-lg" id="claimAllBtn" disabled>🔒 <span data-i18n="claim.btn_claim_all_locked">领取于 TGE 开启 · 2027 年 1 月 1 日</span></button>
         </div>
         <div class="claim-note" id="claimHint" data-i18n="js.hint_step1">第一步——连接钱包以继续。</div>
-        <div class="claim-note" data-i18n="claim.end_note">🎯 参与现已开放——连上钱包即可提前登记，社交任务为选做。🔓 领取随主网与质押于 2027 年 1 月 1 日 00:00 UTC 开启，一直开放到奖池领完为止，不设截止日期。</div>
+        <div class="claim-note" data-i18n="claim.end_note">🎯 参与现已开放——连上钱包即可登记，社交任务为选做。🔓 领取自 2027 年 1 月 1 日 00:00 UTC 起已开放，一直开放到奖池领完为止，不设截止日期。</div>
 
         <!-- Shown only after a claim is confirmed on chain. Hidden by default:
              no claim, no prompt. -->
