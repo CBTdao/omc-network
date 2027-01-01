@@ -818,11 +818,13 @@ window.I18N.en = {
   /* ---- AI Compute Station (/compute) ---- */
   "meta.title_compute": "AI Compute Station — Omniverse Compute (OMC)",
   "nav.compute": "Compute",
+  "nav.packs": "Compute Packs",
+  "cs.packs": "Explore Compute Packs →",
 
   "cs.eyebrow": "AI Compute Station",
   "cs.title": "Buy compute. The seller's stake is the guarantee.",
   "cs1.t": "You set the ceiling",
-  "cs1.d": "Quote a reference rate and the contract settles at or below it, refunding the difference. No published price list — the station shows the arithmetic, not an offer.",
+  "cs1.d": "Quote a reference rate and the contract settles at or below it, refunding the difference. Each job is priced by the ceiling you set, with no hidden markup.",
   "cs2.t": "Stake is the collateral",
   "cs2.d": "A provider can only take the job if its staked OMC meets the hardware tier. The same stake pays you back if it fails to deliver.",
   "cs3.t": "48-hour dispute window",

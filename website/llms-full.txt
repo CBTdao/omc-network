@@ -220,7 +220,7 @@ AI Compute Station
 🧾
 
 #### You set the ceiling
-Quote a reference rate and the contract settles at or below it, refunding the difference. No published price list — the station shows the arithmetic, not an offer.
+Quote a reference rate and the contract settles at or below it, refunding the difference. Each job is priced by the ceiling you set, with no hidden markup.
 
 🔒
 
@@ -1175,6 +1175,87 @@ Three deeper reads on where the network is heading: always-on agent workloads, v
 - Compute for the Agent Economy
 - Verifiable Compute
 - Post-Quantum Signature Migration
+
+## Compute Packs
+URL: https://omc.network/compute-packs · lang: en
+
+Compute Packs · BNB Smart Chain Mainnet
+
+## Buy verified compute, not tokens.
+Prepaid compute credits for real AI inference on the OMC network. Submit a job, check the result on chain, and settle only for work that passes. Unused credits stay in your balance.
+Live mainnet receipt Job #1 · Real-ESRGAN x4 · 77.0s inference · 0.27 OMC fee · 0.081 OMC burned OMCComputeMarket ↗
+
+Three credit tiers
+
+### Pick a compute pack
+USD-equivalent credit tiers sized for a single verification, a working team, and continuous production load.
+
+Starter
+$100
+USD-equivalent compute credits
+For a first end-to-end run: image super-resolution, rendering tests and small inference batches.
+
+- Credits deducted only when a job passes verification
+- Unused credits remain in your balance
+- 3% protocol fee · 30% burned / 70% to the reputation reward pool
+- 2.7% fee when settling in OMC
+
+Growth
+$500
+USD-equivalent compute credits
+For small teams running continuous AI inference and batch rendering, with per-job verification records.
+
+- Credits deducted only when a job passes verification
+- Queued jobs with per-job on-chain settlement records
+- 3% protocol fee · 30% burned / 70% to the reputation reward pool
+- 2.7% fee when settling in OMC
+
+Scale
+$1,000
+USD-equivalent compute credits
+For sustained production workloads with priority job scheduling, direct technical coordination and usage reconciliation.
+
+- Credits deducted only when a job passes verification
+- Priority scheduling and monthly usage reconciliation
+- 3% protocol fee · 30% burned / 70% to the reputation reward pool
+- 2.7% fee when settling in OMC
+
+How it works
+
+### From credits to a verified result
+
+01
+
+#### Choose a tier
+Pick $100, $500 or $1,000 of compute credits and share your BNB Smart Chain wallet and workload.
+
+02
+
+#### Activate credits
+Your credits are bound to your wallet on the mainnet compute market after confirmation.
+
+03
+
+#### Submit real jobs
+Configure a job, let a staked node execute it off chain, and check the result hash on chain.
+
+04
+
+#### Settle by result
+Only verified deliveries consume credits. The 3% protocol fee splits 30% burn / 70% reputation reward pool.
+
+Settlement notes
+
+### What a compute pack is
+
+#### Prepaid compute, not an investment
+A pack is a balance for buying verified inference and rendering work on the OMC network. It is not a token sale, a deposit, or a revenue-sharing product, and it carries no promise of return, dividend, buyback or token price.
+
+#### On-chain settlement
+OMCComputeMarket settles jobs in OMC on BNB Smart Chain (chainId 56). USD figures label credit tiers for budgeting; actual consumption is recorded per verified job on chain. Direct USD stablecoin top-up rails follow the mainnet rollout.
+
+#### Verification before payment
+Each job carries a result hash and contract settlement record. Provider stake backs delivery, so a failed job does not consume your credits. Open the Compute Station →
 
 ## OMC Testnet
 URL: https://omc.network/testnet · lang: en

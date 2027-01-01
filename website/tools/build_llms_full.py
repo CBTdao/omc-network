@@ -41,6 +41,7 @@ PAGES_EN = [
     ("whitepaper.html", "https://omc.network/whitepaper"),
     ("stake.html", "https://omc.network/stake"),
     ("compute.html", "https://omc.network/compute"),
+    ("compute-packs.html", "https://omc.network/compute-packs"),
     ("testnet.html", "https://omc.network/testnet"),
     ("ai-tools.html", "https://omc.network/ai-tools"),
     ("calculator.html", "https://omc.network/calculator"),

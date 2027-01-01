@@ -24,6 +24,7 @@ const BATCH = {
   tokenomics: "tokenomics",
   stake: "stake",
   compute: "compute",
+  "compute-packs": "compute-packs",
   testnet: "testnet",
   "ai-tools": "ai-tools",
   news: "news",
