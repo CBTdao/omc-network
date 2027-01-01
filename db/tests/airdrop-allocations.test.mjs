@@ -60,6 +60,7 @@ test("002 applies on top of 001 and creates its objects", async () => {
     "004_airdrop_per_entry_20.sql",
     "005_airdrop_referral_on_claim.sql",
     "006_daily_cap_2.sql",
+    "007_gas_drip.sql",
   ]);
   const t = await db.query("select to_regclass('public.airdrop_allocations') as t, to_regclass('public.airdrop_totals') as v");
   assert.equal(t.rows[0].t, "airdrop_allocations");

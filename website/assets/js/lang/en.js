@@ -425,6 +425,7 @@ window.I18N.en = {
   "js.err_ledger_pending": "No allocation tree is published yet. Your entries are being frozen before the first claim.",
   "js.err_not_eligible": "Nothing to claim for this wallet right now.",
   "js.err_insufficient_bnb": "Not enough BNB in this wallet: each entry needs 0.01 BNB plus a little gas. Top up BNB and try again.",
+  "js.err_gas_drip_fail": "Automatic gas top-up did not go through. Make sure this wallet holds at least 0.0106 BNB (the 0.01 fee plus gas) and try again.",
   "js.err_pool_empty": "The instant-claim pool is empty — there is nothing left to claim.",
   "js.err_already_claimed": "This wallet has already claimed every frozen entry.",
   "js.err_wrong_chain": "Switch your wallet to BNB Smart Chain and retry.",

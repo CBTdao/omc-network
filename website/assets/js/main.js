@@ -579,6 +579,7 @@ const CLAIM_ERR_KEY = {
   WRONG_CHAIN: "js.err_wrong_chain",
   BUSY: "js.err_busy",
   INSUFFICIENT_FUNDS: "js.err_insufficient_bnb",
+  GAS_DRIP_FAILED: "js.err_gas_drip_fail",
   POOL_EXHAUSTED: "js.err_pool_empty",
   SIGNER_NOT_CONFIGURED: "js.err_unavailable",
   SIGNER_MISMATCH: "js.err_unavailable",

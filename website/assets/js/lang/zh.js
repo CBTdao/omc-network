@@ -422,6 +422,7 @@ window.I18N.zh = {
   "js.err_ledger_pending": "名单尚未冻结公布，你的份额正在首次领取前固化。",
   "js.err_not_eligible": "该钱包当前没有可领取的份额。",
   "js.err_insufficient_bnb": "钱包 BNB 不足：每份需要 0.01 BNB 手续费加少量 gas。请先充值 BNB 再试。",
+  "js.err_gas_drip_fail": "自动补 gas 没有成功：请确保钱包至少有 0.0106 BNB（0.01 手续费 + gas）后再试。",
   "js.err_pool_empty": "即领池已领完——没有可领取的份额。",
   "js.err_already_claimed": "该钱包的份额已全部领完。",
   "js.err_wrong_chain": "请把钱包切换到 BNB 智能链后重试。",

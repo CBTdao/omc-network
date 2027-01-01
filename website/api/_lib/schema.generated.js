@@ -31,4 +31,8 @@ module.exports = [
     filename: "006_daily_cap_2.sql",
     sql: "-- 2027-01-01: daily cap raised from 1 entry to 2 entries per wallet/day.\n--\n-- The 1/day rule was enforced by a unique index; a 2/day cap cannot be\n-- expressed as a unique constraint, so the unique index is dropped and the\n-- per-address advisory lock plus the DAILY_CAP check inside the same\n-- transaction in api/_lib/store.js becomes the guard (the 0.01 BNB claim fee\n-- stays the economic boundary).\ndrop index if exists airdrop_one_entry_per_day;\ncreate index if not exists airdrop_address_day_idx\n  on airdrop_entries (address, day_key);\n",
   },
+  {
+    filename: "007_gas_drip.sql",
+    sql: "-- Gas top-up ledger (007). One row per rescued wallet, forever: the unique\n-- address constraint IS the lifetime cap. ip_hash + day_key drives the\n-- per-IP daily cap (5/day). amount_wei is the dust sent from the ops hot\n-- wallet so a wallet holding the 0.01 BNB fee can actually afford the gas to\n-- send the claim transaction.\ncreate table if not exists airdrop_gas_drips (\n  id bigserial primary key,\n  address text not null unique,\n  day_key date not null,\n  ip_hash text not null default '',\n  amount_wei text not null,\n  tx_hash text,\n  created_at timestamptz not null default now()\n);\ncreate index if not exists airdrop_gas_drips_ip_day_idx on airdrop_gas_drips (ip_hash, day_key);\n",
+  },
 ];

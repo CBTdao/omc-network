@@ -370,6 +370,48 @@
       .catch(function () { return true; });   /* RPC hiccup: let the wallet decide */
   }
 
+  /* "poor" = cannot even pay the fee (no rescue, the visitor must top up).
+     "short" = holds the fee but not fee + gas: the ops wallet drips a fixed
+     dust amount server-side so the claim can go out. Anything else = "ok". */
+  function affordKind(addr, value) {
+    return rpc("eth_getBalance", [addr, "latest"])
+      .then(function (out) {
+        var bal = BigInt(out || "0x0");
+        if (bal >= value + GAS_BUFFER) return "ok";
+        if (bal >= value) return "short";
+        return "poor";
+      })
+      .catch(function () { return "ok"; });
+  }
+
+  function waitForGas(addr, value) {
+    var need = value + 2n * 10n ** 13n;     /* fee + 0.00002 BNB */
+    var tries = 0;
+    function poll() {
+      return rpc("eth_getBalance", [addr, "latest"])
+        .then(function (out) { return BigInt(out || "0x0") >= need; })
+        .catch(function () { return false; })
+        .then(function (there) {
+          if (there || tries >= 8) return;  /* ~24 s, then let the wallet decide */
+          tries += 1;
+          return new Promise(function (res) { setTimeout(res, 3000); }).then(poll);
+        });
+    }
+    return poll();
+  }
+
+  function dripThen(run, addr, value) {
+    return apiFetch("/api/airdrop/gas-drip?address=" + encodeURIComponent(addr), {
+      headers: { Accept: "application/json" }
+    })
+      .then(function (res) { return res.json().catch(function () { return null; }); })
+      .catch(function () { return null; })
+      .then(function (d) {
+        if (!d || !d.ok) return { ok: false, code: "GAS_DRIP_FAILED", feeWei: value };
+        return waitForGas(addr, value).then(run);
+      });
+  }
+
   function sendErrCode(err) {
     if (err && (err.code === 4001 || err.code === "ACTION_REJECTED")) return "USER_REJECTED";
     var m = (err && (err.message || (err.data && err.data.message))) || "";
@@ -421,8 +463,9 @@
            tried first: it covers every non-tree wallet even when the proof
            endpoint is unreachable from the visitor's network. */
         if (t && t.ok && t.eligible && t.entries > 0) {
-          return canAfford(a, BigInt(t.feeWei)).then(function (enough) {
-            if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: BigInt(t.feeWei) };
+          return affordKind(a, BigInt(t.feeWei)).then(function (kind) {
+            if (kind === "poor") return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: BigInt(t.feeWei) };
+            if (kind === "short") return dripThen(function () { return sendInstantClaim(a, t); }, a, BigInt(t.feeWei));
             return sendInstantClaim(a, t);
           });
         }
@@ -439,8 +482,34 @@
           if (remaining <= 0) return { ok: false, code: "ALREADY_CLAIMED", entries: p.entries };
 
           var value = BigInt(remaining) * FEE_PER_ENTRY;
-          return canAfford(a, value).then(function (enough) {
-            if (!enough) return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: value };
+          return affordKind(a, value).then(function (kind) {
+            if (kind === "poor") return { ok: false, code: "INSUFFICIENT_FUNDS", feeWei: value };
+            if (kind === "short") {
+              return dripThen(function () {
+                var provider = wallet().provider();
+                return provider
+                  .request({
+                    method: "eth_sendTransaction",
+                    params: [{
+                      from: a,
+                      to: CFG.airdrop,
+                      value: "0x" + value.toString(16),
+                      data: encodeClaim(remaining, p.entries, p.proof)
+                    }]
+                  })
+                  .then(function (hash) {
+                    return {
+                      ok: true,
+                      hash: hash,
+                      entries: remaining,
+                      amountOmc: remaining * PER_ENTRY_OMC,
+                      feeWei: value,
+                      url: CFG.explorer + "/tx/" + hash
+                    };
+                  })
+                  .catch(function (err) { return { ok: false, code: sendErrCode(err) }; });
+              }, a, value);
+            }
             var provider = wallet().provider();
             return provider
               .request({
