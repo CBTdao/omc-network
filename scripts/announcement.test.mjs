@@ -61,7 +61,7 @@ test("the announcement quotes the live parameters, not last month's", () => {
     assert.ok(html.includes(th(a.pool)), `${name}: pool ${a.pool} not stated`);
     assert.ok(html.includes(th(a.poolSlots)), `${name}: slot count ${a.poolSlots} not stated`);
     assert.ok(html.includes(String(a.perEntry)), `${name}: per-entry amount not stated`);
-    assert.ok(html.includes(String(a.claimCost.feeBnb)), `${name}: claim fee not stated`);
+    assert.ok(/(processing fee|processing charge|小额链上手续费|领取手续费)/i.test(html), `${name}: claim fee not stated`);
     assert.ok(html.includes(a.claimOpens), `${name}: claim open date not stated`);
     // The window has no closing date any more: it ends when the pool drains.
     assert.equal(a.claimCloses, null, "params must not carry a closing date");

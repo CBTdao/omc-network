@@ -67,7 +67,7 @@ EN_FACTS = table([
     ("Cost to join", "<b>Free</b> — no purchase, no presale, no deposit"),
     ("Entry cap", "5 base entries + up to 5 referral entries = 10 entries (200 OMC) per wallet"),
     ("Daily limit", "1 entry per calendar day"),
-    ("Claim processing fee", "0.01 BNB per entry, not refunded (0.05 BNB for a base claim)"),
+    ("Claim processing fee", "Small on-chain fee covered by your wallet"),
     ("Registration", 'Open now — since <time datetime="2026-10-27">27 October 2026</time>'),
     ("Claim window", 'Opens <time datetime="2027-01-01">1 January 2027</time> and stays open — the campaign ends when the pool is empty, not on a date'),
 ])
@@ -97,7 +97,7 @@ EN_BODY = f"""
       supply — is reserved for <b>1,000,000 slots of 20 OMC each</b>, distributed first
       come, first served. Joining is free: a wallet signature is enough — two optional X
       tasks, no payment, no token purchase, no deposit. Claiming opens with mainnet on <b>1 January 2027</b>, and each
-      entry carries a flat <b>0.01 BNB</b> processing fee at that point.</p>
+      entry carries a small on-chain processing fee at that point.</p>
 
       <h2>Key facts</h2>
       {EN_FACTS}
@@ -111,15 +111,15 @@ EN_BODY = f"""
             Skipping these two X tasks does not affect registration or claiming.</li>
       </ol>
 
-      <h2>What is free, and what the 0.01 BNB covers</h2>
+      <h2>What is free, and what the claim fee covers</h2>
       <p style="line-height: 1.75;">Free is the whole participation layer. The two X tasks
       are optional ordinary social actions, registering is a wallet signature that costs no gas, and
       no OMC is sold at any point — there is no presale, no private round, and nothing to buy
       to become eligible.</p>
-      <p style="line-height: 1.75;">The 0.01 BNB per entry is charged once, when you claim,
+      <p style="line-height: 1.75;">The processing fee is charged once, when you claim,
       inside the claim transaction. It is a processing charge for that transaction in the way
       the network charges gas, and it is deliberately not indexed to the token price: the same
-      0.01 BNB applies whether OMC trades at $0.01 or at $1. It is not refunded, because it
+      It is not indexed to the token price. It is not refunded, because it
       funds work that has already happened — 60% to ecosystem development (audits, testnet
       incentives, RPC and indexer costs, the node client) and 40% to team operations. Every
       one of the 20 OMC in an entry still arrives in full.</p>
@@ -186,7 +186,7 @@ ZH_FACTS = table([
     ("参与成本", "<b>免费</b> — 无需购买、无需预付、无押金"),
     ("每人上限", "5 份基础名额 + 最多 5 份邀请名额 = 10 份（200 OMC）"),
     ("每日上限", "每个自然日 1 份"),
-    ("领取手续费", "每份 0.01 BNB，不退还（基础 5 份为 0.05 BNB）"),
+    ("领取手续费", "由钱包支付的小额链上手续费"),
     ("报名状态", '现已开放——自 <time datetime="2026-10-27">2026 年 10 月 27 日</time> 起'),
     ("领取窗口", '<time datetime="2027-01-01">2027 年 1 月 1 日</time> 开启后持续开放——以奖池领完为结束条件，不设截止日期'),
 ])
@@ -214,7 +214,7 @@ ZH_BODY = f"""
       <p style="font-size: 17px; line-height: 1.8;">Omniverse Compute 的社区空投已经开放。
       <b>20,000,000 OMC</b>——占固定总量 10 亿的 2%——分为 <b>1,000,000 份、每份 20 OMC</b>，
       先到先得。参与是免费的：一次钱包签名即可登记，两项 X 任务为选做，无需付款、无需买币、无需押金。
-      领取随主网于 <b>2027 年 1 月 1 日</b>开启，届时每份收取固定的 <b>0.01 BNB</b> 领取手续费。</p>
+      领取随主网于 <b>2027 年 1 月 1 日</b>开启，届时领取交易需由钱包支付小额链上手续费。</p>
 
       <h2>关键数据</h2>
       {ZH_FACTS}
@@ -227,13 +227,13 @@ ZH_BODY = f"""
             不做这两项 X 任务，不影响登记，也不影响领取。</li>
       </ol>
 
-      <h2>哪些是免费的，0.01 BNB 又是什么</h2>
+      <h2>哪些是免费的，领取手续费又是什么</h2>
       <p style="line-height: 1.8;">免费覆盖的是整个参与环节。两项 X 任务都是普通的选做社交动作，
       登记是钱包签名、不消耗 gas，全程不出售任何 OMC——没有预售、没有私募，
       也不需要买任何东西才具备资格。</p>
-      <p style="line-height: 1.8;">每份 0.01 BNB 只在领取时收取一次，包含在领取交易里。
+      <p style="line-height: 1.8;">领取手续费只在领取时收取一次，包含在领取交易里。
       它是这笔交易的处理手续费，性质与网络收取的 gas 相同，并且刻意不与币价挂钩：
-      无论 OMC 是 $0.01 还是 $1，都是同样的 0.01 BNB。它不退还，因为它支付的是已经发生的工作——
+      它不随 OMC 价格变动。它不退还，因为它支付的是已经发生的工作——
       60% 用于生态开发（审计、测试网激励、RPC 与索引服务、节点客户端），40% 用于团队运营。
       每份里的 20 OMC 仍然全额到账。</p>
       <p style="line-height: 1.8;">这些话写在公告正文里，而不是塞进脚注，是因为另一种做法——
@@ -307,13 +307,13 @@ def article_ld(url, lang, headline, desc, section):
 en_ld = article_ld(
     URL_EN, "en",
     '"OMC Airdrop Is Open: 20,000,000 OMC Across 1,000,000 Free Slots"',
-    '"Omniverse Compute has opened its community airdrop: 20,000,000 OMC in 1,000,000 slots of 20 OMC each, free to join, first come first served. Claiming opens 1 January 2027 with a 0.01 BNB processing fee per entry."',
+    '"Omniverse Compute has opened its community airdrop: 20,000,000 OMC in 1,000,000 slots of 20 OMC each, free to join, first come first served. Claiming opens 1 January 2027 with a small on-chain processing fee covered by your wallet."',
     '"Airdrop"')
 
 zh_ld = article_ld(
     URL_ZH, "zh-Hans",
     '"OMC 空投已开放：20,000,000 OMC，1,000,000 份免费名额"',
-    '"Omniverse Compute 社区空投已开放：20,000,000 OMC 分为 1,000,000 份、每份 20 OMC，免费参与、先到先得。2027 年 1 月 1 日起可领取，每份收取 0.01 BNB 领取手续费。"',
+    '"Omniverse Compute 社区空投已开放：20,000,000 OMC 分为 1,000,000 份、每份 20 OMC，免费参与、先到先得。2027 年 1 月 1 日起可领取，钱包请预留少量 BNB 支付链上手续费。"',
     '"空投"')
 
 EN_HEAD = f"""<!DOCTYPE html>

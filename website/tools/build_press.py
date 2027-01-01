@@ -92,8 +92,8 @@ EN_FACTS = table([
     ("What a node does", "Stakes OMC, registers hardware, executes compute jobs, proves "
                          "completion, earns rewards from the reward pool"),
     ("Airdrop", "20,000,000 OMC — 1,000,000 slots of 20 OMC. Free to join; first come, "
-                "first served. Claiming opens 1 January 2027 with a 0.01 BNB processing "
-                "charge per entry."),
+                "first served. Claiming is open now (since 1 January 2027) with a small on-chain "
+                "processing fee covered by your wallet."),
     ("Mainnet contracts", "Live on BNB Smart Chain (chainId 56), verified on BscScan: OMCToken "
                           "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B and OMCVesting "
                           "0x4CC009E8211D9670263dC9dc0c7671D6265EC788 (1 December 2026); OMCStaking "
@@ -186,8 +186,8 @@ EN_BODY = f"""
         <li><b>The airdrop is free to join.</b> A wallet signature is enough — the two X tasks
             (follow, retweet) are optional and gate nothing; skipping them does not affect
             registration or claiming.
-            A separate 0.01 BNB per entry is charged at claim time, inside the claim
-            transaction — a processing charge, not a purchase, and not a discount on OMC.</li>
+            A small on-chain processing fee is paid inside the claim transaction —
+            a processing charge, not a purchase, and not a discount on OMC.</li>
         <li><b>Check the chain before calling something live.</b> On mainnet (chain 56) the token
             and vesting vault went live on 1 December 2026 and the staking contract on 4 December
             2026. The compute market still runs on testnet (chain 97), the airdrop claim contract
@@ -216,8 +216,8 @@ EN_BODY = f"""
       on chain. There is no buyback and no market purchase — the burn reduces totalSupply()
       directly, and the other 70% goes to the reward pool for verified work."</blockquote>
       <blockquote style="{BOILER}">"The airdrop is free and we say so on the page, in the
-      announcement and in the machine-readable feed. The 0.01 BNB per entry is a processing
-      charge at claim time and it is published before anyone connects a wallet, because the
+      announcement and in the machine-readable feed. The claim carries a small on-chain processing fee, stated clearly on the
+      airdrop page before anyone connects a wallet, because the
       alternative — a number discovered at the wallet prompt — is how airdrops earn a
       reputation they never recover from."</blockquote>
 
@@ -254,7 +254,7 @@ ZH_FACTS = table([
     ("协议费", "按结算金额的 3% 向需求方收取：30% 销毁、70% 进入声誉奖励池"),
     ("节点做什么", "质押 OMC、登记硬件、执行算力任务、提交完成证明，从奖励池获得奖励"),
     ("空投", "20,000,000 OMC —— 1,000,000 份、每份 20 OMC。免费参与，先到先得。"
-             "2027 年 1 月 1 日起可领取，每份收取 0.01 BNB 领取手续费。"),
+             "2027 年 1 月 1 日起可领取，钱包请预留少量 BNB 支付链上手续费。"),
     ("主网合约", "已在 BNB 智能链（chainId 56）上线并于 BscScan 验证：OMCToken 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B "
                  "与 OMCVesting 0x4CC009E8211D9670263dC9dc0c7671D6265EC788（2026 年 12 月 1 日）；OMCStaking "
                  "0x4349e4011425Bcc68582021E848f75368cFe4287（2026 年 12 月 4 日）"),
@@ -334,7 +334,7 @@ ZH_BODY = f"""
         <li><b>它是一个网络，不是一枚币。</b>OMC 是网络上结算算力的单位。值得写的是协议费流向，不是代码。</li>
         <li><b>BEP-20，不是 ERC-20。</b>OMC 发行在 BNB Smart Chain 上。</li>
         <li><b>目前没有价格。</b>OMC 未在任何地方上线，项目方也不出售。任何被称为「OMC 价格」的数字都是编的。</li>
-        <li><b>空投是免费参与的。</b>一次钱包签名就够——两项 X 任务（关注、转推）为选做，不做也不影响登记和领取。每份 0.01 BNB 在领取时、在领取交易内收取，
+        <li><b>空投是免费参与的。</b>一次钱包签名就够——两项 X 任务（关注、转推）为选做，不做也不影响登记和领取。领取交易内含小额链上手续费，
             是处理手续费，不是购买，也不是对 OMC 的折价。</li>
         <li><b>说「已上线」之前先看链上。</b>主网（chain 56）的代币与归属金库于 2026 年 12 月 1 日上线，质押合约于 12 月 4 日上线；算力市场仍运行在测试网（chain 97），空投领取合约于 2026 年 12 月 31 日部署；交易所上线与代币价格不由我们宣布。独立审计排在 2027 年第一季度。</li>
         <li><b>质押年化是一次除法，不是承诺。</b>等于年释放量除以全网质押量，并受合约 maxAprBps 约束——主网 2,000 基点（20%）、测试网为其上限 10,000 基点（100%）；在奖励池注资之前为零。
@@ -354,7 +354,7 @@ ZH_BODY = f"""
       <blockquote style="{BOILER}">「我们在结算时收取 3% 协议费，并把其中 30% 在链上直接销毁。没有回购，也不涉及市场购买——
       销毁直接减少 totalSupply()，其余 70% 进入奖励池，用于奖励已验证的工作。」</blockquote>
       <blockquote style="{BOILER}">「空投是免费的，这句话我们写在活动页、写在公告里，也写在给机器读的 feed 里。
-      每份 0.01 BNB 是领取时的处理手续费，在任何人连接钱包之前就已公开——因为另一种做法，
+      领取手续费在任何人连接钱包之前就已公开——因为另一种做法，
       让用户在钱包弹窗上第一次看到这个数字，正是空投项目口碑崩掉、且再也修不回来的方式。」</blockquote>
 
       <h2>更正</h2>

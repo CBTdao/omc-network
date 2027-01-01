@@ -205,8 +205,8 @@ GLOBAL_MANUAL = {
     "Linear by the second over 18 months": "18 个月内按秒线性释放",
     "Linear by the second over 24 months": "24 个月内按秒线性释放",
     "Linear by the second over 36 months": "36 个月内按秒线性释放",
-    "Paid in full at claim; 0.01 BNB per entry, not refundable":
-        "领取时全额到账；每份 0.01 BNB，不退还",
+    "Paid in full at claim; small on-chain processing fee":
+        "领取时全额到账；含小额链上手续费",
     "Remainder managed by the DAO Treasury": "其余由 DAO 国库管理",
     "Emission schedule, section 5": "释放曲线见第 5 节",
     "0.01 BNB claim fee per entry that is not refunded":

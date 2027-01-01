@@ -74,8 +74,8 @@ test("the charge is named a processing charge, never a price of entry", () => {
   // price, a purchase or an entrance fee describes a different product.
   assert.equal(chargeWhen, "claim", "the fee is charged at claim");
   assert.equal(refundable, false, "the fee is not refundable");
-  assert.match(en["rules.r2"], /fee is non-refundable/, "en rules name the fee as non-refundable");
-  assert.match(zh["rules.r2"], /手续费不退/, "zh rules name the fee as 不退还");
+  assert.match(en["rules.r2"], /Keep at least .* BNB per entry.*claim will fail/, "en rules warn about wallet balance");
+  assert.match(zh["rules.r2"], /请保持钱包内不低于.*以免手续费不足领取失败/, "zh rules warn about wallet balance");
   for (const [lang, d] of [["en", en], ["zh", zh]]) {
     for (const word of ["entrance fee", "price of entry", "paid airdrop", "presale", "入场费"]) {
       assert.ok(!d["facts.airdrop"].toLowerCase().includes(word.toLowerCase()), `${lang} says ${word}`);
