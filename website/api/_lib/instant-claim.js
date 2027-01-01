@@ -14,7 +14,13 @@ const LEDGER = require("./ledger.generated");
 const CONTRACT = "0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9";
 const OMC = "0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B";
 const CHAIN_ID = 56;
-const RPC = "https://bsc-dataseed.binance.org";
+/* Public read-only endpoints, tried in order: one slow or flaky node must not
+   turn a ticket request into a 503. */
+const RPCS = [
+  "https://bsc-dataseed.bnbchain.org",
+  "https://bsc-dataseed.binance.org",
+  "https://bsc-rpc.publicnode.com",
+];
 const NAME = "OMC Instant Claim";
 const VERSION = "1";
 const MAX_ENTRIES = 10;
@@ -52,13 +58,39 @@ function computeEntries({ earned, claimed, poolBalanceWei }) {
   };
 }
 
-let provider = null;
-function getProvider() {
-  if (!provider) {
-    provider = new JsonRpcProvider(RPC, CHAIN_ID, { staticNetwork: true });
-    provider.disableCcipRead = true;
+const providers = new Map();
+function getProvider(url) {
+  const u = url || RPCS[0];
+  if (!providers.has(u)) {
+    const p = new JsonRpcProvider(u, CHAIN_ID, { staticNetwork: true });
+    p.disableCcipRead = true;
+    providers.set(u, p);
   }
-  return provider;
+  return providers.get(u);
+}
+
+const RPC_TIMEOUT_MS = 6000;
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("RPC timeout")), ms);
+    promise.then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); }
+    );
+  });
+}
+
+/* Run a read against the first RPC that answers in time. */
+async function readChain(fn) {
+  let lastErr = null;
+  for (const url of RPCS) {
+    try {
+      return await withTimeout(fn(getProvider(url)), RPC_TIMEOUT_MS);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("RPC unavailable");
 }
 
 let signer = null;
@@ -113,14 +145,15 @@ async function ticketFor(pool, address, opts) {
   const earned = Number((entry && entry.code === "OK" ? entry.total : status.total) || 0);
   if (earned <= 0) return null;
 
-  const p = getProvider();
-  const c = new ethers.Contract(CONTRACT, ABI, p);
-  const omc = new ethers.Contract(OMC, OMC_ABI, p);
-  const [chainInstant, nonce, poolBalance] = await Promise.all([
-    c.instantClaimed(addr),
-    c.nonces(addr),
-    omc.balanceOf(CONTRACT),
-  ]);
+  const [chainInstant, nonce, poolBalance] = await readChain((p) => {
+    const c = new ethers.Contract(CONTRACT, ABI, p);
+    const omc = new ethers.Contract(OMC, OMC_ABI, p);
+    return Promise.all([
+      c.instantClaimed(addr),
+      c.nonces(addr),
+      omc.balanceOf(CONTRACT),
+    ]);
+  });
   const { poolEntries, exhausted, remaining } = computeEntries({
     earned,
     claimed: Number(chainInstant),

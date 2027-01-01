@@ -351,7 +351,8 @@ function renderAirdrop() {
   if (hint) {
     if (ended) hint.textContent = i18n("js.hint_ended");
     else if (!connected) hint.textContent = i18n("js.hint_step1");
-    else hint.textContent = i18n("js.hint_checking");
+    /* Connected: renderClaimButton() owns the hint so it always matches the
+       button state (checking / ready / retry). */
   }
 
   renderClaimButton(now);
@@ -389,11 +390,15 @@ function renderClaimButton(now) {
   if (!st || st === "loading") {
     btn.disabled = true;
     setLabeledBtn(btn, "⏳", i18n("claim.btn_checking"));
+    setClaimHint(i18n("js.hint_checking"));
     return;
   }
   if (st.ok === false) {
-    btn.disabled = true;
-    setLabeledBtn(btn, "⚠️", i18n("claim.btn_unavailable"));
+    /* A failed read is not a verdict: the button stays tappable and re-reads
+       the entries instead of leaving the page stuck on an error. */
+    btn.disabled = false;
+    setLabeledBtn(btn, "🔄", i18n("claim.btn_retry"));
+    setClaimHint(i18n("js.hint_retry"));
     return;
   }
   if (!st.eligible) {
@@ -414,9 +419,9 @@ function renderClaimButton(now) {
     return;
   }
   if (st.degraded) {
-    btn.disabled = true;
-    setLabeledBtn(btn, "⚠️", i18n("claim.btn_unavailable"));
-    setClaimHint(i18n("js.err_net"));
+    btn.disabled = false;
+    setLabeledBtn(btn, "🔄", i18n("claim.btn_retry"));
+    setClaimHint(i18n("js.hint_retry"));
     return;
   }
   btn.disabled = false;
@@ -433,20 +438,46 @@ function setClaimHint(text) {
   if (h) h.textContent = text;
 }
 
+let claimRead = 0;
+const CLAIM_READ_DELAYS = [0, 900, 2200];
+
+/* Read the claim status, retrying a failed read a couple of times before it is
+   surfaced. On a phone one flaky request used to leave the page stuck. */
+function readClaimStatus(seq, attempt) {
+  return new Promise((r) => setTimeout(r, CLAIM_READ_DELAYS[attempt])).then(() => {
+    if (seq !== claimRead) return null;
+    return OMCClaim.status().then(
+      (st) => {
+        if (seq !== claimRead) return null;
+        if (st && st.ok) return st;
+        if (attempt + 1 < CLAIM_READ_DELAYS.length) return readClaimStatus(seq, attempt + 1);
+        return st && st.ok === false ? st : { ok: false };
+      },
+      () => {
+        if (seq !== claimRead) return null;
+        if (attempt + 1 < CLAIM_READ_DELAYS.length) return readClaimStatus(seq, attempt + 1);
+        return { ok: false };
+      }
+    );
+  });
+}
+
 function refreshClaimStatus() {
   if (!window.OMCClaim || !OMCClaim.isDeployed()) { claimStatus = null; renderClaimButton(); return; }
   if (!walletAddress()) { claimStatus = null; renderClaimButton(); return; }
+  const seq = ++claimRead;
   claimStatus = "loading";
   renderClaimButton();
-  OMCClaim.status()
-    .then((st) => {
-      claimStatus = st;
-      renderClaimButton();
+  readClaimStatus(seq, 0).then((st) => {
+    if (seq !== claimRead || st == null) return;
+    claimStatus = st;
+    renderClaimButton();
+    if (st.ok) {
       /* Asking for a ticket records today's entry on the server, so the
          counters above are re-read instead of waiting for a reload. */
       syncServer();
-    })
-    .catch(() => { claimStatus = { ok: false }; renderClaimButton(); });
+    }
+  });
 }
 
 /* ---------- Verify buttons ---------- */
@@ -496,6 +527,12 @@ if (claimAllBtn) {
     if (Date.now() < CLAIM_OPEN) { showToast(i18n("js.toast_claim_locked")); return; }
     if (!window.OMCClaim) return;
     if (!walletAddress()) { showToast(i18n("js.hint_step1")); return; }
+    /* The button doubles as a retry control after a failed read. */
+    if (claimStatus === "loading") return;
+    if (claimStatus && (claimStatus.ok === false || claimStatus.degraded)) {
+      refreshClaimStatus();
+      return;
+    }
 
     claimAllBtn.disabled = true;
     setLabeledBtn(claimAllBtn, "⏳", i18n("js.claim_sending"));
