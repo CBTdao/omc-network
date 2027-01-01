@@ -61,10 +61,12 @@ test("the hero figure sentence is in the dictionary, in both languages", () => {
   assert.ok("facts.airdrop" in en, "en dictionary has no facts.airdrop");
   assert.ok("facts.airdrop" in zh, "zh dictionary has no facts.airdrop");
   assert.match(en["facts.airdrop"], new RegExp(`${perEntry} OMC`), "per-entry amount");
-  assert.match(en["facts.airdrop"], new RegExp(`${feeBnb} BNB`), "claim charge");
   assert.ok(en["facts.airdrop"].includes(longDate(opens)), `TGE date ${longDate(opens)}`);
   assert.ok(zh["facts.airdrop"].includes(`${perEntry} OMC`), "zh per-entry amount");
-  assert.ok(zh["facts.airdrop"].includes(`${feeBnb} BNB`), "zh claim charge");
+  /* The fee amount lives in the rules block only (2027-01-01: the team asked
+     for the per-entry fee not to be repeated across the page). */
+  assert.match(en["rules.r2"], new RegExp(`${feeBnb} BNB`), "claim charge stated in the rules (en)");
+  assert.match(zh["rules.r2"], new RegExp(`${feeBnb} BNB`), "claim charge stated in the rules (zh)");
 });
 
 test("the charge is named a processing charge, never a price of entry", () => {
@@ -72,8 +74,8 @@ test("the charge is named a processing charge, never a price of entry", () => {
   // price, a purchase or an entrance fee describes a different product.
   assert.equal(chargeWhen, "claim", "the fee is charged at claim");
   assert.equal(refundable, false, "the fee is not refundable");
-  assert.match(en["facts.airdrop"], /processing charge/, "en must name it a processing charge");
-  assert.match(zh["facts.airdrop"], /领取手续费/, "zh must name it 领取手续费");
+  assert.match(en["rules.r2"], /fee is non-refundable/, "en rules name the fee as non-refundable");
+  assert.match(zh["rules.r2"], /手续费不退/, "zh rules name the fee as 不退还");
   for (const [lang, d] of [["en", en], ["zh", zh]]) {
     for (const word of ["entrance fee", "price of entry", "paid airdrop", "presale", "入场费"]) {
       assert.ok(!d["facts.airdrop"].toLowerCase().includes(word.toLowerCase()), `${lang} says ${word}`);

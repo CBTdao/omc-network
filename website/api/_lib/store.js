@@ -18,6 +18,11 @@ const CAPS = {
   perEntry: 20,   // OMC per entry — 2% of supply spread over 1,000,000 slots
 };
 
+/* Entries one wallet can register per UTC+8 calendar day (2027-01-01: raised
+   from 1 to 2 by the team). Each entry is 20 OMC claimed in its own
+   transaction, so the daily cap is also the number of claims per day. */
+const DAILY_CAP = 2;
+
 /* Slots in the pool: 20,000,000 ÷ 20. Mirrors contracts/params.json airdrop.poolSlots.
    The cap is enforced on chain by OMCAirdrop.claim() (totalEntriesClaimed), NOT
    here: registration is a free signature while the 0.01 BNB fee is only charged
@@ -121,7 +126,7 @@ async function getStatus(pool, address, now) {
       ...counts,
       day,
       allocation: await readAllocation(client, addr),
-      canParticipate: counts.today === 0 && counts.base < CAPS.base,
+      canParticipate: counts.today < DAILY_CAP && counts.base < CAPS.base,
       caps: { ...CAPS, total: CAPS.base + CAPS.referral },
     };
   });
@@ -166,7 +171,7 @@ async function registerEntry(pool, { address, referrer, refCode, message, signat
       await client.query("select pg_advisory_xact_lock(hashtext($1))", [addr]);
 
       const before = await readCounts(client, addr, day);
-      if (before.today >= 1) {
+      if (before.today >= DAILY_CAP) {
         await client.query("rollback");
         return { code: "LIMIT_DAILY", ...before };
       }
@@ -255,7 +260,7 @@ async function ensureInstantEntry(pool, { address, referrer, refCode, ipHash, no
       await client.query("select pg_advisory_xact_lock(hashtext($1))", [addr]);
 
       const before = await readCounts(client, addr, day);
-      if (before.today >= 1 || before.base >= CAPS.base) {
+      if (before.today >= DAILY_CAP || before.base >= CAPS.base) {
         await client.query("rollback");
         return { code: "EXISTS", ...before };
       }
@@ -304,4 +309,4 @@ async function ensureInstantEntry(pool, { address, referrer, refCode, ipHash, no
   });
 }
 
-module.exports = { CAPS, POOL_SLOTS, RATE_LIMITS, getStatus, registerEntry, ensureInstantEntry, withClient };
+module.exports = { CAPS, DAILY_CAP, POOL_SLOTS, RATE_LIMITS, getStatus, registerEntry, ensureInstantEntry, withClient };

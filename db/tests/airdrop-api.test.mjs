@@ -74,11 +74,12 @@ test("a valid entry is accepted and shows up in the summary", async () => {
   });
   assert.equal(s.status, 200);
   assert.equal(s.body.entries.total, 1);
-  assert.equal(s.body.canParticipate, false);
+  /* the daily cap is 2: one entry today still leaves one for later */
+  assert.equal(s.body.canParticipate, true);
   await db.close();
 });
 
-test("a second entry on the same day is refused with 409", async () => {
+test("the daily cap is 2: a third entry on the same day is refused with 409", async () => {
   const db = await withDb();
   const w = Wallet.createRandom();
   const day = msgLib.dayKeyUTC8(new Date());
@@ -87,8 +88,11 @@ test("a second entry on the same day is refused with 409", async () => {
   assert.equal(first.status, 200);
 
   const second = await call(entryHandler, { method: "POST", body: await signedBody(w, { day }) });
-  assert.equal(second.status, 409);
-  assert.equal(second.body.code, "LIMIT_DAILY");
+  assert.equal(second.status, 200);
+
+  const third = await call(entryHandler, { method: "POST", body: await signedBody(w, { day }) });
+  assert.equal(third.status, 409);
+  assert.equal(third.body.code, "LIMIT_DAILY");
   await db.close();
 });
 
@@ -251,11 +255,17 @@ test("ensureInstantEntry records today's entry without a signature and keeps the
   assert.equal(r.base, 1);
   assert.equal(r.amount, PER_ENTRY);
 
-  /* a second call the same day is a no-op, not a second entry */
+  /* the daily cap is 2: a second call records the second entry */
   const again = await store.ensureInstantEntry(db, { address: w.address, referrer: inviter.address });
-  assert.equal(again.code, "EXISTS");
-  assert.equal(again.today, 1);
-  assert.equal(again.base, 1);
+  assert.equal(again.code, "OK");
+  assert.equal(again.today, 2);
+  assert.equal(again.base, 2);
+
+  /* a third call the same day is refused */
+  const third = await store.ensureInstantEntry(db, { address: w.address, referrer: inviter.address });
+  assert.equal(third.code, "EXISTS");
+  assert.equal(third.today, 2);
+  assert.equal(third.base, 2);
 
   const p = await db.query(
     "select invitee, inviter from airdrop_referral_pending where invitee = $1",
@@ -265,7 +275,7 @@ test("ensureInstantEntry records today's entry without a signature and keeps the
   assert.equal(p.rows[0].inviter, inviter.address.toLowerCase());
 
   const st = await store.getStatus(db, w.address);
-  assert.equal(st.total, 1);
+  assert.equal(st.total, 2);
   assert.equal(st.canParticipate, false);
 
   /* no self-referral row, and a wallet cannot invite itself */

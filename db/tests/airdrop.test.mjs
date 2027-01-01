@@ -46,7 +46,10 @@ test("migration creates the table, indexes and view", async () => {
     "select indexname from pg_indexes where tablename = 'airdrop_entries' order by indexname"
   );
   const names = idx.rows.map((r) => r.indexname);
-  assert.ok(names.includes("airdrop_one_entry_per_day"));
+  /* 006: the 1/day unique index was dropped — the daily cap (2) is enforced
+     by the advisory-locked DAILY_CAP check in store.js instead. */
+  assert.ok(!names.includes("airdrop_one_entry_per_day"));
+  assert.ok(names.includes("airdrop_address_day_idx"));
   assert.ok(names.includes("airdrop_referral_pair_once"));
   await db.close();
 });
@@ -89,14 +92,14 @@ test("signature recovers to the signer, and not to anyone else", async () => {
   assert.notEqual(verifyMessage(message, signature).toLowerCase(), mallory.address.toLowerCase());
 });
 
-test("first entry is recorded, a second one on the same day is refused", async () => {
+test("the daily cap is 2: entries one and two record, entry three is refused", async () => {
   const db = await freshDb();
   const alice = Wallet.createRandom();
   const day = msg.dayKeyUTC8(DAY1);
-  const { message, signature } = await signed(alice, { day });
 
+  const s1 = await signed(alice, { day, nonce: "aaaaaaaaaaaaaaaa" });
   const first = await store.registerEntry(db, {
-    address: alice.address, message, signature, now: DAY1,
+    address: alice.address, message: s1.message, signature: s1.signature, now: DAY1,
   });
   assert.equal(first.code, "OK");
   assert.equal(first.base, 1);
@@ -104,13 +107,21 @@ test("first entry is recorded, a second one on the same day is refused", async (
   assert.equal(first.total, 1);
   assert.equal(first.amount, PER_ENTRY);
 
+  const s2 = await signed(alice, { day, nonce: "bbbbbbbbbbbbbbbb" });
   const again = await store.registerEntry(db, {
-    address: alice.address, message, signature, now: DAY1,
+    address: alice.address, message: s2.message, signature: s2.signature, now: DAY1,
   });
-  assert.equal(again.code, "LIMIT_DAILY");
+  assert.equal(again.code, "OK");
+  assert.equal(again.today, 2);
+
+  const s3 = await signed(alice, { day, nonce: "cccccccccccccccc" });
+  const third = await store.registerEntry(db, {
+    address: alice.address, message: s3.message, signature: s3.signature, now: DAY1,
+  });
+  assert.equal(third.code, "LIMIT_DAILY");
 
   const rows = await db.query("select count(*)::int as n from airdrop_entries");
-  assert.equal(rows.rows[0].n, 1);
+  assert.equal(rows.rows[0].n, 2);
   await db.close();
 });
 
@@ -245,7 +256,7 @@ test("the registration ledger has no pool gate: the 1,000,000 slots are allocate
   // number the site may show comes from the chain (summary.js).
   const st = await store.getStatus(db, w.address, DAY1);
   assert.equal(st.pool, undefined);
-  assert.equal(st.canParticipate, false, "blocked by the per-wallet daily cap, not by a pool count");
+  assert.equal(st.canParticipate, true, "one entry still leaves one more today (daily cap 2)");
 
   const src = await import("node:fs/promises").then((fs) =>
     fs.readFile(new URL("../../website/api/_lib/store.js", import.meta.url), "utf8"));

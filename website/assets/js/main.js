@@ -147,7 +147,7 @@ function showToast(msg) {
 const AIRDROP_KEY = "omc_airdrop_v1";
 const PER_ENTRY = 20;                                   // OMC per entry
 const MAX_TOTAL = 5;                                    // base per wallet, lifetime
-const MAX_DAILY = 1;                                    // per UTC+8 calendar day
+const MAX_DAILY = 2;                                    // per UTC+8 calendar day
 /* ============================================================
    AIRDROP COST — PUBLIC: free to participate; the UI never quotes
    a network-fee figure. Any wallet-level fee is shown by the wallet
