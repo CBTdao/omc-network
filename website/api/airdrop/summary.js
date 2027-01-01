@@ -13,10 +13,13 @@ const { CAPS, POOL_SLOTS, getStatus } = require("../_lib/store");
 const { ensureSchema } = require("../_lib/migrate");
 
 /* On-chain pool progress. The ledger totals count what was registered and what
-   is owed; only OMCAirdrop knows how many of the 1,000,000 slots have actually
-   been claimed, and since the pool is allocated in claim order that on-chain
-   number is the only one the ticker may call "claimed". */
-const POOL_REMAINING_SEL = "0xa4554484"; /* poolRemaining() — see airdrop-claim.test.mjs */
+   is owed; claims now happen on TWO contracts, so the ticker's "claimed" is
+   their sum — the legacy frozen-tree contract (OMCAirdrop, poolRemaining) and
+   the one-step instant contract (OMCInstantClaim, totalEntriesClaimed). Both
+   counters are read straight from the chain; neither is estimated. */
+const POOL_REMAINING_SEL = "0xa4554484"; /* OMCAirdrop.poolRemaining() — see airdrop-claim.test.mjs */
+const INSTANT_TOTAL_SEL = "0x3ce57f46";  /* OMCInstantClaim.totalEntriesClaimed() */
+const { CONTRACT: INSTANT_CLAIM_CONTRACT } = require("../_lib/instant-claim");
 const BSC_RPC = process.env.BSC_RPC_URL || "https://bsc-dataseed.bnbchain.org";
 
 function claimContract() {
@@ -34,27 +37,39 @@ function claimContract() {
   }
 }
 
+async function ethCallUint(to, data) {
+  const res = await fetch(BSC_RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "eth_call",
+      params: [{ to, data }, "latest"],
+    }),
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) return null;
+  const j = await res.json();
+  if (!j || typeof j.result !== "string" || !/^0x[0-9a-fA-F]+$/.test(j.result)) return null;
+  return BigInt(j.result);
+}
+
 async function readPoolOnChain() {
   const blank = { slots: POOL_SLOTS, claimed: null, remaining: null };
   const to = claimContract();
   if (!to) return blank;
   try {
-    const res = await fetch(BSC_RPC, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "eth_call",
-        params: [{ to, data: POOL_REMAINING_SEL }, "latest"],
-      }),
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return blank;
-    const j = await res.json();
-    if (!j || typeof j.result !== "string" || !/^0x[0-9a-fA-F]+$/.test(j.result)) return blank;
-    const remaining = Math.max(0, Number(BigInt(j.result)));
-    return { slots: POOL_SLOTS, claimed: Math.max(0, POOL_SLOTS - remaining), remaining };
+    const remaining = await ethCallUint(to, POOL_REMAINING_SEL);
+    if (remaining === null) return blank;
+    let claimed = Math.max(0, POOL_SLOTS - Number(remaining));
+    /* the one-step contract settled claims since the 12-31 freeze; without it
+       the ticker would show only the legacy count and read as near-zero */
+    if (INSTANT_CLAIM_CONTRACT) {
+      const instant = await ethCallUint(INSTANT_CLAIM_CONTRACT, INSTANT_TOTAL_SEL);
+      if (instant !== null) claimed += Number(instant);
+    }
+    return { slots: POOL_SLOTS, claimed: Math.min(claimed, POOL_SLOTS), remaining: Math.max(0, POOL_SLOTS - claimed) };
   } catch (_) {
     return blank;
   }
@@ -82,6 +97,23 @@ async function readTotals(pool) {
   } catch (err) {
     if (err && (err.code === "42P01" || err.code === "42883")) return null;
     throw err;
+  }
+}
+
+/* Latest participations for the home-page ticker feed. Every row is a real
+   ledger entry (address, OMC owed, when); the ticker truncates addresses. */
+async function readRecent(pool) {
+  try {
+    const { rows } = await pool.query(
+      "select address, amount, created_at from airdrop_entries order by created_at desc limit 10"
+    );
+    return rows.map((r) => ({
+      addr: String(r.address),
+      amount: Number(r.amount || 0),
+      ts: new Date(r.created_at).getTime(),
+    }));
+  } catch (_) {
+    return [];
   }
 }
 
@@ -114,6 +146,7 @@ module.exports = async function handler(req, res) {
       caps: { ...CAPS, total: CAPS.base + CAPS.referral },
       totals: await readTotals(pool),
       pool: await readPoolOnChain(),
+      recent: await readRecent(pool),
     });
   }
 

@@ -118,9 +118,14 @@ window.OMC_STATS = {
         state.claimed = Number(p.claimed || 0);
         state.participants = Number(t.wallets || 0);
         state.updatedAt = Date.now();
-        /* There is no public per-claim feed. An empty list renders as an empty
-           list; it must not be filled with addresses nobody claimed from. */
-        state.events = [];
+        /* Per-participation feed: the ledger publishes the latest entries
+           (each row is a real registration, 20 OMC each). Empty stays empty —
+           it must not be filled with addresses nobody claimed from. */
+        var recent = (j && Array.isArray(j.recent)) ? j.recent : [];
+        state.events = recent
+          .filter(function (r) { return r && r.addr && r.ts; })
+          .slice(0, CFG.maxRows)
+          .map(function (r) { return { addr: r.addr, amount: r.amount || CFG.perEntry, ts: Number(r.ts) }; });
         cb(true);
       })
       .catch(function () { cb(false); });
