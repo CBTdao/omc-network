@@ -1,4 +1,4 @@
-"""Build 404.html from about.html so the error page keeps the site chrome.
+"""Build 404.html from news.html so the error page keeps the site chrome.
 
 A missing page on a static host otherwise falls through to the platform's
 bare error page: no navigation, no styles, and a dead end for both the visitor
@@ -22,18 +22,18 @@ LINKS = [("/", "Home"), ("/whitepaper", "Whitepaper"), ("/tokenomics", "Tokenomi
          ("/calculator", "GPU Cost Calculator"), ("/compute", "AI Compute Station"),
          ("/ai-tools", "AI Tools"), ("/testnet", "Testnet"), ("/stake", "Stake"),
          ("/airdrop", "Airdrop"), ("/news", "News"), ("/barbarian-age", "Barbarian Age"),
-         ("/about", "About & Contact")]
+         ("/news#about", "About & Contact")]
 
-with open(os.path.join(WEB, "about.html"), "r", encoding="utf-8") as f:
+with open(os.path.join(WEB, "news.html"), "r", encoding="utf-8") as f:
     src = f.read()
 
 # --- head: point every self-reference at /404 and swap the copy --------------
 head = re.search(r"<head>(.*?)</head>", src, re.S).group(1)
 head = head.replace("https://omc.network/about", "https://omc.network/404")
-head = re.sub(r'<title data-i18n="meta\.title_about">[^<]*</title>',
+head = re.sub(r'<title data-i18n="meta\.title_news">[^<]*</title>',
               '<title data-i18n="meta.title_404">%s</title>' % TITLE, head)
-head = re.sub(r'data-i18n-content="meta\.title_about"', 'data-i18n-content="meta.title_404"', head)
-head = re.sub(r'data-i18n-content="meta\.desc_about"', 'data-i18n-content="meta.desc_404"', head)
+head = re.sub(r'data-i18n-content="meta\.title_news"', 'data-i18n-content="meta.title_404"', head)
+head = re.sub(r'data-i18n-content="meta\.desc_news"', 'data-i18n-content="meta.desc_404"', head)
 head = re.sub(r'(<meta\b[^>]*data-i18n-content="meta\.(?:title|desc)_404"[^>]*\bcontent=")[^"]*(")',
               lambda m: m.group(1) + (TITLE if "title" in m.group(0) else DESC).replace("&", "&amp;") + m.group(2), head)
 head = head.replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />',
@@ -102,7 +102,7 @@ for i, fn in enumerate(["assets/js/lang/en.js", "assets/js/lang/zh.js"]):
         if '"%s":' % k in s:
             s = re.sub(r'  "%s": "[^"]*",' % re.escape(k), lambda m, line=line: line, s)
         else:
-            s = re.sub(r'(  "meta\.title_about": "[^"]*",\n)', lambda m, line=line: m.group(1) + line + "\n", s, count=1)
+            s = re.sub(r'(  "meta\.title_news": "[^"]*",\n)', lambda m, line=line: m.group(1) + line + "\n", s, count=1)
     with open(p, "w", encoding="utf-8", newline="") as f:
         f.write(s)
 

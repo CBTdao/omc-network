@@ -257,7 +257,7 @@ window.OMC_NEWS = [
     kind: "dev",
     t: "nw23.t",
     d: "nw23.d",
-    href: "/post-quantum"
+    href: "/technology#post-quantum"
   },
   {
     id: "n24",
@@ -265,7 +265,7 @@ window.OMC_NEWS = [
     kind: "eco",
     t: "nw24.t",
     d: "nw24.d",
-    href: "/agent-economy"
+    href: "/technology#agent-economy"
   },
   {
     id: "n25",

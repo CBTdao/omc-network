@@ -1169,11 +1169,9 @@ Any EIP-1193 wallet works. Inside the Binance App this dApp connects through the
 The Binance Web3 Wallet lives inside the Binance App, not as a browser extension. This reopens the current page there, on BNB Smart Chain Testnet.
 
 ### Deep dives
-Three deeper reads on where the network is heading: always-on agent workloads, verification priced per result, and the signature migration path.
+Technology deep dives: verification priced per result, the post-quantum signature migration path, and settlement for the agent economy.
 
-- Compute for the Agent Economy
-- Verifiable Compute
-- Post-Quantum Signature Migration
+- Technology — verifiable compute, post-quantum & agents
 
 ## Compute Packs
 URL: https://omc.network/compute-packs · lang: en
@@ -1676,12 +1674,12 @@ The methodology behind OMC's delivered-cost comparisons, and the full billing de
 
 Disclaimer: this calculator is an educational tool. Figures are third-party list prices observed in September 2026 and are provided without warranty; they are not an offer, a quotation or financial advice. OMC publishes no network rate and sells no compute today.
 
-## OMC News
+## News & About
 URL: https://omc.network/news · lang: en
 
 Project Updates
 
-## News & Announcements
+## News & About
 Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
@@ -1869,6 +1867,43 @@ The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · claim live on mainne
 
 Announcements are maintained by the OMC core team. Dates are shown in UTC+8.
 
+### About Omniverse Compute
+
+### What we are building
+Omniverse Compute (OMC) is a decentralized GPU compute network. We aggregate idle and under-used GPU capacity — from independent node operators, small data centres and community hardware — and route it to workloads that need it: AI training and inference, rendering and scientific simulation.
+The network is designed around an open marketplace where committed capacity supplies guaranteed availability, and open capacity sells the hours nobody reserved. That structure, and the pricing it produces, is documented in our whitepaper and tested publicly on our testnet.
+Buyers are not the only source of demand. OMC’s own AI projects also run on the network as first-party workloads, paying on the same verifiable, result-settled terms — with fees following the published split (burn, reputation reward pool).
+
+### Who builds OMC
+OMC is led by one core member who works pseudonymously and in public, supported by a small group of other team members who stay anonymous. There was no private sale and there are no institutional investors: the circulating supply comes from the community airdrop and the on-chain treasury programs, as documented on the Tokenomics page. Every contribution is visible in the public repository.
+Core member — @Omniverse_Depin
+Protocol & contracts, compute & node infrastructure, and this website and its documentation are designed, shipped and maintained in the open. Follow updates on X, read the code or open an issue on github.com/CBTdao/omc-network, browse the organisation at github.com/CBTdao, or get in touch at support@omc.network. The rest of the team works anonymously and keeps no public profiles.
+
+### How we work
+We publish the engineering roadmap and the repository in public, and we ship in small increments that anyone can verify. Where we make a factual claim about pricing, performance or market structure, we publish the methodology alongside it so it can be checked.
+
+### Editorial standards
+Our research and review content follows three rules, and we apply them to every piece we publish:
+
+- No paid placements. Rankings and reviews are not sold, and no brand pays us for a position.
+- No affiliate links. We do not earn commissions from the products we compare.
+- Methodology in the open. Where we compare tools or rates, we state the criteria, the date and the sources.
+We write about the crypto and AI industries, including projects we do not work with, and we publish critical conclusions about them when the evidence supports it.
+
+### Contact
+
+- Email: support@omc.network — for general questions, press and content corrections.
+- X / Twitter: @Omniverse_Depin — project announcements.
+- Telegram: t.me/OmniverseCompute — community chat.
+- GitHub: CBTdao/omc-network — code, issues and contribution guide.
+If you find an error in one of our articles, email us with the URL and the correction: we update the piece and note the change.
+
+### Security notice
+We will never ask for your seed phrase or private key, and we will never ask you to send BNB to an address we give you. Registering an entry is a free signature; the only money that ever moves is inside the claim transaction itself — the on-chain processing fee and network gas. Keep enough BNB in your wallet so the claim does not fail. Nobody from OMC will contact you first asking to “validate” or “unlock” a wallet. Treat any such message as an attempted scam, and report it to us at the email address above.
+
+### Not financial advice
+OMC is a utility token used within a decentralized computing network. Nothing we publish constitutes financial, investment, legal or tax advice, or an offer to sell securities. Digital assets are volatile and carry the risk of total loss. Do your own research and comply with the laws of your jurisdiction.
+
 ### Ready to join the grid?
 Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
 
@@ -1985,63 +2020,6 @@ Site | About & contact · Whitepaper · Tokenomics
 
 Suggested citation:
 Omniverse Compute (OMC). Press Kit. omc.network/press. Accessed 19 December 2026.
-
-## About & Contact
-URL: https://omc.network/about · lang: en
-
-About
-
-## About & Contact
-Compute for the Agent Economy — who we are, what is live on mainnet and testnet, and how to reach us.
-
-### What we are building
-Omniverse Compute (OMC) is a decentralized GPU compute network. We aggregate idle and under-used GPU capacity — from independent node operators, small data centres and community hardware — and route it to workloads that need it: AI training and inference, rendering and scientific simulation.
-The network is designed around an open marketplace where committed capacity supplies guaranteed availability, and open capacity sells the hours nobody reserved. That structure, and the pricing it produces, is documented in our whitepaper and tested publicly on our testnet.
-Buyers are not the only source of demand. OMC's own AI projects also run on the network as first-party workloads, paying on the same verifiable, result-settled terms — with fees following the published split (burn, reputation reward pool).
-
-### What is live today
-
-- Mainnet contracts on BNB Smart Chain (chainId 56) — the token (OMCToken) and the vesting vault (OMCVesting) since 1 December 2026, and the staking contract (OMCStaking) since 4 December 2026, all verified on BscScan; addresses on the Tokenomics page.
-- Public testnet on BNB Smart Chain — verified test contracts, published RPC endpoints and a node onboarding guide on the Testnet page.
-- Whitepaper v3.0 — architecture, verification and slashing rules, matching engine and full tokenomics, on the Whitepaper page.
-- Open-source repository — website and documentation sources under an MIT licence at github.com/CBTdao/omc-network.
-- Developer documentation — the public airdrop API, the canonical wallet-signature message and the node onboarding path, documented from the running code, on the Developers page.
-- Community airdrop — registration and claiming are open now, since 1 January 2027 (2% of supply; claiming is one on-chain transaction with a small processing fee covered by your wallet; each entry is delivered in full when you claim it, with no cliff and no vesting tail). Details on the Airdrop page.
-- Companion sites — AITop for AI tool comparisons and the DCF forum for long-form compute research.
-The token, the vesting vault, the staking contract and the compute market are live on mainnet, and compute mining follows them; the current roadmap is published on the News page and in the whitepaper.
-
-### Who builds OMC
-OMC is led by one core member who works pseudonymously and in public, supported by a small group of other team members who stay anonymous. There was no private sale and there are no institutional investors: the circulating supply comes from the community airdrop and the on-chain treasury programs, as documented on the Tokenomics page. Every contribution is visible in the public repository.
-Core member — @Omniverse_Depin
-Protocol & contracts, compute & node infrastructure, and this website and its documentation are designed, shipped and maintained in the open. Follow updates on X, read the code or open an issue on github.com/CBTdao/omc-network, browse the organisation at github.com/CBTdao, or get in touch at support@omc.network. The rest of the team works anonymously and keeps no public profiles.
-
-### Security & audit
-The contracts and the node client ship with a published self-review in SECURITY.md, summarised on the Security & Bug Bounty page together with the OMC-paid bug bounty. An independent audit is scheduled for the first quarter after mainnet (Q1 2027); its report will be published here when complete.
-
-### How we work
-We publish the engineering roadmap and the repository in public, and we ship in small increments that anyone can verify. Where we make a factual claim about pricing, performance or market structure, we publish the methodology alongside it so it can be checked.
-
-### Editorial standards
-Our research and review content follows three rules, and we apply them to every piece we publish:
-
-- No paid placements. Rankings and reviews are not sold, and no brand pays us for a position.
-- No affiliate links. We do not earn commissions from the products we compare.
-- Methodology in the open. Where we compare tools or rates, we state the criteria, the date and the sources.
-We write about the crypto and AI industries, including projects we do not work with, and we publish critical conclusions about them when the evidence supports it.
-
-### Contact
-
-- Email: support@omc.network — for general questions, press and content corrections.
-- X / Twitter: @Omniverse_Depin — project announcements.
-- Telegram: t.me/OmniverseCompute — community chat.
-- GitHub: CBTdao/omc-network — code, issues and contribution guide.
-If you find an error in one of our articles, email us with the URL and the correction: we update the piece and note the change.
-
-### Security notice
-We will never ask for your seed phrase or private key, and we will never ask you to send BNB to an address we give you. Registering an entry is a free signature; the only money that ever moves is inside the claim transaction itself — the on-chain processing fee and network gas. Keep enough BNB in your wallet so the claim does not fail. Nobody from OMC will contact you first asking to "validate" or "unlock" a wallet. Treat any such message as an attempted scam, and report it to us at the email address above.
-
-### Not financial advice
-OMC is a utility token used within a decentralized computing network. Nothing we publish constitutes financial, investment, legal or tax advice, or an offer to sell securities. Digital assets are volatile and carry the risk of total loss. Do your own research and comply with the laws of your jurisdiction.
 
 ## Security & Bug Bounty
 URL: https://omc.network/security · lang: en
@@ -2325,14 +2303,16 @@ Report violations, suspicious jobs or compromised nodes to security@omc.network,
 This AUP may be updated as the network develops. Material changes are announced on the News page before taking effect, and the version date at the top of this page is updated accordingly. Continued use of the network after a change takes effect constitutes acceptance of the updated policy.
 Related documents. Privacy Policy · About & Contact · Whitepaper v3.0
 
-## Compute for the Agent Economy
-URL: https://omc.network/agent-economy · lang: en
+## OMC Technology
+URL: https://omc.network/technology · lang: en
 
-Agent economy
+Technology
 
-## Compute for the Agent Economy
+## Technology
+How the network verifies results, migrates signatures to post-quantum, and settles the agent economy.
+
+### Compute for the Agent Economy
 Always-on inference, machine-to-machine payment, and settlement per verified result.
-
 Omniverse Compute (OMC) is building the settlement layer for the agent economy: autonomous software buys GPU time, pays for verified results, and settles machine-to-machine on BNB Chain. The unit of commerce moves from a reserved GPU hour to a completed, checkable inference — the only thing an agent actually consumes.
 
 ### From GPU hours to verified outcomes
@@ -2367,25 +2347,8 @@ The job fee sits in escrow and releases when the verifiable end state is reached
 #### Where does this go next?
 Agent-facing APIs, continuous metering, and a verification ladder priced by risk. Each stage is published on the news page and in the whitepaper.
 
-### Explore
-
-- Verifiable compute & outcome-based billing
-- Post-quantum signature migration
-- The compute network
-- Whitepaper
-- AI tools
-- Project news
-- DCF — long-form compute research
-- AITop — AI tool comparisons
-
-## Verifiable Compute & Outcome-Based Billing
-URL: https://omc.network/verifiable-compute · lang: en
-
-Verifiable compute
-
-## Verifiable Compute
+### Verifiable Compute
 Trust-minimized inference, priced per result, with a verification dial the requester controls.
-
 Verifiable compute is decentralized GPU work whose completion can be checked before anyone gets paid. OMC makes that check a requester-controlled dial — spot-check re-execution, redundant execution across independent nodes, or a hardware trusted execution environment — and bills against the checked result instead of the reserved GPU hour.
 
 ### Escrow first, compute second
@@ -2422,23 +2385,8 @@ The chosen verification policy decides: sampling compares hashes, redundancy com
 #### How is this priced?
 Per verified result. The requester selects the verification policy, and that choice is part of the job's price. See compute for the agent economy for the settlement model.
 
-### Explore
-
-- Compute for the agent economy
-- Post-quantum signature migration
-- The compute network
-- Whitepaper
-- Testnet & node onboarding
-- DCF — GPU market analysis
-
-## Post-Quantum Signature Migration
-URL: https://omc.network/post-quantum · lang: en
-
-Signature agility
-
-## Post-Quantum Signature Migration
+### Post-Quantum Signature Migration
 Frozen custody rules, evolvable signature layers, and a migration path that follows the base layer.
-
 OMC draws a hard line between what must stay fixed and what must stay movable. Token and vesting rules are frozen on chain — no owner key, no upgrade path, no one can rewrite the deal. The layers that face a moving standards landscape — signature verification, service-layer auth, migration — are built to evolve. On the service layer OMC has implemented ML-DSA (Dilithium, FIPS 204) with a published, runnable verifier; on-chain custody uses ECDSA / secp256k1, the same base-layer assumption shared by every BSC asset, and follows BNB Chain as it adopts post-quantum signatures.
 
 ### ML-DSA on the service layer
@@ -2473,12 +2421,14 @@ Follow the address-hygiene guidance: avoid reuse, rotate keys where practical, a
 
 ### Explore
 
-- Compute for the agent economy
-- Verifiable compute
-- Mainnet access control
-- Post-quantum roadmap
-- Whitepaper §6
-- Project news
+- The compute network
+- Compute Packs
+- Compute Grant
+- Whitepaper
+- Testnet & node onboarding
+- News & About
+- DCF — long-form compute research
+- AITop — AI tool comparisons
 
 ## OMB Referral Reward Token
 URL: https://omc.network/omb · lang: en

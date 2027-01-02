@@ -25,7 +25,7 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parent.parent
 ORIGIN = "https://omc.network"
 
-TPL = {"en": WEB / "about.html", "zh": WEB / "zh" / "about.html"}
+TPL = {"en": WEB / "news.html", "zh": WEB / "zh" / "news.html"}
 
 
 def link_row(k, v):
@@ -47,116 +47,7 @@ def related(items):
 
 TOPICS = [
     {
-        "slug": "agent-economy",
-        "badge": {"en": "Agent economy", "zh": "智能体经济"},
-        "title": {
-            "en": "Compute for the Agent Economy — OMC",
-            "zh": "面向智能体经济的算力 — OMC 泛宇宙算力",
-        },
-        "h1": {"en": "Compute for the Agent Economy", "zh": "面向智能体经济的算力"},
-        "sub": {
-            "en": "Always-on inference, machine-to-machine payment, and settlement per verified result.",
-            "zh": "常驻推理、机器对机器支付，按可验证结果结算。",
-        },
-        "desc": {
-            "en": "OMC's settlement layer for the agent economy: agents buy GPU time, pay per verified result, and settle machine-to-machine on BNB Chain.",
-            "zh": "OMC 正在构建智能体经济的结算层：自主智能体购买 GPU 算力、为可验证的推理结果付费，并在 BNB Chain 上完成机器对机器结算。本文给出模型、参数与路线图。",
-        },
-        "body": {
-            "en": """
-<p><strong>Omniverse Compute (OMC) is building the settlement layer for the agent economy: autonomous software buys GPU time, pays for verified results, and settles machine-to-machine on BNB Chain.</strong> The unit of commerce moves from a reserved GPU hour to a completed, checkable inference — the only thing an agent actually consumes.</p>
-
-<h2 class="as-h3">From GPU hours to verified outcomes</h2>
-<p>Cloud pricing starts with a reservation: rent a box for an hour, keep the queue short, pay whether the job succeeds or not. An always-on agent has the opposite shape. It emits thousands of small requests, each with a result that can be checked, and it needs a price attached to that result rather than to the idle hardware around it.</p>
-<p>OMC prices compute at the outcome. A requester escrows the job, a node runs it, and the release condition is the verifiable completion of that job. Matching, staking and settlement sit behind that one sentence — the commercial interface stays deliberately small: one request, one result, one settlement.</p>
-
-<h2 class="as-h3">Machine-to-machine payment is the default</h2>
-<p>Agents do not fill in billing forms. They need a credential, a meter and a way to top up without a human in the loop. OMC's tool endpoints use prepaid credits redeemed against an on-chain transfer: the service verifies the transaction on BNB Chain, debits one unit per completed job, and returns the unit when inference fails. The server holds no private key, and tool revenue is accounted for separately from every other flow in the project.</p>
-<p>That pattern scales down to sub-cent requests and up to long-running agents that buy capacity continuously. It is also the shape on-chain settlement was built for: small, frequent, auditable transfers between two programs.</p>
-
-<h2 class="as-h3">Why inference, and why now</h2>
-<p>Training is episodic; inference is continuous. As agents move from demos into production, the demand curve stops resembling a quarterly batch job and starts resembling a utility bill. The bottleneck shifts from raw FLOPS to availability, verification and settlement latency — the three things a decentralized grid competes on.</p>
-<p>Routing therefore treats verification as a dial. Spot-check re-execution suits batch work; redundant execution across independent nodes suits high-stakes results; hardware TEEs suit confidential workloads. Requesters choose the policy and pay for the assurance their job needs. The <a href="/verifiable-compute">verifiable compute page</a> describes the ladder.</p>
-
-<h2 class="as-h3">The parameters behind the model</h2>
-""" + table([
-    ("Settlement layer", "BNB Chain · chain ID 56"),
-    ("Token", "BEP-20 · OMC · fixed supply"),
-    ("Billing unit", "one verified result"),
-    ("Verification", "requester-selectable: spot-check / redundancy / TEE"),
-    ("Payment", "prepaid credits redeemed against an on-chain transfer"),
-    ("Off-chain signatures", "ML-DSA (Dilithium, FIPS 204)"),
-    ("Roadmap", "agent settlement → M2M metering → verifiable inference → post-quantum migration"),
-]) + """
-
-<h2 class="as-h3">Questions</h2>
-<h3>What does an agent actually pay for?</h3>
-<p>A completed result that passes the verification policy chosen for that job. Hardware time is an input to the node's own economics, not the line item on the requester's invoice.</p>
-<h3>Who holds the funds while a job runs?</h3>
-<p>The job fee sits in escrow and releases when the verifiable end state is reached. For metered tool traffic, prepaid credits are debited per completed call and returned when a call fails.</p>
-<h3>Where does this go next?</h3>
-<p>Agent-facing APIs, continuous metering, and a verification ladder priced by risk. Each stage is published on the <a href="/news">news page</a> and in the <a href="/whitepaper">whitepaper</a>.</p>
-
-<h2 class="as-h3">Explore</h2>
-""" + related([
-    ("Verifiable compute & outcome-based billing", "/verifiable-compute"),
-    ("Post-quantum signature migration", "/post-quantum"),
-    ("The compute network", "/compute"),
-    ("Whitepaper", "/whitepaper"),
-    ("AI tools", "/ai-tools"),
-    ("Project news", "/news"),
-    ("DCF — long-form compute research", "https://forum.omc.network"),
-    ("AITop — AI tool comparisons", "https://top.omc.network"),
-]) + "\n",
-            "zh": """
-<p><strong>OMC 泛宇宙算力正在构建智能体经济的结算层：自主运行的软件购买 GPU 算力、为可验证的结果付费，并在 BNB Chain 上完成机器对机器结算。</strong>交易单位从「预留一小时 GPU」变成「一次完成且可校验的推理」——这才是智能体真正消耗的东西。</p>
-
-<h2 class="as-h3">从 GPU 小时到可验证结果</h2>
-<p>云厂商的定价从预留开始：租一台机器一小时，把队列压短，任务成功与否都照付。常驻运行的智能体恰好相反：它持续发出成千上万个小请求，每个请求都有可校验的结果，价格应该挂在这个结果上，而不是挂在结果周围的闲置硬件上。</p>
-<p>OMC 按结果计费。请求方把任务费用托管，节点执行任务，放款条件就是任务的可验证完成态。任务匹配、质押与结算都藏在这句话背后，对外只留一个极简的商业接口：一次请求、一个结果、一次结算。</p>
-
-<h2 class="as-h3">机器对机器支付是默认形态</h2>
-<p>智能体不会填账单。它需要凭证、计量器，以及无人介入即可充值的方式。OMC 的工具端点采用预付额度：一笔链上转账兑换成额度，服务在 BNB Chain 上核验该交易，每完成一次调用扣一格，推理失败则退回这一格。服务端不持有私钥，工具收入与项目其他资金流分账核算。</p>
-<p>这套模式向下覆盖分厘级请求，向上支撑持续采购算力的长驻智能体。它也是链上结算最擅长的形状：两个程序之间，小额、高频、可审计的转账。</p>
-
-<h2 class="as-h3">为什么是推理，为什么是现在</h2>
-<p>训练是阵发性的，推理是连续的。当智能体从演示走向生产，需求曲线就不再像季度批处理任务，而更像一张水电账单。瓶颈从纯粹算力转向可用性、验证与结算延迟——恰好是去中心化算力网格能正面竞争的三件事。</p>
-<p>因此调度把验证做成一个档位：批处理适合抽检复算，高价值结果适合多节点冗余执行，机密负载适合硬件 TEE。请求方按任务的实际风险选档、按所选保证付费。<a href="/zh/verifiable-compute">可验证算力页</a>给出了完整档位。</p>
-
-<h2 class="as-h3">模型参数</h2>
-""" + table([
-    ("结算层", "BNB Chain · 链 ID 56"),
-    ("代币", "BEP-20 · OMC · 固定供应量"),
-    ("计费单位", "一次可验证结果"),
-    ("验证方式", "请求方自选：抽检复算 / 冗余执行 / TEE"),
-    ("支付方式", "预付额度，凭链上转账兑换"),
-    ("链下签名", "ML-DSA（Dilithium，FIPS 204）"),
-    ("路线图", "智能体结算 → M2M 计量 → 可验证推理 → 抗量子迁移"),
-]) + """
-
-<h2 class="as-h3">常见问题</h2>
-<h3>智能体到底为什么付钱？</h3>
-<p>为一个通过所选验证策略的完整结果付钱。硬件时间是节点自身经济模型里的投入项，不是请求方账单上的条目。</p>
-<h3>任务执行期间资金由谁保管？</h3>
-<p>任务费用进入托管，达到可验证终态后释放。工具流量走预付额度，每次成功调用扣减，调用失败自动退回。</p>
-<h3>接下来往哪走？</h3>
-<p>面向智能体的 API、连续计量、按风险定价的验证档位。每个阶段都在<a href="/zh/news">动态页</a>与<a href="/zh/whitepaper">白皮书</a>公布。</p>
-
-<h2 class="as-h3">延伸阅读</h2>
-""" + related([
-    ("可验证算力与结果计费", "/zh/verifiable-compute"),
-    ("抗量子签名迁移", "/zh/post-quantum"),
-    ("算力网络", "/zh/compute"),
-    ("白皮书", "/zh/whitepaper"),
-    ("AI 工具", "/zh/ai-tools"),
-    ("项目动态", "/zh/news"),
-    ("DCF 算力研究", "https://forum.omc.network"),
-    ("AITop 工具对比", "https://top.omc.network"),
-]) + "\n",
-        },
-    },
-    {
-        "slug": "verifiable-compute",
+              "slug": "verifiable-compute",
         "badge": {"en": "Verifiable compute", "zh": "可验证算力"},
         "title": {
             "en": "Verifiable Compute & Outcome-Based Billing — OMC",
@@ -267,6 +158,115 @@ TOPICS = [
         },
     },
     {
+        "slug": "agent-economy",
+        "badge": {"en": "Agent economy", "zh": "智能体经济"},
+        "title": {
+            "en": "Compute for the Agent Economy — OMC",
+            "zh": "面向智能体经济的算力 — OMC 泛宇宙算力",
+        },
+        "h1": {"en": "Compute for the Agent Economy", "zh": "面向智能体经济的算力"},
+        "sub": {
+            "en": "Always-on inference, machine-to-machine payment, and settlement per verified result.",
+            "zh": "常驻推理、机器对机器支付，按可验证结果结算。",
+        },
+        "desc": {
+            "en": "OMC's settlement layer for the agent economy: agents buy GPU time, pay per verified result, and settle machine-to-machine on BNB Chain.",
+            "zh": "OMC 正在构建智能体经济的结算层：自主智能体购买 GPU 算力、为可验证的推理结果付费，并在 BNB Chain 上完成机器对机器结算。本文给出模型、参数与路线图。",
+        },
+        "body": {
+            "en": """
+<p><strong>Omniverse Compute (OMC) is building the settlement layer for the agent economy: autonomous software buys GPU time, pays for verified results, and settles machine-to-machine on BNB Chain.</strong> The unit of commerce moves from a reserved GPU hour to a completed, checkable inference — the only thing an agent actually consumes.</p>
+
+<h2 class="as-h3">From GPU hours to verified outcomes</h2>
+<p>Cloud pricing starts with a reservation: rent a box for an hour, keep the queue short, pay whether the job succeeds or not. An always-on agent has the opposite shape. It emits thousands of small requests, each with a result that can be checked, and it needs a price attached to that result rather than to the idle hardware around it.</p>
+<p>OMC prices compute at the outcome. A requester escrows the job, a node runs it, and the release condition is the verifiable completion of that job. Matching, staking and settlement sit behind that one sentence — the commercial interface stays deliberately small: one request, one result, one settlement.</p>
+
+<h2 class="as-h3">Machine-to-machine payment is the default</h2>
+<p>Agents do not fill in billing forms. They need a credential, a meter and a way to top up without a human in the loop. OMC's tool endpoints use prepaid credits redeemed against an on-chain transfer: the service verifies the transaction on BNB Chain, debits one unit per completed job, and returns the unit when inference fails. The server holds no private key, and tool revenue is accounted for separately from every other flow in the project.</p>
+<p>That pattern scales down to sub-cent requests and up to long-running agents that buy capacity continuously. It is also the shape on-chain settlement was built for: small, frequent, auditable transfers between two programs.</p>
+
+<h2 class="as-h3">Why inference, and why now</h2>
+<p>Training is episodic; inference is continuous. As agents move from demos into production, the demand curve stops resembling a quarterly batch job and starts resembling a utility bill. The bottleneck shifts from raw FLOPS to availability, verification and settlement latency — the three things a decentralized grid competes on.</p>
+<p>Routing therefore treats verification as a dial. Spot-check re-execution suits batch work; redundant execution across independent nodes suits high-stakes results; hardware TEEs suit confidential workloads. Requesters choose the policy and pay for the assurance their job needs. The <a href="/verifiable-compute">verifiable compute page</a> describes the ladder.</p>
+
+<h2 class="as-h3">The parameters behind the model</h2>
+""" + table([
+    ("Settlement layer", "BNB Chain · chain ID 56"),
+    ("Token", "BEP-20 · OMC · fixed supply"),
+    ("Billing unit", "one verified result"),
+    ("Verification", "requester-selectable: spot-check / redundancy / TEE"),
+    ("Payment", "prepaid credits redeemed against an on-chain transfer"),
+    ("Off-chain signatures", "ML-DSA (Dilithium, FIPS 204)"),
+    ("Roadmap", "agent settlement → M2M metering → verifiable inference → post-quantum migration"),
+]) + """
+
+<h2 class="as-h3">Questions</h2>
+<h3>What does an agent actually pay for?</h3>
+<p>A completed result that passes the verification policy chosen for that job. Hardware time is an input to the node's own economics, not the line item on the requester's invoice.</p>
+<h3>Who holds the funds while a job runs?</h3>
+<p>The job fee sits in escrow and releases when the verifiable end state is reached. For metered tool traffic, prepaid credits are debited per completed call and returned when a call fails.</p>
+<h3>Where does this go next?</h3>
+<p>Agent-facing APIs, continuous metering, and a verification ladder priced by risk. Each stage is published on the <a href="/news">news page</a> and in the <a href="/whitepaper">whitepaper</a>.</p>
+
+<h2 class="as-h3">Explore</h2>
+""" + related([
+    ("Verifiable compute & outcome-based billing", "/verifiable-compute"),
+    ("Post-quantum signature migration", "/post-quantum"),
+    ("The compute network", "/compute"),
+    ("Whitepaper", "/whitepaper"),
+    ("AI tools", "/ai-tools"),
+    ("Project news", "/news"),
+    ("DCF — long-form compute research", "https://forum.omc.network"),
+    ("AITop — AI tool comparisons", "https://top.omc.network"),
+]) + "\n",
+            "zh": """
+<p><strong>OMC 泛宇宙算力正在构建智能体经济的结算层：自主运行的软件购买 GPU 算力、为可验证的结果付费，并在 BNB Chain 上完成机器对机器结算。</strong>交易单位从「预留一小时 GPU」变成「一次完成且可校验的推理」——这才是智能体真正消耗的东西。</p>
+
+<h2 class="as-h3">从 GPU 小时到可验证结果</h2>
+<p>云厂商的定价从预留开始：租一台机器一小时，把队列压短，任务成功与否都照付。常驻运行的智能体恰好相反：它持续发出成千上万个小请求，每个请求都有可校验的结果，价格应该挂在这个结果上，而不是挂在结果周围的闲置硬件上。</p>
+<p>OMC 按结果计费。请求方把任务费用托管，节点执行任务，放款条件就是任务的可验证完成态。任务匹配、质押与结算都藏在这句话背后，对外只留一个极简的商业接口：一次请求、一个结果、一次结算。</p>
+
+<h2 class="as-h3">机器对机器支付是默认形态</h2>
+<p>智能体不会填账单。它需要凭证、计量器，以及无人介入即可充值的方式。OMC 的工具端点采用预付额度：一笔链上转账兑换成额度，服务在 BNB Chain 上核验该交易，每完成一次调用扣一格，推理失败则退回这一格。服务端不持有私钥，工具收入与项目其他资金流分账核算。</p>
+<p>这套模式向下覆盖分厘级请求，向上支撑持续采购算力的长驻智能体。它也是链上结算最擅长的形状：两个程序之间，小额、高频、可审计的转账。</p>
+
+<h2 class="as-h3">为什么是推理，为什么是现在</h2>
+<p>训练是阵发性的，推理是连续的。当智能体从演示走向生产，需求曲线就不再像季度批处理任务，而更像一张水电账单。瓶颈从纯粹算力转向可用性、验证与结算延迟——恰好是去中心化算力网格能正面竞争的三件事。</p>
+<p>因此调度把验证做成一个档位：批处理适合抽检复算，高价值结果适合多节点冗余执行，机密负载适合硬件 TEE。请求方按任务的实际风险选档、按所选保证付费。<a href="/zh/verifiable-compute">可验证算力页</a>给出了完整档位。</p>
+
+<h2 class="as-h3">模型参数</h2>
+""" + table([
+    ("结算层", "BNB Chain · 链 ID 56"),
+    ("代币", "BEP-20 · OMC · 固定供应量"),
+    ("计费单位", "一次可验证结果"),
+    ("验证方式", "请求方自选：抽检复算 / 冗余执行 / TEE"),
+    ("支付方式", "预付额度，凭链上转账兑换"),
+    ("链下签名", "ML-DSA（Dilithium，FIPS 204）"),
+    ("路线图", "智能体结算 → M2M 计量 → 可验证推理 → 抗量子迁移"),
+]) + """
+
+<h2 class="as-h3">常见问题</h2>
+<h3>智能体到底为什么付钱？</h3>
+<p>为一个通过所选验证策略的完整结果付钱。硬件时间是节点自身经济模型里的投入项，不是请求方账单上的条目。</p>
+<h3>任务执行期间资金由谁保管？</h3>
+<p>任务费用进入托管，达到可验证终态后释放。工具流量走预付额度，每次成功调用扣减，调用失败自动退回。</p>
+<h3>接下来往哪走？</h3>
+<p>面向智能体的 API、连续计量、按风险定价的验证档位。每个阶段都在<a href="/zh/news">动态页</a>与<a href="/zh/whitepaper">白皮书</a>公布。</p>
+
+<h2 class="as-h3">延伸阅读</h2>
+""" + related([
+    ("可验证算力与结果计费", "/zh/verifiable-compute"),
+    ("抗量子签名迁移", "/zh/post-quantum"),
+    ("算力网络", "/zh/compute"),
+    ("白皮书", "/zh/whitepaper"),
+    ("AI 工具", "/zh/ai-tools"),
+    ("项目动态", "/zh/news"),
+    ("DCF 算力研究", "https://forum.omc.network"),
+    ("AITop 工具对比", "https://top.omc.network"),
+]) + "\n",
+        },
+    },
+    {
         "slug": "post-quantum",
         "badge": {"en": "Signature agility", "zh": "签名敏捷性"},
         "title": {
@@ -370,6 +370,75 @@ TOPICS = [
 ]
 
 
+TECH = {
+    "slug": "technology",
+    "badge": {"en": "Technology", "zh": "技术"},
+    "title": {
+        "en": "OMC Technology — Verifiable Compute, Post-Quantum, Agent Economy",
+        "zh": "OMC 技术架构 — 可验证算力、抗量子与智能体经济",
+    },
+    "h1": {"en": "Technology", "zh": "技术"},
+    "sub": {
+        "en": "How the network verifies results, migrates signatures to post-quantum, and settles the agent economy.",
+        "zh": "网络如何按可验证结果结算、迁移抗量子签名，并服务智能体经济。",
+    },
+    "desc": {
+        "en": "How OMC verifies compute per result, migrates off-chain signatures to ML-DSA post-quantum, and settles the agent economy on BNB Chain.",
+        "zh": "Omniverse Compute（OMC）背后的技术：请求方可控校验的可验证算力、ML-DSA 抗量子链下签名，以及面向智能体经济的结算模型。",
+    },
+}
+
+TOPIC_SLUGS = [t["slug"] for t in TOPICS]
+
+
+def merged_body(lang):
+    """Concatenate the three pillar bodies under one Technology page.
+
+    Each pillar keeps its own intro, parameters and Q&A; the per-pillar
+    Explore lists are dropped and replaced by one shared list at the end.
+    Cross-links between pillars become on-page anchors.
+    """
+    zh = lang == "zh"
+    root = "/zh/" if zh else "/"
+    parts = []
+    for t in TOPICS:
+        body = t["body"][lang]
+        body = re.sub(
+            r'<h2 class="as-h3">(?:Explore|延伸阅读)</h2>\s*<ul>[\s\S]*?</ul>\s*',
+            "", body)
+        for slug in TOPIC_SLUGS:
+            body = body.replace(f'href="{root}{slug}"', f'href="#{slug}"')
+        parts.append(
+            f'<h2 id="{t["slug"]}" style="scroll-margin-top:96px">{t["h1"][lang]}</h2>\n'
+            f'<p><em>{t["sub"][lang]}</em></p>\n'
+            + body.strip() + "\n"
+        )
+    if zh:
+        explore = related([
+            ("算力网络", "/zh/compute"),
+            ("算力包", "/zh/compute-packs"),
+            ("算力资助", "/zh/compute-grant"),
+            ("白皮书", "/zh/whitepaper"),
+            ("测试网与节点接入", "/zh/testnet"),
+            ("动态与团队", "/zh/news"),
+            ("DCF — 算力研究长文", "https://forum.omc.network"),
+            ("AITop — AI 工具对比", "https://top.omc.network"),
+        ])
+    else:
+        explore = related([
+            ("The compute network", "/compute"),
+            ("Compute Packs", "/compute-packs"),
+            ("Compute Grant", "/compute-grant"),
+            ("Whitepaper", "/whitepaper"),
+            ("Testnet & node onboarding", "/testnet"),
+            ("News & About", "/news"),
+            ("DCF — long-form compute research", "https://forum.omc.network"),
+            ("AITop — AI tool comparisons", "https://top.omc.network"),
+        ])
+    head = '<h2 class="as-h3">延伸阅读</h2>\n' if zh else '<h2 class="as-h3">Explore</h2>\n'
+    return "\n".join(parts) + "\n" + head + explore + "\n"
+
+
 def split_template(lang):
     """(nav, tail) — everything outside the article body, unchanged."""
     s = TPL[lang].read_text(encoding="utf-8")
@@ -434,7 +503,7 @@ def build_head(lang, slug, m):
         f'  <meta name="twitter:title" content="{title}">',
         f'  <meta name="twitter:description" content="{desc}">',
         '  <meta name="twitter:image" content="https://omc.network/og-image.png">',
-        f'  <link rel="stylesheet" href="{css}app.css?v=20270102d" />',
+        f'  <link rel="stylesheet" href="{css}app.css?v=20270102e" />',
         f'  <link rel="stylesheet" href="{css}footer-chain.css?v=20261027a" />',
         f'  <link rel="stylesheet" href="{css}net-canvas.css?v=20261027a" />',
         '  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
@@ -500,15 +569,14 @@ def backlink_block(lang):
     zh = lang == "zh"
     root = "/zh/" if zh else "/"
     intro = (
-        "三篇延伸阅读，讲网络正在走向哪里：常驻智能体负载、按结果计费的验证机制，以及签名迁移路径。"
+        "技术深读：按结果计费的可验证算力、抗量子签名迁移路径，以及面向智能体经济的结算模型。"
         if zh else
-        "Three deeper reads on where the network is heading: always-on agent workloads, "
-        "verification priced per result, and the signature migration path."
+        "Technology deep dives: verification priced per result, the post-quantum signature "
+        "migration path, and settlement for the agent economy."
     )
     items = [
-        ("面向智能体经济的算力" if zh else "Compute for the Agent Economy", root + "agent-economy"),
-        ("可验证算力" if zh else "Verifiable Compute", root + "verifiable-compute"),
-        ("抗量子签名迁移" if zh else "Post-Quantum Signature Migration", root + "post-quantum"),
+        ("技术：可验证算力、抗量子与智能体经济" if zh else
+         "Technology — verifiable compute, post-quantum & agents", root + "technology"),
     ]
     lis = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
     body = "\n".join([
@@ -577,7 +645,9 @@ def normalize(s):
 def main(argv):
     check = "--check" in argv
     stale = []
-    for t in TOPICS:
+    tech = dict(TECH)
+    tech["body"] = {lang: merged_body(lang) for lang in ("en", "zh")}
+    for t in (tech,):
         for lang, rel in (("en", f"{t['slug']}.html"), ("zh", f"zh/{t['slug']}.html")):
             path = WEB / rel
             content = build_page(lang, t)

@@ -17,7 +17,7 @@ window.I18N.en = {
   "meta.title_404": "404 — Page Not Found — Omniverse Compute (OMC)",
   "meta.title_privacy": "Privacy Policy — Omniverse Compute (OMC)",
   "meta.desc_index": "Compute for the Agent Economy — OMC is a decentralized GPU network on BNB Chain: per-job verification, tiered staking and a fixed 1B BEP-20 supply.",
-  "meta.desc_news": "Official Omniverse Compute (OMC) project updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.",
+  "meta.desc_news": "News, announcements, roadmap and the team behind Omniverse Compute (OMC) — updates from the core team, plus who builds the network and how to reach us.",
   "meta.desc_wp": "OMC Whitepaper v3.0 in full: architecture, verification, staking and slashing, tokenomics, governance, roadmap and risks.",
   "meta.desc_tokenomics": "OMC tokenomics: a fixed 1,000,000,000 supply, seven-way distribution, 5.25% circulating at TGE, no team unlock at TGE, and a ten-year emission schedule.",
   "meta.desc_calc": "Estimate monthly GPU spend on AWS, Google Cloud and Azure from published on-demand list prices — with rates, sources and caveats most comparisons leave out.",
@@ -43,6 +43,7 @@ window.I18N.en = {
   "nav.wp": "Whitepaper",
   "nav.testnet": "Testnet",
   "nav.stake": "Stake",
+  "nav.tokenomics": "Tokenomics",
   "nav.product": "Product",
   "nav.network": "Network",
   "nav.claim": "🎁 Claim Airdrop",
@@ -456,8 +457,8 @@ window.I18N.en = {
   "ref.banner_b": "— claim your first entry and they earn +1 extra entry.",
 
   /* ===== news page · wallet sign-in · airdrop progress ticker ===== */
-  "meta.title_news": "OMC News — Testnet & Airdrops — Omniverse Compute (OMC)",
-  "nav.news": "News",
+  "meta.title_news": "News & About — Team, Announcements & Roadmap — Omniverse Compute",
+  "nav.news": "News & About",
   "nav.signin": "Sign in",
   "wl.title": "Connect wallet",
   "wl.sub": "Connect your wallet to see your airdrop and claim.",
@@ -514,8 +515,8 @@ window.I18N.en = {
 
   /* ===== news page ===== */
   "nw.eyebrow": "Project Updates",
-  "nw.title": "News & Announcements",
-  "nw.sub": "Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress, ecosystem news and industry voices.",
+  "nw.title": "News & About",
+  "nw.sub": "Official updates from the OMC core team — announcements, roadmap and engineering progress. The About section below covers the team and how to reach us.",
   "nw.all": "All",
   "nw.dev": "Engineering",
   "nw.airdrop": "Airdrop",

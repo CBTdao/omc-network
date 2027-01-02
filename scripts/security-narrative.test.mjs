@@ -86,7 +86,7 @@ test("security-review residual risk names the base-layer quantum dependency", ()
 // project short. This guard keeps both halves present — it does not delete
 // forward-looking language.
 test("post-quantum pages keep both the frozen core and the evolvable layer", () => {
-  for (const rel of ["website/post-quantum.html", "website/zh/post-quantum.html"]) {
+  for (const rel of ["website/technology.html", "website/zh/technology.html"]) {
     const text = readFileSync(join(root, rel), "utf8");
     assert.match(text, /no owner key|没有 owner 私钥/i,
       `${rel} must state the frozen core has no owner key`);

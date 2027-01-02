@@ -48,14 +48,11 @@ PAGES_EN = [
     ("calculator.html", "https://omc.network/calculator"),
     ("news.html", "https://omc.network/news"),
     ("press.html", "https://omc.network/press"),
-    ("about.html", "https://omc.network/about"),
     ("security.html", "https://omc.network/security"),
     ("developers.html", "https://omc.network/developers"),
     ("privacy.html", "https://omc.network/privacy"),
     ("aup.html", "https://omc.network/aup"),
-    ("agent-economy.html", "https://omc.network/agent-economy"),
-    ("verifiable-compute.html", "https://omc.network/verifiable-compute"),
-    ("post-quantum.html", "https://omc.network/post-quantum"),
+    ("technology.html", "https://omc.network/technology"),
     ("omb.html", "https://omc.network/omb"),
 ]
 

@@ -856,9 +856,9 @@ if (window.OMCAirdrop) {
     if (!anchor) return;
     const cards = [
       { tag: T("atm.h1.tag"), t: T("atm.h1.t"), d: T("atm.h1.d"), cta: T("atm.h1.cta"), href: "/airdrop" },
-      { tag: T("atm.h2.tag"), t: T("atm.h2.t"), d: T("atm.h2.d"), cta: T("atm.h2.cta"), href: "/about#contracts" },
+      { tag: T("atm.h2.tag"), t: T("atm.h2.t"), d: T("atm.h2.d"), cta: T("atm.h2.cta"), href: "/tokenomics" },
       { tag: T("atm.h3.tag"), t: T("atm.h3.t"), d: T("atm.h3.d"), cta: T("atm.h3.cta"), href: "/stake" },
-      { tag: T("atm.h4.tag"), t: T("atm.h4.t"), d: T("atm.h4.d"), cta: T("atm.h4.cta"), href: "/post-quantum" }
+      { tag: T("atm.h4.tag"), t: T("atm.h4.t"), d: T("atm.h4.d"), cta: T("atm.h4.cta"), href: "/technology#post-quantum" }
     ];
     const rail = cards.map((c) =>
       '<article class="omc-rail-card">' +
@@ -1330,6 +1330,7 @@ if (window.OMCAirdrop) {
     "/calculator": "calculator", "/whitepaper": "doc", "/aup": "doc", "/privacy": "doc",
     "/news": "news", "/press": "press", "/about": "doc", "/developers": "doc",
     "/agent-economy": "home", "/ai-tools": "news", "/post-quantum": "compute",
+    "/technology": "verifiable",
     "/tokenomics": "doc", "/testnet": "compute"
   };
   var type = TYPE[path] || "doc";

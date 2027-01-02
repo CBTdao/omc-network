@@ -16,7 +16,7 @@ window.I18N.zh = {
   "meta.title_404": "404 — 页面不存在 — Omniverse Compute (OMC)",
   "meta.title_privacy": "隐私政策 — Omniverse Compute (OMC)",
   "meta.desc_index": "面向智能体经济的算力——OMC 是 BNB Chain 上的去中心化 GPU 算力网络：逐任务验证、按硬件档位质押，总量固定 10 亿枚。",
-  "meta.desc_news": "Omniverse Compute (OMC) 官方动态：测试网里程碑、空投活动、工程进展与治理公告。",
+  "meta.desc_news": "OMC 泛宇宙算力的动态与团队：核心团队公告、路线图与工程进展，以及团队介绍与联系方式。",
   "meta.desc_wp": "OMC 白皮书 v3.0 全文：架构、验证机制、质押与罚没、代币经济、治理、路线图与风险。",
   "meta.desc_tokenomics": "OMC 代币经济：固定 10 亿枚供应、七类分配、TGE 流通 5.25%、团队 TGE 零解锁，以及十年期节点奖励排放表。",
   "meta.desc_calc": "用 AWS、Google Cloud、Azure 公开的按需目录价估算每月 GPU 开支——并附上多数比价文章省略的费率、来源与前提。",
@@ -41,6 +41,7 @@ window.I18N.zh = {
   "nav.wp": "白皮书",
   "nav.testnet": "测试网",
   "nav.stake": "质押",
+  "nav.tokenomics": "代币经济",
   "nav.product": "产品",
   "nav.network": "网络",
   "nav.claim": "🎁 参与空投",
@@ -453,8 +454,8 @@ window.I18N.zh = {
   "ref.banner_b": "——领取你的首份，对方即获得 +1 额外名额。",
 
   /* ===== news page · wallet sign-in · airdrop progress ticker ===== */
-  "meta.title_news": "OMC 动态 — 测试网与空投 — Omniverse Compute (OMC)",
-  "nav.news": "动态",
+  "meta.title_news": "OMC 动态与团队 — 公告、路线图与关于我们",
+  "nav.news": "动态与团队",
   "nav.signin": "登录",
   "wl.title": "连接钱包",
   "wl.sub": "连接钱包，查看并领取你的空投。",
@@ -511,8 +512,8 @@ window.I18N.zh = {
 
   /* ===== news page ===== */
   "nw.eyebrow": "项目动态",
-  "nw.title": "新闻与公告",
-  "nw.sub": "OMC 核心团队的官方动态——测试网里程碑、空投活动、工程进展、生态新闻与行业观点。",
+  "nw.title": "动态与团队",
+  "nw.sub": "OMC 核心团队的官方动态——公告、路线图与工程进展。下方「关于」板块介绍团队与联系方式。",
   "nw.all": "全部",
   "nw.dev": "工程技术",
   "nw.airdrop": "空投",

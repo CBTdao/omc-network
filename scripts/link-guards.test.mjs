@@ -39,7 +39,7 @@ test("footer Architecture link always targets an anchor that exists", () => {
       assert.equal(m[1], "/about#about", `${path.relative(ROOT, f)} f.arch -> ${m[1]}`);
     }
   }
-  assert.match(read(path.join(WEB, "about.html")), /id="about"/);
+  assert.match(read(path.join(WEB, "news.html")), /id="about"/);
 });
 
 test("whitepaper section-5 anchors use the real id (sec5, not s5)", () => {

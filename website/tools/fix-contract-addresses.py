@@ -35,7 +35,7 @@ NEW_MARKET = "0x7664f1e73c2CBCbaFE636a653C173378C369C40A"
 
 # Only files that can carry contract addresses or the fee-split copy.
 ADDRESS_FILES = [
-    "about.html", "ai-tools.html", "airdrop.html", "aup.html", "calculator.html",
+    "ai-tools.html", "airdrop.html", "aup.html", "calculator.html",
     "compute.html", "index.html", "news.html", "privacy.html", "stake.html",
     "testnet.html", "tokenomics.html", "whitepaper.html",
     "assets/js/compute-core.js", "assets/js/stake-core.js",

@@ -45,7 +45,6 @@ BATCH = {
     "testnet": "testnet",
     "ai-tools": "ai-tools",
     "news": "news",
-    "about": "about",
     "aup": "aup",
     "calculator": "calculator",
     "privacy": "privacy",
@@ -498,7 +497,7 @@ def norm(s):
 # Pages that have their own /zh/ mirror but are written by other builders
 # (topic pillars, OMB, developers, press). Without them here, links to them
 # from a rebuilt zh page would drop the visitor back to the English page.
-EXTRA_MIRRORS = ("agent-economy", "verifiable-compute", "post-quantum", "omb", "developers", "press")
+EXTRA_MIRRORS = ("technology", "omb", "developers", "press")
 
 
 def zh_href_map():

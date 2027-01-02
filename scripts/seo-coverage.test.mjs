@@ -129,7 +129,7 @@ test("the Chinese mirror covers every English news detail page", () => {
   assert.deepEqual(zh, en, "each /news/ article needs a /zh/news/ counterpart");
 });
 
-const TOPIC_SLUGS = ["agent-economy", "verifiable-compute", "post-quantum"];
+const TOPIC_SLUGS = ["technology"];
 
 test("every topic pillar exists in both languages and is advertised", () => {
   for (const slug of TOPIC_SLUGS) {
