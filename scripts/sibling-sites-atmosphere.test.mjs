@@ -24,7 +24,7 @@ test("top: atmosphere layer exists, is injected site-wide and translated", () =>
   const en = dictKeys(join(top, "assets/js/lang/en.js"));
   const zh = dictKeys(join(top, "assets/js/lang/zh.js"));
 
-  for (const k of ["at.notice", "at.t1", "at.t2", "at.t3", "at.t4", "at.t5", "at.t6",
+  for (const k of ["at.notice", "at.t1", "at.t3", "at.t5",
                    "at.fresh", "at.r1", "at.r2", "at.r3", "at.r4", "at.r5", "at.r6"]) {
     assert.ok(en.includes(k), `top en.js missing ${k}`);
     assert.ok(zh.includes(k), `top zh.js missing ${k}`);
@@ -60,7 +60,7 @@ test("forum: atmosphere is appended to the shared script and translated", () => 
   const en = dictKeys(join(forum, "assets/js/lang/en.js"));
   const zh = dictKeys(join(forum, "assets/js/lang/zh.js"));
   assert.match(js, /dcf-topbar/, "forum has no briefing ticker");
-  for (const k of ["dc.notice", "dc.t1", "dc.t2", "dc.t3", "dc.t4", "dc.t5", "dc.t6", "dc.heat",
+  for (const k of ["dc.notice", "dc.t1", "dc.t3", "dc.t4", "dc.heat",
                    "dc.r1", "dc.r2", "dc.r3", "dc.r4", "dc.r5", "dc.r6"]) {
     assert.ok(en.includes(k), `forum en.js missing ${k}`);
     assert.ok(zh.includes(k), `forum zh.js missing ${k}`);

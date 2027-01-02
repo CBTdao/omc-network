@@ -28,7 +28,7 @@ def chrome(template_path):
 NAV_EN, FOOTER_EN = chrome(WEB / "airdrop.html")
 NAV_ZH, FOOTER_ZH = chrome(WEB / "zh" / "airdrop.html")
 
-CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102d" />
+CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102e" />
   <link rel="stylesheet" href="/assets/css/headings.css?v=20261027a" />
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -36,8 +36,8 @@ CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102d" />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />"""
 
-SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20270102d"></script>
-  <script src="/assets/js/lang/zh.js?v=20270102d"></script>
+SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20270102e"></script>
+  <script src="/assets/js/lang/zh.js?v=20270102e"></script>
   <script src="/assets/js/i18n.js?v=20270102a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="/assets/js/main.js?v=20261208e"></script>
