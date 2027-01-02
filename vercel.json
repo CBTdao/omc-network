@@ -53,6 +53,16 @@
       "permanent": true
     },
     {
+      "source": "/team",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/zh/team",
+      "destination": "/zh/news",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/news",
       "permanent": true
