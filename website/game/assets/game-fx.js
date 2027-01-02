@@ -25,7 +25,7 @@
     cv.style.width = "100%";
     cv.style.height = "100%";
     document.body.appendChild(cv);
-    var colors = ["#4da3ff", "#7c3aed", "#34d399", "#f59e0b", "#ff7a7a"];
+    var colors = ["#7fb4f5", "#e0c186", "#48c98a", "#f59e0b", "#ff8a8a"];
     var pieces = [];
     for (var i = 0; i < 80; i++) {
       var h = hash32(i * 2654435761 + Date.now());
