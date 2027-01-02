@@ -31,6 +31,7 @@ const BATCH = {
   // batch 2 — translated from the block tables in website/tools/zh-batch2/
   whitepaper: "whitepaper",
   about: "about",
+  security: "security",
   calculator: "calculator",
   privacy: "privacy",
   aup: "aup",

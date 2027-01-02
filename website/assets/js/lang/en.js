@@ -27,6 +27,9 @@ window.I18N.en = {
   "meta.desc_stake": "Stake tOMC on the OMC testnet: pick a hardware tier, register a GPU node, keep it live and earn testnet rewards.",
   "meta.desc_airdrop": "OMC airdrop is open: 20,000,000 OMC in 1,000,000 slots of 20 OMC. Connect a wallet and claim in one transaction — no deadline.",
   "meta.desc_about": "Compute for the Agent Economy — who is behind OMC, what is live on mainnet and testnet, our editorial standards and how to reach the team.",
+  "pg.h_security": "Security & Bug Bounty",
+  "meta.title_security": "Security & Bug Bounty — Omniverse Compute (OMC)",
+  "meta.desc_security": "OMC security: the published self-review, three defects found and fixed, independent audit scheduled for Q1 2027, and the bug bounty paid in OMC.",
   "meta.desc_aup": "OMC Acceptable Use Policy — the rules for requesting jobs and providing GPU capacity: prohibited content, prohibited workloads, obligations and enforcement.",
   "meta.desc_privacy": "Privacy Policy for omc.network: what data we collect, how we use cookies, our use of Google AdSense, and your rights under GDPR, UK GDPR and CCPA/CPRA.",
   "meta.title_index": "Omniverse Compute (OMC) — Decentralized GPU Network",
@@ -79,7 +82,7 @@ window.I18N.en = {
   "footer.chain_airdrop": "Airdrop contract",
   "footer.chain_market": "Compute market (OMCComputeMarket)",
   "footer.chain_sec": "Security",
-  "footer.chain_seclink": "Security practices →",
+  "footer.chain_seclink": "Security & bug bounty →",
   "footer.chain_note": "Fixed supply 1,000,000,000 — no mint, no owner, no admin key. Read the contracts yourself; nothing here asks you to trust this page.",
 
   "wlt.title": "Supported wallets",

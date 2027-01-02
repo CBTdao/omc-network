@@ -1,12 +1,11 @@
 # Security
 
 **Deployment status.** On BNB Smart Chain mainnet (chainId 56) the token
-(`OMCToken`), the vesting vault (`OMCVesting`) and the staking contract
-(`OMCStaking`) are live and verified — deployed 2026-12-01 and 2026-12-04. The
-compute market (`OMCComputeMarket`) runs on testnet (chainId 97); its mainnet
-deployment and TGE are scheduled for **1 January 2027**, with the community
-airdrop contract (`OMCAirdrop`) deploying on 2026-12-31 once the claim ledger is
-frozen. Nothing here promises or implies a return.
+(`OMCToken`), the vesting vault (`OMCVesting`), the staking contract
+(`OMCStaking`), the community airdrop (`OMCAirdrop`), the registration-and-claim
+pool (`OMCInstantClaim`), the compute market (`OMCComputeMarket`) and the
+referral reward token (`OMB`) are live. Nothing here promises or implies a
+return.
 
 ## Security review and independent audit
 
@@ -218,5 +217,8 @@ Static analysis and the primary Foundry suite are documented in
 
 ## Reporting a vulnerability
 
-Please open a GitHub issue on this repository. Please do not disclose an
-unpatched issue publicly before it has been addressed.
+Email **support@omc.network** with the subject "Security report" — include the
+affected contract or endpoint, reproduction steps or a proof of concept, and the
+impact. Scope, rules and the OMC reward tiers are published on the
+[Security & Bug Bounty page](https://omc.network/security). Please do not
+disclose an unpatched issue publicly before it has been fixed.

@@ -20,7 +20,7 @@ percentage of anything. Each entry delivers 20 OMC in full.
 ## Omniverse Compute (OMC)
 URL: https://omc.network/ · lang: en
 
-🎉 Airdrop claim is now open — 20 OMC per entry, no closing date. Claim now → Live: Mainnet compute market · Airdrop claim open
+🎉 Airdrop claim is now open — claim now → Live: Mainnet compute market
 
 ## Compute for the
 Agent Economy
@@ -41,15 +41,14 @@ Inference77.0 s · CPU
 Settled fee0.27 OMC
 Burned0.081 OMC
 
-Result hash0x90b89a01…25a96
-On-chain steps0x9375dd53… · 0x922db368… · 0x9c953368… · 0x0265170a…
-
 ▸ Full verifiable record
 input imageHash: 0xc3bec9ce004912ae235c761700f2de5969ffc127cc821a9d34dc6ef62b579c19
 
 specHash: 0xcf28056cb0a4dc99e365c2aa6b1d46cbf463f93c5f782969a2dbd127abb2a147
 
 resultHash: 0x90b89a01a9e8a0d2d4251a24ec5405a57396cc6774482c803c69afb9b2725a96
+
+on-chain steps: 0x9375dd53… · 0x922db368… · 0x9c953368… · 0x0265170a…
 
 provider: CPUExecutionProvider · stub: false · 63,651 B → 964,676 B
 
@@ -76,7 +75,7 @@ Marginal Cost of Idle GPU Onboarding
 Airdrop Progress
 
 ### Community Airdrop — Claim Live
-Pool of 20,000,000 OMC. Claim is open — one transaction delivers 20 OMC per entry, with no closing date.
+Pool of 20,000,000 OMC. No closing date.
 
 Live Preview data
 Registered wallets0
@@ -283,7 +282,7 @@ The mainnet contracts ship with almost nothing to capture: the token and the ves
 ## OMC Airdrop Open
 URL: https://omc.network/airdrop · lang: en
 
-🎉 Airdrop claim is now open — 20 OMC per entry, no closing date. Claim now → 🔥 Claim Window Open — 20 OMC/Entry
+🎉 Airdrop claim is now open — claim now → 🔥 Claim Window Open — 20 OMC/Entry
 
 ## 20,000,000 OMC
 Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. One transaction claims and pays: 20 OMC per entry arrives on confirmation. Up to 5 base entries per wallet, plus up to 5 more by inviting friends. The X tasks are optional.
@@ -1924,7 +1923,7 @@ Core member — @Omniverse_Depin
 Protocol & contracts, compute & node infrastructure, and this website and its documentation are designed, shipped and maintained in the open. Follow updates on X, read the code or open an issue on github.com/CBTdao/omc-network, browse the organisation at github.com/CBTdao, or get in touch at support@omc.network. The rest of the team works anonymously and keeps no public profiles.
 
 ### Security & audit
-The contracts and the node client ship with a published self-review in SECURITY.md. An independent audit is scheduled for the first quarter after mainnet (Q1 2027); its report will be published here when complete.
+The contracts and the node client ship with a published self-review in SECURITY.md, summarised on the Security & Bug Bounty page together with the OMC-paid bug bounty. An independent audit is scheduled for the first quarter after mainnet (Q1 2027); its report will be published here when complete.
 
 ### How we work
 We publish the engineering roadmap and the repository in public, and we ship in small increments that anyone can verify. Where we make a factual claim about pricing, performance or market structure, we publish the methodology alongside it so it can be checked.
@@ -1950,6 +1949,72 @@ We will never ask for your seed phrase or private key, and we will never ask you
 
 ### Not financial advice
 OMC is a utility token used within a decentralized computing network. Nothing we publish constitutes financial, investment, legal or tax advice, or an offer to sell securities. Digital assets are volatile and carry the risk of total loss. Do your own research and comply with the laws of your jurisdiction.
+
+## Security & Bug Bounty
+URL: https://omc.network/security · lang: en
+
+Security
+
+## Security & Bug Bounty
+What we publish about the contracts, the defects we found and fixed, the independent audit ahead, and how we pay for vulnerability reports in OMC.
+
+### Status at a glance
+All core contracts are live on BNB Smart Chain mainnet (chainId 56). OMCToken and OMCVesting have no owner, no admin role and no upgrade path — no key can mint, freeze or change them. OMCStaking, OMCAirdrop and OMCComputeMarket keep their privileged roles on the protocol multisig 0xaFdb8C40f66fF7dBD6F70eD768FDd570A34492D4.
+Everything on this page describes a self-review written by the team. An independent audit is scheduled for the first quarter of 2027; its report will be published here when complete.
+
+### Self-review, published in full
+We run static analysis, property-based tests and a line-by-line manual review, and publish the results together with the raw tool output and reproduction commands.
+Check | Result
+
+Slither 0.11.6 — 102 detectors | 0 Critical, 0 High
+solhint 6.2.5 | 0 errors
+Property-based tests — anvil + web3.py | 5 properties, 2,762 assertions over randomised inputs — pass
+Mainnet suite — Ganache + ethers v6 | 35 assertions — pass
+Merkle cross-check | 4/4 wallets claimed with off-chain proofs
+Manual review | The full source, line by line
+
+- SECURITY.md — scope, deployments, trusted roles and how to report an issue
+- docs/security-review.md — findings, residual risk and reproduction commands
+- docs/mainnet-security-review.md — review of the mainnet token, vesting and airdrop contracts
+- docs/threat-model.md — assets, flows and privilege matrix
+- contracts/security/ — harnesses and triaged tool output
+
+### Three defects found and fixed
+Our own review found three defects before mainnet. All three were fixed, the fixed build is what runs on mainnet today, and none reached users with funds at risk — the affected code was still on testnet when the fixes landed.
+
+- High — the failure path could not execute. OMCComputeMarket.fail() applied the 50/30/20 slashing split twice: once in OMCStaking.slashFor(), then again from the market's own balance. It was short by half of every slash, so fail() reverted for every non-zero penalty and the refund that makes a requester whole could not run at all.
+- Medium — the burn did not burn. The burn halves of the slashing split and the protocol fee were paid with transfer(0x…dEaD, amount) rather than burning, so totalSupply() never fell. Both now call burn(), and supply drops as published.
+- Documentation — a buy-back that did not exist. The whitepaper described a market buy-back and burn that no contract performed. Jobs are escrowed and settled in OMC, so the fee is already denominated in the token; the sentence was corrected rather than adding a mechanism.
+
+### What this does and does not mean
+A self-review is not an independent audit, and free automated tooling misses most real exploits: studies of recent incidents found that mainstream analysers together flag under a tenth of them. Passing our checks reduces risk; it does not remove it. The independent audit is scheduled for Q1 2027, and its report will be linked here when published.
+
+### Bug bounty — paid in OMC
+We pay bounties in OMC for vulnerabilities that put funds, access control or the integrity of claim and settlement flows at risk. Rewards are judged on impact and on how cleanly the report reproduces; they are paid from the ecosystem allocation at the discretion of the protocol multisig. The table is the current guide, not a contract.
+Severity | Covers | Maximum reward
+
+Critical | Direct loss or permanent lockup of user funds, or takeover of a privileged role | up to 100,000 OMC
+High | Theft or bypass under specific conditions; broken claim, escrow or verification logic | up to 30,000 OMC
+Medium | Limited-impact logic error or a weakness at a privilege boundary | up to 8,000 OMC
+Low | Informational or defence-in-depth issue | up to 1,500 OMC
+
+In scope: the mainnet contracts listed below, the public website and its claim and summary APIs, and the open-source node client. Out of scope: testnet contracts, third-party infrastructure (hosting, RPC providers, browser wallets), issues already published in the self-review, social engineering, spam or denial of service, and anything that needs a leaked key or a compromised device.
+
+- One reward per issue; the first complete report wins, and duplicates are closed with a note.
+- Please do not disclose an unpatched issue publicly before it is fixed — we will agree a disclosure date with you, usually the day the fix is live.
+- Do not move other users' funds or degrade the service while testing; use a local fork or testnet where possible.
+- Report to support@omc.network with the subject “Security report”: affected contract or endpoint, reproduction steps or proof of concept, and the impact you believe it has.
+
+### Mainnet contracts in scope
+Contract | Address | Role
+
+OMCToken | 0x1957Fbbe0C4C5BCdE7065511cc354bd3a8f7763B | Fixed supply 1,000,000,000; no owner, no mint
+OMCVesting | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788 | Five fixed cliffs; ownerless
+OMCStaking | 0x4349e4011425Bcc68582021E848f75368cFe4287 | Staking, heartbeat liveness and slashing
+OMCAirdrop | 0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6 | Claims against the frozen Merkle root
+OMCInstantClaim | 0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9 | Registration-and-claim pool; EIP-712 tickets
+OMCComputeMarket | 0x996289D03FDFC945CaEfD914378183BdFAFa14FB | Job escrow, settlement and disputes
+OMB | 0x849195E35B62558436644262B568C3D1F9249Dc0 | Referral reward token; fixed supply, no mint
 
 ## Developers API & Node Guide
 URL: https://omc.network/developers · lang: en

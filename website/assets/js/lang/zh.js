@@ -26,6 +26,9 @@ window.I18N.zh = {
   "meta.desc_stake": "在 OMC 测试网上质押 tOMC：选择硬件档位、注册 GPU 节点、保持在线，获取测试网奖励。",
   "meta.desc_airdrop": "OMC 空投已开放：2000 万 OMC、100 万份 × 每份 20 OMC。连接钱包一笔交易领取，不设截止日期。",
   "meta.desc_about": "面向智能体经济的算力——OMC 背后是谁、主网与测试网上已上线什么、我们的编辑准则，以及如何联系团队。",
+  "pg.h_security": "安全与漏洞赏金",
+  "meta.title_security": "安全与漏洞赏金 — Omniverse Compute (OMC)",
+  "meta.desc_security": "OMC 安全：公开的自查报告、已发现并修复的三个缺陷、2027 年第一季度的独立审计排期，以及以 OMC 支付的漏洞赏金。",
   "meta.desc_aup": "OMC 可接受使用政策——发起任务与提供 GPU 算力时必须遵守的规则：禁止内容、禁止负载、义务与执行。",
   "meta.desc_privacy": "omc.network 的隐私政策：我们收集哪些数据、如何使用 Cookie、Google AdSense 的使用方式，以及你在 GDPR、英国 GDPR 与 CCPA/CPRA 下的权利。",
   "meta.title_index": "Omniverse Compute (OMC) — 去中心化 GPU 网络",
@@ -76,7 +79,7 @@ window.I18N.zh = {
   "footer.chain_airdrop": "空投合约",
   "footer.chain_market": "算力市场（OMCComputeMarket）",
   "footer.chain_sec": "安全",
-  "footer.chain_seclink": "安全实践 →",
+  "footer.chain_seclink": "安全与漏洞赏金 →",
   "footer.chain_note": "总量固定 10 亿，无增发、无 owner、无管理权限。可直接在链上核对，无需相信本页。",
 
   "wlt.title": "支持的钱包",
