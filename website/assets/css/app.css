@@ -2207,7 +2207,7 @@ footer {
 /* ---- CSS 3D showcase ---- */
 .omc-cube-stage {
   perspective: 800px; display: flex; align-items: center; justify-content: center;
-  min-height: 190px; margin: 8px 0 4px;
+  min-height: 150px; margin: 8px 0 4px;
 }
 .omc-cube {
   position: relative; width: 116px; height: 116px;
