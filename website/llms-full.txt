@@ -1919,10 +1919,9 @@ Buyers are not the only source of demand. OMC's own AI projects also run on the 
 The token, the vesting vault, the staking contract and the compute market are live on mainnet, and compute mining follows them; the current roadmap is published on the News page and in the whitepaper.
 
 ### Who builds OMC
-OMC is built by a small core team that works pseudonymously and in public. There was no private sale and there are no institutional investors: the circulating supply comes from the community airdrop and the on-chain treasury programs, as documented on the Tokenomics page. Every contribution is visible in the public repository.
-Protocol & contracts — token, vesting, staking and the compute market, all verified on BscScan.
-Compute & node infrastructure — scheduler, verifier, node client and the mainnet job pipeline.
-Web & documentation — this site, the whitepaper, the developer docs and the open roadmap. To contribute, open an issue or a pull request on GitHub.
+OMC is led by one core member who works pseudonymously and in public, supported by a small group of other team members who stay anonymous. There was no private sale and there are no institutional investors: the circulating supply comes from the community airdrop and the on-chain treasury programs, as documented on the Tokenomics page. Every contribution is visible in the public repository.
+Core member — @Omniverse_Depin
+Protocol & contracts, compute & node infrastructure, and this website and its documentation are designed, shipped and maintained in the open. Follow updates on X, read the code or open an issue on github.com/CBTdao/omc-network, browse the organisation at github.com/CBTdao, or get in touch at support@omc.network. The rest of the team works anonymously and keeps no public profiles.
 
 ### Security & audit
 The contracts and the node client ship with a published self-review in SECURITY.md. An independent audit is scheduled for the first quarter after mainnet (Q1 2027); its report will be published here when complete.

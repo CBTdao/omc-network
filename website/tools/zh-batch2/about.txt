@@ -15,8 +15,8 @@
 <strong>配套站点</strong>——<a href="https://top.omc.network" target="_blank" rel="noopener">AITop</a> 做 AI 工具对比，<a href="https://forum.omc.network" target="_blank" rel="noopener">DCF 论坛</a> 发表长篇算力研究。
 代币、归属金库、质押合约与算力市场均已在主网上线，算力挖矿随后跟进；当前路线图发布在动态页面与白皮书中。
 谁在建设 OMC
-OMC 由一个小型核心团队以匿名方式、公开地建设。项目没有进行过私募，也没有机构投资人：流通中的代币来自社区空投与链上国库计划，详见<a href="/zh/tokenomics">代币经济学页面</a>。所有贡献都公开在公共仓库中。
-<strong>协议与合约</strong>——代币、归属、质押与算力市场，均已在 BscScan 验证。<br><strong>算力与节点基础设施</strong>——调度器、验证器、节点客户端与主网任务管线。<br><strong>网站与文档</strong>——本站、白皮书、开发者文档与公开路线图。想参与贡献，欢迎在 <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">GitHub</a> 上提 issue 或 pull request。
+OMC 由一位核心成员主导，以匿名方式、公开地做事，另有少数其他团队成员保持匿名。项目没有进行过私募，也没有机构投资人：流通中的代币来自社区空投与链上国库计划，详见<a href="/zh/tokenomics">代币经济学页面</a>。所有贡献都公开在公共仓库中。
+<strong>核心成员——<a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a></strong><br>协议与合约、算力与节点基础设施，以及本站与文档，均在公开环境下设计、交付与维护。关注 <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">X</a> 获取更新；代码与 issue 见 <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">github.com/CBTdao/omc-network</a>，组织主页见 <a href="https://github.com/CBTdao" target="_blank" rel="noopener">github.com/CBTdao</a>，也可发邮件至 <a href="mailto:support@omc.network">support@omc.network</a>。其余团队成员保持匿名，不设公开资料页。
 安全与审计
 合约与节点客户端附有公开的自审报告，见 <a href="https://github.com/CBTdao/omc-network/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>。独立审计排在主网后的首季度（2027 年 Q1）；报告完成后会在这里公布。
 我们怎么做事
