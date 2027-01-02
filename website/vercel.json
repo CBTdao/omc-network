@@ -178,6 +178,56 @@
       "source": "/barbarian-age-play",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/zh/about",
+      "destination": "/zh/news",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/zh/team",
+      "destination": "/zh/news",
+      "permanent": true
+    },
+    {
+      "source": "/verifiable-compute",
+      "destination": "/technology",
+      "permanent": true
+    },
+    {
+      "source": "/zh/verifiable-compute",
+      "destination": "/zh/technology",
+      "permanent": true
+    },
+    {
+      "source": "/post-quantum",
+      "destination": "/technology",
+      "permanent": true
+    },
+    {
+      "source": "/zh/post-quantum",
+      "destination": "/zh/technology",
+      "permanent": true
+    },
+    {
+      "source": "/agent-economy",
+      "destination": "/technology",
+      "permanent": true
+    },
+    {
+      "source": "/zh/agent-economy",
+      "destination": "/zh/technology",
+      "permanent": true
     }
   ]
 }
