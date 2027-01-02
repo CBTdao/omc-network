@@ -70,7 +70,7 @@
 <body>
 
   <!-- ===== LIVE CLAIM STRIP ===== -->
-  <a class="live-strip" href="/airdrop"><span data-i18n="live.claim_open">🎉 <b>Airdrop claim is now open</b> — 20 OMC per entry, no closing date. Claim now →</span></a>
+  <a class="live-strip" href="/airdrop"><span data-i18n="live.claim_open">🎉 <b>Airdrop claim is now open</b> — claim now →</span></a>
 
   <!-- ===== NAV ===== -->
   <nav class="nav">
@@ -122,7 +122,7 @@
   <header class="hero">
     <canvas class="net-canvas" aria-hidden="true"></canvas>
     <div class="container">
-      <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">Live: Mainnet compute market · Airdrop claim open</span></div>
+      <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">Live: Mainnet compute market</span></div>
       <h1><span data-i18n="hero.t1">Compute for the</span><br /><span class="grad" data-i18n="hero.t2">Agent Economy</span></h1>
       <p class="sub" data-i18n="hero.sub">Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.</p>
       <p class="sub facts-line" data-i18n="facts.airdrop">Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.</p>
@@ -130,7 +130,7 @@
            a link. main.js binds these IDs automatically when present. -->
       <div class="hero-claim">
         <div class="hc-row">
-          <button class="btn btn-primary btn-lg" id="claimAllBtn" disabled>🏆 <span data-i18n="claim.btn_claim_open">Claim 20 OMC per entry</span></button>
+          <button class="btn btn-primary btn-lg" id="claimAllBtn" disabled>🏆 <span data-i18n="claim.btn_claim_open">Claim Airdrop</span></button>
           <button class="btn btn-ghost btn-lg" id="connectBtn">🦊 <span data-i18n="claim.connect">Connect Wallet</span></button>
           <span class="wallet-addr" id="walletAddr"></span>
         </div>
@@ -168,15 +168,12 @@
           <div class="hr-stat"><span data-i18n="receipt.k_fee">Settled fee</span><b>0.27 OMC</b></div>
           <div class="hr-stat"><span data-i18n="receipt.k_burn">Burned</span><b class="hr-burn">0.081 OMC</b></div>
         </div>
-        <div class="hr-ev">
-          <div><span data-i18n="receipt.k_hash">Result hash</span><code>0x90b89a01…25a96</code></div>
-          <div><span data-i18n="receipt.k_tx">On-chain steps</span><code>0x9375dd53… · 0x922db368… · 0x9c953368… · 0x0265170a…</code></div>
-        </div>
         <button class="hr-proof" id="rcProof" data-i18n="receipt.more">▸ Full verifiable record</button>
         <div class="hr-proof-body" id="rcProofBody">
           input imageHash: 0xc3bec9ce004912ae235c761700f2de5969ffc127cc821a9d34dc6ef62b579c19<br />
           specHash: 0xcf28056cb0a4dc99e365c2aa6b1d46cbf463f93c5f782969a2dbd127abb2a147<br />
           resultHash: 0x90b89a01a9e8a0d2d4251a24ec5405a57396cc6774482c803c69afb9b2725a96<br />
+          on-chain steps: 0x9375dd53… · 0x922db368… · 0x9c953368… · 0x0265170a…<br />
           provider: CPUExecutionProvider · stub: false · 63,651 B → 964,676 B<br />
           paid 10 OMC · feePaid 0.27 OMC (3% × 0.9 OMC discount) · provider 9.73 OMC<br />
           30% of fee burned via token.burn() · 70% to requester reward pool<br />
@@ -204,7 +201,7 @@
       <div class="section-head reveal">
         <div class="eyebrow" data-i18n="tk.eyebrow">Airdrop Progress</div>
         <h2 data-i18n="tk.title">Community Airdrop — Claim Live</h2>
-        <p data-i18n="tk.sub">Pool of 20,000,000 OMC. Claim is open — one transaction delivers 20 OMC per entry, with no closing date.</p>
+        <p data-i18n="tk.sub">Pool of 20,000,000 OMC. No closing date.</p>
       </div>
 
       <div class="ticker-panel reveal" id="airdropTicker">
@@ -647,7 +644,7 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/lang/en.js?v=20270101m"></script>
+  <script defer src="assets/js/lang/en.js?v=20270102a"></script>
   <script defer src="assets/js/i18n.js?v=20270101n"></script>
   <script defer src="assets/js/i18n-meta.js?v=20261027a"></script>
   <script defer src="assets/js/binance-w3w.js?v=20261027a"></script>
