@@ -33,6 +33,10 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
+# Inline SVG flags avoid Windows emoji fallback (CN/US letter squares).
+FLAG_CN = '<svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="5.00,2.40 5.62,4.15 7.47,4.20 6.00,5.32 6.53,7.10 5.00,6.05 3.47,7.10 4.00,5.32 2.53,4.20 4.38,4.15" fill="#FFDE00"/><polygon points="9.70,1.21 10.00,1.85 10.71,1.79 10.19,2.28 10.47,2.94 9.84,2.60 9.30,3.07 9.43,2.36 8.82,1.99 9.53,1.90" fill="#FFDE00"/><polygon points="11.30,3.71 11.60,4.35 12.31,4.29 11.79,4.78 12.07,5.44 11.44,5.10 10.90,5.57 11.03,4.86 10.42,4.49 11.13,4.40" fill="#FFDE00"/><polygon points="11.10,6.81 11.40,7.45 12.11,7.39 11.59,7.88 11.87,8.54 11.24,8.20 10.70,8.67 10.83,7.96 10.22,7.59 10.93,7.50" fill="#FFDE00"/><polygon points="9.30,9.11 9.60,9.75 10.31,9.69 9.79,10.18 10.07,10.84 9.44,10.50 8.90,10.97 9.03,10.26 8.42,9.89 9.13,9.80" fill="#FFDE00"/></svg>'
+FLAG_UK = '<svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#FFF" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#C8102E" stroke-width="3"/><path d="M30 0V36M0 18H60" stroke="#FFF" stroke-width="10"/><path d="M30 0V36M0 18H60" stroke="#C8102E" stroke-width="5"/></svg>'
+
 WEB = Path(__file__).resolve().parent.parent
 NEWS_DATA = WEB / "assets" / "data" / "news.js"
 LANG_EN = WEB / "assets" / "js" / "lang" / "en.js"
@@ -489,6 +493,7 @@ def render_detail(p, lang, d, template):
     page = page.replace("__LANG__", "zh" if lang == "zh" else "en")
     page = page.replace("__SWITCH_HREF__", "/" if lang == "zh" else "/zh")
     page = page.replace("__SWITCH_TEXT__", "EN" if lang == "zh" else "中文")
+    page = page.replace("__SWITCH_FLAG__", FLAG_UK if lang == "zh" else FLAG_CN)
     page = page.replace("__SWITCH_ARIA__", "Switch to English" if lang == "zh" else "切换到中文")
     page = page.replace("<!-- __META__ -->", meta)
     page = page.replace("<!-- __ARTICLE__ -->", article_html)
