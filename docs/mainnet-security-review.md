@@ -5,8 +5,15 @@ self-contained contracts; ~470 lines total). None is deployed yet.
 **Date:** 2026-12-01.
 **Reviewer:** the OMC team (self-review), using free tooling only.
 **Status:** written, compiled and executed on an in-memory EVM; Slither CI gate
-extended to cover all three; **deployment pending the user-supplied treasury /
-multisig addresses**.
+extended to cover all three.
+
+> **Update 2027-01-02:** these contracts, together with the staking, compute
+> market, instant-claim and referral contracts, are now live on BNB Smart Chain
+> mainnet (chainId 56). This page preserves the pre-deployment self-review
+> record; current deployment status, addresses and the bug bounty are on
+> [SECURITY.md](../SECURITY.md) and the
+> [Security & Bug Bounty page](https://omc.network/security). The claim ledger
+> was frozen and its Merkle root deployed on 2026-12-31.
 
 ---
 
