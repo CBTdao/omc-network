@@ -100,8 +100,8 @@ window.I18N.en = {
   "hero.t1": "Compute for the",
   "hero.t2": "Agent Economy",
   "hero.sub": "Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.",
-  "facts.airdrop": "Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.",
-  "hero.cta1": "Join the Testnet →",
+  "facts.airdrop": "Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.",
+  "hero.cta1": "See how it works →",
   "hero.cta2": "Read Whitepaper",
   "hero.link_rules": "Airdrop rules",
   "chip.chain": "⛓ Root Settlement <b>BNB Chain</b>",
@@ -199,7 +199,7 @@ window.I18N.en = {
   "ph3.l2": "Full DAO governance transition",
   "ph3.l3": "Cross-chain compute settlement expansion",
   "cta.title": "Ready to join the grid?",
-  "cta.sub": "Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.",
+  "cta.sub": "Claim your share of the 20,000,000 OMC community airdrop, or apply for $100–$500 of free compute credit.",
   "cta.b1": "🎁 Claim Airdrop",
   "cta.b2": "Run a Node",
 
@@ -815,7 +815,7 @@ window.I18N.en = {
   "nav.compute": "Compute",
   "nav.packs": "Compute Packs",
   "nav.grant": "Compute Grant",
-  "cs.packs": "Explore Compute Packs →",
+  "cs.packs": "Apply for Compute Grant →",
 
   "cs.eyebrow": "AI Compute Station",
   "cs.title": "Buy compute. The seller's stake is the guarantee.",

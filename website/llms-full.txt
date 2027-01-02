@@ -25,11 +25,13 @@ URL: https://omc.network/ · lang: en
 ## Compute for the
 Agent Economy
 Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.
-Each entry delivers 20 OMC in full at claim, in one transaction; the OMC token deploys at TGE on 1 January 2027.
+Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.
 
 Connect your wallet to claim.
 
-Airdrop rules Join the Testnet → Read Whitepaper
+Compute Grant · 3 monthsApply for $100–$500 of compute credit, freeStudios, indie developers and research teams · public application wall
+
+Airdrop rules See how it works → Read Whitepaper
 ⛓ Root Settlement BNB Chain ⚡ Scaling L2 rollup planned 🪙 Token OMC · BEP-20 🔥 Supply 1,000,000,000
 
 Live receipt · Mainnet Job #1 2027-01-01 02:59 UTC
@@ -272,7 +274,7 @@ Explainers on distributed vs decentralized compute, public benchmark data and ho
 ▶ Watch on YouTube
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Claim your share of the 20,000,000 OMC community airdrop, or apply for $100–$500 of free compute credit.
 
 Security roadmap
 

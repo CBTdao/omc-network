@@ -487,6 +487,9 @@ def render_detail(p, lang, d, template):
 
     page = template
     page = page.replace("__LANG__", "zh" if lang == "zh" else "en")
+    page = page.replace("__SWITCH_HREF__", "/" if lang == "zh" else "/zh")
+    page = page.replace("__SWITCH_TEXT__", "EN" if lang == "zh" else "中文")
+    page = page.replace("__SWITCH_ARIA__", "Switch to English" if lang == "zh" else "切换到中文")
     page = page.replace("<!-- __META__ -->", meta)
     page = page.replace("<!-- __ARTICLE__ -->", article_html)
     # Footer contract rows are driven by the feed / parameter file, not by a

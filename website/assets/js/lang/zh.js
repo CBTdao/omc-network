@@ -97,8 +97,8 @@ window.I18N.zh = {
   "hero.t1": "面向",
   "hero.t2": "智能体经济",
   "hero.sub": "Omniverse Compute（OMC）是一个去中心化物理基础设施网络（DePIN），把全球闲置 GPU 汇聚成可验证、低信任依赖的算力网络，服务于自主 AI 智能体与 AI 团队，由 BNB Chain 结算、按任务以加密资产支付。",
-  "facts.airdrop": "每份领取一次性发放 20 OMC，一笔交易完成领取；OMC 代币在 2027 年 1 月 1 日 TGE 时部署。",
-  "hero.cta1": "加入测试网 →",
+  "facts.airdrop": "每份领取一次性发放 20 OMC，一笔交易完成领取；主网、质押与空投领取已于 2027 年 1 月 1 日上线。",
+  "hero.cta1": "了解工作原理 →",
   "hero.cta2": "阅读白皮书",
   "hero.link_rules": "空投规则",
   "chip.chain": "⛓ 根结算层 <b>BNB Chain</b>",
@@ -196,7 +196,7 @@ window.I18N.zh = {
   "ph3.l2": "全面过渡至 DAO 治理",
   "ph3.l3": "跨链算力结算扩展",
   "cta.title": "准备好加入网格了吗？",
-  "cta.sub": "领取属于你的 20,000,000 OMC 社区空投份额，或立即把闲置 GPU 接入测试网。",
+  "cta.sub": "领取属于你的 20,000,000 OMC 社区空投份额，或申请 $100–$500 免费算力资助。",
   "cta.b1": "🎁 参与空投",
   "cta.b2": "运行节点",
 
@@ -797,7 +797,7 @@ window.I18N.zh = {
   "nav.compute": "算力",
   "nav.packs": "算力包",
   "nav.grant": "算力资助",
-  "cs.packs": "查看算力包 →",
+  "cs.packs": "申请算力资助 →",
 
   "cs.eyebrow": "AI 算力服务站",
   "cs.title": "买算力。卖方的质押就是担保。",
