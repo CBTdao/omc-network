@@ -36,8 +36,8 @@ CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102d" />
   <link rel="icon" type="image/png" href="/assets/img/logo.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />"""
 
-SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261208e"></script>
-  <script src="/assets/js/lang/zh.js?v=20261208e"></script>
+SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20270102c"></script>
+  <script src="/assets/js/lang/zh.js?v=20270102c"></script>
   <script src="/assets/js/i18n.js?v=20261027a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="/assets/js/main.js?v=20261208e"></script>

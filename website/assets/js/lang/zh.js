@@ -804,6 +804,7 @@ window.I18N.zh = {
   "meta.title_compute": "AI 算力服务站 — Omniverse Compute (OMC)",
   "nav.compute": "算力",
   "nav.packs": "算力包",
+  "nav.grant": "算力资助",
   "cs.packs": "查看算力包 →",
 
   "cs.eyebrow": "AI 算力服务站",

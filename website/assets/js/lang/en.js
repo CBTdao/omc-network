@@ -822,6 +822,7 @@ window.I18N.en = {
   "meta.title_compute": "AI Compute Station — Omniverse Compute (OMC)",
   "nav.compute": "Compute",
   "nav.packs": "Compute Packs",
+  "nav.grant": "Compute Grant",
   "cs.packs": "Explore Compute Packs →",
 
   "cs.eyebrow": "AI Compute Station",

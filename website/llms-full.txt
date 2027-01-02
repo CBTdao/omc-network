@@ -1219,6 +1219,8 @@ For sustained production workloads with priority job scheduling, direct technica
 - 3% protocol fee · 30% burned / 70% to the reputation reward pool
 - 2.7% fee when settling in OMC
 
+Building something small? Apply for a $100–$500 compute grant — free, applications listed publicly →
+
 How it works
 
 ### From credits to a verified result
@@ -1255,6 +1257,97 @@ OMCComputeMarket settles jobs in OMC on BNB Smart Chain (chainId 56). USD figure
 
 #### Verification before payment
 Each job carries a result hash and contract settlement record. Provider stake backs delivery, so a failed job does not consume your credits. Open the Compute Station →
+
+## Compute Grant
+URL: https://omc.network/compute-grant · lang: en
+
+Compute Grant · Open call · 2027
+
+## Apply for $100–$500 of compute. Free.
+A three-month open call for studios, independent developers and research teams building with AI. Tell us what you would run — every application is published on this page.
+
+$100–$500Compute credit per application
+3 monthsOpen call · 2027-01-02 → 2027-04-02
+FreeTo apply, and to be considered
+PublicEvery application is listed on this page
+
+What the grant is
+
+### $100 to $500 of compute credit, on us
+For work that actually needs compute — inference, rendering, fine-tuning, evaluation. Pick the amount that matches the job.
+
+01
+
+#### $100–$500 of compute credit
+Choose any whole-dollar amount between $100 and $500. The grant is credit for platform compute — the x402 inference API, compute-market jobs and compute packs — not cash.
+
+02
+
+#### Open to anyone building with AI
+Studios, independent developers, research teams and students — commercial or research. One live application per studio; tell us what you would run and roughly how much of it.
+
+03
+
+#### Public by design
+Your studio name, use case, requested amount and review status appear on the wall below the moment you apply. Your contact details are never published.
+
+How it works
+
+### From application to compute
+
+01
+
+#### Apply
+Fill in the form below — studio, use case, amount and a way to reach you. Takes a minute.
+
+02
+
+#### Listed
+Your application appears on the public wall right away with the status “Under review”.
+
+03
+
+#### Reviewed
+We read every application. Approved ones are marked “Approved” on the wall.
+
+04
+
+#### Credited
+Credit is issued in order as compute capacity comes online; we contact you first through the details you left.
+
+Apply
+
+### Request your grant
+Free to apply. Open until 2027-04-02.
+
+Studio / team name
+Website or X profile (optional)
+
+Requested amount (USD) $100 $250 $500
+
+Email or X handle Used only to reach you — never shown publicly.
+
+What would you use the compute for?
+I agree that my studio name, use case, requested amount and review status will be published on this page. Contact details stay private.
+
+#### What happens next
+
+- Listed immediately. Your application shows up on the wall as “Under review”.
+- Reviewed in order. Approved applications are marked “Approved”.
+- Credit issued. Approved grants are issued in queue order as compute comes online — we contact you first.
+
+#### Good to know
+
+- Free to apply. The grant is compute credit, not cash.
+- One live application per studio; rejected studios may reapply.
+- The open call runs three months: 2027-01-02 → 2027-04-02.
+
+Public wall
+
+### Applications
+Loading applications…
+
+Loading applications…
 
 ## OMC Testnet
 URL: https://omc.network/testnet · lang: en
