@@ -1906,7 +1906,8 @@ footer {
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .nav, .site-nav, .to-top, .cookie-bar, .wl-backdrop { display: none !important; }
+  .nav, .site-nav, .to-top, .cookie-bar, .wl-backdrop,
+  video, figure:has(video) { display: none !important; }
 }
 
 /* Facts version stamp in the footer (website/tools/inject_facts.py). Deliberately

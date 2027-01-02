@@ -235,21 +235,21 @@ Roadmap
 
 ### From Testnet to Global Grid
 
-Phase 1 · 2026 Q4 · In progress
+Phase 1 · 2026 Q4 · Completed
 
 #### Infrastructure & Testnet
 
 - Smart contract deployment on BNB Chain testnet
 - Open-source node client release
 - Public testnet launch
-- 2% community airdrop campaign built — participation open now, claim opens with mainnet
+- 2% community airdrop campaign built — participation open, claim live since mainnet
 
-Phase 2 · 2027 Q1 · Planned
+Phase 2 · 2027 Q1 · In progress
 
 #### Mainnet & Compute Activation
 
-- Mainnet launch — 1 January 2027
-- Airdrop opens — claim window and staking open on day one
+- Mainnet live since 1 January 2027
+- Airdrop claim open — claim window and staking live since day one
 - Provider rewards & compute activation
 - HuggingFace & Blender plugin integration
 
@@ -826,7 +826,7 @@ The characteristics OMC intends to differentiate on — verification policy by j
 Phase | Target | Deliverables | Status and evidence
 
 1 | 2026 Q4 | Testnet smart-contract deployment on BNB Chain, open-source node client, public testnet, community airdrop campaign built with participation open | In progress. Testnet live on BNB Chain testnet (Chapel); token tOMC at 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671; staking contract OMCStaking at 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6; compute market OMCComputeMarket at 0x7664f1e73c2CBCbaFE636a653C173378C369C40A; explorer testnet.bscscan.com; repository github.com/CBTdao/omc-network; testnet tokens carry no monetary value; 2% community airdrop (20,000,000 OMC) — tasks and entry registration are open from this phase, while the claim window opens with mainnet and staking on 1 January 2027 and runs for three months
-2 | 2027 Q1 (1 January) | Mainnet launch, community airdrop claim opens (claim window and staking from day one), reward emission start, Hugging Face and Blender integrations, independent audit report | Planned. Mainnet opens on 1 January 2027. The community airdrop claim window and staking open at the same moment, so the OMC a wallet accumulated during the campaign — registration has been open since Phase 1 — becomes claimable and stakeable together. Reward emissions, the Hugging Face and Blender integrations and the first independent audit is commissioned within this phase, with its report published here on completion
+2 | 2027 Q1 (1 January) | Mainnet launch, community airdrop claim opens (claim window and staking from day one), reward emission start, Hugging Face and Blender integrations, independent audit report | In progress. Mainnet went live on 1 January 2027, and the community airdrop claim window and staking opened with it, so the OMC a wallet accumulated during the campaign — registration has been open since Phase 1 — is claimable and stakeable now. Reward emissions, the Hugging Face and Blender integrations and the first independent audit remain to be delivered in this phase, with the audit report published here on completion
 3 | 2027 Q4 and later | TEE tier, zero-knowledge verification research results, DAO transition, cross-chain settlement | Planned
 
 Each milestone will be accompanied by measurable indicators published on the dashboard: active nodes, total TFLOPS, jobs completed, verified failure rate, settled volume and average time to settlement.
