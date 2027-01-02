@@ -2728,3 +2728,305 @@ body:has(.hero-claim) .hero-receipt { order: 5; }
 /* Compute Packs: keep the live activity ticker and rail visible (site-wide
    atmosphere is a core principle); only the decorative 3D cube stays off. */
 body:has(.pack-hero) .omc-cube-stage { display: none !important; }
+
+/* ============================================================
+   V4 DESIGN SYSTEM — CONTEMPORARY COMPUTE (2026)
+   Moves the site from the 2017-2021 Web3 landing-page template
+   to a 2026 asymmetric Bento layout with real product & live
+   participation as the visual centre of gravity.
+   HARD RULE: every atmosphere layer stays ON and visible —
+   .omc-ticker, .omc-happen, .omc-online, .omc-chainlive,
+   .omc-rail, .omc-cube-stage, .omc-reel, .net-canvas.
+   ============================================================ */
+:root {
+  --bg: #080d17;
+  --bg-deep: #050912;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-strong: rgba(255, 255, 255, 0.072);
+  --border: rgba(190, 214, 245, 0.12);
+  --border-strong: rgba(190, 214, 245, 0.24);
+  --accent: #7fb4f5;
+  --accent-2: #b8d6ff;
+  --accent-soft: rgba(127, 180, 245, 0.12);
+  --gold: #e0c186;
+  --text: #eff3fa;
+  --muted: #9aa8bd;
+  --muted-2: #72809a;
+  --green: #48c98a;
+  --orange: #e8b678;
+  --red: #e8707e;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+}
+
+/* Soft low-saturation depth wash — no violet fog, no hard terminal grid */
+body::before {
+  animation: none !important;
+  background:
+    radial-gradient(1000px 560px at 82% -14%, rgba(127, 180, 245, 0.115), transparent 62%),
+    radial-gradient(760px 480px at 8% 26%, rgba(160, 196, 240, 0.055), transparent 64%),
+    radial-gradient(920px 540px at 50% 108%, rgba(224, 193, 134, 0.045), transparent 62%),
+    linear-gradient(180deg, #080d17 0%, #060a13 100%) !important;
+}
+body::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 86% 58% at 50% 0%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 86% 58% at 50% 0%, #000 25%, transparent 100%);
+}
+
+a { color: var(--accent-2); }
+a:hover { color: #dbeaff; text-shadow: 0 0 18px rgba(127, 180, 245, 0.28); }
+h1, h2, h3, h4 { letter-spacing: -0.03em; line-height: 1.15; }
+
+/* ---- 1. LIVE ACTIVITY BAR (top ticker: ON, 2026 finish) ---- */
+.net-canvas { opacity: 0.85; filter: saturate(0.7); }
+.omc-ticker {
+  background: rgba(9, 15, 26, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+.omc-ticker-tag {
+  background: linear-gradient(135deg, #1b2b47, #142038) !important;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+.omc-ticker-tag .omc-ticker-dot {
+  background: var(--green) !important;
+  box-shadow: 0 0 0 3px rgba(72, 201, 138, 0.18), 0 0 10px rgba(72, 201, 138, 0.7) !important;
+}
+.omc-ticker-item { color: #c7d3e6 !important; font-size: 12.5px !important; }
+.omc-ticker-item::before { background: var(--gold) !important; }
+.omc-ticker-item a { color: var(--accent-2) !important; }
+
+/* ---- 2. HAPPENING NOW: live people + on-chain board, ON and prominent ---- */
+.omc-happen { padding: 0 0 10px; }
+.omc-happen-head { margin-bottom: 14px; }
+.omc-happen-title { font-size: 17px; font-weight: 700; }
+.omc-happen-title .omc-live { background: linear-gradient(135deg, #c98b6a, #b45e63) !important; color: #fff !important; }
+.omc-online {
+  background: rgba(72, 201, 138, 0.09) !important;
+  border: 1px solid rgba(72, 201, 138, 0.28) !important;
+  border-radius: 999px !important;
+  color: #c6f2dc !important;
+  padding: 4px 12px !important;
+  font-size: 12.5px !important;
+}
+.omc-online-num { font-size: 14px !important; letter-spacing: -0.02em; }
+.omc-online-dot { background: var(--green) !important; box-shadow: 0 0 0 3px rgba(72, 201, 138, 0.16) !important; }
+.omc-rail-card, .omc-chainlive-card, .omc-stake-stream {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.02)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+.omc-rail-card:hover { border-color: rgba(127, 180, 245, 0.38) !important; }
+.omc-rail-tag, .omc-chainlive-tag {
+  background: rgba(127, 180, 245, 0.11) !important;
+  color: var(--accent-2) !important;
+  border-radius: 999px !important;
+}
+.omc-chainlive-tag { color: var(--gold) !important; background: rgba(224, 193, 134, 0.1) !important; }
+.omc-chainlive-dot { background: var(--green) !important; box-shadow: 0 0 0 3px rgba(72, 201, 138, 0.16) !important; }
+.omc-chainlive-num { font-size: 20px !important; letter-spacing: -0.02em; }
+.omc-cube-stage { filter: saturate(0.72) brightness(0.94); }
+.omc-reel { opacity: 0.95; }
+.omc-reel-pill { background: rgba(255, 255, 255, 0.04); border-color: var(--border); border-radius: 999px; }
+
+/* ---- 3. TOP ANNOUNCEMENT + NAV ---- */
+.live-strip {
+  padding: 9px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #dbe6f6 !important;
+  background: linear-gradient(90deg, rgba(16, 26, 44, 0.96), rgba(11, 18, 32, 0.96)) !important;
+  border-bottom: 1px solid rgba(224, 193, 134, 0.28) !important;
+}
+.live-strip b { color: var(--gold) !important; }
+.live-strip:hover { background: linear-gradient(90deg, rgba(21, 33, 54, 0.98), rgba(14, 23, 40, 0.98)) !important; }
+
+.nav { background: rgba(6, 10, 19, 0.82) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.nav-inner { height: 66px; }
+.nav-links a:not(.nav-cta).active { color: var(--accent-2) !important; }
+.nav-cta {
+  background: linear-gradient(135deg, #dce9ff, #a9cbff) !important;
+  color: #081224 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 22px rgba(127, 180, 245, 0.22) !important;
+  font-weight: 750 !important;
+}
+.nav-cta:hover { filter: brightness(1.04) !important; color: #081224 !important; }
+.nav-drop-menu { background: rgba(12, 19, 33, 0.97) !important; border-color: var(--border-strong) !important; border-radius: 12px !important; }
+
+/* ---- 4. BUTTONS + TYPOGRAPHY ---- */
+.btn, .btn-lg { border-radius: 11px !important; font-weight: 700 !important; }
+.btn-primary, .hero-actions .btn-primary {
+  background: linear-gradient(135deg, #dce9ff 0%, #a9cbff 100%) !important;
+  color: #081224 !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 10px 28px rgba(127, 180, 245, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  animation: none !important;
+}
+.btn-primary::after { display: none !important; }
+.btn-primary:hover { background: linear-gradient(135deg, #eaf2ff 0%, #bad7ff 100%) !important; color: #081224 !important; filter: none !important; }
+.btn-primary:disabled { opacity: 0.62 !important; }
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.085) !important; color: var(--accent-2) !important; }
+
+.hero h1 .grad, .grad, .airdrop-hero-num, .stat .num {
+  background: linear-gradient(115deg, #f3f7ff 0%, #c8ddfb 52%, #8fb9f2 100%) !important;
+  animation: none !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+.eyebrow { color: var(--gold) !important; letter-spacing: 0.13em !important; font-size: 11px !important; }
+.hero-badge {
+  background: rgba(127, 180, 245, 0.07) !important;
+  border: 1px solid rgba(224, 193, 134, 0.28) !important;
+  border-radius: 999px !important;
+  color: #d6e4f7 !important;
+}
+.hero-badge .dot { background: var(--green) !important; box-shadow: 0 0 0 3px rgba(72, 201, 138, 0.14) !important; }
+.chip {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  color: var(--muted) !important;
+}
+.chip b { color: var(--text) !important; }
+
+/* ---- 5. BENTO SURFACES ---- */
+.card, .stat, .ticker-panel, .hero-claim, .hero-receipt, .arch-row, .tier,
+.reward-card, .calc-card, .cta-band, .security-note, .pack-proof,
+.verify-card, .step-card, .news-card, .post-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.card:hover, .reward-card:hover, .news-card:hover, .post-card:hover {
+  border-color: rgba(127, 180, 245, 0.34) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  transform: translateY(-2px);
+}
+.section:nth-of-type(even) { background-image: none !important; }
+
+/* ---- 6. 2026 ASYMMETRIC TWO-COLUMN HERO ----
+   Left: one strong claim, the one-step claim action, chain facts.
+   Right: job #1 real output framed as a product window.
+   The happening rail sits immediately below, so live people and
+   live block height are visible in the first screen. */
+body:has(.hero-claim) .hero { padding: 38px 0 30px !important; }
+body:has(.hero-claim) .hero .container {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-areas:
+    "badge receipt"
+    "title receipt"
+    "claim receipt"
+    "meta receipt"
+    "sub receipt"
+    "facts receipt";
+  column-gap: 40px;
+  row-gap: 0;
+  align-items: start;
+  text-align: left !important;
+}
+body:has(.hero-claim) .hero-badge { grid-area: badge; justify-self: start; margin-bottom: 18px !important; }
+body:has(.hero-claim) .hero h1 {
+  grid-area: title;
+  font-size: clamp(44px, 4.3vw, 60px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.045em !important;
+  margin-bottom: 0 !important;
+}
+body:has(.hero-claim) .hero-claim { grid-area: claim; margin-top: 24px !important; max-width: none !important; width: 100%; padding: 16px !important; }
+body:has(.hero-claim) .hero-meta { grid-area: meta; margin-top: 16px !important; }
+body:has(.hero-claim) .hero p.sub { grid-area: sub; margin: 22px 0 0 !important; text-align: left !important; font-size: 14.5px !important; color: var(--muted); }
+body:has(.hero-claim) .hero p.facts-line { grid-area: facts; margin: 8px 0 0 !important; text-align: left !important; font-size: 13px !important; }
+body:has(.hero-claim) .hero-receipt { grid-area: receipt; margin: 0 !important; max-width: none !important; padding: 16px !important; border-color: var(--border-strong) !important; position: relative; }
+body:has(.hero-claim) .hero-receipt::before {
+  content: ""; position: absolute; top: -1px; left: -1px;
+  width: 68px; height: 2px; background: var(--gold);
+}
+body:has(.hero-claim) .hero-meta .hc-links,
+body:has(.hero-claim) .hero-chain { justify-content: flex-start !important; }
+body:has(.hero-claim) .hero-claim .hc-row { justify-content: flex-start; }
+@media (min-width: 980px) {
+  body:has(.hero-claim) .hero-claim .hc-row .btn-primary {
+    flex: 1 1 auto !important; white-space: normal !important;
+    line-height: 1.3 !important; font-size: 14px !important; padding: 12px 16px !important; text-align: center;
+  }
+  body:has(.hero-claim) .hero-claim .hc-row .btn-ghost { flex: none !important; white-space: nowrap !important; }
+}
+
+.hr-live, .tk-live, .hr-live .dot, .tk-live-dot, .pack-tag, .pack-proof a, .pack-notes a { color: var(--gold) !important; }
+.hr-live .dot, .tk-live-dot { background: var(--green) !important; box-shadow: 0 0 0 3px rgba(72, 201, 138, 0.16) !important; }
+.hr-hook { color: var(--text) !important; font-weight: 650; margin: 12px 0 !important; }
+.hr-compare { border: 1px solid var(--border) !important; border-radius: 10px !important; }
+.hr-tag { background: rgba(8, 13, 23, 0.86) !important; border: 1px solid var(--border-strong) !important; border-radius: 6px !important; }
+.hr-handle { background: var(--accent) !important; }
+.hr-handle::after { background: var(--accent) !important; color: #081224 !important; }
+.hr-stat { background: rgba(255, 255, 255, 0.028) !important; border-radius: 9px !important; }
+.hr-burn { color: var(--orange) !important; }
+.hr-ev code { color: var(--accent-2) !important; }
+.hr-cycle { font-size: 10px !important; letter-spacing: 0.08em !important; }
+.hr-cycle b { color: var(--gold) !important; }
+
+/* Live participation feed: Bento rows with real wallet addresses */
+.ticker-panel .tk-row { border-radius: 9px; }
+.ticker-panel .tk-row code, .ticker-panel .tk-wallet { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.progress-fill, .omc-progress { background: linear-gradient(90deg, #8fb9f2, #e0c186) !important; box-shadow: none !important; border-radius: 999px !important; }
+.omc-pagefx-bar { height: 2px !important; }
+.omc-pagefx-bar > i { background: linear-gradient(90deg, transparent, var(--gold), transparent) !important; animation: none !important; }
+.omc-pagefx-chip, .omc-home-mile { border-radius: 999px !important; }
+.omc-home-mile { background: rgba(224, 193, 134, 0.1) !important; }
+.omc-home-mile .omc-fx-dot, .omc-node-pulse { background: var(--gold) !important; }
+.pack-price { color: var(--text) !important; }
+
+/* ---- 7. SINGLE COLUMN ON TABLET / PHONE; CLAIM STAYS AT THE TOP ---- */
+@media (max-width: 979px) {
+  body:has(.hero-claim) .hero .container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  body:has(.hero-claim) .hero-badge { order: 1; align-self: flex-start; }
+  body:has(.hero-claim) .hero h1 { order: 2; font-size: clamp(36px, 6vw, 50px) !important; }
+  body:has(.hero-claim) .hero-claim { order: 3; margin-top: 20px !important; }
+  body:has(.hero-claim) .hero-meta { order: 4; }
+  body:has(.hero-claim) .hero-receipt { order: 5; margin-top: 20px !important; width: 100%; max-width: 780px !important; }
+  body:has(.hero-claim) .hero p.sub { order: 6; margin: 20px 0 0 !important; }
+  body:has(.hero-claim) .hero p.facts-line { order: 7; }
+  body:has(.hero-claim) .hero-meta .hc-links { justify-content: flex-start !important; }
+}
+@media (max-width: 720px) {
+  .container { padding: 0 18px; }
+  .nav-inner { height: 60px; }
+  body:has(.hero-claim) .hero { padding: 22px 0 26px !important; }
+  .hero-claim, .hero-receipt { padding: 14px !important; }
+  .card, .omc-rail-card { border-radius: 14px !important; }
+  .live-strip { font-size: 11.5px !important; }
+}
