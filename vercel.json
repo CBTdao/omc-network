@@ -54,42 +54,42 @@
     },
     {
       "source": "/about",
-      "destination": "/news#about",
+      "destination": "/news",
       "permanent": true
     },
     {
       "source": "/zh/about",
-      "destination": "/zh/news#about",
+      "destination": "/zh/news",
       "permanent": true
     },
     {
       "source": "/verifiable-compute",
-      "destination": "/technology#verifiable-compute",
+      "destination": "/technology",
       "permanent": true
     },
     {
       "source": "/zh/verifiable-compute",
-      "destination": "/zh/technology#verifiable-compute",
+      "destination": "/zh/technology",
       "permanent": true
     },
     {
       "source": "/post-quantum",
-      "destination": "/technology#post-quantum",
+      "destination": "/technology",
       "permanent": true
     },
     {
       "source": "/zh/post-quantum",
-      "destination": "/zh/technology#post-quantum",
+      "destination": "/zh/technology",
       "permanent": true
     },
     {
       "source": "/agent-economy",
-      "destination": "/technology#agent-economy",
+      "destination": "/technology",
       "permanent": true
     },
     {
       "source": "/zh/agent-economy",
-      "destination": "/zh/technology#agent-economy",
+      "destination": "/zh/technology",
       "permanent": true
     }
   ]
