@@ -36,7 +36,7 @@ test("footer Architecture link always targets an anchor that exists", () => {
     const re = /<a href="([^"]*#about)"[^>]*data-i18n="f\.arch"/g;
     let m;
     while ((m = re.exec(s))) {
-      assert.equal(m[1], "/about#about", `${path.relative(ROOT, f)} f.arch -> ${m[1]}`);
+      assert.equal(m[1], "/news#about", `${path.relative(ROOT, f)} f.arch -> ${m[1]}`);
     }
   }
   assert.match(read(path.join(WEB, "news.html")), /id="about"/);

@@ -134,7 +134,7 @@ function showToast(msg) {
      entries = 200 OMC. The bonus is
      read from window.OMCReferral (assets/js/referral.js); the pool itself
      is unchanged — referral entries only redistribute slots inside it.
-   - Daily cap: 1 entry / calendar day (resets 00:00 UTC+8)
+   - Daily cap: 2 entries / calendar day (resets 00:00 UTC+8)
    - PARTICIPATION is open now (no calendar gate) — see the two-gate note
      below for why participation and claim are separate dates
    - During the campaign: page DISPLAYS accumulated OMC

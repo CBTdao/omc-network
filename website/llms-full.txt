@@ -788,7 +788,7 @@ Unexpected offline during an active job | 5%
 Incorrect output (failed verification) | 30%
 Proven fraud or fake heartbeat | 100%
 
-Slashed tokens are allocated 50% to compensate affected requesters, 30% to the DAO Treasury and 20% burned (Burn = Slashed × 20%). These penalty sizes are constants in the compute-market contract, which is live on testnet and not yet deployed on mainnet.
+Slashed tokens are allocated 50% to compensate affected requesters, 30% to the DAO Treasury and 20% burned (Burn = Slashed × 20%). These penalty sizes are constants in the compute-market contract, deployed on both BNB Chain testnet (chain 97) and mainnet (chain 56).
 Staking rewards carry a published ceiling. Reward emission is a rate per second (§7.4), and a fixed rate pays the same absolute amount however little is staked. A nearly empty pool would therefore imply a meaningless annualised return. The contract clamps what it actually pays:
 > rate in force = min( emissionPerSecond , total staked × maxAprBps ÷ 10,000 ÷ 365 days )
 maxAprBps is a contract parameter, and the contract itself bounds it to a maximum of 10,000 basis points — 100% per year. The two deployed staking contracts carry their own values: mainnet (chain 56) is configured at 2,000 basis points (20% per year) and testnet (chain 97) at the 10,000 bps bound (100% per year). The value in force is readable from the contract and may be changed within the 10,000 bps bound. Three properties matter. First, the ceiling is enforced by the contract, not by policy: both the ceiling and the rate in force are readable from it at any time. Second, it needs no price oracle, because rewards and stake are denominated in the same token, so the bound is arithmetic and cannot be dodged by moving the price. Third, it is a maximum, not a promise — it bounds what a staker can be paid per unit of stake and never raises it. While stake is small the ceiling binds and the flat schedule is irrelevant; as stake grows the ceiling stops binding on its own and the schedule in §7.4 takes over. With the mainnet parameters in force (a 10,000,000 OMC year-one schedule under a 20% ceiling) the crossover sits at 50,000,000 OMC staked across the network; on the testnet's 0.01 OMC/s schedule (315,360 OMC per year) under the 100% bound it sits at 315,360 OMC.
@@ -800,7 +800,7 @@ Staking only has meaning if the stake is doing work. In OMC it performs three co
 3. The stake earns a settlement discount. A buyer paying in OMC rather than a stablecoin receives a reduction on the protocol fee described in §7.1. The discount is a contract constant (OMC_FEE_DISCOUNT_BPS = 1000), not a return: it changes what a buyer pays, not what a staker earns. It is deliberately modest, because an aggressive discount would convert a security deposit into a yield product and attract capital with no intention of running hardware.
 Job lifecycle. A job moves through a fixed state machine: escrowed → assigned → delivered → settled, with disputed, refunded and cancelled as terminal branches. The buyer may cancel an unassigned job and recover the escrow in full. Once a result is delivered, the buyer has a 48-hour dispute window (§5) to contest it; uncontested results release automatically, so payment cannot be stalled indefinitely by buyer inaction.
 Verification policy is chosen per job. Buyers pick the assurance level their workload justifies — spot-check re-execution of a sample, full redundant execution across independent nodes, or hardware attestation (TEE) — and the cost scales with it. This keeps cheap, low-risk jobs cheap rather than forcing every buyer to pay for redundant execution they do not need.
-Scope at launch. The market is deployed on testnet (chain 97), where it settles test jobs; it does not sell production compute and publishes no price list or rate — buyers quote their own ceiling and the arithmetic is shown, not an offer. The token, vesting vault and staking contract are live on mainnet (chain 56); the market contract's mainnet deployment is scheduled ahead of TGE (1 January 2027).
+Scope today. The market contract is live on mainnet (chain 56) alongside the token, vesting vault and staking contract, and also settles test jobs on testnet (chain 97). It publishes no fixed price list or rate — buyers quote their own ceiling and the arithmetic is shown, not an offer.
 
 ### 8 · Governance
 Governance moves from team-led to community-led in stages.
@@ -825,7 +825,7 @@ The characteristics OMC intends to differentiate on — verification policy by j
 ### 10 · Roadmap
 Phase | Target | Deliverables | Status and evidence
 
-1 | 2026 Q4 | Testnet smart-contract deployment on BNB Chain, open-source node client, public testnet, community airdrop campaign built with participation open | In progress. Testnet live on BNB Chain testnet (Chapel); token tOMC at 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671; staking contract OMCStaking at 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6; compute market OMCComputeMarket at 0x7664f1e73c2CBCbaFE636a653C173378C369C40A; explorer testnet.bscscan.com; repository github.com/CBTdao/omc-network; testnet tokens carry no monetary value; 2% community airdrop (20,000,000 OMC) — tasks and entry registration are open from this phase, while the claim window opens with mainnet and staking on 1 January 2027 and runs for three months
+1 | 2026 Q4 | Testnet smart-contract deployment on BNB Chain, open-source node client, public testnet, community airdrop campaign built with participation open | Completed. Testnet live on BNB Chain testnet (Chapel); token tOMC at 0xBEB21E40FB50A0F4ba9287C2058DC7851e450671; staking contract OMCStaking at 0xa70B8506a1a614Fd83D0C70d73Da1E21fdcf1fB6; compute market OMCComputeMarket at 0x7664f1e73c2CBCbaFE636a653C173378C369C40A; explorer testnet.bscscan.com; repository github.com/CBTdao/omc-network; testnet tokens carry no monetary value; 2% community airdrop (20,000,000 OMC) — tasks and entry registration are open from this phase, registration opened in this phase and claims opened with mainnet and staking on 1 January 2027 with no closing date
 2 | 2027 Q1 (1 January) | Mainnet launch, community airdrop claim opens (claim window and staking from day one), reward emission start, Hugging Face and Blender integrations, independent audit report | In progress. Mainnet went live on 1 January 2027, and the community airdrop claim window and staking opened with it, so the OMC a wallet accumulated during the campaign — registration has been open since Phase 1 — is claimable and stakeable now. Reward emissions, the Hugging Face and Blender integrations and the first independent audit remain to be delivered in this phase, with the audit report published here on completion
 3 | 2027 Q4 and later | TEE tier, zero-knowledge verification research results, DAO transition, cross-chain settlement | Planned
 
@@ -1655,19 +1655,19 @@ Commitment | None required; discounts need 1–3 year commitments | No commitmen
 Payment | Fiat, via vendor billing | OMC or supported stablecoins (USDT / USDC on BNB Chain)
 Result verification | Provider trust | Tiered verification policy per job type (spot-check re-execution, redundancy, TEE)
 
-Design commitments reflect OMC whitepaper v3.0 and are stated as intent, not as shipped functionality. OMC is in testnet; mainnet opens on 1 January 2027. Nothing here is a price commitment, a service-level commitment or an offer to sell compute.
+Design commitments reflect OMC whitepaper v3.0 and are stated as intent, not as shipped functionality. Mainnet, staking and the airdrop claim window went live on 1 January 2027; no OMC network compute rate has been published. Nothing here is a price commitment, a service-level commitment or an offer to sell compute.
 Comparing against a real purchase? This page compares list prices. The AI Compute Station is the buyer-facing side of the network — it lets you quote a job and escrow against it, with the provider's staked OMC standing behind delivery. It is a testnet tool; it does not sell compute and publishes no rates.
 
 Questions
 
 ### Frequently asked questions
 
-Why is there no OMC price in the calculator? Because there is no published OMC network rate to quote. The mainnet opens on 1 January 2027, and until rates are set and published, any figure we printed would be an invention. Instead the calculator lets you type your own hypothetical rate and shows you the arithmetic — clearly labelled as your assumption, not our price.
+Why is there no OMC price in the calculator? Because there is no published OMC network rate to quote. Mainnet went live on 1 January 2027, and until rates are set and published, any figure we printed would be an invention. Instead the calculator lets you type your own hypothetical rate and shows you the arithmetic — clearly labelled as your assumption, not our price.
 What exactly does "per GPU-hour" mean in the table? Hyperscalers sell GPU capacity inside fixed machine shapes. AWS p5.48xlarge, Google's a3-highgpu-8g and Azure's ND96isr H100 v5 each bundle eight H100 GPUs, so the honest comparable number is the node price divided by eight. Comparing a per-node price against a per-GPU price is the single most common way GPU price tables mislead — a headline "$49.24" can be more expensive per GPU than a "$3.99" once the unit is aligned.
 Do these figures include storage, networking and support? No. They are compute list prices only. Storage, egress, load balancers, snapshots and any support tier sit on top, and for sustained deployments those lines are material — egress alone commonly adds four figures a month for a mid-sized training cluster.
 Why not show spot, reserved or committed-use rates? Spot and committed rates are real and often far lower, but they are not like-for-like: spot capacity can be reclaimed, and committed-use discounts require one- to three-year commitments and often exclude the newest GPU families. Mixing them into one table is how "cheapest" claims get made. This page sticks to on-demand list prices, which are the only rates that are both published and directly comparable.
 How current is this data, and how often is it updated? The rates were observed in September 2026 from vendor pricing pages. GPU pricing changes frequently, so we date every figure rather than presenting it as permanent. Treat this as a well-sourced starting point for your own modelling, and confirm live pricing with the vendor before you commit budget.
-Can I buy compute on OMC today? No. OMC is operating a public testnet. Mainnet — when the network can accept paying jobs and providers can earn — opens on 1 January 2027. You can join the testnet now and register for the community airdrop, but there is no compute to purchase and no price to pay.
+Can I buy compute on OMC today? OMC mainnet, staking and the community airdrop claim went live on 1 January 2027, and the compute-market contract is deployed on BNB Smart Chain. The network publishes no fixed compute rate: buyers quote their own ceiling and settlement is by verified result. To try compute credit first, apply for a $100–$500 Compute Grant.
 
 ### Model your own workload
 The methodology behind OMC's delivered-cost comparisons, and the full billing design, are documented in the whitepaper.
@@ -1841,13 +1841,13 @@ In 'The Intelligence Age' (Sep 2024), OpenAI's CEO argues intelligence becomes a
 
 Governance Oct 2, 2026
 
-#### Mainnet is locked for Jan 1 2027 — here's everything that ships with it
-Phase 1 covers testnet deployment on BNB Chain, the open-source node client, the public testnet and the 2% community airdrop. Mainnet — airdrop claims and staking included — opens Jan 1 2027, so OMC you accumulate becomes claimable and stakeable the same moment. Zero-knowledge verification and full DAO governance follow from 2027 Q4. See the roadmap →
+#### Mainnet is live — here's everything that shipped with it
+Phase 1 delivered testnet contracts on BNB Chain, the open-source node client, the public testnet and the 2% community airdrop. Mainnet — airdrop claims and staking included — went live on 1 January 2027, so OMC accumulated during the campaign is claimable and stakeable now. Zero-knowledge verification and full DAO governance follow from 2027 Q4. See the roadmap →
 
 Airdrop Sep 30, 2026
 
 #### How to grab one of 1,000,000 OMC airdrop slots: 20,000,000 OMC, claim open on mainnet
-20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: a wallet signature is enough, with two optional X tasks. Each wallet can bank up to 5 entries, plus up to 5 more by inviting friends — 10 at most, one per day. Claiming opens with mainnet on Jan 1 2027. Register now →
+20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: connect a wallet and confirm one claim transaction, with two optional X tasks. Each wallet can claim up to 5 base entries, plus up to 5 more by inviting friends — 10 at most, up to two per day. Claiming is open now with no closing date. Claim now →
 
 Engineering Sep 29, 2026
 

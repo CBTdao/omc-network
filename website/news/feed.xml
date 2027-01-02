@@ -249,12 +249,12 @@
       <description>In &#x27;The Intelligence Age&#x27; (Sep 2024), OpenAI&#x27;s CEO argues intelligence becomes a utility as its cost falls toward the price of energy — making compute supply and power access the hard constraints. OMC is built for exactly that world. Analysis → (industry commentary, not investment advice)</description>
     </item>
     <item>
-      <title>Mainnet is locked for Jan 1 2027 — here&#x27;s everything that ships with it</title>
+      <title>Mainnet is live — here&#x27;s everything that shipped with it</title>
       <link>https://omc.network/whitepaper#sec5</link>
       <guid isPermaLink="false">omc-news-en-n5</guid>
       <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
       <category>Governance</category>
-      <description>Phase 1 covers testnet deployment on BNB Chain, the open-source node client, the public testnet and the 2% community airdrop. Mainnet — airdrop claims and staking included — opens Jan 1 2027, so OMC you accumulate becomes claimable and stakeable the same moment. Zero-knowledge verification and full DAO governance follow from 2027 Q4. See the roadmap →</description>
+      <description>Phase 1 delivered testnet contracts on BNB Chain, the open-source node client, the public testnet and the 2% community airdrop. Mainnet — airdrop claims and staking included — went live on 1 January 2027, so OMC accumulated during the campaign is claimable and stakeable now. Zero-knowledge verification and full DAO governance follow from 2027 Q4. See the roadmap →</description>
     </item>
     <item>
       <title>OMC testnet is live on BNB Chain — and you can run a node in 4 steps, no waitlist</title>
@@ -270,7 +270,7 @@
       <guid isPermaLink="false">omc-news-en-n2</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
       <category>Airdrop</category>
-      <description>20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: a wallet signature is enough, with two optional X tasks. Each wallet can bank up to 5 entries, plus up to 5 more by inviting friends — 10 at most, one per day. Claiming opens with mainnet on Jan 1 2027. Register now →</description>
+      <description>20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: connect a wallet and confirm one claim transaction, with two optional X tasks. Each wallet can claim up to 5 base entries, plus up to 5 more by inviting friends — 10 at most, up to two per day. Claiming is open now with no closing date. Claim now →</description>
     </item>
     <item>
       <title>The full OMC blueprint is live: architecture, verification, slashing and tokenomics in one place</title>
