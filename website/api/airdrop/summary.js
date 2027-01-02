@@ -20,6 +20,9 @@ const { ensureSchema } = require("../_lib/migrate");
 const POOL_REMAINING_SEL = "0xa4554484"; /* OMCAirdrop.poolRemaining() — see airdrop-claim.test.mjs */
 const INSTANT_TOTAL_SEL = "0x3ce57f46";  /* OMCInstantClaim.totalEntriesClaimed() */
 const { CONTRACT: INSTANT_CLAIM_CONTRACT } = require("../_lib/instant-claim");
+const { CONTRACT: ALLOCATION_CONTRACT, MAX_ENTRIES_TOTAL } = require("../_lib/allocation");
+const ALLOC_TOTAL_SEL = "0x927416c0";  /* OMCRegistration.totalRegistered() */
+const ALLOC_REMAIN_SEL = "0x253dc17f"; /* OMCRegistration.entriesRemaining() */
 const BSC_RPC = process.env.BSC_RPC_URL || "https://bsc-dataseed.bnbchain.org";
 
 function claimContract() {
@@ -81,6 +84,24 @@ async function readPoolOnChain() {
  * page falls back to its static copy instead of showing zeros as if they were
  * real. Zeros that mean "no data" are a lie with a straight face.
  */
+async function readDeferred() {
+  const blank = { contract: ALLOCATION_CONTRACT, cap: MAX_ENTRIES_TOTAL, totalRegistered: null, entriesRemaining: null };
+  try {
+    const [total, remaining] = await Promise.all([
+      ethCallUint(ALLOCATION_CONTRACT, ALLOC_TOTAL_SEL),
+      ethCallUint(ALLOCATION_CONTRACT, ALLOC_REMAIN_SEL),
+    ]);
+    return {
+      contract: ALLOCATION_CONTRACT,
+      cap: MAX_ENTRIES_TOTAL,
+      totalRegistered: total === null ? null : Number(total),
+      entriesRemaining: remaining === null ? null : Number(remaining),
+    };
+  } catch (_) {
+    return blank;
+  }
+}
+
 async function readTotals(pool) {
   try {
     const { rows } = await pool.query(
@@ -146,6 +167,7 @@ module.exports = async function handler(req, res) {
       caps: { ...CAPS, total: CAPS.base + CAPS.referral },
       totals: await readTotals(pool),
       pool: await readPoolOnChain(),
+      deferred: await readDeferred(),
       recent: await readRecent(pool),
     });
   }

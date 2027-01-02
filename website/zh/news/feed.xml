@@ -6,8 +6,16 @@
     <description>泛宇宙算力（OMC）官方动态：测试网里程碑、空投活动、工程进展与治理公告。</description>
     <language>zh-cn</language>
     <atom:link href="https://omc.network/zh/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>一期空投已归档 · OMC 份额登记现已开放</title>
+      <link>https://omc.network/zh/allocation</link>
+      <guid isPermaLink="false">omc-news-zh-allocation-2027</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>空投</category>
+      <description>一期 8000+ 份待发放。新一轮份额登记开放中：一笔交易自选 1–100 份（每份 0.01 BNB），登记窗口结束后统一发放 OMC。</description>
+    </item>
     <item>
       <title>收入门控排放：同一个说法背后的三种机制</title>
       <link>https://omc.network/zh/news/revenue-gated-emissions</link>
@@ -177,12 +185,12 @@
       <description>论坛新文：深挖互联层，那张人人最后才计价的大账单。800G 端口、spine-leaf 拓扑背后的基数数学，以及为什么一条超额订阅的上联就能拖垮整次训练任务。阅读 →</description>
     </item>
     <item>
-      <title>OMC 空投已开放：2000 万 OMC、100 万份 · 主网领取已开启</title>
+      <title>一期空投公告（已归档）— 原领取窗口与规则</title>
       <link>https://omc.network/zh/news/omc-airdrop-is-open</link>
       <guid isPermaLink="false">omc-news-zh-airdrop-2026</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <category>空投</category>
-      <description>报名已开放。20,000,000 OMC 分为 1,000,000 份、每份 20 OMC，先到先得。无需购买、没有预售——一次钱包签名即可，两项 X 任务为选做。2027 年 1 月 1 日起可领取，钱包请预留少量 BNB 支付链上手续费。查看公告 →</description>
+      <description>已归档一期空投的历史公告。此前已登记钱包仍可领取；新参与者请参加当前份额登记批次。</description>
     </item>
     <item>
       <title>决定 70B 模型能否塞进你显卡的那个旋钮：量化，讲人话</title>
@@ -265,12 +273,12 @@
       <description>公共测试网已部署至 BNB Smart Chain 测试网（Chain ID 97），合约在 BscScan 完成验证。RPC 节点、水龙头指引与四步节点接入教程都已发布在测试网页面，今天就开一个节点。</description>
     </item>
     <item>
-      <title>怎么抢 OMC 空投的 100 万份名额：2000 万 OMC · 主网领取已开启</title>
-      <link>https://omc.network/zh/airdrop</link>
+      <title>OMC 份额登记怎么参与：1–100 份自选，统一发放</title>
+      <link>https://omc.network/zh/allocation</link>
       <guid isPermaLink="false">omc-news-zh-n2</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
       <category>空投</category>
-      <description>20,000,000 OMC（固定供应的 2%）拆成 1,000,000 份、每份 20 OMC，先到先得。无需购买、没有预售——连接钱包、确认一笔链上领取交易即可，两项 X 任务为选做。每个钱包最多领取 5 份基础份额，邀请好友可再得 5 份——最多 10 份，每个自然日限领 2 份。领取已随主网于 2027 年 1 月 1 日开启，不设截止日期，钱包请预留少量 BNB 支付链上手续费。立即领取 →</description>
+      <description>一笔链上交易自选 1–100 份（每份 0.01 BNB）。合约与其 OMC 托管余额在 BscScan 公开可查；登记窗口结束后按批次统一发放 OMC。</description>
     </item>
     <item>
       <title>OMC 完整蓝图上线：架构、验证、罚没与代币经济，一处看全</title>

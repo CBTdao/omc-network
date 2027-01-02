@@ -140,6 +140,7 @@
         if (link) { link.href = CFG.explorer + "/tx/" + hash; link.textContent = hash.slice(0, 10) + "…" + hash.slice(-6); }
         done.hidden = false;
       }
+      try { localStorage.setItem("omc_allocation_v1", JSON.stringify({ entries: t.entries, tx: hash })); } catch (e) {}
       setMsg("OK");
     } catch (err) {
       setMsg(errCode(err));

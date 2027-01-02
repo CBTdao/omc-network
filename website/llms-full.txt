@@ -20,14 +20,14 @@ percentage of anything. Each entry delivers 20 OMC in full.
 ## Omniverse Compute (OMC)
 URL: https://omc.network/ · lang: en
 
-🎉 Airdrop claim is now open — claim now → Live: Mainnet compute market
+🎉 Allocation registration is open — register now → Live: Mainnet compute market
 
 ## Compute for the
 Agent Economy
 Omniverse Compute (OMC) is a decentralized physical infrastructure network (DePIN) that turns idle GPUs worldwide into a verifiable, trust-minimized compute grid for autonomous AI agents and AI teams — settled on BNB Chain, paid per job in crypto.
-Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.
+OMC allocation registration is open: choose 1–100 entries in one transaction, delivered in the unified distribution batch. Mainnet and staking live since 1 January 2027.
 
-Connect your wallet to claim.
+Allocation registration is open · unified distribution in this batch
 
 Compute Grant · 3 monthsApply for $100–$500 of compute credit, freeStudios, indie developers and research teams · public application wall
 
@@ -74,20 +74,20 @@ Supply Reserved for Community Airdrop
 ~0
 Marginal Cost of Idle GPU Onboarding
 
-Airdrop Progress
+Allocation Registration
 
-### Community Airdrop — Claim Live
-Pool of 20,000,000 OMC. No closing date.
+### OMC Allocation — Unified Distribution
+Up to 10,000 entries in this batch · unified distribution after 2027-04-02.
 
 Live Preview data
 Registered wallets0
-Entries pending distribution0/ 1,000,000
+Entries pending distribution0/ 10,000
 Your entries—
-Entries remaining1,000,000
+Entries remaining10,000
 
 Registration progress 0.000%
 
-Latest participations Registration is open · unified distribution in this batch
+Latest registrations Registration is open · unified distribution in this batch
 
 Sign in with your wallet to see your own progress
 
@@ -274,22 +274,22 @@ Explainers on distributed vs decentralized compute, public benchmark data and ho
 ▶ Watch on YouTube
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or apply for $100–$500 of free compute credit.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 Security roadmap
 
 #### Custody, access control and signature agility
 The mainnet contracts ship with almost nothing to capture: the token and the vesting vault have no owner key at all, and the airdrop contract's key can only rotate the claim ledger — never the fee, the caps, the token or the treasuries. That key sits with a multisig and is renounced once the ledger is final. The published self-review is open for inspection, and an independent audit is scheduled for the first quarter after mainnet. Off-chain service traffic signed by OMC already uses ML-DSA (FIPS 204) — the migration schedule is in the post-quantum roadmap.
 
-## OMC Airdrop Open
+## OMC Phase 1 Airdrop Archived
 URL: https://omc.network/airdrop · lang: en
 
-🎉 Airdrop claim is now open — claim now → Phase 1 airdrop is archived · 8,000+ entries pending distribution. Register the new allocation batch →
-🔥 Claim Window Open — 20 OMC/Entry
+🎉 Allocation registration is open — register now → Phase 1 airdrop is archived · 8,000+ entries pending distribution. Register the new allocation batch →
+🔥 Phase 1 Archived · 8,000+ Entries Pending Distribution
 
 ## 20,000,000 OMC
-Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. One transaction claims and pays: 20 OMC per entry arrives on confirmation. Up to 5 base entries per wallet, plus up to 5 more by inviting friends. The X tasks are optional.
-✅ One Step No Purchase 🎯 Participation Open Now 🔓 Claiming Open Now 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 1 entry 🔓 Unlock 100% at claim ⛽ One transaction claims and pays
+Compute for the Agent Economy. Phase 1 airdrop is archived with 8,000+ entries pending distribution. Register the new allocation batch → 1–100 entries, unified distribution.
+✅ One Step No Purchase 🎯 Participation Open Now 🔓 Claiming Open Now 🎁 Per Entry 20 OMC ♻️ Per Wallet 5 entries +5 by invite 📅 Daily Limit 2 entries 🔓 Unlock 100% at claim ⛽ One transaction claims and pays
 Claim opens in
 00Days
 : 00Hours
@@ -306,7 +306,7 @@ Fair & Sybil-Resistant Anti-bot verification protects the pool for real users
 🎁 You were invited by OMC-XXXXXXXX — claim your first entry and they earn +1 extra entry.
 
 My accumulated rewards 0 OMC
-Claiming is open now (since 1 January 2027, 00:00 UTC). Connect a wallet once, confirm one transaction, and the 20 OMC per entry arrives in the same transaction.
+Phase 1 airdrop is archived. Previously registered wallets can still claim 20 OMC per entry on chain; new participants register in the current allocation batch.
 
 My participations0 / 5
 Today0 / 2
@@ -314,7 +314,7 @@ Per entry20 OMC
 How to claimOne transaction · no registration step
 
 Connect your wallet to claim.
-🎯 One step: connect a wallet and confirm the claim transaction — 20 OMC per entry, and today's entry is recorded with it. The social tasks below are optional. 🔓 Claiming is open since 1 January 2027, 00:00 UTC and runs until the pool is empty; there is no closing date.
+🎯 Historical batch: connect a wallet and confirm the claim transaction — 20 OMC per entry. New participants: register the current allocation batch →
 ⚡Your OMC is ready for staking
 Staking opens on mainnet. Your claimed OMC can back a GPU node tier — see the staking guide for the details.
 Claimed this time: 0 OMC
@@ -356,7 +356,7 @@ Wallet cap5 / 10
 Preview — counts are illustrative until the referral backend is live. The invite link already works.
 Connect your wallet to get your personal invite link.
 
-⚠️ Anti-scam notice: there is no registration payment — the only payment is the per-entry claim fee inside your own claim transaction (see the airdrop rules above). We will never ask for your seed phrase or private key, and never ask you to send BNB to a wallet address. Only trust links published on omc.network and our verified social accounts. Only the contract addresses printed in the footer of this site are official — any other contract using the OMC name is fraudulent.
+⚠️ Anti-scam notice: the archived Phase 1 batch has no registration payment; the current allocation batch accepts 0.01 BNB per entry only at the official contract listed in the footer. We will never ask for your seed phrase or private key, and never ask you to send BNB to a personal wallet. Only trust links published on omc.network and verified official accounts — the contract addresses in our footer are the official ones.
 
 #### 📋 Airdrop Rules
 · Pool: 20,000,000 OMC = 1,000,000 entries × 20 OMC, paid in full at claim.
@@ -385,7 +385,7 @@ What the rate looks like at different stake levels Rate, year-one schedule (ceil
 ⚠️ The ceiling is not a promise. The emission schedule and the ceiling (maxAprBps) are set on chain by the staking contract owner — the protocol multisig — and rewards are paid only from the reward pool the Treasury has funded. An unfunded pool pays nothing, so the actual rate can be lower — including zero — regardless of the table above. Nobody should quote a return before the reward pool exists.
 
 ### Done participating? Go deeper.
-Read the technical architecture or run a testnet node to stack rewards before mainnet.
+Read the technical architecture, or run a node on the testnet and mainnet.
 
 Security roadmap
 
@@ -596,7 +596,7 @@ Vesting vault (OMCVesting) | 0x4CC009E8211D9670263dC9dc0c7671D6265EC788
 Staking (OMCStaking) | 0x4349e4011425Bcc68582021E848f75368cFe4287
 
 The supply is fixed at 1,000,000,000 in the token constructor. There is no mint function, no owner and no admin role, so no key anywhere can issue more OMC or move an allocation. The vault holds 530,000,000 and releases it on the cliffs in section 5; the release function is permissionless, so anyone can trigger a due unlock and the tokens go straight to the beneficiary.
-The compute market is live on testnet (chain 97, listed on the Testnet page); its mainnet deployment is scheduled ahead of TGE on 1 January 2027. The community airdrop contract follows the frozen claim ledger and deploys on 31 December 2026. tOMC has no monetary value, is not sold or listed anywhere, and will not carry over to mainnet — never send real funds to a testnet address.
+The compute market is deployed on both testnet (chain 97, listed on the Testnet page) and mainnet (chain 56). The community airdrop contract was deployed on 31 December 2026 after the allocation ledger was frozen; the current allocation batch runs on OMCRegistration. tOMC has no monetary value, is not sold or listed anywhere, and never maps to mainnet — never send real funds to a testnet address.
 
 ### 9 · Where to verify all of this
 
@@ -651,9 +651,9 @@ Cost position. We expect savings versus hyperscale on-demand pricing for suitabl
 ### 3 · Supported Workloads and Limits
 Workload class | Status | Notes
 
-Batch rendering (Blender, UE offline) | Supported on testnet; mainnet rollout in Phase 2 | Deterministic seeds allow tolerance-based verification
-Model inference | Supported on testnet; mainnet rollout in Phase 2 | Latency-sensitive jobs use region-aware scheduling
-Single-node fine-tuning (LoRA/QLoRA) | Supported on testnet; mainnet rollout in Phase 2 | Job must fit within one node's VRAM
+Batch rendering (Blender, UE offline) | Deployed on testnet and mainnet; task types roll out by phase | Deterministic seeds allow tolerance-based verification
+Model inference | Deployed on testnet and mainnet; task types roll out by phase | Latency-sensitive jobs use region-aware scheduling
+Single-node fine-tuning (LoRA/QLoRA) | Deployed on testnet and mainnet; task types roll out by phase | Job must fit within one node's VRAM
 Multi-GPU jobs within one machine | Supported where the node has the required interconnect | Interconnect such as NVLink is a node attribute, declared and verified at registration
 Multi-node distributed training over the public internet | Not supported | Bandwidth and latency make this impractical on consumer networks
 Cluster jobs on co-located data-center nodes | Research track | Requires verified low-latency fabric between nodes
@@ -883,7 +883,7 @@ Phase 1 — Testnet Staking is Live
 ## Stake for a Tier.
 Keep the Node Alive.
 Real contracts, real slashing, real testnet rewards. Deposit tOMC against a hardware tier, register your node, publish a heartbeat — and get cut down if you go dark.
-Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.
+OMC allocation registration is open: choose 1–100 entries in one transaction, delivered in the unified distribution batch. Mainnet and staking live since 1 January 2027.
 BNB Smart Chain Testnet · Chain 97 tOMC has no monetary value
 
 Testnet only. This is a live contract on BNB Smart Chain Testnet. Deal only in tOMC and tBNB — both are worthless and neither is sold anywhere. Never send real funds to these addresses.
@@ -1044,7 +1044,7 @@ Phase 1 — Requester side on testnet
 ## Buy Compute.
 Pay for Work That Verifies.
 The station is where a job gets created: pick a hardware tier, choose how hard the result is checked, see every part of the price, and escrow it on chain. If the job fails, the requester is made whole out of the provider's stake — not out of somebody else's escrow.
-Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.
+OMC allocation registration is open: choose 1–100 entries in one transaction, delivered in the unified distribution batch. Mainnet and staking live since 1 January 2027.
 BNB Smart Chain Testnet · Chain 97 tOMC has no monetary value
 
 Testnet only. Jobs settle in tOMC on BNB Smart Chain Testnet. tOMC and tBNB are worthless and are sold nowhere. The GPU actually runs off chain; the contract holds the escrow, the assignment record and the verdict. Never send real funds to these addresses.
@@ -1380,7 +1380,7 @@ No further action or gas is needed on distribution day. View transaction ↗
 #### Good to know
 
 - 1–100 entries per wallet, 0.01 BNB per entry.
-- The contract and its OMC balance are public and verifiable on BscScan.
+- The contract 0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f and its OMC escrow balance are public and verifiable on BscScan.
 - Phase 1 airdrop is archived; previously registered wallets can still claim under the historical batch.
 
 ## OMC Testnet
@@ -1390,8 +1390,8 @@ Phase 1 — Testnet is Live
 
 ## Run a Node.
 Shape the Grid.
-The OMC public testnet is the proving ground for the compute grid. Connect your GPU, execute verification tasks, earn testnet rewards — and secure your position before mainnet.
-Each entry delivers 20 OMC in full at claim, in one transaction. Mainnet, staking and airdrop claim are live since 1 January 2027.
+The OMC public testnet is the proving ground for the compute grid. Connect your GPU, execute verification tasks, earn testnet rewards — alongside the mainnet network.
+OMC allocation registration is open: choose 1–100 entries in one transaction, delivered in the unified distribution batch. Mainnet and staking live since 1 January 2027.
 Testnet: ONLINE Mainnet: 1 Jan 2027
 
 GPU
@@ -1680,7 +1680,7 @@ Commitment structure
 Design intent
 
 ### How OMC's model is designed to differ
-A comparison of billing mechanics, not prices. OMC has published no network rates; the items below are design commitments from the whitepaper and may change before mainnet.
+A comparison of billing mechanics, not prices. OMC has published no network rates; the items below are design commitments from the whitepaper and may be updated as the network evolves.
 
 Dimension | Hyperscaler on-demand | OMC (designed)
 
@@ -1719,11 +1719,16 @@ Project Updates
 Official updates from the OMC core team — announcements, roadmap and engineering progress. The About section below covers the team and how to reach us.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
-35 posts
+36 posts
+Airdrop Jan 2, 2027 📌 Pinned
+
+#### Phase 1 airdrop archived · OMC allocation registration is open
+8,000+ Phase 1 entries are pending distribution. The new allocation batch is open: choose 1–100 entries (0.01 BNB each) in one transaction, with OMC delivered in a unified batch after the window closes.
+
 Airdrop Oct 27, 2026 📌 Pinned
 
-#### The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · claim live on mainnet
-Registration is live. 20,000,000 OMC is split into 1,000,000 slots of 20 OMC each, first come first served. No purchase and no presale — a wallet signature is enough, with two optional X tasks. Claiming is open on mainnet with a small on-chain fee covered by your wallet. Read the announcement →
+#### Phase 1 airdrop announcement (archived) — original claim window and rules
+Historical announcement for the archived Phase 1 airdrop. Previously registered wallets can still claim; new participants use the allocation registration batch.
 
 Engineering Oct 11, 2026 📌 Pinned
 
@@ -1882,8 +1887,8 @@ Phase 1 delivered testnet contracts on BNB Chain, the open-source node client, t
 
 Airdrop Sep 30, 2026
 
-#### How to grab one of 1,000,000 OMC airdrop slots: 20,000,000 OMC, claim open on mainnet
-20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: connect a wallet and confirm one claim transaction, with two optional X tasks. Each wallet can claim up to 5 base entries, plus up to 5 more by inviting friends — 10 at most, up to two per day. Claiming is open now with no closing date. Claim now →
+#### How OMC allocation registration works: 1–100 entries, unified distribution
+Choose 1–100 entries (0.01 BNB each) in one on-chain transaction. The contract and its OMC escrow balance are public on BscScan; OMC is delivered in a unified distribution batch after the registration window closes.
 
 Engineering Sep 29, 2026
 
@@ -1911,7 +1916,7 @@ Core members · Anonymous A small group of team members who stay anonymous and k
 No private sale, no institutional investors. Every contribution is visible in the public repository. More about OMC →
 
 ### Latest
-The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · claim live on mainnet
+Phase 1 airdrop archived · OMC allocation registration is open
 
 Announcements are maintained by the OMC core team. Dates are shown in UTC+8.
 
@@ -2024,7 +2029,7 @@ A small on-chain processing fee is paid inside the claim transaction —
 a processing charge, not a purchase, and not a discount on OMC.
 - Check the chain before calling something live. On mainnet (chain 56) the token
 and vesting vault went live on 1 December 2026 and the staking contract on 4 December
-2026. The compute market still runs on testnet (chain 97), the airdrop claim contract
+2026. The compute market is deployed on both testnet (chain 97) and mainnet (chain 56), the airdrop claim contract
 deploys on 31 December 2026, and any exchange listing or token price is not ours to
 announce. The independent audit is scheduled for the first quarter of 2027.
 - Staking APR is a division, not a promise. It is annual emission divided by
@@ -2162,6 +2167,12 @@ Airdrop contract | Published on 31 December 2026 with the transaction that creat
 Build | solc 0.8.26, optimizer 200 runs, via-ir, EVM target paris. Any other combination produces different bytecode and will not verify.
 
 What stays on testnet: the node client, the RPC endpoints, the faucet and the compute dashboards. Nothing about them changed on 1 December; the mainnet token is separate from the tOMC test token and the two are never interchangeable.
+
+### Current batch: Allocation registration
+Phase 1 airdrop is archived. The current batch uses OMCRegistration (0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f) on BNB Smart Chain (chain 56): register(uint256 entries, bytes signature) payable, msg.value == entries × 0.01 ether, 1–100 entries per wallet, 10,000 entries in the batch, OMCRegistration escrow of 200,000 OMC. It records registered[wallet] and emits Registered without transferring OMC; the multisig calls settle(address[]) in one unified batch after the registration window closes (2027-04-02 23:59:59 UTC+8).
+GET /api/airdrop/register-auth?address=0x…&entries=1..100 returns an EIP-712 Register ticket (wallet, entries, nonce) signed by the published ticket signer. Wallets with frozen-tree eligibility receive USE_LEGACY and use the historical claim path below. GET /api/airdrop/summary also returns a deferred segment with totalRegistered and entriesRemaining read from the chain.
+
+### Historical batch (Phase 1, archived)
 
 ### GET /api/airdrop/summary
 Read service status, campaign caps, and — when a wallet is supplied — that wallet's recorded entries. Used on page load to drive the progress ticker and to resume a session on another device.
@@ -2500,7 +2511,7 @@ Two independent conditions must be met before a token moves: the invited address
 
 ### On-chain by construction
 The contract was deployed to BNB Chain mainnet and its source verified on BscScan. Ownership was handed to the protocol multisig at deployment — the deploying account never held a privileged role. The signer that endorses invitations holds no tokens and cannot transfer any; it only signs.
-Airdrop claims open on 1 January 2027. As claims come in, rewards settle in batches against the on-chain record. No action is needed from the inviter beyond the original invitation.
+Airdrop claims opened on 1 January 2027; Phase 1 is now archived and the new allocation batch is open. As claims come in, rewards settle in batches against the on-chain record. No action is needed from the inviter beyond the original invitation.
 
 ### The parameters
 Token | OMC Bonus (OMB) · ERC-20 on BNB Chain
@@ -2543,7 +2554,7 @@ Engineering Nov 7, 2026
 New on forum.omc.network: the rack-power math now shaping AI data-center build cost. Why 800V direct current is replacing the legacy 54V busbar in high-density racks, how busway losses scale with per-GPU wattage, and why the last meter of power delivery has become a compute bottleneck, not just an electrical one. Read →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## AI data centers' hidden water bill is 12x what you see
 URL: https://omc.network/news/ai-water-bill-12x · lang: en
@@ -2554,7 +2565,7 @@ Ecosystem Oct 25, 2026
 New on forum.omc.network: US data centers used 66B liters on site in 2023, but ~800B generating their power — a 12x multiplier that rewrites the closed-loop cooling debate. The full breakdown, with sources. Read →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Altman: the cost of intelligence trends toward the cost of energ…
 URL: https://omc.network/news/altman-cost-of-intelligence · lang: en
@@ -2565,7 +2576,7 @@ Industry Voices Oct 2, 2026
 In 'The Intelligence Age' (Sep 2024), OpenAI's CEO argues intelligence becomes a utility as its cost falls toward the price of energy — making compute supply and power access the hard constraints. OMC is built for exactly that world. Analysis → (industry commentary, not investment advice)
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Decentralized GPU Compute: Inference Scales, Training…
 URL: https://omc.network/news/decentralized-gpu-inference-vs-training · lang: en
@@ -2683,7 +2694,7 @@ Method note. Project-reported figures are labelled and not treated as independen
 Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. This is research and education, not investment advice, a quote, or an offer to sell compute. Project-reported figures are identified as such. OMC's GPU compute marketplace is not live on mainnet.
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Distributed vs Decentralized Compute: What Makes GPU Rental Work
 URL: https://omc.network/news/distributed-vs-decentralized-compute · lang: en
@@ -2805,7 +2816,7 @@ Method: published inputs only, observation dates recorded, project-reported figu
 Disclosure: Written by the OMC team (Omniverse Compute, a decentralized GPU compute network on BNB Chain). All third-party figures are attributed and dated; nothing above is a quote, an offer to sell compute, or investment advice.
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## A gigawatt AI site needs an army of electricians, not just chips
 URL: https://omc.network/news/gigawatt-electricians · lang: en
@@ -2816,7 +2827,7 @@ Ecosystem Nov 3, 2026
 New on forum.omc.network: the labor queue behind AI compute. One gigawatt of data-center capacity draws a large skilled-trades workforce — electricians, pipefitters, cooling specialists — while transformer and switchgear lead times now rival the GPU wait. Read →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Cloud GPU pricing is a black box. We opened it
 URL: https://omc.network/news/gpu-cloud-pricing-watch · lang: en
@@ -2827,7 +2838,7 @@ Engineering Oct 3, 2026
 New on forum.omc.network: a Pricing Watch series on the real cost of a training run, H100 rate spreads between hyperscalers and decentralized marketplaces, and reserved-vs-spot arbitrage. No sponsors, no affiliate links — the methodology ships with every piece. Read →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Jensen Huang says data centers are becoming 'AI…
 URL: https://omc.network/news/jensen-ai-factories · lang: en
@@ -2838,7 +2849,7 @@ Industry Voices Oct 4, 2026
 At GTC 2024, NVIDIA's CEO described the shift from file-cabinet data centers to AI factories that manufacture intelligence at scale — with compute and power, not chips, as the binding constraint. That's the exact problem OMC's decentralized GPU marketplace is built to solve. Analysis → (industry commentary, not investment advice)
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## The interconnect tax: why 800G ports
 URL: https://omc.network/news/network-fabric-third-bill · lang: en
@@ -2849,7 +2860,7 @@ Engineering Oct 30, 2026
 New on forum.omc.network: a deep dive on the network fabric, the bill everyone prices last. 800G ports, the radix math behind spine-leaf topology, and why one oversubscribed uplink can stall an entire training run. Read →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Same AI, Different Species: The One-Way Resource Loop
 URL: https://omc.network/news/one-way-resource-loop · lang: en
@@ -2974,7 +2985,7 @@ AI cannot answer that. Institutions can. And the first rule of distribution in t
 Disclosure: written by the OMC team (decentralized GPU compute on BNB Chain). This is an essay on ownership and distribution; it is not investment advice, a price forecast, or a promise of returns.
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## We open-sourced the entire chain
 URL: https://omc.network/news/open-sourced-the-chain · lang: en
@@ -2985,7 +2996,7 @@ Ecosystem Sep 28, 2026
 The repository is public: website source, whitepaper, contribution guide and an MIT license. Node operators and contributors can track the client roadmap and open issues directly on GitHub. Star it →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## The one dial that decides if a 70B model fits your GPU: quantiza…
 URL: https://omc.network/news/quantization-explained · lang: en
@@ -2996,7 +3007,7 @@ Ecosystem Oct 26, 2026
 New on top.omc.network: a plain-English glossary entry on quantization, the one formula (VRAM ≈ params × bytes/weight) every local-LLM buyer needs, and why Q4_K_M is the default. Read the glossary →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Revenue-Gated Emissions: Three Mechanisms Behind One Phrase
 URL: https://omc.network/news/revenue-gated-emissions · lang: en
@@ -3110,7 +3121,7 @@ Method note. All ratios (burn ÷ emission, subsidy ratio, break-even volume) are
 Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. This is research and education, not investment advice, a price forecast, a quote or an offer to sell compute or tokens. Project-reported figures are identified as such. No statement here should be read as a claim that a mainnet compute marketplace or mainnet staking is live.
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## OMC now spans three sites
 URL: https://omc.network/news/three-sites-ecosystem · lang: en
@@ -3121,7 +3132,7 @@ Ecosystem Oct 4, 2026
 The ecosystem now covers omc.network, top.omc.network (independent, no-affiliate AI tool rankings) and forum.omc.network — the Decentralized Compute Forum with deep essays and open comments. All three cross-link. Explore →
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Spot GPU-Hours vs Take-or-Pay Contracts: Two GPU Rental Markets
 URL: https://omc.network/news/two-gpu-rental-markets · lang: en
@@ -3231,7 +3242,7 @@ Method note. Project-reported figures are labelled and not treated as verified. 
 Omniverse Compute (OMC) is a BNB Chain decentralized GPU compute project. This is research and education, not investment advice, a quote, or an offer to sell compute. List prices are moving targets and exclude tax, storage, egress and support. OMC's GPU compute marketplace is not live on mainnet.
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.
 
 ## Vitalik says decentralized compute belongs in the d/acc toolbox…
 URL: https://omc.network/news/vitalik-dacc-decentralized-compute · lang: en
@@ -3242,4 +3253,4 @@ Industry Voices Oct 3, 2026
 In 'd/acc' (Nov 2024), Ethereum's founder argues open, verifiable, decentralized computing is a defensive technology worth building — including markets that route idle GPUs to real workloads. OMC is our answer to that call. Analysis → (industry commentary, not investment advice)
 
 ### Ready to join the grid?
-Claim your share of the 20,000,000 OMC community airdrop, or plug your idle GPU into the testnet today.
+Register your OMC allocation, or apply for $100–$500 of free compute credit.

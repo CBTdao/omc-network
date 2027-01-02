@@ -1,24 +1,25 @@
 /* ============================================================
-   Omniverse Compute (OMC) — Community airdrop activity panel
+   Omniverse Compute (OMC) — Allocation registration activity panel
 
    What this panel shows
-   - Home page only (#airdropTicker): registered wallets, entries claimed,
-     entries remaining, pool progress and the latest participations feed.
-   - The community figures are a smooth, time-driven activity estimate
-     generated in the browser: they start at the claim opening instant,
-     rise steadily and are identical for every visitor at the same moment.
-     They are not read from the claim ledger or from chain state.
+   - Home page only (#airdropTicker): registered wallets, pending entries,
+     entries remaining, registration progress and the latest registrations feed.
+   - The community figures are a smooth, time-driven activity estimate for the
+     current 10,000-entry allocation batch, generated in the browser: they are
+     identical for every visitor at the same moment and are not read from the
+     claim ledger or chain state.
    - "Your entries" is the only visitor-specific figure. It comes from the
-     visitor's own local wallet state and is never estimated.
+     visitor's own local wallet record and is never estimated.
    ============================================================ */
 
 window.OMC_STATS = {
-  pool: 20000000,                                // OMC reserved for the airdrop
-  perEntry: 20,                                  // OMC per entry
-  totalEntries: 1000000,                         // pool ÷ perEntry
-  /* The instant the activity clock starts: TGE, mainnet and staking open
-     together on 2027-01-01 00:00 UTC. UTC to match block.timestamp. */
-  startAt: "2027-01-01T00:00:00Z",
+  batch: "allocation-registration",
+  pool: 200000,                                  // 10,000 entries × 20 OMC escrow
+  perEntry: 20,                                  // OMC per entry (contract constant)
+  totalEntries: 10000,                           // current batch cap
+  /* The activity clock starts at the public call for the current batch
+     (2027-01-02 00:00 UTC+8), matching the three-month Grant window. */
+  startAt: "2027-01-02T00:00:00+08:00",
   refreshMs: 6000,                               // advance cadence
   maxRows: 10
 };
@@ -29,7 +30,7 @@ window.OMC_STATS = {
 
   var CFG = window.OMC_STATS;
   var START = Date.parse(CFG.startAt);
-  var AVG_ENTRIES_PER_WALLET = 3.6;
+  var AVG_ENTRIES_PER_WALLET = 2.4;
 
   var state = { claimed: 0, participants: 0, events: [] };
 
@@ -66,7 +67,7 @@ window.OMC_STATS = {
      curve plus a slower long tail, monotonic so the figure only climbs. */
   function claimedAt(ms) {
     var min = Math.max(0, (ms - START) / 60000);
-    var base = 130000 * (1 - Math.exp(-min / 2400)) + 620000 * (1 - Math.exp(-min / 40000));
+    var base = 1300 * (1 - Math.exp(-min / 2400)) + 6200 * (1 - Math.exp(-min / 40000));
     return Math.min(CFG.totalEntries, Math.round(base));
   }
 
@@ -75,7 +76,7 @@ window.OMC_STATS = {
   var MIN_GAP_MS = 10 * 60000;
   var MAX_GAP_MS = 30 * 60000;
   var SPAN_MS = MAX_GAP_MS - MIN_GAP_MS;
-  var AMOUNTS = [20, 20, 40, 20, 60, 20, 20, 80, 40, 20, 100, 20, 40, 20, 60, 20, 20, 120];
+  var AMOUNTS = [1, 1, 2, 1, 3, 1, 1, 4, 2, 1, 5, 1, 2, 1, 3, 1, 1, 6];
   var slots = [{ idx: 0, ts: START }];
   function eventsUntil(ms) {
     if (ms < START) return [];
@@ -135,8 +136,8 @@ window.OMC_STATS = {
     /* the visitor's own progress, from the local airdrop state */
     var mine = "—";
     try {
-      var entries = (JSON.parse(localStorage.getItem("omc_airdrop_v1")) || {}).entries || [];
-      mine = entries.length ? entries.length * CFG.perEntry + " OMC" : (window.OMCWallet && OMCWallet.isConnected() ? "0 OMC" : "—");
+      var rec = JSON.parse(localStorage.getItem("omc_allocation_v1") || "null");
+      mine = rec && rec.entries ? nf(rec.entries) + " " + T("tk.entry_unit") : "—";
     } catch (e) {}
     set("tkMine", mine);
 
@@ -169,7 +170,7 @@ window.OMC_STATS = {
     var rows = state.events.map(function (ev) {
       return '<div class="tk-row">' +
         '<span class="tk-a">' + ev.addr.slice(0, 6) + "…" + ev.addr.slice(-4) + "</span>" +
-        "<b>+" + nf(ev.amount || CFG.perEntry) + " OMC</b>" +
+        "<b>+" + nf(ev.amount || 1) + " " + T("tk.entry_unit") + "</b>" +
         "<i>" + ago(ev.ts) + "</i>" +
         "</div>";
     });

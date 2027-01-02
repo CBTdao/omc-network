@@ -499,9 +499,10 @@ def render_detail(p, lang, d, template):
     page = page.replace("<!-- __ARTICLE__ -->", article_html)
     # Footer contract rows are driven by the feed / parameter file, not by a
     # hardcoded copy in the template: a rebuild must never publish a placeholder.
-    from contract_rows import airdrop_row, market_row
+    from contract_rows import airdrop_row, market_row, registration_row
     row_lang = "zh" if lang == "zh" else "en"
     page = page.replace("__AIRDROP_ROW__", airdrop_row(row_lang))
+    page = page.replace("__REGISTRATION_ROW__", registration_row(row_lang))
     page = page.replace("__MARKET_ROW__", market_row(row_lang))
     return page
 

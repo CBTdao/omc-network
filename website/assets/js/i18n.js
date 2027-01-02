@@ -25,7 +25,7 @@
      saving ~90 KB on mobile first load. Switching languages fetches the other
      dictionary once, on demand. Pages that still ship both dictionaries are
      unaffected (ensureDict sees them already loaded). */
-  var DICT_VERSION = "20270102f";
+  var DICT_VERSION = "20270102h";
   var LANG_BASE = (document.currentScript && document.currentScript.src
       ? document.currentScript.src.replace(/i18n\.js[^/]*$/, "lang/")
       : (/^\/zh(\/|$)/.test(location.pathname) ? "/assets/js/lang/" : "assets/js/lang/"));

@@ -30,7 +30,7 @@ def chrome(template_path, assets_prefix):
 NAV_EN, FOOTER_EN = chrome(WEB / "airdrop.html", "/")
 NAV_ZH, FOOTER_ZH = chrome(WEB / "zh" / "airdrop.html", "/")
 
-CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102f" />
+CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102g" />
   <link rel="stylesheet" href="/assets/css/headings.css?v=20261027a" />
   <link rel="stylesheet" href="/assets/css/footer-chain.css?v=20261027a" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

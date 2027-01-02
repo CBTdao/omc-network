@@ -171,9 +171,9 @@
           <th>状态</th>
           <th>说明</th>
           </tr></thead><tbody>
-          <tr><td>批量渲染（Blender、UE 离线）</td><td>测试网支持；主网在第二阶段上线</td><td>确定性随机种子使得基于容差的验证可行</td></tr>
-          <tr><td>模型推理</td><td>测试网支持；主网在第二阶段上线</td><td>延迟敏感的任务使用区域感知调度</td></tr>
-          <tr><td>单节点微调（LoRA/QLoRA）</td><td>测试网支持；主网在第二阶段上线</td><td>任务必须能装进单个节点的显存</td></tr>
+          <tr><td>批量渲染（Blender、UE 离线）</td><td>测试网与主网均已部署；任务类型按阶段开放</td><td>确定性随机种子使得基于容差的验证可行</td></tr>
+          <tr><td>模型推理</td><td>测试网与主网均已部署；任务类型按阶段开放</td><td>延迟敏感的任务使用区域感知调度</td></tr>
+          <tr><td>单节点微调（LoRA/QLoRA）</td><td>测试网与主网均已部署；任务类型按阶段开放</td><td>任务必须能装进单个节点的显存</td></tr>
           <tr><td>单机内多 GPU 任务</td><td>节点具备所需互联时支持</td><td>NVLink 等互联属于节点属性，在注册时申报并验证</td></tr>
           <tr><td>通过公网的跨节点分布式训练</td><td>不支持</td><td>带宽与延迟使其在消费级网络上不可行</td></tr>
           <tr><td>同一数据中心内共置节点的集群任务</td><td>研究阶段</td><td>需要节点之间经验证的低延迟互联</td></tr>
@@ -474,6 +474,10 @@
             <a class="fc-v" href="https://bscscan.com/address/0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6" target="_blank" rel="noopener"><code>0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6</code></a>
           </div>
           <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">份额登记合约（OMCRegistration）</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f" target="_blank" rel="noopener"><code>0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f</code></a>
+          </div>
+          <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">算力市场（OMCComputeMarket）</span>
             <a class="fc-v" href="https://bscscan.com/address/0x996289D03FDFC945CaEfD914378183BdFAFa14FB" target="_blank" rel="noopener"><code>0x996289D03FDFC945CaEfD914378183BdFAFa14FB</code></a>
           </div>
@@ -491,7 +495,7 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/lang/zh.js?v=20270102f"></script>
+  <script src="/assets/js/lang/zh.js?v=20270102h"></script>
   <script src="/assets/js/i18n.js?v=20270102a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="/assets/js/main.js?v=20270101f"></script>

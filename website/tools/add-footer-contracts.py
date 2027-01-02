@@ -33,7 +33,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from contract_rows import airdrop_row, market_row  # noqa: E402
+from contract_rows import airdrop_row, market_row, registration_row  # noqa: E402
 
 NEW_LINK = '  <link rel="stylesheet" href="assets/css/footer-chain.css" />\n'
 LINK_ANCHOR = '  <link rel="stylesheet" href="assets/css/style.css" />\n'
@@ -66,6 +66,10 @@ BLOCK = """      <!-- omc:contracts-block — network + deployed contracts, publ
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">Airdrop contract</span>
             __AIRDROP_ROW__
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">Allocation registration (OMCRegistration)</span>
+            __REGISTRATION_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">Compute market (OMCComputeMarket)</span>
@@ -110,6 +114,10 @@ BLOCK_ZH = """      <!-- omc:contracts-block — network + deployed contracts, p
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_airdrop">空投合约</span>
             __AIRDROP_ROW__
+          </div>
+          <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">份额登记合约（OMCRegistration）</span>
+            __REGISTRATION_ROW__
           </div>
           <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">算力市场（OMCComputeMarket）</span>

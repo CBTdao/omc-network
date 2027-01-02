@@ -95,3 +95,27 @@ def airdrop_row(lang):
         )
     sentence = "2026-12-31 上线" if lang == "zh" else "goes live 31 Dec 2026"
     return '<span class="fc-v fc-plain" data-i18n="footer.chain_airdropv">%s</span>' % sentence
+
+
+def registration_address():
+    """The deployed allocation-registration contract, or None before it exists."""
+    try:
+        with open(FEED, "r", encoding="utf-8") as fh:
+            feed = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    addr = (feed.get("allocation") or {}).get("contract")
+    if isinstance(addr, str) and addr.startswith("0x") and len(addr) == _ADDR_LEN:
+        return addr
+    return None
+
+
+def registration_row(lang):
+    """The footer row for the allocation-registration contract."""
+    addr = registration_address()
+    if not addr:
+        return ""
+    return (
+        '<a class="fc-v" href="https://bscscan.com/address/%s" '
+        'target="_blank" rel="noopener"><code>%s</code></a>' % (addr, addr)
+    )

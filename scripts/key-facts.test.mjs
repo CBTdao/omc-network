@@ -60,9 +60,9 @@ const zh = dict("zh");
 test("the hero figure sentence is in the dictionary, in both languages", () => {
   assert.ok("facts.airdrop" in en, "en dictionary has no facts.airdrop");
   assert.ok("facts.airdrop" in zh, "zh dictionary has no facts.airdrop");
-  assert.match(en["facts.airdrop"], new RegExp(`${perEntry} OMC`), "per-entry amount");
+  assert.match(en["facts.airdrop"], /1–100 entries/, "allocation batch entry range");
   assert.ok(en["facts.airdrop"].includes(longDate(opens)), `TGE date ${longDate(opens)}`);
-  assert.ok(zh["facts.airdrop"].includes(`${perEntry} OMC`), "zh per-entry amount");
+  assert.ok(zh["facts.airdrop"].includes("1–100 份"), "zh allocation batch entry range");
   /* The fee amount lives in the rules block only (2027-01-01: the team asked
      for the per-entry fee not to be repeated across the page). */
   assert.match(en["rules.r2"], new RegExp(`${feeBnb} BNB`), "claim charge stated in the rules (en)");

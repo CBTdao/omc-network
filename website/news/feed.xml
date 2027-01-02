@@ -6,8 +6,16 @@
     <description>Official Omniverse Compute (OMC) updates: testnet milestones, airdrop campaigns, engineering progress and governance announcements.</description>
     <language>en</language>
     <atom:link href="https://omc.network/news/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <generator>website/tools/build_news.py</generator>
+    <item>
+      <title>Phase 1 airdrop archived · OMC allocation registration is open</title>
+      <link>https://omc.network/allocation</link>
+      <guid isPermaLink="false">omc-news-en-allocation-2027</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>Airdrop</category>
+      <description>8,000+ Phase 1 entries are pending distribution. The new allocation batch is open: choose 1–100 entries (0.01 BNB each) in one transaction, with OMC delivered in a unified batch after the window closes.</description>
+    </item>
     <item>
       <title>Revenue-Gated Emissions: Three Mechanisms Behind One Phrase</title>
       <link>https://omc.network/news/revenue-gated-emissions</link>
@@ -177,12 +185,12 @@
       <description>New on forum.omc.network: a deep dive on the network fabric, the bill everyone prices last. 800G ports, the radix math behind spine-leaf topology, and why one oversubscribed uplink can stall an entire training run. Read →</description>
     </item>
     <item>
-      <title>The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · claim live on mainnet</title>
+      <title>Phase 1 airdrop announcement (archived) — original claim window and rules</title>
       <link>https://omc.network/news/omc-airdrop-is-open</link>
       <guid isPermaLink="false">omc-news-en-airdrop-2026</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <category>Airdrop</category>
-      <description>Registration is live. 20,000,000 OMC is split into 1,000,000 slots of 20 OMC each, first come first served. No purchase and no presale — a wallet signature is enough, with two optional X tasks. Claiming is open on mainnet with a small on-chain fee covered by your wallet. Read the announcement →</description>
+      <description>Historical announcement for the archived Phase 1 airdrop. Previously registered wallets can still claim; new participants use the allocation registration batch.</description>
     </item>
     <item>
       <title>The one dial that decides if a 70B model fits your GPU: quantization, explained</title>
@@ -265,12 +273,12 @@
       <description>The public testnet is deployed on BNB Smart Chain Testnet (Chain ID 97), contract verified on BscScan. RPC endpoints, faucet guidance and a four-step node onboarding guide are all on the Testnet page. Spin one up today.</description>
     </item>
     <item>
-      <title>How to grab one of 1,000,000 OMC airdrop slots: 20,000,000 OMC, claim open on mainnet</title>
-      <link>https://omc.network/airdrop</link>
+      <title>How OMC allocation registration works: 1–100 entries, unified distribution</title>
+      <link>https://omc.network/allocation</link>
       <guid isPermaLink="false">omc-news-en-n2</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
       <category>Airdrop</category>
-      <description>20,000,000 OMC — 2% of the fixed supply — split into 1,000,000 slots of 20 OMC, first come first served. No purchase, no presale: connect a wallet and confirm one claim transaction, with two optional X tasks. Each wallet can claim up to 5 base entries, plus up to 5 more by inviting friends — 10 at most, up to two per day. Claiming is open now with no closing date. Claim now →</description>
+      <description>Choose 1–100 entries (0.01 BNB each) in one on-chain transaction. The contract and its OMC escrow balance are public on BscScan; OMC is delivered in a unified distribution batch after the registration window closes.</description>
     </item>
     <item>
       <title>The full OMC blueprint is live: architecture, verification, slashing and tokenomics in one place</title>

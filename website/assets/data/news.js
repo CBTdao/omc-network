@@ -55,6 +55,15 @@ window.OMC_NEWS = [
     slug: "distributed-vs-decentralized-compute"
   },
   {
+    id: "allocation-2027",
+    date: "2027-01-02",
+    kind: "airdrop",
+    pin: true,
+    t: "nw.alloc.t",
+    d: "nw.alloc.d",
+    href: "/allocation"
+  },
+  {
     id: "airdrop-2026",
     date: "2026-10-27",
     kind: "airdrop",
@@ -86,7 +95,7 @@ window.OMC_NEWS = [
     kind: "airdrop",
     t: "nw2.t",
     d: "nw2.d",
-    href: "/airdrop"
+    href: "/allocation"
   },
   {
     id: "n3",

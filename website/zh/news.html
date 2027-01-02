@@ -233,7 +233,7 @@
 
         <div class="news-main">
 
-          <div class="news-count" id="newsCount">共 35 条</div>
+          <div class="news-count" id="newsCount">共 36 条</div>
 
           <div class="news-list" id="newsList">
 
@@ -246,6 +246,20 @@
                  this markup, and news.js replaces it with the same items. -->
 
             <!-- NEWS_LIST:BEGIN -->
+            <article class="news-item pinned" data-kind="airdrop" id="post-allocation-2027">
+              <div class="ni-date"><b>2</b><span>1月</span></div>
+              <div class="ni-body">
+                <div class="ni-meta">
+                  <span class="ni-tag k-airdrop" data-i18n="nw.airdrop">空投</span>
+                  <time class="ni-time" datetime="2027-01-02">2027年1月2日</time>
+                  <span class="ni-pin">📌 <span data-i18n="nw.pin">置顶</span></span>
+                </div>
+                <h3 data-i18n="nw.alloc.t">一期空投已归档 · OMC 份额登记现已开放</h3>
+                <p data-i18n="nw.alloc.d">一期 8000+ 份待发放。新一轮份额登记开放中：一笔交易自选 1–100 份（每份 0.01 BNB），登记窗口结束后统一发放 OMC。</p>
+                <a class="ni-link" href="/zh/allocation" data-i18n="nw.open">查看详情 →</a>
+              </div>
+            </article>
+
             <article class="news-item pinned" data-kind="airdrop" id="post-airdrop-2026">
               <div class="ni-date"><b>27</b><span>10月</span></div>
               <div class="ni-body">
@@ -254,8 +268,8 @@
                   <time class="ni-time" datetime="2026-10-27">2026年10月27日</time>
                   <span class="ni-pin">📌 <span data-i18n="nw.pin">置顶</span></span>
                 </div>
-                <h3 data-i18n="nw.announce.t">OMC 空投已开放：2000 万 OMC、100 万份 · 主网领取已开启</h3>
-                <p data-i18n="nw.announce.d">报名已开放。20,000,000 OMC 分为 1,000,000 份、每份 20 OMC，先到先得。无需购买、没有预售——一次钱包签名即可，两项 X 任务为选做。2027 年 1 月 1 日起可领取，钱包请预留少量 BNB 支付链上手续费。查看公告 →</p>
+                <h3 data-i18n="nw.announce.t">一期空投公告（已归档）— 原领取窗口与规则</h3>
+                <p data-i18n="nw.announce.d">已归档一期空投的历史公告。此前已登记钱包仍可领取；新参与者请参加当前份额登记批次。</p>
                 <a class="ni-link" href="/zh/news/omc-airdrop-is-open" data-i18n="nw.open">查看详情 →</a>
               </div>
             </article>
@@ -672,9 +686,9 @@
                   <span class="ni-tag k-airdrop" data-i18n="nw.airdrop">空投</span>
                   <time class="ni-time" datetime="2026-09-30">2026年9月30日</time>
                 </div>
-                <h3 data-i18n="nw2.t">怎么抢 OMC 空投的 100 万份名额：2000 万 OMC · 主网领取已开启</h3>
-                <p data-i18n="nw2.d">20,000,000 OMC（固定供应的 2%）拆成 1,000,000 份、每份 20 OMC，先到先得。无需购买、没有预售——连接钱包、确认一笔链上领取交易即可，两项 X 任务为选做。每个钱包最多领取 5 份基础份额，邀请好友可再得 5 份——最多 10 份，每个自然日限领 2 份。领取已随主网于 2027 年 1 月 1 日开启，不设截止日期，钱包请预留少量 BNB 支付链上手续费。立即领取 →</p>
-                <a class="ni-link" href="/zh/airdrop" data-i18n="nw.open">查看详情 →</a>
+                <h3 data-i18n="nw2.t">OMC 份额登记怎么参与：1–100 份自选，统一发放</h3>
+                <p data-i18n="nw2.d">一笔链上交易自选 1–100 份（每份 0.01 BNB）。合约与其 OMC 托管余额在 BscScan 公开可查；登记窗口结束后按批次统一发放 OMC。</p>
+                <a class="ni-link" href="/zh/allocation" data-i18n="nw.open">查看详情 →</a>
               </div>
             </article>
 
@@ -743,7 +757,7 @@
             <div class="news-latest" id="newsLatest">
 
               <!-- NEWS_LATEST:BEGIN -->
-            <a href="/zh/news/omc-airdrop-is-open"><span class="nl-date">2026年10月27日</span><b data-i18n="nw.announce.t">OMC 空投已开放：2000 万 OMC、100 万份 · 主网领取已开启</b></a>
+            <a href="/zh/allocation"><span class="nl-date">2027年1月2日</span><b data-i18n="nw.alloc.t">一期空投已归档 · OMC 份额登记现已开放</b></a>
             <!-- NEWS_LATEST:END -->
 
             </div>
@@ -928,6 +942,10 @@
             <a class="fc-v" href="https://bscscan.com/address/0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6" target="_blank" rel="noopener"><code>0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6</code></a>
           </div>
           <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">份额登记合约（OMCRegistration）</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f" target="_blank" rel="noopener"><code>0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f</code></a>
+          </div>
+          <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">算力市场（OMCComputeMarket）</span>
             <a class="fc-v" href="https://bscscan.com/address/0x996289D03FDFC945CaEfD914378183BdFAFa14FB" target="_blank" rel="noopener"><code>0x996289D03FDFC945CaEfD914378183BdFAFa14FB</code></a>
           </div>
@@ -951,7 +969,7 @@
 
   </footer>
 
-  <script src="/assets/js/lang/zh.js?v=20270102f"></script>
+  <script src="/assets/js/lang/zh.js?v=20270102h"></script>
 
   <script src="/assets/js/i18n.js?v=20270102a"></script>
 

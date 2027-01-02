@@ -175,6 +175,20 @@
     "claimCloses": null,
     "claimEndsWhen": "pool-exhausted",
     "claimEndsNote": "There is no closing date. The campaign runs until the 1,000,000th entry is claimed, and then it is over because the pool is empty — the pool is the deadline, not the calendar. A wallet holding a frozen allocation can claim it at any hour of any day until the last slot goes. The claim contract's powers are published in full and limited to the ledger: its owner is a multisig that can rotate the allocation tree (for registrations that arrive after the first freeze), transfer that role, or renounce it for good. The fee, the per-entry amount, both caps, the token, both treasury addresses and the opening time are immutable, and no function moves tokens out of the contract — the pool leaves only through claim().",
+    "allocationRegistration": {
+      "contract": "0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f",
+      "perEntry": 20,
+      "feeBnbPerEntry": 0.01,
+      "minEntries": 1,
+      "maxEntriesPerWallet": 100,
+      "batchCapEntries": 10000,
+      "escrowOMC": 200000,
+      "windowOpens": "2027-01-01",
+      "windowCloses": "2027-04-02 23:59:59 UTC+8",
+      "distribution": "unified batch after the registration window closes; date announced after close",
+      "source": "200,000 OMC transferred from SAFE_PROTOCOL to OMCRegistration as escrow. The contract takes 0.01 BNB per entry, records registered[wallet] and emits Registered in the same transaction; no OMC moves until the multisig calls settle(address[]).",
+      "note": "Phase 1 airdrop is archived; its frozen tree and instant-claim contract remain open for previously registered wallets. This is a separate allocation batch, not a postponed TGE."
+    },
     "instantClaimPool": {
       "contract": "0xF794d9B2B60746cfEDB86Fe2e56126879349AdD9",
       "poolOMC": 100000,

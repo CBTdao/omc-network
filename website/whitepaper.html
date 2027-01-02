@@ -180,9 +180,9 @@
           <th>Status</th>
           <th>Notes</th>
           </tr></thead><tbody>
-          <tr><td>Batch rendering (Blender, UE offline)</td><td>Supported on testnet; mainnet rollout in Phase 2</td><td>Deterministic seeds allow tolerance-based verification</td></tr>
-          <tr><td>Model inference</td><td>Supported on testnet; mainnet rollout in Phase 2</td><td>Latency-sensitive jobs use region-aware scheduling</td></tr>
-          <tr><td>Single-node fine-tuning (LoRA/QLoRA)</td><td>Supported on testnet; mainnet rollout in Phase 2</td><td>Job must fit within one node's VRAM</td></tr>
+          <tr><td>Batch rendering (Blender, UE offline)</td><td>Deployed on testnet and mainnet; task types roll out by phase</td><td>Deterministic seeds allow tolerance-based verification</td></tr>
+          <tr><td>Model inference</td><td>Deployed on testnet and mainnet; task types roll out by phase</td><td>Latency-sensitive jobs use region-aware scheduling</td></tr>
+          <tr><td>Single-node fine-tuning (LoRA/QLoRA)</td><td>Deployed on testnet and mainnet; task types roll out by phase</td><td>Job must fit within one node's VRAM</td></tr>
           <tr><td>Multi-GPU jobs within one machine</td><td>Supported where the node has the required interconnect</td><td>Interconnect such as NVLink is a node attribute, declared and verified at registration</td></tr>
           <tr><td>Multi-node distributed training over the public internet</td><td>Not supported</td><td>Bandwidth and latency make this impractical on consumer networks</td></tr>
           <tr><td>Cluster jobs on co-located data-center nodes</td><td>Research track</td><td>Requires verified low-latency fabric between nodes</td></tr>
@@ -483,6 +483,10 @@
             <a class="fc-v" href="https://bscscan.com/address/0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6" target="_blank" rel="noopener"><code>0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6</code></a>
           </div>
           <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">Allocation registration (OMCRegistration)</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f" target="_blank" rel="noopener"><code>0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f</code></a>
+          </div>
+          <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">Compute market (OMCComputeMarket)</span>
             <a class="fc-v" href="https://bscscan.com/address/0x996289D03FDFC945CaEfD914378183BdFAFa14FB" target="_blank" rel="noopener"><code>0x996289D03FDFC945CaEfD914378183BdFAFa14FB</code></a>
           </div>
@@ -501,7 +505,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/lang/en.js?v=20270102f"></script>
+  <script src="assets/js/lang/en.js?v=20270102h"></script>
   <script src="assets/js/i18n.js?v=20270102a"></script>
   <script src="assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="assets/js/main.js?v=20270101f"></script>

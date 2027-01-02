@@ -126,6 +126,11 @@
 </table>
 <p><strong>What stays on testnet:</strong> the node client, the RPC endpoints, the faucet and the compute dashboards. Nothing about them changed on 1 December; the mainnet token is separate from the <code>tOMC</code> test token and the two are never interchangeable.</p>
 
+<h2 class="as-h3">Current batch: Allocation registration</h2>
+<p>Phase 1 airdrop is archived. The current batch uses <code>OMCRegistration</code> (<code>0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f</code>) on BNB Smart Chain (chain 56): <code>register(uint256 entries, bytes signature)</code> payable, <code>msg.value == entries × 0.01 ether</code>, 1–100 entries per wallet, 10,000 entries in the batch, <code>OMCRegistration</code> escrow of 200,000 OMC. It records <code>registered[wallet]</code> and emits <code>Registered</code> without transferring OMC; the multisig calls <code>settle(address[])</code> in one unified batch after the registration window closes (2027-04-02 23:59:59 UTC+8).</p>
+<p><strong>GET /api/airdrop/register-auth?address=0x…&amp;entries=1..100</strong> returns an EIP-712 <code>Register</code> ticket (<code>wallet</code>, <code>entries</code>, <code>nonce</code>) signed by the published ticket signer. Wallets with frozen-tree eligibility receive <code>USE_LEGACY</code> and use the historical claim path below. <code>GET /api/airdrop/summary</code> also returns a <code>deferred</code> segment with <code>totalRegistered</code> and <code>entriesRemaining</code> read from the chain.</p>
+
+<h2 class="as-h3">Historical batch (Phase 1, archived)</h2>
 <h2 class="as-h3">GET /api/airdrop/summary</h2>
 <p>Read service status, campaign caps, and — when a wallet is supplied — that wallet's recorded entries. Used on page load to drive the progress ticker and to resume a session on another device.</p>
 <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem">
@@ -267,6 +272,10 @@ It costs no gas and grants no spending rights.</code></pre>
             <a class="fc-v" href="https://bscscan.com/address/0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6" target="_blank" rel="noopener"><code>0x0A25dfe1Df62c457c94F8656B552341c0B5b62B6</code></a>
           </div>
           <div class="fc-row">
+            <span class="fc-k" data-i18n="footer.chain_registration">Allocation registration (OMCRegistration)</span>
+            <a class="fc-v" href="https://bscscan.com/address/0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f" target="_blank" rel="noopener"><code>0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f</code></a>
+          </div>
+          <div class="fc-row">
             <span class="fc-k" data-i18n="footer.chain_market">Compute market (OMCComputeMarket)</span>
             <a class="fc-v" href="https://bscscan.com/address/0x996289D03FDFC945CaEfD914378183BdFAFa14FB" target="_blank" rel="noopener"><code>0x996289D03FDFC945CaEfD914378183BdFAFa14FB</code></a>
           </div>
@@ -285,7 +294,7 @@ It costs no gas and grants no spending rights.</code></pre>
     </div>
   </footer>
 
-  <script src="assets/js/lang/en.js?v=20270102f"></script>
+  <script src="assets/js/lang/en.js?v=20270102h"></script>
   <script src="assets/js/i18n.js?v=20270102a"></script>
   <script src="assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="assets/js/main.js?v=20270101f"></script>

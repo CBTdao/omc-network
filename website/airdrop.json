@@ -61,7 +61,7 @@
       "maxEntriesPerWallet": 10,
       "maxPerWallet": 200,
       "maxPerWalletUnit": "OMC",
-      "dailyEntryCap": 1
+      "dailyEntryCap": 2
     },
     "cost": {
       "model": "free registration (one wallet signature, no gas, no payment); 0.01 BNB per entry at claim, non-refundable — claim n entries, pay n × 0.01 BNB",
@@ -121,9 +121,29 @@
       "risks": "OMC has no established market yet, so the value of a claimed allocation may be zero. The claim fee is charged per entry (0.01 BNB × entries) and is not refunded."
     }
   },
+  "allocation": {
+    "name": "OMC Allocation Registration",
+    "contract": "0x997E10Cf33e53ED5F1b90cF1fd3C9bD9CA72496f",
+    "chain": "BNB Smart Chain",
+    "chainId": 56,
+    "page": "https://omc.network/allocation",
+    "pageZh": "https://omc.network/zh/allocation",
+    "status": "registration-open",
+    "feePerEntryBnb": 0.01,
+    "perEntryOmc": 20,
+    "minEntriesPerWallet": 1,
+    "maxEntriesPerWallet": 100,
+    "batchCapEntries": 10000,
+    "escrowOmc": 200000,
+    "windowCloses": "2027-04-02 23:59:59 UTC+8",
+    "distribution": "unified batch after the window closes; no second transaction or gas fee at distribution",
+    "note": "Phase 1 airdrop is archived; previously registered wallets can still claim under the historical batch. The contract and its OMC escrow balance are public on BscScan."
+  },
   "links": {
     "claimPage": "https://omc.network/airdrop",
     "claimPageZh": "https://omc.network/zh/airdrop",
+    "allocationPage": "https://omc.network/allocation",
+    "allocationPageZh": "https://omc.network/zh/allocation",
     "tokenomics": "https://omc.network/tokenomics",
     "whitepaper": "https://omc.network/whitepaper",
     "llmsTxt": "https://omc.network/llms.txt"
