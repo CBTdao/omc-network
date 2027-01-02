@@ -1328,7 +1328,7 @@ footer {
   .nav-drop.open > .nav-drop-menu { display: flex; }
   .nav-drop-menu a { padding: 9px 12px; }
   .nav-links .nav-wallet { margin: 10px 0 0; width: 100%; }
-  .nav-links .lang-select { margin: 10px 0 0; width: 100%; }
+  .nav-inner > .lang-select { margin-left: auto; padding: 6px 7px; font-size: 12px; }
   .wl-nav-btn { width: 100%; justify-content: center; }
   .wl-menu { right: auto; left: 0; width: 100%; }
 }
