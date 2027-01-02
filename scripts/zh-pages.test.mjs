@@ -26,6 +26,7 @@ const BATCH = {
   compute: "compute",
   "compute-packs": "compute-packs",
   "compute-grant": "compute-grant",
+  "allocation": "allocation",
   testnet: "testnet",
   "ai-tools": "ai-tools",
   news: "news",

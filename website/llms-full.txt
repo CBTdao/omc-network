@@ -31,7 +31,7 @@ Connect your wallet to claim.
 
 Compute Grant · 3 monthsApply for $100–$500 of compute credit, freeStudios, indie developers and research teams · public application wall
 
-Airdrop rules See how it works → Read Whitepaper
+Allocation rules See how it works → Read Whitepaper
 ⛓ Root Settlement BNB Chain ⚡ Scaling L2 rollup planned 🪙 Token OMC · BEP-20 🔥 Supply 1,000,000,000
 
 Live receipt · Mainnet Job #1 2027-01-01 02:59 UTC
@@ -81,13 +81,13 @@ Pool of 20,000,000 OMC. No closing date.
 
 Live Preview data
 Registered wallets0
-Entries claimed0/ 1,000,000
+Entries pending distribution0/ 1,000,000
 Your entries—
 Entries remaining1,000,000
 
-Pool claimed 0.000%
+Registration progress 0.000%
 
-Latest participations Claiming is open now (since 1 January 2027, 00:00 UTC)
+Latest participations Registration is open · unified distribution in this batch
 
 Sign in with your wallet to see your own progress
 
@@ -284,7 +284,8 @@ The mainnet contracts ship with almost nothing to capture: the token and the ves
 ## OMC Airdrop Open
 URL: https://omc.network/airdrop · lang: en
 
-🎉 Airdrop claim is now open — claim now → 🔥 Claim Window Open — 20 OMC/Entry
+🎉 Airdrop claim is now open — claim now → Phase 1 airdrop is archived · 8,000+ entries pending distribution. Register the new allocation batch →
+🔥 Claim Window Open — 20 OMC/Entry
 
 ## 20,000,000 OMC
 Compute for the Agent Economy. 2% of the total 1B supply is reserved for the community — 1,000,000 claim slots × 20 OMC each. One transaction claims and pays: 20 OMC per entry arrives on confirmation. Up to 5 base entries per wallet, plus up to 5 more by inviting friends. The X tasks are optional.
@@ -1348,6 +1349,39 @@ Public wall
 Loading applications…
 
 Loading applications…
+
+## Allocation Registration
+URL: https://omc.network/allocation · lang: en
+
+Phase 1 airdrop archived · 8,000+ entries pending distribution
+
+## Allocation Registration
+Choose 1–100 entries (0.01 BNB per entry) and lock them in one transaction. Entries are recorded on-chain and OMC is delivered in the unified distribution batch after the registration window closes on 2027-04-02.
+💠 Choose 0.01–1 BNB 🎯 Per wallet 1–100 entries 📦 Delivery unified batch 🔍 On-chain & verifiable
+
+New batch
+
+### Register your entries
+
+Entries (1–100) 1 10 50 100
+0.01 BNB per entry · total shown in your wallet before you confirm.
+Wallet
+
+#### Entries locked
+0 entries locked · pending unified distribution
+No further action or gas is needed on distribution day. View transaction ↗
+
+#### What happens next
+
+- One transaction. Your entries are locked on-chain and your wallet keeps the transaction receipt.
+- Registration window. Open through 2027-04-02 (23:59 UTC+8).
+- Unified distribution. OMC is delivered in one batch after the window closes; the date is announced at that time. No second transaction or gas from your wallet.
+
+#### Good to know
+
+- 1–100 entries per wallet, 0.01 BNB per entry.
+- The contract and its OMC balance are public and verifiable on BscScan.
+- Phase 1 airdrop is archived; previously registered wallets can still claim under the historical batch.
 
 ## OMC Testnet
 URL: https://omc.network/testnet · lang: en

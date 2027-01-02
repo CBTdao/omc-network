@@ -43,6 +43,7 @@ PAGES_EN = [
     ("compute.html", "https://omc.network/compute"),
     ("compute-packs.html", "https://omc.network/compute-packs"),
     ("compute-grant.html", "https://omc.network/compute-grant"),
+    ("allocation.html", "https://omc.network/allocation"),
     ("testnet.html", "https://omc.network/testnet"),
     ("ai-tools.html", "https://omc.network/ai-tools"),
     ("calculator.html", "https://omc.network/calculator"),
