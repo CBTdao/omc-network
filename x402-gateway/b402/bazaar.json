@@ -1,0 +1,113 @@
+{
+  "x402Version": 2,
+  "serviceName": "OMC Compute Gateway",
+  "description": "Verifiable AI compute, paid per call over x402. CPU chat inference and Real-ESRGAN 4x upscaling, each response returned with a receipt of input/output hashes, latency and price.",
+  "iconUrl": "https://omc.network/assets/img/omc-logo.png",
+  "tags": ["ai", "inference", "compute", "image-upscaling", "bnb-chain", "x402"],
+  "payment": {
+    "scheme": "exact",
+    "network": "eip155:56",
+    "asset": "0x55d398326f99059fF775485246999027B3197955",
+    "assetSymbol": "USDT",
+    "assetDecimals": 18
+  },
+  "resources": [
+    {
+      "url": "https://api.omc.network/v1/chat/completions",
+      "routeTemplate": "/v1/chat/completions",
+      "method": "POST",
+      "description": "Qwen3 chat completion (OpenAI-compatible, non-streaming, max 256 output tokens) on CPU, with a verifiable receipt.",
+      "tags": ["llm", "chat", "openai-compatible", "qwen3"],
+      "price": "0.01",
+      "priceUnit": "USDT",
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "bodyType": "json",
+        "body": {
+          "model": "qwen3-1.7b",
+          "messages": [
+            { "role": "user", "content": "Explain what a commit-reveal scheme is in two sentences." }
+          ],
+          "max_tokens": 128,
+          "stream": false
+        }
+      },
+      "output": {
+        "type": "json",
+        "example": {
+          "id": "chatcmpl-...",
+          "object": "chat.completion",
+          "model": "qwen3-1.7b",
+          "choices": [
+            {
+              "index": 0,
+              "message": { "role": "assistant", "content": "..." },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": { "prompt_tokens": 18, "completion_tokens": 42, "total_tokens": 60 },
+          "x_receipt": {
+            "kind": "chat",
+            "engine": "llama.cpp",
+            "input_sha256": "0x...",
+            "output_sha256": "0x...",
+            "latency_ms": 1840,
+            "price": "0.01 USDT",
+            "network": "eip155:56"
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.omc.network/v1/upscale",
+      "routeTemplate": "/v1/upscale",
+      "method": "POST",
+      "description": "Real-ESRGAN x4 image upscale: base64 PNG/JPEG in, base64 PNG out with dimensions, provider and receipt.",
+      "tags": ["image", "upscale", "real-esrgan", "super-resolution"],
+      "price": "0.03",
+      "priceUnit": "USDT",
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "bodyType": "json",
+        "body": {
+          "image": "<base64 PNG or JPEG>",
+          "tile": 256,
+          "pad": 16
+        }
+      },
+      "output": {
+        "type": "json",
+        "example": {
+          "ok": true,
+          "image": "<base64 PNG>",
+          "in_w": 512,
+          "in_h": 512,
+          "out_w": 2048,
+          "out_h": 2048,
+          "scale": 4,
+          "infer_ms": 18400,
+          "provider": "CPUExecutionProvider",
+          "x_receipt": {
+            "kind": "upscale",
+            "engine": "Real-ESRGAN x4 (ONNX Runtime)",
+            "input_sha256": "0x...",
+            "output_sha256": "0x...",
+            "width": 2048,
+            "height": 2048,
+            "scale": 4,
+            "latency_ms": 18620,
+            "price": "0.03 USDT",
+            "network": "eip155:56"
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Testnet network eip155:97 uses BSC testnet USDT 0x337610d27c682E347C9cD60BD4b3b107C9d34dDd.",
+    "Update payment.network and payment.asset when switching between testnet and mainnet.",
+    "B402 Bazaar listing is attached on settle; keep this file in sync with the deployed gateway."
+  ]
+}

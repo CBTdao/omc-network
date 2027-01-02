@@ -1,0 +1,31 @@
+# Local / Oracle Cloud ARM (Ampere A1) deployment: two containers, one host.
+#
+# 1. Put a GGUF model in ./models (see README for the download command).
+# 2. cp .env.example .env and fill X402_PAY_TO, X402_FACILITATOR_URL.
+# 3. docker compose up -d
+#
+# llama.cpp listens on :8080 (OpenAI-compatible), the paid gateway on :4021.
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: >
+      -m /models/Qwen3-1.7B-Q4_K_M.gguf
+      --host 0.0.0.0 --port 8080
+      -c 4096 -t 4 --alias qwen3-1.7b
+    volumes:
+      - ./models:/models
+    # Expose only to the gateway on the compose network; publish locally if debugging.
+    expose:
+      - "8080"
+
+  gateway:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LLAMA_URL: http://llama:8080
+    ports:
+      - "4021:4021"
+    depends_on:
+      - llama
