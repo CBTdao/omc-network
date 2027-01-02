@@ -24,6 +24,33 @@ const RATE_LIMIT = { perIpPerDay: 5 };
 /* Statuses that are shown on the public wall. Rejected is hidden. */
 const PUBLIC_STATUSES = ["pending", "approved", "granted"];
 
+/* First-party sample entries shown at the top of the public wall to
+   demonstrate the format. They are explicitly labelled as samples and are
+   excluded from the application counts; they are real internal demand from
+   OMC itself, which is a buyer on the network under the same fee rules. */
+const SAMPLE_APPLICATIONS = [
+  {
+    id: -1,
+    studio: "Omniverse Compute (first-party)",
+    useCase: "First-party inference demand: 4x batch image upscaling and agent evaluation jobs, settled under the same 3% protocol fee with no subsidy.",
+    useCaseZh: "第一方推理需求：4× 批量图像超分与智能体评测任务，按同等 3% 协议费规则结算，不享受补贴。",
+    amountUsd: 200,
+    status: "approved",
+    createdAt: "2027-01-02T00:00:00.000Z",
+    sample: true,
+  },
+  {
+    id: -2,
+    studio: "OMC AI Tools (first-party)",
+    useCase: "First-party test workloads: community node benchmarking and Blender batch render checks before provider rewards open.",
+    useCaseZh: "第一方测试负载：社区节点基准测试与 Blender 批量渲染校验，用于提供方奖励开放前的验证。",
+    amountUsd: 150,
+    status: "pending",
+    createdAt: "2027-01-02T00:00:00.000Z",
+    sample: true,
+  },
+];
+
 function clean(s) {
   return String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 }
@@ -164,6 +191,7 @@ module.exports = {
   END_MS,
   RATE_LIMIT,
   PUBLIC_STATUSES,
+  SAMPLE_APPLICATIONS,
   campaignState,
   validateApplication,
   submitApplication,

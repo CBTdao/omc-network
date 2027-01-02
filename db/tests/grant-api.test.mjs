@@ -152,6 +152,21 @@ test("per-IP cap stops a burst after five submissions in 24h", async () => {
   assert.equal(blocked.body.code, "RATE_LIMITED");
 });
 
+test("GET /api/grant/list includes labelled first-party samples without inflating counts", async () => {
+  await withDb();
+  const l = await call(listHandler, { method: "GET" });
+  assert.equal(l.status, 200);
+  assert.ok(l.body.samples.length >= 1);
+  assert.equal(l.body.counts.total, 0, "samples must not be counted as applications");
+  assert.equal(l.body.items.length, 0);
+  for (const s of l.body.samples) {
+    assert.equal(s.sample, true);
+    assert.ok(s.useCase.length > 8 && s.useCaseZh.length > 8);
+    assert.ok(s.studio.includes("first-party"));
+    assert.equal(s.contact, undefined);
+  }
+});
+
 test("GET /api/grant/list reports 503 rather than an empty wall without a database", async () => {
   dbLib.setPool(null);
   const l = await call(listHandler, { method: "GET" });

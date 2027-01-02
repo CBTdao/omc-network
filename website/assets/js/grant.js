@@ -22,6 +22,8 @@
           return "共 " + c.total + " 份申请 · 已通过 " + (c.approved + c.granted) + " 份 · 已发放 " + c.granted + " 份";
         },
         status: { pending: "审核中", approved: "已通过", granted: "已发放" },
+        sampleTag: "样板 · 第一方需求",
+        sampleNote: "标注「样板」的条目是 OMC 自身作为需求方的真实采购示例，用来展示填写格式；不计入上方申请总数。",
         locale: "zh-CN",
         sending: "正在提交…",
         submit: "提交申请 →",
@@ -51,6 +53,8 @@
             " · " + (c.approved + c.granted) + " approved · " + c.granted + " credited";
         },
         status: { pending: "Under review", approved: "Approved", granted: "Credited" },
+        sampleTag: "Sample · first-party demand",
+        sampleNote: "Entries marked Sample are real internal demand from OMC itself, shown to illustrate the format. They are not counted in the application total above.",
         locale: "en-GB",
         sending: "Submitting…",
         submit: "Submit application →",
@@ -110,7 +114,9 @@
     var counts = data.counts || { pending: 0, approved: 0, granted: 0, total: 0 };
     if (countsEl) countsEl.textContent = S.counts(counts);
 
-    if (!data.items || !data.items.length) {
+    var samples = data.samples || [];
+    var items = data.items || [];
+    if (!samples.length && !items.length) {
       var e = document.createElement("div");
       e.className = "grant-empty";
       e.textContent = S.empty;
@@ -118,9 +124,16 @@
       return;
     }
 
-    data.items.forEach(function (it) {
+    if (samples.length) {
+      var note = document.createElement("p");
+      note.className = "grant-sample-note";
+      note.textContent = S.sampleNote;
+      wall.appendChild(note);
+    }
+
+    samples.concat(items).forEach(function (it) {
       var row = document.createElement("article");
-      row.className = "grant-item";
+      row.className = "grant-item" + (it.sample ? " is-sample" : "");
 
       var ava = document.createElement("div");
       ava.className = "grant-ava";
@@ -131,8 +144,14 @@
       main.className = "grant-main";
       var h = document.createElement("h4");
       h.textContent = it.studio;
+      if (it.sample) {
+        var tag = document.createElement("span");
+        tag.className = "grant-sample-tag";
+        tag.textContent = S.sampleTag;
+        h.appendChild(tag);
+      }
       var p = document.createElement("p");
-      p.textContent = it.useCase;
+      p.textContent = LANG === "zh" && it.useCaseZh ? it.useCaseZh : it.useCase;
       main.appendChild(h);
       main.appendChild(p);
 

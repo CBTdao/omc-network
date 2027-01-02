@@ -7,7 +7,7 @@
  */
 const { getPool, send } = require("../_lib/db");
 const { ensureSchema } = require("../_lib/migrate");
-const { listApplications, campaignState, WINDOW, MIN_USD, MAX_USD } = require("../_lib/grant");
+const { listApplications, campaignState, SAMPLE_APPLICATIONS, WINDOW, MIN_USD, MAX_USD } = require("../_lib/grant");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema(pool);
     const out = await listApplications(pool);
-    return send(res, 200, { ok: true, ...base, ...out });
+    return send(res, 200, { ok: true, ...base, ...out, samples: SAMPLE_APPLICATIONS });
   } catch (err) {
     console.error("grant list failed", err && err.message);
     return send(res, 503, { ok: false, code: "LIST_UNAVAILABLE", ...base });
