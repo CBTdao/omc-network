@@ -206,7 +206,7 @@
 
       <h1><span data-i18n="nw.title">动态与团队</span></h1>
 
-      <p class="sub" data-i18n="nw.sub">OMC 核心团队的官方动态——测试网里程碑、空投活动、工程进展、生态新闻与行业观点。</p>
+      <p class="sub" data-i18n="nw.sub">OMC 核心团队的官方动态——公告、路线图与工程进展。下方「关于」板块介绍团队与联系方式。</p>
 
       <div class="news-filters" id="newsFilters">
 
@@ -720,24 +720,29 @@
 
         <aside class="news-side">
 
-          <div class="card reveal">
-
-            <h2 class="as-h3" data-i18n="nw.side_t">关注项目动态</h2>
-
-            <p data-i18n="nw.side_d">动态会先在本站发布，随后同步到 X 与电报群。</p>
-
-            <div class="news-side-links">
-
-              <a class="btn btn-ghost" href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">𝕏 <span data-i18n="nw.side_x">关注 X</span></a>
-
-              <a class="btn btn-ghost" href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">✈️ <span data-i18n="nw.side_tg">加入电报群</span></a>
-
-              <a class="btn btn-ghost" href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">🐙 <span data-i18n="nw.side_repo">GitHub 加星</span></a>
-
+          <div class="card reveal team-card" id="team">
+            <span class="team-eyebrow">团队</span>
+            <h2 class="as-h3">谁在构建 OMC</h2>
+            <div class="team-list">
+              <div class="team-row">
+                <div class="team-ava" aria-hidden="true">D</div>
+                <div class="team-info">
+                  <h3><a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a></h3>
+                  <span class="team-role">核心成员 &middot; 公开</span>
+                  <p>协议与合约、算力与节点基础设施，以及本站与文档的设计、发布和维护。</p>
+                </div>
+              </div>
+              <div class="team-row">
+                <div class="team-ava is-anon" aria-hidden="true">&middot;&middot;</div>
+                <div class="team-info">
+                  <h3>匿名核心团队</h3>
+                  <span class="team-role">核心成员 &middot; 匿名</span>
+                  <p>另有少数团队成员保持匿名，没有公开账号。</p>
+                </div>
+              </div>
             </div>
-
+            <p class="team-foot">无私募、无机构投资，每一份贡献都可在<a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">公开仓库</a>查验。<a href="#about">了解 OMC 更多 &rarr;</a></p>
           </div>
-
           <div class="card reveal">
 
             <h2 class="as-h3" data-i18n="nw.latest">最新一条</h2>
@@ -795,10 +800,28 @@
         <h2 class="as-h3">联系方式</h2>
         <ul>
           <li><strong>邮箱：</strong><a href="mailto:support@omc.network">support@omc.network</a> — 一般问题、媒体与内容更正。</li>
-          <li><strong>X：</strong><a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a> — 项目公告。</li>
-          <li><strong>Telegram：</strong><a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">t.me/OmniverseCompute</a> — 社群。</li>
-          <li><strong>GitHub：</strong><a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">CBTdao/omc-network</a> — 代码、issue 与贡献指南。</li>
         </ul>
+        <p>也可以通过邮箱联系我们，或在下方关注动态、查看代码。</p>
+        <div class="news-contact-links">
+          <div class="card reveal">
+
+            <h2 class="as-h3" data-i18n="nw.side_t">关注项目动态</h2>
+
+            <p data-i18n="nw.side_d">动态会先在本站发布，随后同步到 X 与电报群。</p>
+
+            <div class="news-side-links">
+
+              <a class="btn btn-ghost" href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">𝕏 <span data-i18n="nw.side_x">关注 X</span></a>
+
+              <a class="btn btn-ghost" href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">✈️ <span data-i18n="nw.side_tg">加入电报群</span></a>
+
+              <a class="btn btn-ghost" href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">🐙 <span data-i18n="nw.side_repo">GitHub 加星</span></a>
+
+            </div>
+
+          </div>
+        </div>
+
         <p>如果发现我们文章中的错误，请发邮件附上 URL 与更正内容：我们会更新文章并注明变更。</p>
 
         <h2 class="as-h3">安全提示</h2>

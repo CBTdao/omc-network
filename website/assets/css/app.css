@@ -3129,3 +3129,30 @@ body:has(.hero-claim) .hero-claim .hc-row { justify-content: flex-start; }
 .grant-crosslink { margin-top: 18px; font-size: 14px; color: var(--muted); }
 .grant-crosslink a { color: var(--gold); text-decoration: none; font-weight: 600; }
 .grant-crosslink a:hover { text-decoration: underline; }
+
+/* ============================================================
+   NEWS & ABOUT — Team card in the right rail (2026 tokens)
+   ============================================================ */
+.team-card { border-color: var(--border-strong); }
+.team-eyebrow { display: block; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+.team-card h2.as-h3 { margin: 0 0 14px; font-size: 17px; }
+.team-list { display: grid; gap: 0; }
+.team-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; padding: 13px 0; border-top: 1px solid var(--border); }
+.team-row:first-child { border-top: 0; padding-top: 0; }
+.team-ava {
+  width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+  font-size: 14px; font-weight: 800; color: var(--bg-deep);
+  background: linear-gradient(135deg, #e0c186, #b8d6ff);
+}
+.team-ava.is-anon { background: rgba(255,255,255,0.08); color: var(--muted); border: 1px solid var(--border); font-size: 12px; letter-spacing: 0.06em; }
+.team-info h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+.team-info h3 a { color: var(--text); text-decoration: none; }
+.team-info h3 a:hover { color: var(--gold); }
+.team-role { display: block; margin-top: 2px; font-size: 11px; letter-spacing: 0.03em; color: var(--gold); }
+.team-info p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.team-foot { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; line-height: 1.6; color: var(--muted-2); }
+.team-foot a { color: var(--accent-2); text-decoration: none; font-weight: 600; }
+.team-foot a:hover { text-decoration: underline; }
+.news-contact-links { margin-top: 18px; }
+.news-contact-links .news-side-links { margin-top: 0; flex-direction: row; flex-wrap: wrap; }
+.news-contact-links .news-side-links .btn { width: auto; flex: 1 1 170px; }

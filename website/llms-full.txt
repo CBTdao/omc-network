@@ -1680,7 +1680,7 @@ URL: https://omc.network/news · lang: en
 Project Updates
 
 ## News & About
-Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.
+Official updates from the OMC core team — announcements, roadmap and engineering progress. The About section below covers the team and how to reach us.
 All Engineering Airdrop Ecosystem Governance Industry Voices
 
 35 posts
@@ -1859,8 +1859,20 @@ Ecosystem Sep 28, 2026
 #### We open-sourced the entire chain — here's how to run a node and verify a contract yourself
 The repository is public: website source, whitepaper, contribution guide and an MIT license. Node operators and contributors can track the client roadmap and open issues directly on GitHub. Star it →
 
-### Follow the updates
-News is published here first, then mirrored to X and Telegram.
+The team
+
+### Who builds OMC
+D
+
+#### @Omniverse_Depin
+Core member · Public Protocol & contracts, compute & node infrastructure, plus this site and its documentation.
+
+··
+
+#### Anonymous core team
+Core members · Anonymous A small group of team members who stay anonymous and keep no public profiles.
+
+No private sale, no institutional investors. Every contribution is visible in the public repository. More about OMC →
 
 ### Latest
 The OMC airdrop is open: 20,000,000 OMC, 1,000,000 slots · claim live on mainnet
@@ -1893,9 +1905,11 @@ We write about the crypto and AI industries, including projects we do not work w
 ### Contact
 
 - Email: support@omc.network — for general questions, press and content corrections.
-- X / Twitter: @Omniverse_Depin — project announcements.
-- Telegram: t.me/OmniverseCompute — community chat.
-- GitHub: CBTdao/omc-network — code, issues and contribution guide.
+Reach us by email, or follow and browse the code below.
+
+### Follow the updates
+News is published here first, then mirrored to X and Telegram.
+
 If you find an error in one of our articles, email us with the URL and the correction: we update the piece and note the change.
 
 ### Security notice
@@ -2311,42 +2325,6 @@ Technology
 ## Technology
 How the network verifies results, migrates signatures to post-quantum, and settles the agent economy.
 
-### Compute for the Agent Economy
-Always-on inference, machine-to-machine payment, and settlement per verified result.
-Omniverse Compute (OMC) is building the settlement layer for the agent economy: autonomous software buys GPU time, pays for verified results, and settles machine-to-machine on BNB Chain. The unit of commerce moves from a reserved GPU hour to a completed, checkable inference — the only thing an agent actually consumes.
-
-### From GPU hours to verified outcomes
-Cloud pricing starts with a reservation: rent a box for an hour, keep the queue short, pay whether the job succeeds or not. An always-on agent has the opposite shape. It emits thousands of small requests, each with a result that can be checked, and it needs a price attached to that result rather than to the idle hardware around it.
-OMC prices compute at the outcome. A requester escrows the job, a node runs it, and the release condition is the verifiable completion of that job. Matching, staking and settlement sit behind that one sentence — the commercial interface stays deliberately small: one request, one result, one settlement.
-
-### Machine-to-machine payment is the default
-Agents do not fill in billing forms. They need a credential, a meter and a way to top up without a human in the loop. OMC's tool endpoints use prepaid credits redeemed against an on-chain transfer: the service verifies the transaction on BNB Chain, debits one unit per completed job, and returns the unit when inference fails. The server holds no private key, and tool revenue is accounted for separately from every other flow in the project.
-That pattern scales down to sub-cent requests and up to long-running agents that buy capacity continuously. It is also the shape on-chain settlement was built for: small, frequent, auditable transfers between two programs.
-
-### Why inference, and why now
-Training is episodic; inference is continuous. As agents move from demos into production, the demand curve stops resembling a quarterly batch job and starts resembling a utility bill. The bottleneck shifts from raw FLOPS to availability, verification and settlement latency — the three things a decentralized grid competes on.
-Routing therefore treats verification as a dial. Spot-check re-execution suits batch work; redundant execution across independent nodes suits high-stakes results; hardware TEEs suit confidential workloads. Requesters choose the policy and pay for the assurance their job needs. The verifiable compute page describes the ladder.
-
-### The parameters behind the model
-Settlement layer | BNB Chain · chain ID 56
-Token | BEP-20 · OMC · fixed supply
-Billing unit | one verified result
-Verification | requester-selectable: spot-check / redundancy / TEE
-Payment | prepaid credits redeemed against an on-chain transfer
-Off-chain signatures | ML-DSA (Dilithium, FIPS 204)
-Roadmap | agent settlement → M2M metering → verifiable inference → post-quantum migration
-
-### Questions
-
-#### What does an agent actually pay for?
-A completed result that passes the verification policy chosen for that job. Hardware time is an input to the node's own economics, not the line item on the requester's invoice.
-
-#### Who holds the funds while a job runs?
-The job fee sits in escrow and releases when the verifiable end state is reached. For metered tool traffic, prepaid credits are debited per completed call and returned when a call fails.
-
-#### Where does this go next?
-Agent-facing APIs, continuous metering, and a verification ladder priced by risk. Each stage is published on the news page and in the whitepaper.
-
 ### Verifiable Compute
 Trust-minimized inference, priced per result, with a verification dial the requester controls.
 Verifiable compute is decentralized GPU work whose completion can be checked before anyone gets paid. OMC makes that check a requester-controlled dial — spot-check re-execution, redundant execution across independent nodes, or a hardware trusted execution environment — and bills against the checked result instead of the reserved GPU hour.
@@ -2384,6 +2362,42 @@ The chosen verification policy decides: sampling compares hashes, redundancy com
 
 #### How is this priced?
 Per verified result. The requester selects the verification policy, and that choice is part of the job's price. See compute for the agent economy for the settlement model.
+
+### Compute for the Agent Economy
+Always-on inference, machine-to-machine payment, and settlement per verified result.
+Omniverse Compute (OMC) is building the settlement layer for the agent economy: autonomous software buys GPU time, pays for verified results, and settles machine-to-machine on BNB Chain. The unit of commerce moves from a reserved GPU hour to a completed, checkable inference — the only thing an agent actually consumes.
+
+### From GPU hours to verified outcomes
+Cloud pricing starts with a reservation: rent a box for an hour, keep the queue short, pay whether the job succeeds or not. An always-on agent has the opposite shape. It emits thousands of small requests, each with a result that can be checked, and it needs a price attached to that result rather than to the idle hardware around it.
+OMC prices compute at the outcome. A requester escrows the job, a node runs it, and the release condition is the verifiable completion of that job. Matching, staking and settlement sit behind that one sentence — the commercial interface stays deliberately small: one request, one result, one settlement.
+
+### Machine-to-machine payment is the default
+Agents do not fill in billing forms. They need a credential, a meter and a way to top up without a human in the loop. OMC's tool endpoints use prepaid credits redeemed against an on-chain transfer: the service verifies the transaction on BNB Chain, debits one unit per completed job, and returns the unit when inference fails. The server holds no private key, and tool revenue is accounted for separately from every other flow in the project.
+That pattern scales down to sub-cent requests and up to long-running agents that buy capacity continuously. It is also the shape on-chain settlement was built for: small, frequent, auditable transfers between two programs.
+
+### Why inference, and why now
+Training is episodic; inference is continuous. As agents move from demos into production, the demand curve stops resembling a quarterly batch job and starts resembling a utility bill. The bottleneck shifts from raw FLOPS to availability, verification and settlement latency — the three things a decentralized grid competes on.
+Routing therefore treats verification as a dial. Spot-check re-execution suits batch work; redundant execution across independent nodes suits high-stakes results; hardware TEEs suit confidential workloads. Requesters choose the policy and pay for the assurance their job needs. The verifiable compute page describes the ladder.
+
+### The parameters behind the model
+Settlement layer | BNB Chain · chain ID 56
+Token | BEP-20 · OMC · fixed supply
+Billing unit | one verified result
+Verification | requester-selectable: spot-check / redundancy / TEE
+Payment | prepaid credits redeemed against an on-chain transfer
+Off-chain signatures | ML-DSA (Dilithium, FIPS 204)
+Roadmap | agent settlement → M2M metering → verifiable inference → post-quantum migration
+
+### Questions
+
+#### What does an agent actually pay for?
+A completed result that passes the verification policy chosen for that job. Hardware time is an input to the node's own economics, not the line item on the requester's invoice.
+
+#### Who holds the funds while a job runs?
+The job fee sits in escrow and releases when the verifiable end state is reached. For metered tool traffic, prepaid credits are debited per completed call and returned when a call fails.
+
+#### Where does this go next?
+Agent-facing APIs, continuous metering, and a verification ladder priced by risk. Each stage is published on the news page and in the whitepaper.
 
 ### Post-Quantum Signature Migration
 Frozen custody rules, evolvable signature layers, and a migration path that follows the base layer.

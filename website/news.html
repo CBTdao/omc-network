@@ -104,7 +104,7 @@
     <div class="container">
       <div class="hero-badge"><span class="dot"></span><span data-i18n="nw.eyebrow">Project Updates</span></div>
       <h1><span data-i18n="nw.title">News &amp; About</span></h1>
-      <p class="sub" data-i18n="nw.sub">Official updates from the OMC core team — testnet milestones, airdrop campaigns, engineering progress and governance.</p>
+      <p class="sub" data-i18n="nw.sub">Official updates from the OMC core team — announcements, roadmap and engineering progress. The About section below covers the team and how to reach us.</p>
       <div class="news-filters" id="newsFilters">
         <button class="nf active" data-kind="all" data-i18n="nw.all">All</button>
         <button class="nf" data-kind="dev" data-i18n="nw.dev">Engineering</button>
@@ -590,14 +590,28 @@
         </div>
 
         <aside class="news-side">
-          <div class="card reveal">
-            <h2 class="as-h3" data-i18n="nw.side_t">Follow the updates</h2>
-            <p data-i18n="nw.side_d">News is published here first, then mirrored to X and Telegram.</p>
-            <div class="news-side-links">
-              <a class="btn btn-ghost" href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">𝕏 <span data-i18n="nw.side_x">Follow on X</span></a>
-              <a class="btn btn-ghost" href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">✈️ <span data-i18n="nw.side_tg">Join Telegram</span></a>
-              <a class="btn btn-ghost" href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">🐙 <span data-i18n="nw.side_repo">Star on GitHub</span></a>
+          <div class="card reveal team-card" id="team">
+            <span class="team-eyebrow">The team</span>
+            <h2 class="as-h3">Who builds OMC</h2>
+            <div class="team-list">
+              <div class="team-row">
+                <div class="team-ava" aria-hidden="true">D</div>
+                <div class="team-info">
+                  <h3><a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a></h3>
+                  <span class="team-role">Core member &middot; Public</span>
+                  <p>Protocol &amp; contracts, compute &amp; node infrastructure, plus this site and its documentation.</p>
+                </div>
+              </div>
+              <div class="team-row">
+                <div class="team-ava is-anon" aria-hidden="true">&middot;&middot;</div>
+                <div class="team-info">
+                  <h3>Anonymous core team</h3>
+                  <span class="team-role">Core members &middot; Anonymous</span>
+                  <p>A small group of team members who stay anonymous and keep no public profiles.</p>
+                </div>
+              </div>
             </div>
+            <p class="team-foot">No private sale, no institutional investors. Every contribution is visible in the <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">public repository</a>. <a href="#about">More about OMC &rarr;</a></p>
           </div>
           <div class="card reveal">
             <h2 class="as-h3" data-i18n="nw.latest">Latest</h2>
@@ -644,10 +658,20 @@
         <h2 class="as-h3">Contact</h2>
         <ul>
           <li><strong>Email:</strong> <a href="mailto:support@omc.network">support@omc.network</a> &mdash; for general questions, press and content corrections.</li>
-          <li><strong>X / Twitter:</strong> <a href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">@Omniverse_Depin</a> &mdash; project announcements.</li>
-          <li><strong>Telegram:</strong> <a href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">t.me/OmniverseCompute</a> &mdash; community chat.</li>
-          <li><strong>GitHub:</strong> <a href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">CBTdao/omc-network</a> &mdash; code, issues and contribution guide.</li>
         </ul>
+        <p>Reach us by email, or follow and browse the code below.</p>
+        <div class="news-contact-links">
+          <div class="card reveal">
+            <h2 class="as-h3" data-i18n="nw.side_t">Follow the updates</h2>
+            <p data-i18n="nw.side_d">News is published here first, then mirrored to X and Telegram.</p>
+            <div class="news-side-links">
+              <a class="btn btn-ghost" href="https://x.com/Omniverse_Depin" target="_blank" rel="noopener">𝕏 <span data-i18n="nw.side_x">Follow on X</span></a>
+              <a class="btn btn-ghost" href="https://t.me/OmniverseCompute" target="_blank" rel="noopener">✈️ <span data-i18n="nw.side_tg">Join Telegram</span></a>
+              <a class="btn btn-ghost" href="https://github.com/CBTdao/omc-network" target="_blank" rel="noopener">🐙 <span data-i18n="nw.side_repo">Star on GitHub</span></a>
+            </div>
+          </div>
+        </div>
+
         <p>If you find an error in one of our articles, email us with the URL and the correction: we update the piece and note the change.</p>
 
         <h2 class="as-h3">Security notice</h2>
