@@ -40,7 +40,7 @@ CSS = """  <link rel="stylesheet" href="/assets/css/app.css?v=20270102d" />
 
 SCRIPTS = """  <script src="/assets/js/lang/en.js?v=20261220a"></script>
   <script src="/assets/js/lang/zh.js?v=20261220a"></script>
-  <script src="/assets/js/i18n.js?v=20270101n"></script>
+  <script src="/assets/js/i18n.js?v=20270102a"></script>
   <script src="/assets/js/i18n-meta.js?v=20261027a"></script>
   <script src="/assets/js/main.js?v=20261220a"></script>
 </body>

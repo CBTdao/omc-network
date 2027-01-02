@@ -4,15 +4,12 @@
 
    Language policy
    ---------------
-   English is the default, for every visitor, from every region. There is
-   deliberately NO navigator.language / geo detection. Two things can
-   override it, in order of strength:
-     1. an explicit pick in the language switcher — the only value ever
-        written to storage, so a stale default can never get "stuck";
-     2. the URL itself: /zh/… (the static Chinese mirror built by
-        website/tools/build_zh.py) defaults to Chinese, because a visitor
-        who opened the Chinese URL asked for Chinese — and crawlers that
-        never run this script already see the Chinese HTML statically.
+   The URL is the single source of truth: /zh/… is Chinese, everything else
+   is English. There is deliberately NO navigator.language / geo detection
+   and NO localStorage override — the visible language switch is a plain
+   link to the other URL, so a stale stored preference can never repaint an
+   English page in Chinese. Crawlers that never run this script already see
+   the correct static HTML for each language.
    ============================================================ */
 
 (function () {
@@ -22,13 +19,13 @@
 
   /* Bump when the default-language policy changes: every visitor is
      re-judged once, ignoring whatever was stored before. */
-  var LANG_VERSION = "2";
+  var LANG_VERSION = "3";
 
   /* Lazy dictionary loading: pages ship only their own language dictionary,
      saving ~90 KB on mobile first load. Switching languages fetches the other
      dictionary once, on demand. Pages that still ship both dictionaries are
      unaffected (ensureDict sees them already loaded). */
-  var DICT_VERSION = "20270101m";
+  var DICT_VERSION = "20270102d";
   var LANG_BASE = (document.currentScript && document.currentScript.src
       ? document.currentScript.src.replace(/i18n\.js[^/]*$/, "lang/")
       : (/^\/zh(\/|$)/.test(location.pathname) ? "/assets/js/lang/" : "assets/js/lang/"));
@@ -59,30 +56,22 @@
     store(LS_RESET_KEY, LANG_VERSION);
   }
 
-  /* A valid language the visitor explicitly chose, or null. */
-  function savedLang() {
-    var saved = read(LS_KEY);
-    return saved && SUPPORTED.indexOf(saved) !== -1 ? saved : null;
-  }
-
   /* The /zh/ static copies (website/zh/, built by website/tools/build_zh.py)
-     are real Chinese HTML at a distinct URL so crawlers never have to run
-     this script. A visitor landing on one of them gets zh as the default —
-     ahead of the English hard default but still behind an explicit pick. */
+     are real Chinese HTML at a distinct URL; the language switch links to
+     them. The URL alone decides the language. */
   function pathLang() {
     return /^\/zh(\/|$)/.test(location.pathname) ? "zh" : null;
   }
 
   function currentLang() {
-    return savedLang() || pathLang() || DEFAULT_LANG;
+    return pathLang() || DEFAULT_LANG;
   }
 
   function dict(lang) {
     return (window.I18N && window.I18N[lang]) || (window.I18N && window.I18N[DEFAULT_LANG]) || {};
   }
 
-  /* persist = true only for an explicit user switch. */
-  function applyNow(lang, persist) {
+  function applyNow(lang) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
 
     var d = dict(lang);
@@ -101,16 +90,11 @@
     });
 
     document.documentElement.lang = lang;
-
-    /* Only an explicit choice is remembered. The English default is never
-       written, so it cannot turn into a stale stored preference later. */
-    if (persist) store(LS_KEY, lang);
-
     document.dispatchEvent(new CustomEvent("i18n:changed", { detail: { lang: lang } }));
   }
 
-  function apply(lang, persist) {
-    ensureDict(lang, function () { applyNow(lang, persist); });
+  function apply(lang) {
+    ensureDict(lang, function () { applyNow(lang); });
   }
 
   /* Translate with {param} substitution — used by main.js for dynamic strings */
@@ -128,15 +112,7 @@
 
   function init() {
     migrate();
-
-    var sel = document.getElementById("langSelect");
-    var lang = currentLang();
-
-    if (sel) {
-      sel.value = lang;
-      sel.addEventListener("change", function () { apply(sel.value, true); });
-    }
-    apply(lang);
+    apply(currentLang());
   }
 
   window.i18nT = t;

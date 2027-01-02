@@ -70,21 +70,34 @@ window.OMC_STATS = {
     return Math.min(CFG.totalEntries, Math.round(base));
   }
 
-  /* Latest participations: one fresh row every few seconds, newest first. */
-  var GAP_MS = 4500;
+  /* Latest participations: one entry every 10–30 minutes (deterministic
+     variable gap), newest first. Same moment, same feed for every visitor. */
+  var MIN_GAP_MS = 10 * 60000;
+  var MAX_GAP_MS = 30 * 60000;
+  var SPAN_MS = MAX_GAP_MS - MIN_GAP_MS;
   var AMOUNTS = [20, 20, 40, 20, 60, 20, 20, 80, 40, 20, 100, 20, 40, 20, 60, 20, 20, 120];
+  var slots = [{ idx: 0, ts: START }];
+  function eventsUntil(ms) {
+    if (ms < START) return [];
+    while (true) {
+      var last = slots[slots.length - 1];
+      var n = slots.length;
+      var gap = MIN_GAP_MS + Math.floor(rnd(n * 37.13 + 11) * (SPAN_MS + 1));
+      if (last.ts + gap > ms) break;
+      slots.push({ idx: n, ts: last.ts + gap });
+    }
+    return slots;
+  }
   function feedAt(ms) {
-    var k = Math.floor((ms - START) / GAP_MS);
-    if (k < 0) return [];
+    var all = eventsUntil(ms);
     var rows = [];
-    for (var i = 0; i < CFG.maxRows; i++) {
-      var idx = k - i;
-      if (idx < 0) break;
-      var s = hash(idx * 2654435761 + 97);
+    for (var i = all.length - 1; i >= 0 && rows.length < CFG.maxRows; i--) {
+      var ev = all[i];
+      var s = hash(ev.idx * 2654435761 + 97);
       rows.push({
-        addr: addr((s % 1000000) + idx * 0.137),
+        addr: addr((s % 1000000) + ev.idx * 0.137),
         amount: AMOUNTS[s % AMOUNTS.length],
-        ts: START + idx * GAP_MS
+        ts: ev.ts
       });
     }
     return rows;
